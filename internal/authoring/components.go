@@ -99,7 +99,9 @@ func resolveComponent(ref string) (componentBinding, error) {
 		return componentBinding{}, problem("unresolved_component", "component reference must match an exact local catalog version")
 	}
 	c := b.component
-	if c.Effect != "none" || (c.Kind == "native" && (b.handler == nil || b.handler.ID() != c.Handler)) {
+	native := c.Kind == "native" && b.handler != nil && b.handler.ID() == c.Handler
+	signal := c.Kind == "signal" && b.handler == nil && c.Handler == ""
+	if c.Effect != "none" || (!native && !signal) {
 		return componentBinding{}, problem("missing_binding", "component has no trusted fixture binding")
 	}
 	return b, nil

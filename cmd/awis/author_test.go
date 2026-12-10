@@ -24,7 +24,7 @@ func TestAuthorCLIWorkflowPackage(t *testing.T) {
 	writeAuthorTestFile(t, root, "cases.json", cases)
 	writeAuthorTestFile(t, root, "mismatch.json", `{"cases":[{"name":"approve","inputs":{"request":"demo"},"signals":{"review":{"approved":true}},"expect":{"status":"completed","outputs":{"finalize":{"outcome":"rejected"}}}}]}`)
 
-	invoke := func(wantExit int, args ...string) []byte {
+	invoke := func(wantExit int, wantCode string, args ...string) []byte {
 		t.Helper()
 		commandArgs := append([]string{"--json", "author"}, args...)
 		if args[0] != "discover" && args[0] != "inspect" {
@@ -36,8 +36,15 @@ func TestAuthorCLIWorkflowPackage(t *testing.T) {
 		if err == nil && wantExit != 0 || err != nil && (!errors.As(err, &exitErr) || exitErr.ExitCode() != wantExit) {
 			t.Fatalf("author %v: err=%v, stdout=%s, want exit %d", args, err, out, wantExit)
 		}
-		if !json.Valid(out) {
-			t.Fatalf("author %v returned invalid JSON: %s", args, out)
+		if wantExit == 0 || wantCode == "fixture_mismatch" {
+			if !json.Valid(out) {
+				t.Fatalf("author %v returned invalid JSON: %s", args, out)
+			}
+		} else if len(out) != 0 {
+			t.Fatalf("author %v wrote to stdout on error: %s", args, out)
+		}
+		if wantExit != 0 && !bytes.Contains(exitErr.Stderr, []byte("["+wantCode+"]")) {
+			t.Fatalf("author %v had unexpected error: %s", args, exitErr.Stderr)
 		}
 		return out
 	}
@@ -47,28 +54,30 @@ func TestAuthorCLIWorkflowPackage(t *testing.T) {
 		Version string `json:"version"`
 		Kind    string `json:"kind"`
 	}
-	var catalog []component
-	if err := json.Unmarshal(invoke(0, "discover"), &catalog); err != nil {
+	var catalog struct {
+		Components []component `json:"components"`
+	}
+	if err := json.Unmarshal(invoke(0, "", "discover"), &catalog); err != nil {
 		t.Fatal(err)
 	}
-	if len(catalog) < 2 {
+	if len(catalog.Components) < 2 {
 		t.Fatalf("component discovery returned %v", catalog)
 	}
 	var inspected component
-	if err := json.Unmarshal(invoke(0, "inspect", "wait-for-review@1.0.0"), &inspected); err != nil {
+	if err := json.Unmarshal(invoke(0, "", "inspect", "wait-for-review@1.0.0"), &inspected); err != nil {
 		t.Fatal(err)
 	}
 	if inspected != (component{ID: "wait-for-review", Version: "1.0.0", Kind: "signal"}) {
 		t.Fatalf("inspect returned %#v", inspected)
 	}
-	assertAuthorError(t, invoke(1, "inspect", "wait-for-review@9.0.0"), "unresolved_component")
+	invoke(1, "unresolved_component", "inspect", "wait-for-review@9.0.0")
 
-	first := invoke(0, "create", "--intent", "intent.yaml", "--out", "review", "--check")
-	checked := invoke(0, "validate", "review")
+	first := invoke(0, "", "create", "--intent", "intent.yaml", "--out", "review", "--check")
+	checked := invoke(0, "", "validate", "review")
 	if !bytes.Contains(first, []byte(`"id":"review"`)) || !bytes.Contains(checked, []byte(`"version":"1.0.0"`)) {
 		t.Fatalf("missing workflow identity in create=%s validate=%s", first, checked)
 	}
-	invoke(0, "create", "--intent", "intent.yaml", "--out", "repeat")
+	invoke(0, "", "create", "--intent", "intent.yaml", "--out", "repeat")
 	for _, name := range []string{"workflow.yaml", "awis.lock.json"} {
 		read := func(bundle string) []byte {
 			t.Helper()
@@ -83,10 +92,10 @@ func TestAuthorCLIWorkflowPackage(t *testing.T) {
 		}
 	}
 
-	if result := invoke(0, "test", "review", "--fixture", "cases.json"); !bytes.Contains(result, []byte(`"status":"passed"`)) {
+	if result := invoke(0, "", "test", "review", "--fixture", "cases.json"); !bytes.Contains(result, []byte(`"status":"passed"`)) {
 		t.Fatalf("test evidence = %s", result)
 	}
-	result := invoke(0, "execute", "review", "--profile", "fixture", "--inputs", "approval.json", "--request-key", "review-demo-001")
+	result := invoke(0, "", "execute", "review", "--profile", "fixture", "--inputs", "approval.json", "--request-key", "review-demo-001")
 	type evidence struct {
 		Status    string                    `json:"status"`
 		ErrorCode string                    `json:"error_code"`
@@ -101,7 +110,7 @@ func TestAuthorCLIWorkflowPackage(t *testing.T) {
 		t.Fatalf("missing terminal evidence: %s", result)
 	}
 
-	timedOut := invoke(0, "execute", "review", "--profile", "fixture", "--inputs", "timeout.json", "--request-key", "review-timeout")
+	timedOut := invoke(0, "", "execute", "review", "--profile", "fixture", "--inputs", "timeout.json", "--request-key", "review-timeout")
 	var timeout evidence
 	if err := json.Unmarshal(timedOut, &timeout); err != nil {
 		t.Fatal(err)
@@ -110,15 +119,14 @@ func TestAuthorCLIWorkflowPackage(t *testing.T) {
 		t.Fatalf("missing terminal timeout evidence: %s", timedOut)
 	}
 
-	assertAuthorError(t, invoke(1, "create", "--intent", "intent.yaml", "--out", "review"), "already_exists")
-	assertAuthorError(t, invoke(1, "create", "--intent", "intent.yaml", "--out", "../escape"), "invalid_path")
-	assertAuthorError(t, invoke(2, "execute", "review", "--profile", "live", "--inputs", "approval.json", "--request-key", "key"), "unsupported_profile")
-	mismatch := invoke(1, "test", "review", "--fixture", "mismatch.json")
-	assertAuthorError(t, mismatch, "fixture_mismatch")
+	invoke(1, "already_exists", "create", "--intent", "intent.yaml", "--out", "review")
+	invoke(1, "invalid_path", "create", "--intent", "intent.yaml", "--out", "../escape")
+	invoke(2, "unsupported_profile", "execute", "review", "--profile", "live", "--inputs", "approval.json", "--request-key", "key")
+	mismatch := invoke(1, "fixture_mismatch", "test", "review", "--fixture", "mismatch.json")
 	if !bytes.Contains(mismatch, []byte(`"evidence"`)) {
 		t.Fatalf("mismatch did not return evidence: %s", mismatch)
 	}
-	assertAuthorError(t, invoke(2, "execute", "review", "--shell", "touch unsafe"), "usage")
+	invoke(2, "usage", "execute", "review", "--shell", "touch unsafe")
 	if _, err := os.Stat(filepath.Join(root, ".awis", "runtime.db")); !errors.Is(err, os.ErrNotExist) {
 		t.Errorf("fixture command left a runtime database: %v", err)
 	}
@@ -128,18 +136,5 @@ func writeAuthorTestFile(t *testing.T, dir, name, value string) {
 	t.Helper()
 	if err := os.WriteFile(filepath.Join(dir, name), []byte(value), 0o600); err != nil {
 		t.Fatal(err)
-	}
-}
-
-func assertAuthorError(t *testing.T, data []byte, want string) {
-	t.Helper()
-	var result struct {
-		Error authorFailure `json:"error"`
-	}
-	if err := json.Unmarshal(data, &result); err != nil {
-		t.Fatal(err)
-	}
-	if result.Error.Code != want {
-		t.Errorf("error code = %q, want %q: %s", result.Error.Code, want, data)
 	}
 }

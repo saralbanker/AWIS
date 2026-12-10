@@ -23,7 +23,7 @@ import (
 )
 
 const (
-	maxDocument  = 64 << 10
+	maxDocument  = workspace.MaxFileBytes
 	maxWait      = time.Minute
 	namespace    = "author-fixture"
 	intentFile   = "intent.yaml"

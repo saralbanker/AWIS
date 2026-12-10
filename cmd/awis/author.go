@@ -45,15 +45,11 @@ func runAuthor(args []string) {
 		if errors.Is(err, errAuthorUsage) {
 			code = "usage"
 		}
-		if globalJSON {
-			failure := authorFailure{Code: code, Message: err.Error()}
-			if code == "fixture_mismatch" {
-				failure.Evidence = out
-			}
-			emitJSON(map[string]authorFailure{"error": failure})
-		} else {
-			cliErr(err.Error(), "", "run awis author --help for usage")
-			if code == "fixture_mismatch" {
+		cliErr(fmt.Sprintf("[%s] %s", code, err), "", "run awis author --help for usage")
+		if code == "fixture_mismatch" {
+			if globalJSON {
+				emitJSON(out)
+			} else {
 				printAuthorResult(out)
 			}
 		}
@@ -63,12 +59,6 @@ func runAuthor(args []string) {
 	default:
 		printAuthorResult(out)
 	}
-}
-
-type authorFailure struct {
-	Code     string `json:"code"`
-	Message  string `json:"message"`
-	Evidence any    `json:"evidence,omitempty"`
 }
 
 func authorExitCode(code string) int {
@@ -132,7 +122,7 @@ func callAuthor(ctx context.Context, args []string) (any, error) {
 		if fs.NArg() != 0 {
 			return nil, fmt.Errorf("%w: discover takes no arguments", errAuthorUsage)
 		}
-		return authoring.Discover(), nil
+		return map[string][]authoring.Component{"components": authoring.Discover()}, nil
 	case "inspect":
 		if fs.NArg() != 1 {
 			return nil, fmt.Errorf("%w: inspect requires one component@version", errAuthorUsage)

@@ -205,6 +205,7 @@ Commands (M17-C3 — live):
 
 Workflow engineering commands:
   author              Discover components and qualify workflow packages
+  mcp                 Serve fixture authoring tools over stdio
 
 Run 'awis <command> --help' for per-command usage.
 `
