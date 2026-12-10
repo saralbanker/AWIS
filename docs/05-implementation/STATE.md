@@ -675,3 +675,84 @@ ECONOMICS: For the review sample, a manual V1 plus SDK comparison used 52 YAML
 NEXT: Founder decision on Phase 5. First qualify exact workflow selection
   through an additive application boundary. Any frozen interface change
   requires applicable approval. Neuro-Zenith integration follows that gate.
+
+# ── Workflow engineering Checkpoint 2 ────────────────────────────────────────
+SCOPE: Founder authorized Phases 5–7 on 2026-12-10. Qualification covers an
+  isolated Neuro-Zenith application profile on workflow-authoring-foundation.
+  No deployments, provider calls, release, merge, or Loop B.
+PHASE 5: a167109 implements exact application submission by namespace,
+  definition ID, and version. The engine resolves the stored pair once,
+  checks the full identity, and starts that definition. Tests ran two
+  versions with different handlers and rejected a foreign namespace,
+  incomplete selectors, and unknown versions without creating instances.
+  The existing CLI, SDK WorkflowRunner, storage, event, and MCP contracts
+  retain their existing entry points and payloads.
+PHASE 6: 8f3f9f6 adds a trusted application catalog to the existing composition
+  compiler. The app registers exact native handler bindings. CLI/MCP authoring
+  still uses its fixture catalog. An embedded intent pins workflow version
+  1.0.0 and three handler versions. The private pipe carries operation names,
+  acknowledgements, and completion evidence. Neuro-Zenith owns identity,
+  authorization, note parsing, PostgreSQL transactions, and calendar reads.
+PHASE 7: The demonstration used Neuro-Zenith's qualified local recovery source
+  c04a2e47ca6d1f05c60580dd4d260be254e0d4ce. It applied the app's bootstrap
+  prerequisites and nine migrations to a
+  fresh socket-only PostgreSQL 18.7 cluster in a network namespace. It seeded a
+  note via PgNotesRepository, wrote self-assigned tasks and an activity entry
+  atomically, and verified the result through PgTaskRepository and
+  PgCalendarRepository. The app projects due dates from tasks into its
+  calendar. The demo observed January 4 and 6, 2027 and zero calendar_event
+  copies. Workflow SHA-256: d08f9d5fcf90b1fed17323636a38a9468cd5e233ef936c4de203455c4e8313ba.
+  See examples/neuro-zenith/README.md for reproduction.
+APPLICATION CONTRACTS: The conversion route takes authenticated actor and
+  workspace context, resolves a note in that workspace, preserves its project,
+  and queues NOTE_TO_TASKS. The existing worker uses semantic extraction and
+  publishes task creation. The qualified adapter uses explicit dated checklists
+  and the same application schema, with active membership and project checks.
+  Its task IDs remain stable on concurrent submissions and post-commit replay
+  while matching rows retain their derivation metadata. It rejected foreign
+  scope, inactive membership, stale notes, and malformed dates. A failed second
+  insert rolled back the first. Only the dedicated local entry point was used.
+RECOVERY: LA_DEFERRED=1 go test -count=1 -json ./internal/engine
+  ./internal/storage -run TestLA reproduced the same four top-level engine
+  failures on the feature branch (82 pass) as Checkpoint 1:
+  TestLA_L9a_CompensatingAppendFails and TestLA_L9b_CompensatedAppendFails,
+  each also in its AfterRestart variant. The local PR #4 compatibility
+  overlay (928a4ea plus the two implementation milestones) passed targeted
+  tests and reproduced its exact recovery failures (150 pass, 9 fail).
+  Those include conditional routing, parallel signal timeout, interrupted
+  ticks, cancellation races, durable routing, and compensation. This profile
+  uses a serial manual graph with no signals, cancellation API, fallbacks,
+  or compensation. AWIS instance storage is ephemeral. The demonstrated
+  recovery is PostgreSQL rollback and explicit replay after a lost
+  acknowledgement. No engine recovery changes were required for that profile.
+VERIFICATION: The demo's TypeScript passed a standalone strict check. CLI
+  demos passed for review, direct, and routed packages. The Codex 0.175.0
+  app-server harness invoked all five MCP tools with identical structured
+  results and package bytes to the CLI. Fixture authoring rejected the
+  application intent as unresolved. A bridge syscall probe observed its
+  initial exec and no connect or additional exec. Local evidence is under
+  .awis/checkpoint-2. Exact-head CI passed on Linux and macOS, with docs-lint,
+  for a167109 (run 48553270280) and 8f3f9f6 (run 48554294855).
+  Local readonly root tests, E1, tagged integration, scoped race, and
+  standalone OIP tests passed.
+ECONOMICS: The 1.0.0 intent and compact hand-written V1 baseline parse to
+  identical workflow definitions. The intent is 14 lines and 140 o200k_base
+  tokens versus 15 lines and 196 tokens for the baseline (56 fewer, 28.6%).
+  This counts actual input artifact tokens, with no model usage measurement.
+  The initial app and host work added 148 lines of application operations,
+  54 of application transport and 123 of Go host code. The observed
+  implementation window from the first exact-selection edit to the
+  integration commit was about seven minutes, without a matched author-time
+  trial. Fifteen paired replays using the same handlers and rows had
+  medians of 3.8 ms direct and 18.9 ms through AWIS on the qualification run.
+  The result supports a smaller recurring graph input. Net engineering-time
+  savings and model-token savings remain unmeasured.
+REMAINING BLOCKERS: The compensation and PR #4 recovery failures stay open.
+  Production rollout also requires a decision on the existing HTTP/worker
+  entry point, coexistence with the legacy producer, durable orchestration
+  recovery, deletion/replay semantics, notification delivery, and staging
+  evidence. No provider, HTTP auth flow, or UI was exercised. The local
+  full-app data test uses fresh PostgreSQL with the app repositories and is
+  outside GitHub's Go CI matrix.
+NEXT: Stop at Checkpoint 2 for founder review of the qualified local profile
+  and the remaining production and economics gaps.
