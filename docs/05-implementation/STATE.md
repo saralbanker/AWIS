@@ -607,3 +607,21 @@ EVIDENCE (local, at 78c02ca): `make verify` ALL GATES PASSED; all TestLA_* -coun
   MidTx|DeliverSignal -count=20 PASS; -race engine+storage -count=2 PASS. Real CI: recorded on the PR.
 NEXT: independent review + real CI on the PR → founder review; founder rules LA-D1 / LA-Q1; merge is
   founder-only (EEOS rule 6). No further loop started.
+
+# ── Workflow engineering foundation ───────────────────────────────────────────
+SCOPE: Founder authorized Phases 1–4 and a persistent feature branch on 2026-12-10.
+  Start from main b60a074822aaf3f4fecca5c6ab3ab00dbbbbdbd9. Verify compatibility
+  with PR #4 head 61874ff8218f49e0102f7478718104c1fbde7e96 separately.
+BRANCH: workflow-authoring-foundation
+BASELINE: Phase 1 PASSED. Remote PR #4 is open and 33 commits ahead of main.
+  Exact-head CI run 39383901560 passed. Development on /mnt/data is authorized.
+  Pinned commits and applicable CLI, SDK and event interfaces were inspected.
+BOUNDARY: internal/authoring consumes the V1 parser, validator, SDK and runtime.
+  CLI and stdio MCP consume authoring operations. Fixture runs permit in-process
+  trusted handlers and signal waits with no providers or application effects.
+  Each invocation uses one isolated database and one registered workflow version.
+GATES: Phase 2 authoring and CLI precede Phase 3 composition and Phase 4 MCP.
+  Application integration and exact SDK version selection require the founder's
+  next scope decision at Checkpoint 1. Loop A recovery remains a separate track.
+RECOVERY: No missing implementation dependency identified for fixture authoring.
+  Historical 8a87f70 is available remotely. Investigate P5-A only for recovery work.
