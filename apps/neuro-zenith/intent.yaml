@@ -1,0 +1,14 @@
+schema_version: 1
+kind: graph
+id: notes-to-calendar
+version: 1.0.0
+name: Neuro-Zenith notes to calendar
+graph:
+  initial: prepare
+  steps:
+    - {id: prepare, name: Prepare note tasks, component: prepare@1.0.0}
+    - {id: persist, name: Persist note tasks, component: persist@1.0.0}
+    - {id: project, name: Read task calendar projection, component: project@1.0.0}
+  transitions:
+    - {from: prepare, to: persist}
+    - {from: persist, to: project}

@@ -45,7 +45,7 @@ type resolvedGraph struct {
 	outgoing   map[string][]linkSpec
 }
 
-func compile(in intent) (bundle, workflowSource, error) {
+func compile(in intent, resolve func(string) (componentBinding, error)) (bundle, workflowSource, error) {
 	var spec graphSpec
 	switch {
 	case in.Kind == "review" && in.Graph == nil:
@@ -55,14 +55,14 @@ func compile(in intent) (bundle, workflowSource, error) {
 	default:
 		return bundle{}, workflowSource{}, problem("invalid_intent", "use kind review with optional wait_timeout, or kind graph with a graph")
 	}
-	resolved, err := resolveGraph(spec)
+	resolved, err := resolveGraph(spec, resolve)
 	if err != nil {
 		return bundle{}, workflowSource{}, err
 	}
 	return assemble(in, spec, resolved)
 }
 
-func resolveGraph(spec graphSpec) (resolvedGraph, error) {
+func resolveGraph(spec graphSpec, resolve func(string) (componentBinding, error)) (resolvedGraph, error) {
 	var g resolvedGraph
 	if len(spec.Steps) == 0 || len(spec.Steps) > maxGraphSteps || len(spec.Inputs) > maxGraphSteps {
 		return g, problem("invalid_graph", "graph requires 1–%d steps and at most %d inputs", maxGraphSteps, maxGraphSteps)
@@ -84,7 +84,7 @@ func resolveGraph(spec graphSpec) (resolvedGraph, error) {
 		if _, seen := g.components[node.ID]; seen {
 			return g, problem("invalid_graph", "duplicate graph step %s", node.ID)
 		}
-		b, err := resolveComponent(node.Component)
+		b, err := resolve(node.Component)
 		if err != nil {
 			return g, err
 		}

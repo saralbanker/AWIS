@@ -166,6 +166,10 @@ func load(ctx context.Context, ws *workspace.Workspace, directory string) (bundl
 }
 
 func build(raw []byte) (bundle, error) {
+	return buildWithCatalog(raw, namespace, resolveComponent)
+}
+
+func buildWithCatalog(raw []byte, ns string, resolve func(string) (componentBinding, error)) (bundle, error) {
 	if len(raw) > maxDocument {
 		return bundle{}, problem("input_too_large", "intent exceeds %d bytes", maxDocument)
 	}
@@ -183,10 +187,11 @@ func build(raw []byte) (bundle, error) {
 		return bundle{}, problem("invalid_intent", "provide schema_version 1, a valid id, a semantic version and a name of up to 100 bytes")
 	}
 
-	b, source, err := compile(in)
+	b, source, err := compile(in, resolve)
 	if err != nil {
 		return bundle{}, err
 	}
+	source.Namespace = ns
 	intentBytes, err := yaml.Marshal(in)
 	if err != nil {
 		return bundle{}, err

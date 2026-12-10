@@ -1,0 +1,15 @@
+schema_version: 1
+id: notes-to-calendar
+version: 1.0.0
+namespace: neuro-zenith
+name: Neuro-Zenith notes to calendar
+triggers: [{type: manual}]
+initial_step: prepare
+steps:
+  - {id: prepare, name: Prepare note tasks, type: native, handler: neuro-zenith.prepare@1.0.0, timeout: 5s}
+  - {id: persist, name: Persist note tasks, type: native, handler: neuro-zenith.persist@1.0.0, timeout: 5s}
+  - {id: project, name: Read task calendar projection, type: native, handler: neuro-zenith.project@1.0.0, timeout: 5s}
+transitions:
+  - {from: prepare, to: persist}
+  - {from: persist, to: project}
+final_steps: [project]
