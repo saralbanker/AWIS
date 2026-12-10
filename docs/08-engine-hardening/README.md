@@ -1,5 +1,9 @@
 # Engine Hardening
 
+For execution guarantees, recovery counterexamples and the commands to verify a
+change, start with the [execution correctness specification](execution-correctness.md)
+and its [property register](execution-properties.md).
+
 The engine-hardening program: `engine-hardening` branch, base `7146214`,
 29 commits.
 
