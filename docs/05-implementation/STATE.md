@@ -625,3 +625,53 @@ GATES: Phase 2 authoring and CLI precede Phase 3 composition and Phase 4 MCP.
   next scope decision at Checkpoint 1. Loop A recovery remains a separate track.
 RECOVERY: No missing implementation dependency identified for fixture authoring.
   Historical 8a87f70 is available remotely. Investigate P5-A only for recovery work.
+
+CHECKPOINT 1: PASSED for the fixture profile. Phases 1–4 PASSED.
+  Phase 2 implementation: f3d9d88f72d6e10f45fa8b4087dbc5c53e0dde44.
+  Phase 3 composition: c0f47802e5310cbc1752c4af8f8b8f02837b3f84.
+  Phase 4 and tested implementation: 53939f19864077afda3f56e7101655dc5634c048.
+  This ledger entry records the site of qualification. The following phases
+  require a new founder scope decision.
+DEMO: Run examples/authoring/demo.sh with an AWIS binary, or use the commands in
+  examples/authoring/README.md. Review generation repeats identical workflow and
+  lock bytes. Approval completed with finalize.outcome=approved (9 events).
+  Rejection completed with close.outcome=rejected (9 events). A missing signal
+  failed with signal_timeout (6 events, no final output).
+COMPOSITION: Direct and routed declarative graphs passed. Both select the
+  prepare and finalize components at 1.0.0. Independent tests also passed a
+  two-signal graph and checked rejection of invalid mappings, missing bindings,
+  unsupported versions, and invalid conditional routes.
+MCP: discover, inspect, create, validate, and test. Codex 0.175.0 app-server
+  invoked all five tools and matched CLI structured results and package bytes.
+  The official Go SDK v1.9.1 negotiated MCP 2025-11-25 and tested the review
+  package. Protocol checks passed for cancellation, size limits, and blocked
+  stdout shutdown. Workspace tests passed for traversal, symlinks, hard links,
+  special files, concurrent publication, and preservation of existing files.
+  A Linux syscall probe saw no network calls or child process execution.
+VERIFICATION: On pinned main, pinned PR #4, tested implementation, and local
+  PR #4 compatibility candidate 928a4ea4dc2700aba334c466be86f69239f82609,
+  these passed: root readonly tests, TestE1, tagged integration tests,
+  engine and storage race tests, standalone OIP tests, make verify, docs-lint.
+  CI run 48513960024 passed on the tested implementation on Linux and macOS.
+  Local logs and generated packages are under .awis/checkpoint-1.
+RECOVERY TESTS: LA_DEFERRED=1 with -run TestLA reproduced the same top-level
+  engine results on each baseline and its authoring counterpart. Main and
+  feature: 82 passed and 4 failed. PR #4 and compatibility candidate:
+  150 passed and 9 failed. These failures remain open.
+APPLICATION ISSUE: On both pins, an independent OIP no-provider recall run
+  reached WorkflowFailed at synthesize-answer with capability_fallback.
+  The default OIP system test does not assert terminal success. No app fix
+  is part of this qualification.
+LIMITS: The fixture clock advances past the next whole second to avoid the
+  existing lexical RFC3339Nano wait deadline comparison edge. The request key
+  is for correlation. Exact SDK version selection, application-owned bindings,
+  staging, production, web rebuild, and provider calls were not executed.
+ECONOMICS: For the review sample, a manual V1 plus SDK comparison used 52 YAML
+  and 163 Go lines. The AWIS input used 6 YAML and 22 fixture JSON lines,
+  four existing fixture components, and no new application Go. Three warm
+  commands took 32.7 ms manual and 27.9 ms assisted at the median of seven
+  runs. The manual first-pass comparison took 60 s. Equivalent assisted author
+  time, AI token use, app integration effort, and maintenance were unmeasured.
+NEXT: Founder decision on Phase 5. First qualify exact workflow selection
+  through an additive application boundary. Any frozen interface change
+  requires applicable approval. Neuro-Zenith integration follows that gate.
