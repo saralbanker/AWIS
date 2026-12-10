@@ -74,12 +74,13 @@ func ErrorCode(err error) string {
 }
 
 type intent struct {
-	SchemaVersion int    `yaml:"schema_version"`
-	Kind          string `yaml:"kind"`
-	ID            string `yaml:"id"`
-	Version       string `yaml:"version"`
-	Name          string `yaml:"name"`
-	WaitTimeout   string `yaml:"wait_timeout,omitempty"`
+	SchemaVersion int        `yaml:"schema_version"`
+	Kind          string     `yaml:"kind"`
+	ID            string     `yaml:"id"`
+	Version       string     `yaml:"version"`
+	Name          string     `yaml:"name"`
+	WaitTimeout   string     `yaml:"wait_timeout,omitempty"`
+	Graph         *graphSpec `yaml:"graph,omitempty"`
 }
 
 // PackageInfo identifies the exact artifact bytes accepted for fixture execution.

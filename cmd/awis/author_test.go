@@ -20,12 +20,17 @@ func TestAuthorCLIWorkflowPackage(t *testing.T) {
 	const cases = `{"cases":[{"name":"approve","inputs":{"request":"demo"},"signals":{"review":{"approved":true}},"expect":{"status":"completed","outputs":{"finalize":{"outcome":"approved"}}}}]}`
 	writeAuthorTestFile(t, root, "intent.yaml", intent)
 	writeAuthorTestFile(t, root, "approval.json", approval)
+	writeAuthorTestFile(t, root, "timeout.json", `{"inputs":{"request":"demo"}}`)
 	writeAuthorTestFile(t, root, "cases.json", cases)
 	writeAuthorTestFile(t, root, "mismatch.json", `{"cases":[{"name":"approve","inputs":{"request":"demo"},"signals":{"review":{"approved":true}},"expect":{"status":"completed","outputs":{"finalize":{"outcome":"rejected"}}}}]}`)
 
 	invoke := func(wantExit int, args ...string) []byte {
 		t.Helper()
-		cmd := exec.CommandContext(t.Context(), bin, append(append([]string{"--json", "author"}, args...), "--workspace", root)...)
+		commandArgs := append([]string{"--json", "author"}, args...)
+		if args[0] != "discover" && args[0] != "inspect" {
+			commandArgs = append(commandArgs, "--workspace", root)
+		}
+		cmd := exec.CommandContext(t.Context(), bin, commandArgs...)
 		out, err := cmd.Output()
 		var exitErr *exec.ExitError
 		if err == nil && wantExit != 0 || err != nil && (!errors.As(err, &exitErr) || exitErr.ExitCode() != wantExit) {
@@ -36,6 +41,27 @@ func TestAuthorCLIWorkflowPackage(t *testing.T) {
 		}
 		return out
 	}
+
+	type component struct {
+		ID      string `json:"id"`
+		Version string `json:"version"`
+		Kind    string `json:"kind"`
+	}
+	var catalog []component
+	if err := json.Unmarshal(invoke(0, "discover"), &catalog); err != nil {
+		t.Fatal(err)
+	}
+	if len(catalog) < 2 {
+		t.Fatalf("component discovery returned %v", catalog)
+	}
+	var inspected component
+	if err := json.Unmarshal(invoke(0, "inspect", "wait-for-review@1.0.0"), &inspected); err != nil {
+		t.Fatal(err)
+	}
+	if inspected != (component{ID: "wait-for-review", Version: "1.0.0", Kind: "signal"}) {
+		t.Fatalf("inspect returned %#v", inspected)
+	}
+	assertAuthorError(t, invoke(1, "inspect", "wait-for-review@9.0.0"), "unresolved_component")
 
 	first := invoke(0, "create", "--intent", "intent.yaml", "--out", "review", "--check")
 	checked := invoke(0, "validate", "review")
@@ -61,16 +87,27 @@ func TestAuthorCLIWorkflowPackage(t *testing.T) {
 		t.Fatalf("test evidence = %s", result)
 	}
 	result := invoke(0, "execute", "review", "--profile", "fixture", "--inputs", "approval.json", "--request-key", "review-demo-001")
-	var execution struct {
-		Status string                    `json:"status"`
-		Output map[string]map[string]any `json:"outputs"`
-		Trace  []json.RawMessage         `json:"trace"`
+	type evidence struct {
+		Status    string                    `json:"status"`
+		ErrorCode string                    `json:"error_code"`
+		Output    map[string]map[string]any `json:"outputs"`
+		Trace     []json.RawMessage         `json:"trace"`
 	}
+	var execution evidence
 	if err := json.Unmarshal(result, &execution); err != nil {
 		t.Fatal(err)
 	}
 	if execution.Status != "completed" || execution.Output["finalize"]["outcome"] != "approved" || len(execution.Trace) == 0 {
 		t.Fatalf("missing terminal evidence: %s", result)
+	}
+
+	timedOut := invoke(0, "execute", "review", "--profile", "fixture", "--inputs", "timeout.json", "--request-key", "review-timeout")
+	var timeout evidence
+	if err := json.Unmarshal(timedOut, &timeout); err != nil {
+		t.Fatal(err)
+	}
+	if timeout.Status != "failed" || timeout.ErrorCode != "signal_timeout" || len(timeout.Output) != 0 || len(timeout.Trace) == 0 {
+		t.Fatalf("missing terminal timeout evidence: %s", timedOut)
 	}
 
 	assertAuthorError(t, invoke(1, "create", "--intent", "intent.yaml", "--out", "review"), "already_exists")

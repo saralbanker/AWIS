@@ -1,0 +1,28 @@
+schema_version: 1
+kind: graph
+id: direct-fixture
+version: 1.0.0
+name: Direct request qualification
+graph:
+  inputs:
+    title: string
+  initial: intake
+  steps:
+    - id: intake
+      name: Prepare title
+      component: prepare-request@1.0.0
+      inputs:
+        request: workflow.inputs.title
+    - id: normalize
+      name: Prepare mapped request
+      component: prepare-request@1.0.0
+      inputs:
+        request: steps.intake.outputs.request
+    - id: finish
+      name: Finalize fixture request
+      component: finalize-request@1.0.0
+      inputs:
+        request: steps.normalize.outputs.request
+  transitions:
+    - {from: intake, to: normalize}
+    - {from: normalize, to: finish}

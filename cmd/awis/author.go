@@ -16,19 +16,21 @@ import (
 )
 
 const authorUsage = `Usage:
+  awis author discover
+  awis author inspect <component@version>
   awis author create --intent <file> --out <bundle> [--check]
   awis author validate <bundle>
   awis author test <bundle> --fixture <file>
   awis author execute <bundle> --profile fixture --inputs <file> --request-key <key>
 
-All commands accept --workspace <directory> (default: current directory).
+Package commands accept --workspace <directory> (default: current directory).
 File and bundle paths are relative to the workspace. Create requires an existing
 output parent directory and a new destination. Validation is always enabled.`
 
 var errAuthorUsage = errors.New("bad author command arguments")
 
 func init() {
-	commands["author"] = command{fn: runAuthor, summary: "Create, validate, and test workflow packages"}
+	commands["author"] = command{fn: runAuthor, summary: "Discover components and qualify workflow packages"}
 }
 
 func runAuthor(args []string) {
@@ -89,7 +91,7 @@ func printAuthorResult(out any) {
 
 func callAuthor(ctx context.Context, args []string) (any, error) {
 	if len(args) == 0 {
-		return nil, fmt.Errorf("%w: expected create, validate, test, or execute", errAuthorUsage)
+		return nil, fmt.Errorf("%w: expected discover, inspect, create, validate, test, or execute", errAuthorUsage)
 	}
 	name := args[0]
 	if name == "--help" || name == "-h" || name == "help" {
@@ -98,7 +100,10 @@ func callAuthor(ctx context.Context, args []string) (any, error) {
 
 	fs := flag.NewFlagSet("author "+name, flag.ContinueOnError)
 	fs.SetOutput(io.Discard)
-	root := fs.String("workspace", ".", "Workspace directory")
+	var root string
+	if name != "discover" && name != "inspect" {
+		fs.StringVar(&root, "workspace", ".", "Workspace directory")
+	}
 	var intent, out, fixture, inputs, profile, requestKey string
 	check := true
 	switch name {
@@ -106,7 +111,7 @@ func callAuthor(ctx context.Context, args []string) (any, error) {
 		fs.StringVar(&intent, "intent", "", "Intent YAML path")
 		fs.StringVar(&out, "out", "", "New package directory")
 		fs.BoolVar(&check, "check", true, "Validate generated workflow")
-	case "validate":
+	case "validate", "discover", "inspect":
 	case "test":
 		fs.StringVar(&fixture, "fixture", "", "Fixture cases JSON path")
 	case "execute":
@@ -122,6 +127,18 @@ func callAuthor(ctx context.Context, args []string) (any, error) {
 		}
 		return nil, fmt.Errorf("%w: %v", errAuthorUsage, err)
 	}
+	switch name {
+	case "discover":
+		if fs.NArg() != 0 {
+			return nil, fmt.Errorf("%w: discover takes no arguments", errAuthorUsage)
+		}
+		return authoring.Discover(), nil
+	case "inspect":
+		if fs.NArg() != 1 {
+			return nil, fmt.Errorf("%w: inspect requires one component@version", errAuthorUsage)
+		}
+		return authoring.Inspect(fs.Arg(0))
+	}
 	if name == "create" {
 		if fs.NArg() != 0 || intent == "" || out == "" || !check {
 			return nil, fmt.Errorf("%w: create requires --intent, --out, and validation enabled", errAuthorUsage)
@@ -136,7 +153,7 @@ func callAuthor(ctx context.Context, args []string) (any, error) {
 		return nil, fmt.Errorf("%w: execute requires --profile, --inputs, and --request-key", errAuthorUsage)
 	}
 
-	ws, err := workspace.Open(*root)
+	ws, err := workspace.Open(root)
 	if err != nil {
 		return nil, fmt.Errorf("open authoring workspace: %w", err)
 	}

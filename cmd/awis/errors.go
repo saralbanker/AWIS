@@ -204,7 +204,7 @@ Commands (M17-C3 — live):
   init                Initialize project structure and config (FR-RM-01)
 
 Workflow engineering commands:
-  author              Create, validate, and test workflow packages
+  author              Discover components and qualify workflow packages
 
 Run 'awis <command> --help' for per-command usage.
 `
