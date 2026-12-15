@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "document-preview",
+  "version": "1.0.0",
+  "name": "Validate and preview a document",
+  "inputs": {
+    "body": {
+      "type": "string",
+      "meaning": "document.body.v1"
+    }
+  },
+  "initial": "validate",
+  "steps": [
+    {
+      "id": "validate",
+      "name": "Validate document",
+      "component": "validate-document@1.0.0",
+      "inputs": {
+        "body": "workflow.inputs.body"
+      }
+    },
+    {
+      "id": "preview",
+      "name": "Render preview",
+      "component": "render-preview@1.0.0",
+      "inputs": {
+        "body": "steps.validate.outputs.body"
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "from": "validate",
+      "to": "preview"
+    }
+  ]
+}

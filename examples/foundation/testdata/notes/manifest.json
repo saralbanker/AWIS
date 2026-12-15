@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "namespace": "notes",
+  "operations": [
+    {
+      "id": "normalize-note",
+      "version": "1.0.0",
+      "inputs": {
+        "text": {
+          "type": "string",
+          "meaning": "note.raw.v1"
+        }
+      },
+      "outputs": {
+        "text": {
+          "type": "string",
+          "meaning": "note.normalized.v1"
+        }
+      },
+      "effect": "none",
+      "attempts": 1,
+      "timeout": "1s"
+    },
+    {
+      "id": "draft-task",
+      "version": "1.0.0",
+      "inputs": {
+        "text": {
+          "type": "string",
+          "meaning": "note.normalized.v1"
+        }
+      },
+      "outputs": {
+        "task": {
+          "type": "string",
+          "meaning": "note.task-proposal.v1"
+        }
+      },
+      "effect": "none",
+      "attempts": 1,
+      "timeout": "1s"
+    }
+  ]
+}

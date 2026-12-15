@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "note",
+      "inputs": {
+        "text": "  File report  "
+      },
+      "path": [
+        "normalize",
+        "draft"
+      ],
+      "outputs": {
+        "task": "Task: File report"
+      }
+    },
+    {
+      "id": "empty-note",
+      "inputs": {
+        "text": "  "
+      },
+      "path": [
+        "normalize"
+      ],
+      "error_code": "handler_error"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "namespace": "documents",
+  "operations": [
+    {
+      "id": "validate-document",
+      "version": "1.0.0",
+      "inputs": {
+        "body": {
+          "type": "string",
+          "meaning": "document.body.v1"
+        }
+      },
+      "outputs": {
+        "body": {
+          "type": "string",
+          "meaning": "document.validated.v1"
+        }
+      },
+      "effect": "none",
+      "attempts": 1,
+      "timeout": "1s"
+    },
+    {
+      "id": "render-preview",
+      "version": "1.0.0",
+      "inputs": {
+        "body": {
+          "type": "string",
+          "meaning": "document.validated.v1"
+        }
+      },
+      "outputs": {
+        "preview": {
+          "type": "string",
+          "meaning": "document.preview.v1"
+        }
+      },
+      "effect": "none",
+      "attempts": 1,
+      "timeout": "1s"
+    }
+  ]
+}

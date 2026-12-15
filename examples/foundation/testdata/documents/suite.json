@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "valid-document",
+      "inputs": {
+        "body": "# Example"
+      },
+      "path": [
+        "validate",
+        "preview"
+      ],
+      "outputs": {
+        "preview": "Preview: # Example"
+      }
+    },
+    {
+      "id": "invalid-document",
+      "inputs": {
+        "body": "Example"
+      },
+      "path": [
+        "validate"
+      ],
+      "error_code": "handler_error"
+    }
+  ]
+}

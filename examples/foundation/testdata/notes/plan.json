@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "note-task",
+  "version": "1.0.0",
+  "name": "Task proposal from a note",
+  "inputs": {
+    "text": {
+      "type": "string",
+      "meaning": "note.raw.v1"
+    }
+  },
+  "initial": "normalize",
+  "steps": [
+    {
+      "id": "normalize",
+      "name": "Normalize note",
+      "component": "normalize-note@1.0.0",
+      "inputs": {
+        "text": "workflow.inputs.text"
+      }
+    },
+    {
+      "id": "draft",
+      "name": "Draft task",
+      "component": "draft-task@1.0.0",
+      "inputs": {
+        "text": "steps.normalize.outputs.text"
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "from": "normalize",
+      "to": "draft"
+    }
+  ]
+}
