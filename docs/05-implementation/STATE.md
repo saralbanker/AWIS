@@ -1135,18 +1135,24 @@ REMAINING BLOCKERS:
     application run. It does not qualify these engine recovery paths.
 
 
-## Loop A final qualification
+## Loop A engineering closure
 
-**Status:** Candidate for founder closure review. The W9 stop disposition remains
-open. The previous remaining-blocker list above records the pre-remediation
-state.
+**Status:** Engineering closed on 2026-12-15. Awaiting founder merge
+authorization for the integration PR against `main`. The earlier
+remaining-blocker list records the pre-remediation state.
+
+**Founder decision:** Accept the pre-bracket W9 stopped state as an explicit
+Loop A limitation. Preserve the cancellation intent, requested mode,
+diagnostic evidence and durable recovery fence. Defer the operator-visible
+terminal outcome to a future operational recovery milestone. The stopped
+state represents incomplete cancellation. [EDR-013 and operator procedure](../edr/edr-013-non-running-instance-recovery.md#identify-a-stopped-w9-instance)
 
 - **VERIFIED baseline.** The uncommitted integrated overlay was preserved and
   pushed as `9392c37d1db37e2cc81d05facaec63707d118fe8` on
   `loop-a-final-baseline`. It reproduced the stranded start and both R55
   schedules. The lab counted 10 of 11 process cuts and 163 passing top-level
-  `^TestLA_` tests with two failures. The earlier 108-pass result used a
-  different review selection.
+  `^TestLA_` tests with two failures. The historical 108-pass figure
+  lacks a reproduced selector and count.
 - **VERIFIED remediation.** Durable starts missing from the projection enter
   RC-1 without another initial dispatch. The stage also detects a missing
   start behind a parked sibling. SQLite orders the first cancellation intent
@@ -1162,6 +1168,13 @@ state.
   process exits verify an undo receipt without completion evidence, a proven
   completed undo, a failed stop write and restart under a spent reservation.
   The EC register names the selectors and bounds.
+- **VERIFIED qualification.** The implementation at
+  `f43ea8d927a5c93ca76c474435e5fe53fa3fb2e3` passed all eight laboratory lanes.
+  The strict runs recorded 167 top-level Loop A passes, 48 process-cut and
+  variant passes across three runs, and 88 seeded route-fault cases. Full
+  verification, storage contracts, tagged integration and the standalone Go
+  consumer passed. The final integration commit preserves the qualified
+  implementation and executable evidence. [Implementation CI](https://github.com/saralbanker/AWIS/actions/runs/49483827163)
 - **Review dispositions.** A repeated Cancel now observes the existing intent
   without authorizing another drain. Transient recovery discovery and terminal
   reprojection failures retain their queue entry. The route StepFailed remains
@@ -1171,17 +1184,6 @@ state.
   emitter. A separate parked-start review found that a signal or timeout
   could advance before repair. The shared gate now holds the wait through
   an injected repair failure.
-- **PROPOSED closure disposition.** Approve the pre-bracket W9 diagnostic stop
-  as a valid Loop A outcome, or authorize a separate frozen-contract decision
-  for an operator-visible terminal state. The candidate retains the durable
-  intent and evidence and refuses further effects after a spent retry.
-  [EDR-013](../edr/edr-013-non-running-instance-recovery.md)
-- **Approved limits and deferred work.** The local SQLite model uses one
-  dispatcher. A handler result does not attest external effects. LA-Q2 parked
-  activation, EDR-012 gather reconstruction limits, EDR-014 Phase 2 and LA-R9
-  retain their approved scope. Explicit offline rebuild still resets
-  cancellation intent. Historic waiting cancellations with no durable intent
-  cannot recover the original mode from missing waits.
 - **Delegation.** GPT-6.1 Terra High investigated W9 requirements, implemented
   the start repair and its tests, and developed the W9 and conditional-route
   evidence. Two read-only review passes reported ordering, budget and queue
@@ -1194,3 +1196,33 @@ state.
   `make contract`, `make integration`, and `bash scripts/docs-lint.sh`.
   Run the standalone consumer with `GOWORK=off`. Compare the CI head with
   the exact review commit on `loop-a-final-qualification`.
+
+### Branch disposition
+
+The integration branch descends from main
+`b60a074822aaf3f4fecca5c6ab3ab00dbbbbdbd9` through the preserved baseline
+and the qualified candidate. The earlier branches are source provenance.
+Their applicable changes are represented by the integrated tree and its
+tests, with some files evolved beyond the source commits.
+
+| Source | Disposition |
+|---|---|
+| [PR #4](https://github.com/saralbanker/AWIS/pull/4), `loop-a-engine-confidence` at `61874ff8218f49e0102f7478718104c1fbde7e96` | Superseded by the integration PR. Keep its history and use the integration PR for the merge decision. After integration, close PR #4 as superseded. |
+| `workflow-authoring-foundation` at `be8b0b355891ec566c9ae1a4acfe68bdbfb06dc3` | The reusable authoring, exact-version selection and workflowhost assets are integrated. Keep this branch for the Checkpoint 2 reference application and its evidence. |
+| `execution-correctness-foundation` at `96ed04b3f6de62e7e0cc61b0d5f18bab00f842b3` | The specification, EC register, models and crash harness are integrated. Keep the original branch as an evidence reference. |
+| `loop-a-final-baseline` at `9392c37d1db37e2cc81d05facaec63707d118fe8` | Keep the exact red baseline for reproduction. |
+
+Recommend merging the integration PR alone after founder authorization
+against its verified head.
+
+### Deferred work and accepted limits
+
+| Item | Scope after Loop A |
+|---|---|
+| EDR-013 W9 operator visibility | Future operational recovery milestone. The approved stop preserves intent, diagnostics and the retry fence. A distinct terminal outcome needs its own contract review. |
+| LA-R9 fallback-origin undo eligibility | Retain in the engine backlog. The fallback-origin sentinel can count a failed step as completed for compensation. |
+| EDR-014 Phase 2 | Defer the independent completion verifier. The Phase 1 cache records reported success for the same attempt. Application-owned evidence remains necessary for external effects. |
+| EDR-012 gather reconstruction | Accept the boundary limits for adjacent batches, signal re-entry and input assembly without a start event. The seeded fault matrix covers the named schedules. |
+| LA-Q2 parked activation | Retain V1 behavior. Pending routes activate after the parked instance resumes. |
+| LA-R2, LA-R3, LA-R4 and LA-B2a | Carry the non-blocking subprocess timeout, shutdown admission window, timeout double-fault and concurrent first-open items in the existing engine backlog. |
+| Storage and deployment boundary | Qualification covers local SQLite under one dispatcher. Explicit offline rebuild resets cancellation intent, and absent historical intent cannot supply the original mode. Power loss, multiple dispatchers and production deployment require separate evidence. |

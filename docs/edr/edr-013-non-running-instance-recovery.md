@@ -3,7 +3,8 @@
 **Status:** Approved with amendments at Loop A Founder Checkpoint 1 (2026-10-20).
 The candidate implements compensation-bracket, parked failure and interrupted
 waiting-cancellation recovery. The founder confirmed that restarts do not
-replenish the retry budget. The pre-bracket W9 stop disposition is open.
+replenish the retry budget and accepted the pre-bracket W9 stop as a Loop A
+limitation at the 2026-12-15 closure.
 **Authored:** Loop A, CE (2026-10-18)
 **Coordinates:** EDR-011 §5/§6 (compensation), §8 · Finalization B3/B4 · STATE.md "LOOP A" → LA-D1,
 N4, LA-C5 STOP-1, L9a/L9b · EDR-012
@@ -18,9 +19,10 @@ succeeded.
 
 ## 2. Cases in scope
 
-`Tick` scans only `running` instances, so every case below sits outside all recovery today.
+Before EDR-013, the runnable scan left non-running cases without a general
+recovery path.
 
-| ID | Durable state found | Status | Today | Crash-point label |
+| ID | Durable state found | Status | Original failure or recovery rule | Crash-point label |
 |---|---|---|---|---|
 | W1 (L9a) | `WorkflowFailed` naming a step, plan exists, ≥1 step completed, no `WorkflowCompensating` | `failed` | compensation never runs | `compensation_not_started` |
 | W2 (L9b) | `WorkflowCompensating`, every eligible undo ran (in-process knowledge or completion records), no closing event | `compensating` | stuck forever | `compensation_close_lost` |
@@ -93,16 +95,18 @@ Undo handlers are never re-run on ambiguity, because the frozen `CompensationSte
    (a) the audit log, as `EventType: "RecoveryEvidence"` with a bounded JSON `PayloadSummary` (the
    audit event-type set is open, CONTRA-4);
    (b) an Error-level log line.
-3. **Retry once.** A new tick stage, `RECOVERY`, runs after SCAN_RUNNABLE and before SIGNAL_SCAN.
-   It completes the case's remaining tail exactly once, using only the §3 rules:
+3. **Retry once.** The recovery scan runs before runnable dispatch. The
+   parked-route and cancellation stages run before signal delivery and
+   timeout processing. They complete the remaining tail using the §3 rules:
    - W1: open the bracket, then run the undos;
    - W2: append the closing event;
    - W3: resume the undos per the §3 table, then close;
    - W4: no second opener; re-project and continue the bracket;
    - W5: append the committed `WorkflowFailed` and compensate (timeout action from the definition).
-4. **Retry budget.** The audit log records each attempt (`EventType: "RecoveryAttempt"`, instance +
-   crash point), so "once" holds across restarts. The approved budget is one
-   reservation per instance across the affected recovery paths.
+4. **Retry budget.** The audit log records a `RecoveryAttempt` reservation
+   keyed by instance. The approved budget is one reservation per instance
+   across the affected recovery paths, including across restarts. The
+   separate `RecoveryEvidence` records carry the crash point.
 5. **Stop.** If the single retry fails, or §3 says "stop":
    - compensation cases (W1–W4) append `WorkflowCompensationFailed{step_id, error{code:
      "recovery_stopped", message, details: <evidence>}}`, an existing terminal event whose
@@ -126,14 +130,48 @@ plain or compensating tail as live cancellation. Durable closing events
 are projected on acknowledgement loss. Once an opener is durable, the
 compensation evidence rules apply.
 
-**Founder disposition requested.** When W9 exhausts its retry before a cancellation
-terminal event or compensation opener, the candidate keeps the intent and
-projection, records RecoveryEvidence and stops automatic work. The frozen
-events have no W9 stopped outcome that preserves the requested mode. Decide
-whether this durably fenced, diagnostic state satisfies Loop A closure or
-whether an operator-visible terminal outcome needs a separate contract
-amendment. A historical interruption that deleted waits before writing any
-intent cannot establish its reason or mode from that absence.
+**Founder decision, 2026-12-15.** Accept the pre-bracket W9 stopped state as a
+Loop A limitation. When recovery stops before a cancellation terminal event
+or compensation opener, retain the durable cancellation intent, including its
+reason and requested mode, the diagnostic evidence and the recovery fence.
+The instance remains in its existing projection state. The stopped state
+represents incomplete cancellation. Defer an operator-visible terminal
+outcome to a future operational recovery milestone under its own contract
+review. A historical interruption that deleted waits before recording intent
+cannot supply the original reason or mode from that absence.
+
+### Identify a stopped W9 instance
+
+Use the runtime data directory and affected instance ID.
+
+```sh
+awis --data-dir "$data_dir" --json status "$instance_id"
+awis --data-dir "$data_dir" --json trace "$instance_id"
+awis --data-dir "$data_dir" --json audit --limit 500
+```
+
+1. Check the projection, usually still `waiting`, and the trace. A pre-bracket
+   stop has no later `WorkflowCancelled` or compensation opener settling this
+   cancellation. A prior `WorkflowFailed` belongs to the failure path.
+2. In the audit JSON, find `RecoveryAttempt` with `payload_summary` equal to the
+   instance ID. That row records the durable retry fence. Find related
+   `RecoveryEvidence` entries and decode their `payload_summary` JSON string.
+   Match `instance_id` and `crash_point: waiting_cancellation_interrupted`.
+   Increase the audit limit if the incident is older than the returned rows.
+3. Confirm the dispatcher finished recovery with an error and left no later
+   cancellation outcome in the trace. Use the post-attempt evidence
+   `error` and the dispatcher error log. The reservation by itself can also
+   describe an attempt still in progress. If audit evidence could not be
+   written, use the dispatcher log and report which durable facts are missing.
+   When support needs to verify the preserved mode, inspect
+   `cancellation_requested`, `cancellation_reason` and `cancellation_compensate`
+   in `workflow_instances` for that ID through a read-only SQLite inspection.
+
+Preserve the audit rows, trace and dispatcher log for incident review. A
+restart or repeated Cancel does not replenish a recorded recovery attempt.
+If storage could persist neither the reservation nor the stop evidence, the
+current process can stop but a later process cannot infer a spent budget
+from missing records.
 
 Changes needed:
 - new engine code: the startup sweep, the RECOVERY stage, and the undo records;
@@ -156,6 +194,7 @@ Changes needed:
 | D1-10 | ack-lost / projection loss on every bracket write (W7) | no duplicate events; **exactly one** run per eligible undo; exactly one closing event (`WorkflowCompensated` or `WorkflowCompensationFailed`); final status equals the no-fault run |
 | D1-12 | W6: committed route-(3) (fail-before and ack-lost `WorkflowFailed`) on a parked instance, restart, no signal | the startup sweep completes the route once; outcome identical to the no-fault run |
 | D1-11 | startup sweep cost | sweep over 10K terminal instances stays within an NFR-style bound (proposed < 2s), recorded |
+| D1-13 | W9: process exit, lost write acknowledgement and repeated restart in both cancellation modes | recover a legal cancellation tail when evidence permits it. A pre-bracket stop retains the intent and diagnostics, and a durable reservation fences another effectful attempt. |
 
 ## 6. Failure modes and risks
 
