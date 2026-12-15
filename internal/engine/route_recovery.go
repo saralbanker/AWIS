@@ -160,6 +160,11 @@ func (e *Engine) committedRouteAwaitingTerminal(ctx context.Context, iid core.In
 	if flagged {
 		return "", false, nil
 	}
+	if cur.Status == core.InstanceStatusWaiting && missingProjectedStart(cur, evs) {
+		// A stale start may still settle the workflow. Keep the sibling wait
+		// parked until recovery establishes whether it can proceed.
+		return "", true, nil
+	}
 	return routeThreeAwaiting(dv, evs)
 }
 
@@ -303,7 +308,7 @@ func (e *Engine) routeRecoveryGate(ctx context.Context, iid core.InstanceID, sit
 		return false
 	}
 	e.setRouteRecovery(iid, true)
-	e.log().Info("LA-C6/C7 route gate: a committed route (3) or a durable terminal event awaits the route-recovery stage; not proceeding this tick",
+	e.log().Info("durable history awaits route recovery; leaving the wait parked",
 		"site", site, "instance_id", string(iid), "step_id", stepID)
 	return true
 }

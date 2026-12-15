@@ -15,7 +15,11 @@ func TestLA_ParkedRecoveryReconcilesMissingStart(t *testing.T) {
 			name = "restart"
 		}
 		t.Run(name, func(t *testing.T) {
-			def := c6SiblingDef(signalStep("w", "go"))
+			wait := signalStep("w", "go")
+			if restart {
+				wait.WaitSignal.Timeout = "1ms"
+			}
+			def := c6SiblingDef(wait)
 			store, fault := laSetup(t, def)
 			clk, ids := newFakeClock(engineStart, time.Millisecond), laIDs()
 			native := &stepHandler{id: "la_b1"}
@@ -38,6 +42,26 @@ func TestLA_ParkedRecoveryReconcilesMissingStart(t *testing.T) {
 				}
 				laCheck(t, store, id, "crash prefix", core.InstanceStatusWaiting)
 				run = laEngine(fault, clk, ids, 2, handlers...)
+				if _, _, ok := run.Resolve(t.Context(), id, "go"); ok {
+					t.Fatal("parked sibling was eligible before the missing start was reconciled")
+				}
+				if err := run.Signal(t.Context(), id, "go", nil); err != nil {
+					t.Fatal(err)
+				}
+				due, err := store.ListDueWaitRecords(t.Context(), clk.now())
+				if err != nil || len(due) != 1 {
+					t.Fatalf("expected one due timeout at the cut, got %v, %v", due, err)
+				}
+				fault.arm(laFault{op: laOpUpsertInstance, nth: 1, status: core.InstanceStatusWaiting})
+				if err := run.Tick(t.Context()); !errors.Is(err, errLAInjected) {
+					t.Fatalf("start repair projection fault: %v", err)
+				}
+				if laCount(laEvents(t, store, id), core.EventTypeSignalReceived) != 0 {
+					t.Fatal("signal advanced after a failed start repair")
+				}
+				if _, found, err := store.GetWaitRecord(t.Context(), id, "w"); err != nil || !found {
+					t.Fatalf("timeout removed the wait after failed repair: found=%t, err=%v", found, err)
+				}
 			} else if err := run.Tick(t.Context()); !errors.Is(err, errLAInjected) {
 				t.Fatalf("start acknowledgement fault: %v", err)
 			}
@@ -51,8 +75,12 @@ func TestLA_ParkedRecoveryReconcilesMissingStart(t *testing.T) {
 			if p.StepID != "b1" || p.Error.Code != "worker_crash" || laCalls(native) != 0 || undo.calls() != "undo-root" {
 				t.Fatalf("failure=%+v native calls=%d undos=%q", p, laCalls(native), undo.calls())
 			}
-			if fault.trippedCount() != 1 {
-				t.Fatal("expected one start acknowledgement fault")
+			wantFaults := 1
+			if restart {
+				wantFaults++
+			}
+			if fault.trippedCount() != wantFaults {
+				t.Fatalf("faults=%d, want %d", fault.trippedCount(), wantFaults)
 			}
 		})
 	}

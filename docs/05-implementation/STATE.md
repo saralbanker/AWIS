@@ -1167,7 +1167,10 @@ state.
   reprojection failures retain their queue entry. The route StepFailed remains
   authoritative for step settlement and recovery routing. WorkflowFailed is
   the arbitration point for the workflow terminal outcome in R55. The timeout
-  concern was withdrawn after checking the guard at the StepFailed emitter.
+  concern about cancellation was withdrawn after checking the StepFailed
+  emitter. A separate parked-start review found that a signal or timeout
+  could advance before repair. The shared gate now holds the wait through
+  an injected repair failure.
 - **PROPOSED closure disposition.** Approve the pre-bracket W9 diagnostic stop
   as a valid Loop A outcome, or authorize a separate frozen-contract decision
   for an operator-visible terminal state. The candidate retains the durable
