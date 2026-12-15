@@ -213,9 +213,12 @@ func (e *Engine) routeTerminalFailure(ctx context.Context, dv *defView, inst cor
 	if err := e.emitStepFailed(ctx, inst, step.ID, attempt, stepErr, false); err != nil {
 		return false, err
 	}
+	// StepFailed commits the route and stops ordinary sibling settlement.
+	// The guarded WorkflowFailed append arbitrates with B4 intent. With no
+	// winning cancellation, recovery completes the route from the log.
 	e.markFailed(inst.InstanceID, step.ID) // B-4: never re-activate step.ID.
 	if err := e.emitWorkflowFailed(ctx, inst, step.ID, stepErr); err != nil {
-		return false, err
+		return true, err
 	}
 	e.log().Info("settle", "instance_id", string(inst.InstanceID), "step_id", step.ID, "outcome", "failed")
 	if err := e.maybeCompensate(ctx, dv, inst, step.ID); err != nil {

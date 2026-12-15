@@ -16,6 +16,8 @@ nothing, and ended with both gates green.
 | [02-POST-REVIEW-REPORT.md](02-POST-REVIEW-REPORT.md) | **Report 2** — the three-agent adversarial review, the eight further defects it found, and the correction it forced on Report 1's own evidence. |
 | [ENGINE_HARDENING_PLAN.md](ENGINE_HARDENING_PLAN.md) | Root-cause analysis, the defect→commit map, the dependency graph and execution order, and the verification rule every fix had to satisfy. |
 | [ENGINE_FREEZE_REPORT.md](ENGINE_FREEZE_REPORT.md) | The freeze verdict, full command and feature re-audit, GUI-readiness assessment, and the defect evidence table. |
+| [execution-correctness.md](execution-correctness.md) | Execution model, process cuts, and maintenance rules. |
+| [execution-properties.md](execution-properties.md) | EC-01 through EC-14, platform candidate verification, and outstanding recovery decisions. |
 
 Read Report 1 for what was wrong and how it was fixed; Report 2 for what
 survived that fixing and had to be caught by someone else.

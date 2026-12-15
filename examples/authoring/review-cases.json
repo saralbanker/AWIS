@@ -1,0 +1,21 @@
+{
+  "cases": [
+    {
+      "name": "approve",
+      "inputs": {"request": "fixture request"},
+      "signals": {"review": {"approved": true}},
+      "expect": {"status": "completed", "outputs": {"finalize": {"outcome": "approved"}}}
+    },
+    {
+      "name": "reject",
+      "inputs": {"request": "fixture request"},
+      "signals": {"review": {"approved": false}},
+      "expect": {"status": "completed", "outputs": {"close": {"outcome": "rejected"}}}
+    },
+    {
+      "name": "timeout",
+      "inputs": {"request": "fixture request"},
+      "expect": {"status": "failed", "error_code": "signal_timeout"}
+    }
+  ]
+}

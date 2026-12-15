@@ -353,3 +353,47 @@ func TestSignalTimeout_Continue(t *testing.T) {
 
 // second is a named duration constant used by the clock advance calls.
 const second = time.Second
+
+func TestLA_R8_TimeoutFailDispatchesRecoveryTarget(t *testing.T) {
+	for _, route := range []string{"fallback", "on_error"} {
+		t.Run(route, func(t *testing.T) {
+			def := laDefSignalTimeoutFallback("fail")
+			def.FinalSteps = []string{"fb", "wb"}
+			if route == "on_error" {
+				def.Steps[1].Fallback = ""
+				def.Transitions = append(def.Transitions, core.Transition{
+					From: "w", To: "fb", OnError: true, Condition: "steps.w.status == 'running'",
+				})
+			}
+			root := &stepHandler{id: "la_a"}
+			recover := &stepHandler{id: "la_fb", outputs: map[string]any{"resolved": true}}
+			clk := newManualClock(engineStart)
+			store, fault := laSetup(t, def)
+			run := laEngine(fault, newFakeClock(engineStart, 10*time.Millisecond), laIDs(), 2, root, recover)
+			run.now = clk.now
+			id := laSubmit(t, run, def.ID)
+			ctx := t.Context()
+			for range 2 {
+				if err := run.Tick(ctx); err != nil {
+					t.Fatal(err)
+				}
+			}
+			clk.advance(6 * time.Second)
+			for range 3 {
+				if err := run.Tick(ctx); err != nil {
+					t.Fatal(err)
+				}
+			}
+			parked := laInstance(t, store, id)
+			if laCalls(recover) != 1 || parked.Status != core.InstanceStatusWaiting ||
+				len(parked.CurrentSteps) != 1 || parked.CurrentSteps[0] != "wb" {
+				t.Fatalf("after timeout: calls=%d status=%s current=%v", laCalls(recover), parked.Status, parked.CurrentSteps)
+			}
+			if err := run.Signal(ctx, id, "go2", map[string]any{}); err != nil {
+				t.Fatal(err)
+			}
+			laTickUntil(t, run, store, id, 5, laIsTerminal)
+			laCheck(t, store, id, route, core.InstanceStatusCompleted)
+		})
+	}
+}

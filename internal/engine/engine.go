@@ -50,10 +50,8 @@ type Runner interface {
 // UsageRunner is the optional side-channel a Runner implements to report a
 // per-dispatch core.Usage alongside its result (ADJ-8). core.StepResult stays
 // frozen (no usage field), so the engine type-asserts UsageRunner before falling
-// back to Runner.Run; the intelligence runner implements both. Usage is a live
-// provider-call metric — it is NOT cached, so a cache-hit dispatch reports no
-// usage (correct: no provider call happened) and its StepCompleted omits the
-// {adapter, model, tokens_used} triple.
+// back to Runner.Run; the intelligence runner implements both. Usage is cached
+// alongside the result so recovery can attribute the original provider call.
 type UsageRunner interface {
 	RunWithUsage(ctx context.Context, sc core.StepContext, step core.Step) (core.StepResult, *core.Usage, *core.StepError)
 }
@@ -85,15 +83,24 @@ type Engine struct {
 	// C2 (T4) in-memory bookkeeping — all V1 single-process, all reconstructible
 	// from the EventLog on restart (EDR-011 §8 documents the derivations; a crash
 	// loses these and the recovery derivation is not exercised at V1).
-	retries map[retryKey]retrySched               // scheduled retries by (instance, step) (ADJ-6/EDR-011 §3)
-	pending map[core.InstanceID]map[string]bool   // failure-driven direct activations (EDR-011 §8)
-	cancels map[core.InstanceID]cancelIntent      // remembered Cancel reason+mode (Finalization B4)
-	waits   map[core.InstanceID]map[string]string // live signal waits: instance → signalName → stepID (M07; EDR-011 §8)
+	retries       map[retryKey]retrySched               // scheduled retries by (instance, step) (ADJ-6/EDR-011 §3)
+	pending       map[core.InstanceID]map[string]bool   // failure-driven direct activations (EDR-011 §8)
+	parkedCancels map[core.InstanceID]bool              // live requests awaiting the tick, guarded by mu
+	waits         map[core.InstanceID]map[string]string // live signal waits: instance → signalName → stepID (M07; EDR-011 §8)
 
 	// engine-hardening Step 2a/2b: per-instance restart hydration and the B-4
 	// terminally-failed-step guard.
 	hydrated map[core.InstanceID]bool            // set once hydrate(iid) has run this process (hydrate.go)
 	failed   map[core.InstanceID]map[string]bool // terminally-failed steps, never re-activated (B-4, failure.go)
+
+	// routeRecovery (LA-C6 R3-M1) holds the instances whose committed route (3) awaits its terminal
+	parkedRecoveryStopped map[core.InstanceID]bool // guarded by tickMu
+	// event, recorded when the signal or timeout gate refused them (route_recovery.go). Membership is
+	// advisory: committedRouteAwaitingTerminal re-derives the fact from the EventLog each time. Guarded
+	// by mu.
+	routeRecovery        map[core.InstanceID]bool
+	compensationRecovery map[core.InstanceID]error // guarded by mu
+	compensationScanDone bool                      // guarded by tickMu
 
 	// claimLostStreak counts CONSECUTIVE lost-claim ticks per (instance, step),
 	// reset to absent on the next win (tick.go noteClaimLost /
@@ -107,9 +114,8 @@ type Engine struct {
 	// (local mode: single goroutine dispatcher) makes one dispatcher the contract,
 	// and the LA-C1 F1 reset invariant ("no dispatch for the instance in flight when
 	// reset runs") depends on it: a tick that resets recovery while another tick's
-	// dispatch is live would let RC-1 settle a live step as worker_crash. Only tick
-	// takes tickMu; Submit, Signal and Cancel do not, and nothing reached from
-	// inside tick calls tick or Tick, so the lock cannot re-enter.
+	// dispatch is live would let RC-1 settle a live step as worker_crash. Cancel can take tickMu
+	// only via TryLock, so a call from a handler never blocks the tick.
 	tickMu sync.Mutex
 }
 
@@ -124,15 +130,6 @@ type retryKey struct {
 type retrySched struct {
 	nextAttempt   int
 	nextAttemptAt time.Time
-}
-
-// cancelIntent records a running-instance Cancel request's parameters until the
-// tick drains in-flight work and finalizes cancellation (Finalization B4 step
-// 4/5). V1 single-process; a crash loses it and rebuild resets
-// cancellation_requested to 0 (EDR-011 §8) so the caller re-issues Cancel.
-type cancelIntent struct {
-	reason     string
-	compensate bool
 }
 
 // New builds an Engine. runners is the (owned) dispatch map; a nil logger is
@@ -165,21 +162,22 @@ func New(storage core.StoragePort, runners map[core.StepType]Runner, cfg Config,
 		newIDFn = newUUIDv4
 	}
 	e := &Engine{
-		storage:  storage,
-		runners:  runners,
-		cfg:      cfg,
-		now:      cfg.Clock,
-		newID:    newIDFn,
-		seq:      make(map[core.InstanceID]int),
-		ver:      make(map[core.InstanceID]int),
-		defs:     make(map[defKey]*defView),
-		retries:  make(map[retryKey]retrySched),
-		pending:  make(map[core.InstanceID]map[string]bool),
-		cancels:  make(map[core.InstanceID]cancelIntent),
-		waits:    make(map[core.InstanceID]map[string]string),
-		hydrated: make(map[core.InstanceID]bool),
-		failed:   make(map[core.InstanceID]map[string]bool),
+		storage:       storage,
+		runners:       runners,
+		cfg:           cfg,
+		now:           cfg.Clock,
+		newID:         newIDFn,
+		seq:           make(map[core.InstanceID]int),
+		ver:           make(map[core.InstanceID]int),
+		defs:          make(map[defKey]*defView),
+		retries:       make(map[retryKey]retrySched),
+		pending:       make(map[core.InstanceID]map[string]bool),
+		parkedCancels: make(map[core.InstanceID]bool),
+		waits:         make(map[core.InstanceID]map[string]string),
+		hydrated:      make(map[core.InstanceID]bool),
+		failed:        make(map[core.InstanceID]map[string]bool),
 
+		routeRecovery:   make(map[core.InstanceID]bool),
 		claimLostStreak: make(map[retryKey]int),
 	}
 	e.loggerPtr.Store(logger)

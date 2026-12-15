@@ -1,0 +1,6 @@
+schema_version: 1
+kind: review
+id: request-review
+version: 1.0.0
+name: Request review
+wait_timeout: 3s

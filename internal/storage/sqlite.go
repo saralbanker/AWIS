@@ -109,6 +109,10 @@ func (s *SQLiteStorage) AppendEvent(ctx context.Context, event core.ExecutionEve
 	}
 	defer func() { _ = tx.Rollback() }()
 
+	if err := checkForwardAppend(ctx, tx, event.InstanceID); err != nil {
+		return err
+	}
+
 	// Enforce monotonicity: SELECT max(sequence_num) for this instance.
 	var maxSeq sql.NullInt64
 	row := tx.QueryRowContext(ctx,

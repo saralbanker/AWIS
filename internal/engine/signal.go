@@ -18,6 +18,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"time"
 
 	"github.com/awis/awis/internal/core"
@@ -194,6 +195,47 @@ func (e *Engine) enterWait(ctx context.Context, inst core.WorkflowInstance, step
 	return nil
 }
 
+// parkSignalOnlyInstance restores the B3 delivery guard after runnable work
+// from a timeout or signal has drained and only recorded signal waits remain.
+func (e *Engine) parkSignalOnlyInstance(ctx context.Context, dv *defView, inst core.WorkflowInstance) error {
+	if inst.Status != core.InstanceStatusRunning {
+		return nil
+	}
+	for _, id := range inst.CurrentSteps {
+		if dv.steps[id].Type != core.StepTypeSignal {
+			return nil
+		}
+	}
+	store, ok := e.storage.(signalWaitListStore)
+	if !ok {
+		return nil
+	}
+	expected := e.expectedVersion(ctx, inst.InstanceID)
+	cur, found, err := e.getInstance(ctx, inst.InstanceID)
+	if err != nil || !found || cur.Status != core.InstanceStatusRunning ||
+		!slices.Equal(cur.CurrentSteps, inst.CurrentSteps) || len(e.activatableFor(dv, cur)) != 0 {
+		return err
+	}
+	waits, err := store.ListWaitRecordsByInstance(ctx, cur.InstanceID)
+	if err != nil {
+		return err
+	}
+	for _, id := range cur.CurrentSteps {
+		if !slices.ContainsFunc(waits, func(w storage.WaitRecord) bool { return w.StepID == id }) {
+			return nil
+		}
+	}
+	cur.Status = core.InstanceStatusWaiting
+	cur.UpdatedAt = e.now()
+	if err := e.storage.UpsertInstance(ctx, cur, expected); err != nil {
+		return fmt.Errorf("engine: restore waiting projection %s: %w", cur.InstanceID, err)
+	}
+	e.mu.Lock()
+	e.ver[cur.InstanceID] = expected + 1
+	e.mu.Unlock()
+	return nil
+}
+
 // rememberWait records a live wait in the in-memory index (V1 runtime state,
 // EDR-011 §8).
 func (e *Engine) rememberWait(iid core.InstanceID, signalName, stepID string) {
@@ -219,6 +261,10 @@ func (e *Engine) rememberWait(iid core.InstanceID, signalName, stepID string) {
 // e.waits (so the next Resolve for the same wait is a pure map lookup again).
 // The returned version is always the durable one (expectedVersion — the same
 // B-0 fix project() uses), never the possibly-stale e.ver cache directly.
+//
+// LA-C6 R3-M1: ok=false also when a committed route (3) of iid awaits its terminal event
+// (routeRecoveryGate, route_recovery.go). The signal then stays undelivered in the inbox and the
+// scan retries it on a later tick; the instance is recorded for completeRouteRecovery.
 func (e *Engine) Resolve(ctx context.Context, iid core.InstanceID, signalName string) (string, int, bool) {
 	e.mu.Lock()
 	m, ok := e.waits[iid]
@@ -233,6 +279,9 @@ func (e *Engine) Resolve(ctx context.Context, iid core.InstanceID, signalName st
 		if !ok {
 			return "", 0, false
 		}
+	}
+	if e.routeRecoveryGate(ctx, iid, "signal") {
+		return "", 0, false
 	}
 	return stepID, e.expectedVersion(ctx, iid), true
 }

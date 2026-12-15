@@ -50,9 +50,23 @@ func (e *Engine) maybeCompensate(ctx context.Context, dv *defView, inst core.Wor
 //
 // semantics-bearing: reverse-order compensation, own retries (Blueprint §8 / EDR-011 §6).
 func (e *Engine) runCompensation(ctx context.Context, dv *defView, inst core.WorkflowInstance, fromStep string) error {
-	if err := e.emitWorkflowCompensating(ctx, inst, fromStep); err != nil {
+	err := e.startCompensation(ctx, dv, inst, fromStep)
+	if err != nil {
+		e.queueCompensationRecovery(inst.InstanceID, err)
+	}
+	return err
+}
+
+func (e *Engine) startCompensation(ctx context.Context, dv *defView, inst core.WorkflowInstance, fromStep string) error {
+	bracket, err := e.openCompensationBracket(ctx, inst, fromStep)
+	if err != nil {
 		return err
 	}
+	return e.finishCompensation(ctx, dv, inst, bracket, false)
+}
+
+func (e *Engine) finishCompensation(ctx context.Context, dv *defView, inst core.WorkflowInstance, bracket core.ExecutionEvent, recovering bool) error {
+	_, tracked := e.storage.(compensationRecoveryStore)
 	completed := completedSet(inst)
 	plan := dv.def.Compensation
 
@@ -81,11 +95,31 @@ func (e *Engine) runCompensation(ctx context.Context, dv *defView, inst core.Wor
 		if !completed[cs.StepID] {
 			continue // forward step never completed ⇒ no undo (EDR-011 §6).
 		}
+		start, done := undoMarkers(bracket, cs.StepID, i)
+		if tracked {
+			if recovering {
+				skip, err := e.completedUndo(ctx, cs.StepID, start, done)
+				if err != nil {
+					return err
+				}
+				if skip {
+					continue
+				}
+			}
+			if err := e.writeUndoMarker(ctx, start); err != nil {
+				return err
+			}
+		}
 		if undoErr := e.runUndo(ctx, inst, cs, nr); undoErr != nil {
 			e.log().Error("compensation undo exhausted",
 				"instance_id", string(inst.InstanceID), "step_id", cs.StepID,
 				"error", undoErr.Message)
 			return e.emitWorkflowCompensationFailed(ctx, inst, cs.StepID, *undoErr)
+		}
+		if tracked {
+			if err := e.writeUndoMarker(ctx, done); err != nil {
+				return err
+			}
 		}
 	}
 	return e.emitWorkflowCompensated(ctx, inst)

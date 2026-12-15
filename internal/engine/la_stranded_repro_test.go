@@ -60,6 +60,19 @@ const (
 	laOpDeleteWaitRecord laOp = "DeleteWaitRecord"
 )
 
+// laFaultModel selects what an injected fault does to the call it hits (LA-C5 Q3).
+type laFaultModel int
+
+const (
+	// laModelFailBeforeWrite (zero value; the LA-P1-REPRO model): the matching call returns
+	// errLAInjected WITHOUT reaching the real store, so nothing commits.
+	laModelFailBeforeWrite laFaultModel = iota
+	// laModelAckLost: the matching call reaches the REAL store, so the write commits, and then
+	// the caller receives errLAInjected. The caller sees a failure for a durable write. Honored
+	// by AppendEvent and UpsertInstance only; arm rejects it for any other op.
+	laModelAckLost
+)
+
 // laFault is ONE transient injected failure. The nth call to op whose arguments
 // satisfy the filter fails once; every other call is forwarded. Zero-valued
 // filter fields are wildcards. The fault disarms itself after its single failure.
@@ -69,13 +82,22 @@ type laFault struct {
 	eventType core.EventType      // AppendEvent filter ("" = any)
 	stepID    string              // step-id filter ("" = any)
 	status    core.InstanceStatus // UpsertInstance filter ("" = any)
+	model     laFaultModel        // what the injected call does (zero = laModelFailBeforeWrite)
 }
+
+// laAckLostOps lists the ops that honor laModelAckLost.
+var laAckLostOps = map[laOp]bool{laOpAppendEvent: true, laOpUpsertInstance: true}
 
 // laFaultStorage wraps *storage.SQLiteStorage (test-only; no production hook).
 // It embeds the real store, so every StoragePort method and every additive
 // interface the engine reaches by type assertion (claimReleaseStore, signal.Store,
 // signalWaitStore, ...) is forwarded untouched. Only the five methods below are
 // overridden.
+//
+// Fault models per method (LA-C5 Q3): AppendEvent and UpsertInstance inject either
+// laModelFailBeforeWrite (default) or laModelAckLost (the write commits, then the error).
+// ClaimStep, CreateWaitRecord and DeleteWaitRecord inject laModelFailBeforeWrite only;
+// arm panics for any other model on them, so an ack-lost fault cannot silently degrade.
 type laFaultStorage struct {
 	*storage.SQLiteStorage
 
@@ -92,6 +114,9 @@ func newLAFaultStorage(s *storage.SQLiteStorage) *laFaultStorage {
 
 // arm installs ft as the pending fault, replacing any previous one.
 func (f *laFaultStorage) arm(ft laFault) {
+	if ft.model == laModelAckLost && !laAckLostOps[ft.op] {
+		panic(fmt.Sprintf("laFaultStorage: model ack-lost is not modelled for op %s", ft.op))
+	}
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.armed = true
@@ -106,69 +131,89 @@ func (f *laFaultStorage) trippedCount() int {
 }
 
 // fire decides whether the current call fails. It is the only place where the
-// nth-match and the transient disarm are decided.
-func (f *laFaultStorage) fire(op laOp, matches func(laFault) bool) bool {
+// nth-match and the transient disarm are decided. On a hit it returns the fault's model.
+func (f *laFaultStorage) fire(op laOp, matches func(laFault) bool) (laFaultModel, bool) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	if !f.armed || f.fault.op != op || !matches(f.fault) {
-		return false
+		return laModelFailBeforeWrite, false
 	}
 	f.matched++
 	if f.matched != f.fault.nth {
-		return false
+		return laModelFailBeforeWrite, false
 	}
 	f.armed = false // transient: exactly one failure, then forward again
 	f.tripped++
-	return true
+	return f.fault.model, true
 }
 
 func laInjected(op laOp) error {
 	return fmt.Errorf("%w (op=%s)", errLAInjected, op)
 }
 
+// laInjectWrite completes an injected write fault. Under laModelFailBeforeWrite nothing
+// reaches the store. Under laModelAckLost the real write runs first (a real error from it
+// is returned as is); the injected error is returned in both cases.
+func laInjectWrite(model laFaultModel, op laOp, realWrite func() error) error {
+	if model == laModelAckLost {
+		if err := realWrite(); err != nil {
+			return err
+		}
+	}
+	return laInjected(op)
+}
+
+// AppendEvent: honors both models (see the fault-model note on laFaultStorage).
 func (f *laFaultStorage) AppendEvent(ctx context.Context, ev core.ExecutionEvent) error {
-	if f.fire(laOpAppendEvent, func(ft laFault) bool {
+	if model, hit := f.fire(laOpAppendEvent, func(ft laFault) bool {
 		return (ft.eventType == "" || ft.eventType == ev.EventType) &&
 			(ft.stepID == "" || ft.stepID == ev.StepID)
-	}) {
-		return laInjected(laOpAppendEvent)
+	}); hit {
+		return laInjectWrite(model, laOpAppendEvent, func() error {
+			return f.SQLiteStorage.AppendEvent(ctx, ev)
+		})
 	}
 	return f.SQLiteStorage.AppendEvent(ctx, ev)
 }
 
+// ClaimStep: laModelFailBeforeWrite only.
 func (f *laFaultStorage) ClaimStep(ctx context.Context, instanceID core.InstanceID, stepID string, workerID string) (bool, error) {
-	if f.fire(laOpClaimStep, func(ft laFault) bool {
+	if _, hit := f.fire(laOpClaimStep, func(ft laFault) bool {
 		return ft.stepID == "" || ft.stepID == stepID
-	}) {
+	}); hit {
 		return false, laInjected(laOpClaimStep)
 	}
 	return f.SQLiteStorage.ClaimStep(ctx, instanceID, stepID, workerID)
 }
 
+// CreateWaitRecord: laModelFailBeforeWrite only.
 func (f *laFaultStorage) CreateWaitRecord(ctx context.Context, wr storage.WaitRecord) error {
-	if f.fire(laOpCreateWaitRecord, func(ft laFault) bool {
+	if _, hit := f.fire(laOpCreateWaitRecord, func(ft laFault) bool {
 		return ft.stepID == "" || ft.stepID == wr.StepID
-	}) {
+	}); hit {
 		return laInjected(laOpCreateWaitRecord)
 	}
 	return f.SQLiteStorage.CreateWaitRecord(ctx, wr)
 }
 
-// UpsertInstance: the running→waiting write is the only UpsertInstance whose
-// projected status is `waiting` (enterWait); a status filter isolates it.
+// UpsertInstance: honors both models. The running→waiting write is the only UpsertInstance
+// whose projected status is `waiting` (enterWait); a status filter isolates it.
 func (f *laFaultStorage) UpsertInstance(ctx context.Context, inst core.WorkflowInstance, expectedVersion int) error {
-	if f.fire(laOpUpsertInstance, func(ft laFault) bool {
+	if model, hit := f.fire(laOpUpsertInstance, func(ft laFault) bool {
 		return ft.status == "" || ft.status == inst.Status
-	}) {
-		return laInjected(laOpUpsertInstance)
+	}); hit {
+		return laInjectWrite(model, laOpUpsertInstance, func() error {
+			return f.SQLiteStorage.UpsertInstance(ctx, inst, expectedVersion)
+		})
 	}
 	return f.SQLiteStorage.UpsertInstance(ctx, inst, expectedVersion)
 }
 
+// DeleteWaitRecord: laModelFailBeforeWrite only.
 func (f *laFaultStorage) DeleteWaitRecord(ctx context.Context, instanceID core.InstanceID, stepID string) error {
-	if f.fire(laOpDeleteWaitRecord, func(ft laFault) bool {
+	if _, hit := f.fire(laOpDeleteWaitRecord, func(ft laFault) bool {
 		return ft.stepID == "" || ft.stepID == stepID
-	}) {
+	}); hit {
 		return laInjected(laOpDeleteWaitRecord)
 	}
 	return f.SQLiteStorage.DeleteWaitRecord(ctx, instanceID, stepID)
@@ -435,13 +480,7 @@ func laHasEvent(evs []core.ExecutionEvent, et core.EventType) bool {
 	return false
 }
 
-// ── L1 settleSuccess: StepCompleted(a) append fails once ──────────────────────
-// CE ruling LA-C1: the expectation is the RC-1 restart contract, not StepCompleted.
-// The handler ran and its result is cached, but StepCompleted(a) was never
-// persisted, so RC-1 settles "a" as worker_crash, the instance fails, and the
-// handler executes exactly once in total.
-// open question LA-Q1: a successful handler result whose StepCompleted append failed is recovered as worker_crash per RC-1; recovering it from the idempotency cache would be new semantics — founder decision, not implemented.
-
+// L1: a lost StepCompleted write recovers the durable handler result.
 func laScenarioL1(t *testing.T, restart bool) {
 	t.Helper()
 	label := laLabel("L1", restart)
@@ -460,9 +499,11 @@ func laScenarioL1(t *testing.T, restart bool) {
 	}
 	n, errs := laTickUntil(t, e, s, iid, laK, laIsTerminal)
 	t.Logf("%s: ticks=%d tick_errors=%d handler_exec_count=%d", label, n, len(errs), laCalls(h))
-	// CE ruling LA-C1: instance failed; "a" settled as worker_crash (RC-1); handler
-	// executed exactly once. Open question LA-Q1 applies (see the L1 header).
-	laCheck(t, s, iid, label, core.InstanceStatusFailed, laExpect{"a", "StepFailed(code=worker_crash"})
+	laCheck(t, s, iid, label, core.InstanceStatusCompleted, laExpect{"a", "StepCompleted"})
+	if got := laInstance(t, s, iid).Variables["a"].(map[string]any)["msg"]; got != "done" {
+		t.Errorf("%s: recovered output = %v, want done", label, got)
+	}
+
 	if got := laCalls(h); got != 1 {
 		t.Errorf("%s: CE ruling LA-C1: handler executions = %d, want 1", label, got)
 	}
@@ -700,14 +741,7 @@ func laScenarioL5(t *testing.T, restart bool) {
 	laAssertNoWorkerCrash(t, label, evs)
 }
 
-// ── L6 hydrate RC-1: the RC-1 StepFailed(worker_crash) append fails once ──────
-// Phase 1 (L1's fault, FIRST engine) leaves StepStarted(a) stranded; that engine
-// is then dropped. Phase 2: a fresh engine's RC-1 StepFailed(a) append fails once.
-// Expected (card): the fresh engine still recovers (reaches a terminal status)
-// within K ticks in the same process. The AfterRestart variant ticks a third
-// engine; the card gives no outcome beyond "recovers", so it asserts terminal.
-// CE ruling LA-C1: both variants assert the RC-1 contract outcome (see the tail).
-
+// L6: RC-1's first attempt to settle an uncached StepStarted fails once.
 func laScenarioL6(t *testing.T, restart bool) {
 	t.Helper()
 	label := laLabel("L6", restart)
@@ -717,11 +751,16 @@ func laScenarioL6(t *testing.T, restart bool) {
 	clk := newFakeClock(engineStart, 10*time.Millisecond)
 	ids := laIDs()
 
-	// Phase 1: stranded StepStarted(a); the first engine is dropped.
+	// Stop after the claim and event, before the handler starts.
 	e1 := laEngine(fs, clk, ids, 1, h)
 	iid := laSubmit(t, e1, def.ID)
-	fs.arm(laFault{op: laOpAppendEvent, nth: 1, eventType: core.EventTypeStepCompleted, stepID: "a"})
-	laWantInjected(t, laTickUntilTripped(t, e1, fs))
+	ctx := context.Background()
+	if won, err := e1.claim(ctx, iid, "a"); err != nil || !won {
+		t.Fatalf("claim: won=%t err=%v", won, err)
+	}
+	if _, err := e1.emitStepStarted(ctx, laInstance(t, s, iid), "a", 1, nil); err != nil {
+		t.Fatal(err)
+	}
 
 	// Phase 2: fresh engine; its RC-1 StepFailed(a, worker_crash) append fails once.
 	fs.arm(laFault{op: laOpAppendEvent, nth: 1, eventType: core.EventTypeStepFailed, stepID: "a"})
@@ -733,12 +772,9 @@ func laScenarioL6(t *testing.T, restart bool) {
 	}
 	n, errs := laTickUntil(t, e, s, iid, laK, laIsTerminal)
 	t.Logf("%s: ticks=%d tick_errors=%d handler_exec_count=%d", label, n, len(errs), laCalls(h))
-	// CE ruling LA-C1: terminal within K, and the RC-1 contract outcome: instance
-	// failed, "a" settled as worker_crash (no retry policy here), and the handler
-	// executed exactly once in total (RC-1 never re-runs the handler).
 	laCheck(t, s, iid, label, core.InstanceStatusFailed, laExpect{"a", "StepFailed(code=worker_crash"})
-	if got := laCalls(h); got != 1 {
-		t.Errorf("%s: CE ruling LA-C1: handler executions = %d, want 1", label, got)
+	if got := laCalls(h); got != 0 {
+		t.Errorf("%s: handler executions = %d, want 0", label, got)
 	}
 }
 
@@ -759,8 +795,7 @@ func TestLA_L6_HydrateRC1_StepFailedAppendFails_AfterRestart(t *testing.T) {
 // entries are then planted for iid — a due retry for "a" at attempt 2 (the
 // resurrection vector) plus pending/failed/claim-lost markers — and an unrelated
 // retry for another instance id. After the reset, iid's entries are gone and the
-// unrelated one survives; the next tick settles "a" by RC-1 (worker_crash, instance
-// failed) and the handler is NOT executed again.
+// unrelated one survives. Recovery completes "a" from its cached result.
 func TestLA_F1_RecoveryResetsBookkeeping(t *testing.T) {
 	def := laDefSingle()
 	s, fs := laSetup(t, def)
@@ -804,7 +839,7 @@ func TestLA_F1_RecoveryResetsBookkeeping(t *testing.T) {
 
 	n, errs := laTickUntil(t, e, s, iid, laK, laIsTerminal)
 	t.Logf("F1: ticks=%d tick_errors=%d handler_exec_count=%d", n, len(errs), laCalls(h))
-	laCheck(t, s, iid, "F1", core.InstanceStatusFailed, laExpect{"a", "StepFailed(code=worker_crash"})
+	laCheck(t, s, iid, "F1", core.InstanceStatusCompleted, laExpect{"a", "StepCompleted"})
 	if got := laCalls(h); got != 1 {
 		t.Errorf("F1 (LA-C1): stale retry resurrected a step: handler executions = %d, want 1", got)
 	}

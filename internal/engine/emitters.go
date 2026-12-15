@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/awis/awis/internal/core"
+	"github.com/awis/awis/internal/storage"
 )
 
 // marshalPayload marshals a typed payload struct to json.RawMessage.
@@ -118,6 +119,9 @@ func (e *Engine) emitStepCompletedUsage(ctx context.Context, inst core.WorkflowI
 // emitStepFailed emits StepFailed. C1 only ever emits retrying=false (the
 // degenerate no-retry path); C2 adds the retrying=true site.
 func (e *Engine) emitStepFailed(ctx context.Context, inst core.WorkflowInstance, stepID string, attempt int, stepErr core.StepError, retrying bool) error {
+	if stepErr.Code == "signal_timeout" {
+		ctx = storage.GuardForwardAppend(ctx)
+	}
 	payload, err := marshalPayload(stepFailedPayload{
 		StepID:   stepID,
 		Attempt:  attempt,
@@ -223,21 +227,28 @@ func (e *Engine) emitWorkflowCancelled(ctx context.Context, inst core.WorkflowIn
 	return e.emit(ctx, &ev, inst.DefinitionID, inst.DefinitionVersion)
 }
 
-// emitWorkflowCompensating emits WorkflowCompensating ({from_step}).
-func (e *Engine) emitWorkflowCompensating(ctx context.Context, inst core.WorkflowInstance, fromStep string) error {
+// openCompensationBracket records tracking support before appending its opener.
+func (e *Engine) openCompensationBracket(ctx context.Context, inst core.WorkflowInstance, fromStep string) (core.ExecutionEvent, error) {
 	payload, err := marshalPayload(workflowCompensatingPayload{FromStep: fromStep})
 	if err != nil {
-		return err
+		return core.ExecutionEvent{}, err
 	}
 	ev := core.ExecutionEvent{
+		EventID:    e.newID(),
 		InstanceID: inst.InstanceID,
 		Namespace:  inst.Namespace,
 		EventType:  core.EventTypeWorkflowCompensating,
 		Payload:    payload,
 		EmittedAt:  e.now(),
 	}
+	if _, tracked := e.storage.(compensationRecoveryStore); tracked {
+		if err := e.writeUndoMarker(ctx, bracketMarker(ev)); err != nil {
+			return ev, err
+		}
+	}
 	e.logEmit(ev)
-	return e.emit(ctx, &ev, inst.DefinitionID, inst.DefinitionVersion)
+	err = e.emit(ctx, &ev, inst.DefinitionID, inst.DefinitionVersion)
+	return ev, err
 }
 
 // emitWorkflowCompensated emits WorkflowCompensated ({} empty payload).
