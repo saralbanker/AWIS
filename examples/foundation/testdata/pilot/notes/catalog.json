@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "namespace": "pilot-notes",
+  "operations": [
+    {
+      "id": "normalize-note",
+      "version": "1.0.0",
+      "inputs": {
+        "text": {
+          "type": "string",
+          "meaning": "note.raw.v1"
+        }
+      },
+      "outputs": {
+        "text": {
+          "type": "string",
+          "meaning": "note.normalized.v1"
+        }
+      },
+      "effect": "none",
+      "attempts": 1,
+      "timeout": "1s"
+    },
+    {
+      "id": "draft-task",
+      "version": "1.0.0",
+      "inputs": {
+        "text": {
+          "type": "string",
+          "meaning": "note.normalized.v1"
+        }
+      },
+      "outputs": {
+        "task": {
+          "type": "string",
+          "meaning": "note.task-proposal.v1"
+        }
+      },
+      "effect": "none",
+      "attempts": 1,
+      "timeout": "1s"
+    },
+    {
+      "id": "assign-task",
+      "version": "1.0.0",
+      "inputs": {
+        "task": {
+          "type": "string",
+          "meaning": "note.task-proposal.v1"
+        },
+        "owner": {
+          "type": "string",
+          "meaning": "note.owner.v1"
+        }
+      },
+      "outputs": {
+        "assignment": {
+          "type": "string",
+          "meaning": "note.assignment.v1"
+        }
+      },
+      "effect": "none",
+      "attempts": 1,
+      "timeout": "1s"
+    },
+    {
+      "id": "summarize-note",
+      "version": "1.0.0",
+      "inputs": {
+        "text": {
+          "type": "string",
+          "meaning": "note.normalized.v1"
+        }
+      },
+      "outputs": {
+        "summary": {
+          "type": "string",
+          "meaning": "note.summary.v1"
+        }
+      },
+      "effect": "none",
+      "attempts": 1,
+      "timeout": "1s"
+    }
+  ]
+}

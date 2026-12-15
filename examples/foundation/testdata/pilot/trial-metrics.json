@@ -1,0 +1,409 @@
+{
+  "create": {
+    "manual": {
+      "session_elapsed_seconds": 174.992,
+      "stage_elapsed_seconds": 107.446,
+      "median_stage_seconds": 10.346,
+      "median_after_first_seconds": 10.215,
+      "commands": 25,
+      "context_read_commands": 5,
+      "corrections": 0,
+      "model_usage": {
+        "input_tokens": 1058192,
+        "cached_input_tokens": 1041679,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4936,
+        "reasoning_output_tokens": 18
+      },
+      "workflows": [
+        {
+          "workflow": "clean-note",
+          "commands": 6,
+          "context_read_commands": 4,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 13.038
+        },
+        {
+          "workflow": "assigned-task",
+          "commands": 2,
+          "context_read_commands": 0,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 10.477
+        },
+        {
+          "workflow": "disposition-record",
+          "commands": 2,
+          "context_read_commands": 0,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 12.12
+        },
+        {
+          "workflow": "supplied-task",
+          "commands": 2,
+          "context_read_commands": 0,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 9.588
+        },
+        {
+          "workflow": "invoice-screen",
+          "commands": 2,
+          "context_read_commands": 0,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 8.283
+        },
+        {
+          "workflow": "invoice-disposition",
+          "commands": 2,
+          "context_read_commands": 0,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 10.215
+        },
+        {
+          "workflow": "note-summary",
+          "commands": 2,
+          "context_read_commands": 0,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 9.414
+        },
+        {
+          "workflow": "review-record",
+          "commands": 2,
+          "context_read_commands": 0,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 11.297
+        },
+        {
+          "workflow": "hold-record",
+          "commands": 2,
+          "context_read_commands": 0,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 13.025
+        },
+        {
+          "workflow": "supplied-assignment",
+          "commands": 2,
+          "context_read_commands": 0,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 9.989
+        }
+      ],
+      "workflow_source_files": 1,
+      "workflow_source_lines": 106
+    },
+    "existing": {
+      "session_elapsed_seconds": 166.832,
+      "stage_elapsed_seconds": 105.56,
+      "median_stage_seconds": 9.481,
+      "median_after_first_seconds": 9.221,
+      "commands": 25,
+      "context_read_commands": 15,
+      "corrections": 0,
+      "model_usage": {
+        "input_tokens": 1286720,
+        "cached_input_tokens": 1261801,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4488,
+        "reasoning_output_tokens": 37
+      },
+      "workflows": [
+        {
+          "workflow": "clean-note",
+          "commands": 5,
+          "context_read_commands": 4,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 21.595
+        },
+        {
+          "workflow": "assigned-task",
+          "commands": 2,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 10.684
+        },
+        {
+          "workflow": "disposition-record",
+          "commands": 2,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 12.198
+        },
+        {
+          "workflow": "supplied-task",
+          "commands": 2,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 7.798
+        },
+        {
+          "workflow": "invoice-screen",
+          "commands": 2,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 8.301
+        },
+        {
+          "workflow": "invoice-disposition",
+          "commands": 2,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 9.801
+        },
+        {
+          "workflow": "note-summary",
+          "commands": 2,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 8.415
+        },
+        {
+          "workflow": "review-record",
+          "commands": 2,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 9.221
+        },
+        {
+          "workflow": "hold-record",
+          "commands": 2,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 9.741
+        },
+        {
+          "workflow": "supplied-assignment",
+          "commands": 2,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 7.806
+        }
+      ],
+      "workflow_source_files": 10,
+      "workflow_source_lines": 201
+    },
+    "composition": {
+      "session_elapsed_seconds": 162.516,
+      "stage_elapsed_seconds": 98.023,
+      "median_stage_seconds": 10.027,
+      "median_after_first_seconds": 10.002,
+      "commands": 25,
+      "context_read_commands": 15,
+      "corrections": 0,
+      "model_usage": {
+        "input_tokens": 1322254,
+        "cached_input_tokens": 1291925,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4463,
+        "reasoning_output_tokens": 37
+      },
+      "workflows": [
+        {
+          "workflow": "clean-note",
+          "commands": 3,
+          "context_read_commands": 2,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 11.797
+        },
+        {
+          "workflow": "assigned-task",
+          "commands": 2,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 10.406
+        },
+        {
+          "workflow": "disposition-record",
+          "commands": 3,
+          "context_read_commands": 2,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 12.671
+        },
+        {
+          "workflow": "supplied-task",
+          "commands": 2,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 7.61
+        },
+        {
+          "workflow": "invoice-screen",
+          "commands": 2,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 7.757
+        },
+        {
+          "workflow": "invoice-disposition",
+          "commands": 2,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 10.051
+        },
+        {
+          "workflow": "note-summary",
+          "commands": 2,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 8.155
+        },
+        {
+          "workflow": "review-record",
+          "commands": 2,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 10.379
+        },
+        {
+          "workflow": "hold-record",
+          "commands": 2,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 10.002
+        },
+        {
+          "workflow": "supplied-assignment",
+          "commands": 2,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 9.195
+        }
+      ],
+      "workflow_source_files": 10,
+      "workflow_source_lines": 19,
+      "checked_in_workflow_source_lines": 432
+    }
+  },
+  "upgrade": {
+    "manual": {
+      "session_elapsed_seconds": 69.34,
+      "stage_elapsed_seconds": 39.616,
+      "median_stage_seconds": 14.121,
+      "median_after_first_seconds": 12.456,
+      "commands": 11,
+      "context_read_commands": 5,
+      "corrections": 0,
+      "model_usage": {
+        "input_tokens": 333028,
+        "cached_input_tokens": 324197,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1875,
+        "reasoning_output_tokens": 62
+      },
+      "workflows": [
+        {
+          "workflow": "disposition-record",
+          "commands": 4,
+          "context_read_commands": 2,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 14.704
+        },
+        {
+          "workflow": "invoice-disposition",
+          "commands": 3,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 14.121
+        },
+        {
+          "workflow": "review-record",
+          "commands": 3,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 10.791
+        }
+      ],
+      "workflow_source_files": 1,
+      "workflow_source_lines": 49
+    },
+    "existing": {
+      "session_elapsed_seconds": 63.927,
+      "stage_elapsed_seconds": 36.531,
+      "median_stage_seconds": 11.23,
+      "median_after_first_seconds": 10.399,
+      "commands": 13,
+      "context_read_commands": 7,
+      "corrections": 0,
+      "model_usage": {
+        "input_tokens": 385728,
+        "cached_input_tokens": 366017,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1506,
+        "reasoning_output_tokens": 32
+      },
+      "workflows": [
+        {
+          "workflow": "disposition-record",
+          "commands": 6,
+          "context_read_commands": 4,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 15.732
+        },
+        {
+          "workflow": "invoice-disposition",
+          "commands": 3,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 11.23
+        },
+        {
+          "workflow": "review-record",
+          "commands": 3,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 9.569
+        }
+      ],
+      "workflow_source_files": 3,
+      "workflow_source_lines": 82
+    },
+    "composition": {
+      "session_elapsed_seconds": 65.257,
+      "stage_elapsed_seconds": 37.473,
+      "median_stage_seconds": 11.86,
+      "median_after_first_seconds": 11.836,
+      "commands": 11,
+      "context_read_commands": 5,
+      "corrections": 0,
+      "model_usage": {
+        "input_tokens": 393909,
+        "cached_input_tokens": 377339,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1699,
+        "reasoning_output_tokens": 8
+      },
+      "workflows": [
+        {
+          "workflow": "disposition-record",
+          "commands": 4,
+          "context_read_commands": 2,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 13.801
+        },
+        {
+          "workflow": "invoice-disposition",
+          "commands": 3,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 11.86
+        },
+        {
+          "workflow": "review-record",
+          "commands": 3,
+          "context_read_commands": 1,
+          "acceptance_attempts": 1,
+          "active_elapsed_seconds": 11.812
+        }
+      ],
+      "workflow_source_files": 3,
+      "workflow_source_lines": 3,
+      "checked_in_workflow_source_lines": 190
+    }
+  },
+  "catalog_preparation": {
+    "shared_observed_source_preparation_seconds": 24,
+    "shared_observed_release_preparation_seconds": 24,
+    "independent_per_arm_seconds": null,
+    "model_tokens": null,
+    "composition_manifest_files": 2,
+    "composition_manifest_lines": 176
+  }
+}

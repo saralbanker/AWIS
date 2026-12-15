@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "invoice",
+      "inputs": {
+        "reference": " INV-27 "
+      },
+      "path": [
+        "inspect",
+        "review",
+        "archive-review"
+      ],
+      "outputs": {
+        "record": "INV-27 | review-queue:INV-27"
+      }
+    },
+    {
+      "id": "draft",
+      "inputs": {
+        "reference": " DRAFT-2 "
+      },
+      "path": [
+        "inspect",
+        "hold",
+        "archive-hold"
+      ],
+      "outputs": {
+        "record": "DRAFT-2 | hold:DRAFT-2"
+      }
+    }
+  ]
+}

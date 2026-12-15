@@ -1,0 +1,24 @@
+schema_version: 1
+kind: graph
+id: hold-record
+version: 1.0.0
+name: Hold record
+graph:
+  inputs: {reference: string}
+  initial: inspect
+  steps:
+    - id: inspect
+      name: Inspect invoice
+      component: inspect-invoice@1.0.0
+      inputs: {reference: workflow.inputs.reference}
+    - id: hold
+      name: Hold invoice
+      component: hold-invoice@1.0.0
+      inputs: {reference: steps.inspect.outputs.reference}
+    - id: archive
+      name: Archive hold
+      component: archive-invoice@1.0.0
+      inputs: {reference: steps.inspect.outputs.reference, decision: steps.hold.outputs.decision}
+  transitions:
+    - {from: inspect, to: hold}
+    - {from: hold, to: archive}

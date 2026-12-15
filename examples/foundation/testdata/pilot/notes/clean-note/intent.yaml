@@ -1,0 +1,13 @@
+schema_version: 1
+kind: graph
+id: clean-note
+version: 1.0.0
+name: Clean note
+graph:
+  inputs: {text: string}
+  initial: normalize
+  steps:
+    - id: normalize
+      name: Normalize note
+      component: normalize-note@1.0.0
+      inputs: {text: workflow.inputs.text}

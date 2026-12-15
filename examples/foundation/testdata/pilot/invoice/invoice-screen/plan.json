@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "invoice-screen",
+  "version": "1.0.0",
+  "name": "Invoice screen",
+  "inputs": {
+    "reference": {
+      "type": "string",
+      "meaning": "invoice.reference.v1"
+    }
+  },
+  "initial": "inspect",
+  "steps": [
+    {
+      "id": "inspect",
+      "name": "Inspect invoice",
+      "component": "inspect-invoice@1.0.0",
+      "inputs": {
+        "reference": "workflow.inputs.reference"
+      }
+    }
+  ],
+  "transitions": []
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "supplied-task",
+  "version": "1.0.0",
+  "name": "Supplied task",
+  "inputs": {
+    "normalized": {
+      "type": "string",
+      "meaning": "note.normalized.v1"
+    }
+  },
+  "initial": "draft",
+  "steps": [
+    {
+      "id": "draft",
+      "name": "Draft task",
+      "component": "draft-task@1.0.0",
+      "inputs": {
+        "text": "workflow.inputs.normalized"
+      }
+    }
+  ],
+  "transitions": []
+}

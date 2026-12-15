@@ -21,6 +21,8 @@ func fixtureTrust(namespace, executable string) foundation.Trust {
 	trust := foundation.Trust{Namespace: namespace, ImplementationSHA256: executable}
 	// These are reviewed local pins, independent of the manifest supplied at run time.
 	switch namespace {
+	case "pilot-notes", "pilot-invoice":
+		trust.Approvals = pilotApprovals(namespace)
 	case "heldout":
 		trust.Approvals = heldoutApprovals()
 	case "invoice":

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "forced-hold",
+      "inputs": {
+        "reference": " INV-27 "
+      },
+      "path": [
+        "inspect",
+        "hold",
+        "archive"
+      ],
+      "outputs": {
+        "record": "INV-27 | hold:INV-27"
+      }
+    }
+  ]
+}

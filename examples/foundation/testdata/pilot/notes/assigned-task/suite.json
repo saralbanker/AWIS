@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "assigned",
+      "inputs": {
+        "text": " Change filter ",
+        "owner": "Ari"
+      },
+      "path": [
+        "normalize",
+        "draft",
+        "assign"
+      ],
+      "outputs": {
+        "assignment": "Ari | Task: Change filter"
+      }
+    },
+    {
+      "id": "blank",
+      "inputs": {
+        "text": " ",
+        "owner": "Ari"
+      },
+      "path": [
+        "normalize"
+      ],
+      "error_code": "handler_error"
+    }
+  ]
+}

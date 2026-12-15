@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "review-record",
+  "version": "1.0.0",
+  "name": "Review record",
+  "inputs": {
+    "reference": {
+      "type": "string",
+      "meaning": "invoice.reference.v1"
+    }
+  },
+  "initial": "inspect",
+  "steps": [
+    {
+      "id": "inspect",
+      "name": "Inspect invoice",
+      "component": "inspect-invoice@1.0.0",
+      "inputs": {
+        "reference": "workflow.inputs.reference"
+      }
+    },
+    {
+      "id": "review",
+      "name": "Review invoice",
+      "component": "review-invoice@1.0.0",
+      "inputs": {
+        "reference": "steps.inspect.outputs.reference"
+      }
+    },
+    {
+      "id": "archive",
+      "name": "Archive review",
+      "component": "archive-invoice@1.0.0",
+      "inputs": {
+        "reference": "steps.inspect.outputs.reference",
+        "decision": "steps.review.outputs.decision"
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "from": "inspect",
+      "to": "review"
+    },
+    {
+      "from": "review",
+      "to": "archive"
+    }
+  ]
+}

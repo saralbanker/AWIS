@@ -20,6 +20,9 @@ import (
 
 const usage = `Usage: foundation [-workspace DIR] COMMAND
   discover MANIFEST
+  list MANIFEST
+  inspect MANIFEST EXACT-REF
+  drift MANIFEST BUNDLE
   build MANIFEST PLAN NEW-BUNDLE
   qualify MANIFEST PLAN BUNDLE SUITE
   verify MANIFEST PLAN BUNDLE SUITE RECEIPT
@@ -38,6 +41,9 @@ func main() {
 	}
 	if err != nil {
 		code := foundation.ErrorCode(err)
+		if d, ok := errors.AsType[pilotDiagnostic](err); ok {
+			code = d.code
+		}
 		if errors.Is(err, errUsage) {
 			code = "usage"
 		}
@@ -61,7 +67,7 @@ func run(ctx context.Context, args []string, out io.Writer) (err error) {
 	if len(argv) == 0 {
 		return errUsage
 	}
-	counts := map[string]int{"discover": 2, "build": 4, "qualify": 5, "verify": 6}
+	counts := map[string]int{"discover": 2, "list": 2, "inspect": 3, "drift": 3, "build": 4, "qualify": 5, "verify": 6}
 	if counts[argv[0]] != len(argv) {
 		return errUsage
 	}
@@ -76,19 +82,22 @@ func run(ctx context.Context, args []string, out io.Writer) (err error) {
 	}
 	enc := json.NewEncoder(out)
 	enc.SetIndent("", "  ")
-	if argv[0] == "discover" {
-		catalog, err := foundation.Discover(manifest)
-		if err != nil {
-			return err
-		}
-		return enc.Encode(catalog)
-	}
-
-	plan, err := ws.Read(argv[2])
+	catalog, err := foundation.Discover(manifest)
 	if err != nil {
 		return err
 	}
-	catalog, err := foundation.Discover(manifest)
+	switch argv[0] {
+	case "discover":
+		return enc.Encode(catalog)
+	case "list":
+		return listOperations(enc, catalog)
+	case "inspect":
+		return inspectOperation(enc, catalog, argv[2])
+	case "drift":
+		return reportDrift(enc, catalog, ws, argv[2])
+	}
+
+	plan, err := ws.Read(argv[2])
 	if err != nil {
 		return err
 	}

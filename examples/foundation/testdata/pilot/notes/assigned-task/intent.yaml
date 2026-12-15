@@ -1,0 +1,24 @@
+schema_version: 1
+kind: graph
+id: assigned-task
+version: 1.0.0
+name: Assigned task
+graph:
+  inputs: {text: string, owner: string}
+  initial: normalize
+  steps:
+    - id: normalize
+      name: Normalize note
+      component: normalize-note@1.0.0
+      inputs: {text: workflow.inputs.text}
+    - id: draft
+      name: Draft task
+      component: draft-task@1.0.0
+      inputs: {text: steps.normalize.outputs.text}
+    - id: assign
+      name: Assign task
+      component: assign-task@1.0.0
+      inputs: {task: steps.draft.outputs.task, owner: workflow.inputs.owner}
+  transitions:
+    - {from: normalize, to: draft}
+    - {from: draft, to: assign}

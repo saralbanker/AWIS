@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "summary",
+      "inputs": {
+        "text": " Change filter "
+      },
+      "path": [
+        "normalize",
+        "summarize"
+      ],
+      "outputs": {
+        "summary": "Change"
+      }
+    },
+    {
+      "id": "blank",
+      "inputs": {
+        "text": " "
+      },
+      "path": [
+        "normalize"
+      ],
+      "error_code": "handler_error"
+    }
+  ]
+}

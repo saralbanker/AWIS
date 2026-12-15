@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "draft",
+      "inputs": {
+        "normalized": "Check gauge"
+      },
+      "path": [
+        "draft"
+      ],
+      "outputs": {
+        "task": "Task: Check gauge"
+      }
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "namespace": "pilot-invoice",
+  "operations": [
+    {
+      "id": "inspect-invoice",
+      "version": "1.0.0",
+      "inputs": {
+        "reference": {
+          "type": "string",
+          "meaning": "invoice.reference.v1"
+        }
+      },
+      "outputs": {
+        "eligible": {
+          "type": "boolean",
+          "meaning": "invoice.eligible.v1"
+        },
+        "reference": {
+          "type": "string",
+          "meaning": "invoice.reference.v1"
+        }
+      },
+      "effect": "none",
+      "attempts": 1,
+      "timeout": "1s"
+    },
+    {
+      "id": "review-invoice",
+      "version": "1.0.0",
+      "inputs": {
+        "reference": {
+          "type": "string",
+          "meaning": "invoice.reference.v1"
+        }
+      },
+      "outputs": {
+        "decision": {
+          "type": "string",
+          "meaning": "invoice.disposition.v1"
+        }
+      },
+      "effect": "none",
+      "attempts": 1,
+      "timeout": "1s"
+    },
+    {
+      "id": "hold-invoice",
+      "version": "1.0.0",
+      "inputs": {
+        "reference": {
+          "type": "string",
+          "meaning": "invoice.reference.v1"
+        }
+      },
+      "outputs": {
+        "decision": {
+          "type": "string",
+          "meaning": "invoice.disposition.v1"
+        }
+      },
+      "effect": "none",
+      "attempts": 1,
+      "timeout": "1s"
+    },
+    {
+      "id": "archive-invoice",
+      "version": "1.0.0",
+      "inputs": {
+        "reference": {
+          "type": "string",
+          "meaning": "invoice.reference.v1"
+        },
+        "decision": {
+          "type": "string",
+          "meaning": "invoice.disposition.v1"
+        }
+      },
+      "outputs": {
+        "record": {
+          "type": "string",
+          "meaning": "invoice.record.v1"
+        }
+      },
+      "effect": "none",
+      "attempts": 1,
+      "timeout": "1s"
+    },
+    {
+      "id": "review-invoice",
+      "version": "1.1.0",
+      "inputs": {
+        "reference": {
+          "type": "string",
+          "meaning": "invoice.reference.v1"
+        }
+      },
+      "outputs": {
+        "decision": {
+          "type": "string",
+          "meaning": "invoice.disposition.v1"
+        }
+      },
+      "effect": "none",
+      "attempts": 1,
+      "timeout": "1s"
+    }
+  ]
+}

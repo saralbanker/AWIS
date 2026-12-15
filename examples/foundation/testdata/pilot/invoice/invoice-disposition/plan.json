@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "invoice-disposition",
+  "version": "1.0.0",
+  "name": "Invoice disposition",
+  "inputs": {
+    "reference": {
+      "type": "string",
+      "meaning": "invoice.reference.v1"
+    }
+  },
+  "initial": "inspect",
+  "steps": [
+    {
+      "id": "inspect",
+      "name": "Inspect invoice",
+      "component": "inspect-invoice@1.0.0",
+      "inputs": {
+        "reference": "workflow.inputs.reference"
+      }
+    },
+    {
+      "id": "review",
+      "name": "Review invoice",
+      "component": "review-invoice@1.0.0",
+      "inputs": {
+        "reference": "steps.inspect.outputs.reference"
+      }
+    },
+    {
+      "id": "hold",
+      "name": "Hold invoice",
+      "component": "hold-invoice@1.0.0",
+      "inputs": {
+        "reference": "steps.inspect.outputs.reference"
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "from": "inspect",
+      "to": "review",
+      "when": {
+        "output": "eligible",
+        "equals": true
+      }
+    },
+    {
+      "from": "inspect",
+      "to": "hold",
+      "when": {
+        "output": "eligible",
+        "equals": false
+      }
+    }
+  ]
+}

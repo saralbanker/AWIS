@@ -1,0 +1,13 @@
+schema_version: 1
+kind: graph
+id: invoice-screen
+version: 1.0.0
+name: Invoice screen
+graph:
+  inputs: {reference: string}
+  initial: inspect
+  steps:
+    - id: inspect
+      name: Inspect invoice
+      component: inspect-invoice@1.0.0
+      inputs: {reference: workflow.inputs.reference}

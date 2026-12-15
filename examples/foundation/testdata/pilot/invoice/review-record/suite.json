@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "forced-review",
+      "inputs": {
+        "reference": " DRAFT-2 "
+      },
+      "path": [
+        "inspect",
+        "review",
+        "archive"
+      ],
+      "outputs": {
+        "record": "DRAFT-2 | review:DRAFT-2"
+      }
+    }
+  ]
+}

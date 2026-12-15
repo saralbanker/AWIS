@@ -1,0 +1,13 @@
+schema_version: 1
+kind: graph
+id: supplied-task
+version: 1.0.0
+name: Supplied task
+graph:
+  inputs: {normalized: string}
+  initial: draft
+  steps:
+    - id: draft
+      name: Draft task
+      component: draft-task@1.0.0
+      inputs: {text: workflow.inputs.normalized}

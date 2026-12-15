@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "clean-note",
+  "version": "1.0.0",
+  "name": "Clean note",
+  "inputs": {
+    "text": {
+      "type": "string",
+      "meaning": "note.raw.v1"
+    }
+  },
+  "initial": "normalize",
+  "steps": [
+    {
+      "id": "normalize",
+      "name": "Normalize note",
+      "component": "normalize-note@1.0.0",
+      "inputs": {
+        "text": "workflow.inputs.text"
+      }
+    }
+  ],
+  "transitions": []
+}
