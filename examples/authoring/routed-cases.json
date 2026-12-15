@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "name": "routed-approval",
+      "inputs": {"subject": "independent component composition"},
+      "signals": {"approval": {"approved": true}},
+      "expect": {"status": "completed", "outputs": {"approve": {"outcome": "approved"}}}
+    },
+    {
+      "name": "routed-rejection",
+      "inputs": {"subject": "independent component composition"},
+      "signals": {"approval": {"approved": false}},
+      "expect": {"status": "completed", "outputs": {"decline": {"outcome": "rejected"}}}
+    }
+  ]
+}

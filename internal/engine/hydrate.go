@@ -76,21 +76,7 @@ func (e *Engine) hydrate(ctx context.Context, dv *defView, inst core.WorkflowIns
 	// LA-C4a F-P: the latest StepStarted/StepCompleted/StepFailed event per step, kept
 	// whole so a projection catch-up re-applies it verbatim.
 	latest := make(map[string]core.ExecutionEvent)
-	// LA-C4a F-T: the last workflow-lifecycle event of the terminal class (see
-	// workflowTerminalClass); nil when the log has none.
-	var lastTerm *core.ExecutionEvent
-	// LA-C4a F-T: whether the log holds any WorkflowCompensating (the compensation bracket
-	// was opened). An owed compensation needs none (see the terminal fence below).
-	sawCompensating := false
-
 	for _, ev := range evs {
-		if workflowTerminalClass(ev.EventType) {
-			evCopy := ev
-			lastTerm = &evCopy
-		}
-		if ev.EventType == core.EventTypeWorkflowCompensating {
-			sawCompensating = true
-		}
 		switch ev.EventType {
 		case core.EventTypeStepStarted:
 			if ev.StepID == "" {
@@ -145,45 +131,23 @@ func (e *Engine) hydrate(ctx context.Context, dv *defView, inst core.WorkflowIns
 		}
 	}
 
-	// ── LA-C4a F-T: terminal fence (EventLog is append-only; P2 / #1, and the
-	// terminal case of #6). A durable workflow-terminal event is the last word for
-	// this instance: nothing may be appended after it. Its projection write may have
-	// failed (the LA-C1 reset re-runs this hydrate), so the projection is re-applied
-	// from the log and hydrate returns WITHOUT RC-1 and WITHOUT committed-route
-	// completion, both of which append. processInstance's re-read right after hydrate
-	// (`if !found || isTerminalStatus(cur.Status) { return nil }`, tick.go) then stops
-	// this instance before any gather.
-	//
-	// Successor rule (compensation.go runCompensation, EDR-011 §6): the only lifecycle
-	// event that may follow WorkflowFailed is the compensation bracket opener
-	// WorkflowCompensating, and only when the definition has a plan and ≥1 step
-	// completed. Compensation-in-progress recovery is LA-D1 (deferred): when the last
-	// terminal-class event is WorkflowCompensating the bracket is open, so nothing new is
-	// done here (the code below continues exactly as before).
-	if lastTerm != nil && lastTerm.EventType != core.EventTypeWorkflowCompensating {
-		if err := e.reprojectTerminal(ctx, inst, *lastTerm); err != nil {
-			return err
+	// ── LA-C4a F-T: terminal fence (applyTerminalFence, the one shared body; see its comment). A
+	// durable workflow-terminal event is the last word for this instance: when the fence applies,
+	// hydrate returns WITHOUT RC-1 and WITHOUT committed-route completion, both of which append.
+	// processInstance's re-read right after hydrate (`if !found || isTerminalStatus(cur.Status)
+	// { return nil }`, tick.go) then stops this instance before any gather. The LA-C7 route-recovery
+	// stage (route_recovery.go completeAwaitingRoutes) applies the same fence.
+	if last, _ := terminalFenceState(evs); last != nil && last.EventType == core.EventTypeWorkflowCompensating {
+		if _, tracked := e.storage.(compensationRecoveryStore); tracked {
+			e.queueCompensationRecovery(inst.InstanceID, nil)
+			return nil
 		}
-		// LA-C4a: completes the committed route (3) — compensation owed by a durable
-		// WorkflowFailed (EDR-011 §6). Route (3) is failure.go's emitWorkflowFailed followed by
-		// maybeCompensate; a crash or projection fault between the two leaves the bracket
-		// owed. Only the case with no WorkflowCompensating in the log is owed; maybeCompensate
-		// applies the plan and ≥1-completed-step rule itself.
-		if lastTerm.EventType == core.EventTypeWorkflowFailed && !sawCompensating && dv.def.Compensation != nil {
-			var wf workflowFailedPayload
-			if err := json.Unmarshal(lastTerm.Payload, &wf); err != nil {
-				return fmt.Errorf("engine: hydrate decode WorkflowFailed %s: %w", inst.InstanceID, err)
-			}
-			cur, found, err := e.getInstance(ctx, inst.InstanceID)
-			if err != nil {
-				return err
-			}
-			if found {
-				if err := e.maybeCompensate(ctx, dv, cur, wf.StepID); err != nil {
-					return fmt.Errorf("engine: hydrate owed compensation %s: %w", inst.InstanceID, err)
-				}
-			}
-		}
+	}
+	fenced, err := e.applyTerminalFence(ctx, dv, inst, evs)
+	if err != nil {
+		return err
+	}
+	if fenced {
 		e.mu.Lock()
 		e.hydrated[inst.InstanceID] = true
 		e.mu.Unlock()
@@ -261,36 +225,30 @@ func (e *Engine) hydrate(ctx context.Context, dv *defView, inst core.WorkflowIns
 		failedSteps[stepID] = true
 	}
 
-	// pending: fallback targets, then on_error targets for failed steps that did
-	// NOT route through fallback (fallback wins over on_error, EDR-011 §8 — a
-	// step with step.Fallback set never reaches routeTerminalFailure's on_error
-	// branch, so recomputing firingOnError for it here would wrongly resurrect
-	// a target that never actually fired live).
-	// A target that has ITSELF terminally failed must not be reconstructed as
-	// pending. It is caught by neither `completed` (a terminally-failed step
-	// never enters Variables) nor `current` (it was removed from
-	// current_steps), so without this check a fallback target that later
-	// failed on its own would land in BOTH e.pending and e.failed after a
-	// restart. activatableFor happens to test failed[] before pend[], so the
-	// phantom entry is masked today — but "correct only because of the order
-	// of two checks in another file" is not an invariant worth relying on.
+	// Compute the routes against their settle snapshots before publishing any
+	// recovery bookkeeping. A route target may itself already have settled.
 	pendingTargets := make(map[string]bool)
-	for _, target := range fallbackTargets {
-		if completed[target] || current[target] || failedSteps[target] {
-			continue
-		}
-		pendingTargets[target] = true
-	}
-	for stepID := range failedSteps {
-		step, ok := dv.steps[stepID]
-		if !ok || step.Fallback != "" {
-			continue
-		}
-		for _, target := range firingOnError(dv, stepID, buildEnv(inst)) {
-			if completed[target] || current[target] || failedSteps[target] {
-				continue
-			}
+	rememberTarget := func(target string) {
+		if !completed[target] && !current[target] && !failedSteps[target] {
 			pendingTargets[target] = true
+		}
+	}
+	for _, target := range fallbackTargets {
+		rememberTarget(target)
+	}
+	cands := make([]committedFailure, 0, len(failedSteps))
+	for stepID := range failedSteps {
+		lf := last[stepID]
+		cands = append(cands, committedFailure{stepID: stepID, seq: lf.seq, err: lf.err, fallbackDone: fallbackAfter[stepID]})
+	}
+	sort.Slice(cands, func(i, j int) bool { return cands[i].seq < cands[j].seq })
+	routes, err := recoverFailureRoutes(dv, evs, cands)
+	if err != nil {
+		return err
+	}
+	for _, route := range routes {
+		for _, target := range route.onError {
+			rememberTarget(target)
 		}
 	}
 
@@ -323,21 +281,21 @@ func (e *Engine) hydrate(ctx context.Context, dv *defView, inst core.WorkflowIns
 
 	// LA-C3, EDR-011 §8: complete the terminal routes already made durable by
 	// StepFailed{retrying:false}, BEFORE RC-1. A committed terminal decision precedes
-	// in-flight recovery: in the live path a route-(3) failure stops the serial
-	// settle, so a stranded StepStarted in the same tick is never settled after it.
-	cands := make([]committedFailure, 0, len(failedSteps))
-	for stepID := range failedSteps {
-		lf := last[stepID]
-		cands = append(cands, committedFailure{stepID: stepID, seq: lf.seq, err: lf.err, fallbackDone: fallbackAfter[stepID]})
-	}
-	sort.Slice(cands, func(i, j int) bool { return cands[i].seq < cands[j].seq })
+	// in-flight recovery. In the live settle (tick.go), a route (3) decision whose
+	// StepFailed{retrying:false} is durable stops the loop (LA-C5 N2; failure.go
+	// routeTerminalFailure), so a dispatched sibling after it keeps its StepStarted
+	// unsettled. Once its route completes the workflow is terminal, and hydrate returns
+	// before RC-1, so that StepStarted is never settled. Route (1) and route (2)
+	// decisions never stop the loop, and a settle error that is not a committed terminal
+	// decision (tick.go durableTerminal) does not either: the remaining dispatched items
+	// are still settled (LA-C4b F-S).
 	// LA-C4a F-C: the cancellation flag is read ONCE here, before RC-1. It gates the
 	// committed-route completion (guard (a)) and selects the stranded-step branch below.
 	flagged, err := e.cancellationRequested(ctx, inst.InstanceID)
 	if err != nil {
 		return err
 	}
-	if err := e.completeCommittedRoutes(ctx, dv, inst, cands, workflowFailed, flagged); err != nil {
+	if err := e.completeCommittedRoutes(ctx, dv, inst, routes, workflowFailed, flagged); err != nil {
 		return fmt.Errorf("engine: hydrate complete committed route %s: %w", inst.InstanceID, err)
 	}
 	if len(cands) > 0 {
@@ -368,8 +326,14 @@ func (e *Engine) hydrate(ctx context.Context, dv *defView, inst core.WorkflowIns
 			if !ok {
 				continue
 			}
-			if err := e.settleStrandedCancelled(ctx, inst, step, evs, startedSeq[stepID], startedAttempts[stepID]); err != nil {
-				return fmt.Errorf("engine: hydrate cancel stranded step %s: %w", stepID, err)
+			recovered, err := e.settleCachedCompletion(ctx, inst, step, latest[stepID], startedAttempts[stepID])
+			if err != nil {
+				return err
+			}
+			if !recovered {
+				if err := e.settleStrandedCancelled(ctx, inst, step, evs, startedSeq[stepID], startedAttempts[stepID]); err != nil {
+					return fmt.Errorf("engine: hydrate cancel stranded step %s: %w", stepID, err)
+				}
 			}
 			cur, found, err := e.getInstance(ctx, inst.InstanceID)
 			if err != nil {
@@ -384,8 +348,8 @@ func (e *Engine) hydrate(ctx context.Context, dv *defView, inst core.WorkflowIns
 
 	// In-flight crash recovery (RC-1): any step in current_steps whose latest
 	// event is StepStarted was running in a previous worker process that crashed
-	// or was killed before settling. Settle it with worker_crash so it can either
-	// retry under its retry policy or route terminally.
+	// or was killed before settling. Recover a durable result when possible.
+	// A cache miss follows the worker_crash retry or failure path.
 	for _, stepID := range inst.CurrentSteps {
 		if relevant[stepID] == core.EventTypeStepStarted {
 			step, ok := dv.steps[stepID]
@@ -399,6 +363,20 @@ func (e *Engine) hydrate(ctx context.Context, dv *defView, inst core.WorkflowIns
 				if err := e.recoverSignalStep(ctx, inst, step, evs, startedSeq[stepID]); err != nil {
 					return fmt.Errorf("engine: hydrate recover signal step %s: %w", stepID, err)
 				}
+				cur, found, err := e.getInstance(ctx, inst.InstanceID)
+				if err != nil {
+					return err
+				}
+				if found {
+					inst = cur
+				}
+				continue
+			}
+			recovered, err := e.settleCachedCompletion(ctx, inst, step, latest[stepID], startedAttempts[stepID])
+			if err != nil {
+				return err
+			}
+			if recovered {
 				cur, found, err := e.getInstance(ctx, inst.InstanceID)
 				if err != nil {
 					return err
@@ -465,6 +443,76 @@ func (e *Engine) reprojectTerminal(ctx context.Context, inst core.WorkflowInstan
 	return nil
 }
 
+// terminalFenceState returns the last workflow-terminal-class event of evs (nil when the log has
+// none; see workflowTerminalClass) and whether the log holds any WorkflowCompensating (the
+// compensation bracket was opened). An owed compensation needs none (applyTerminalFence).
+func terminalFenceState(evs []core.ExecutionEvent) (*core.ExecutionEvent, bool) {
+	var last *core.ExecutionEvent
+	sawCompensating := false
+	for _, ev := range evs {
+		if workflowTerminalClass(ev.EventType) {
+			evCopy := ev
+			last = &evCopy
+		}
+		if ev.EventType == core.EventTypeWorkflowCompensating {
+			sawCompensating = true
+		}
+	}
+	return last, sawCompensating
+}
+
+// applyTerminalFence is the terminal fence (LA-C4a F-T; EDR-011 §6; LA-C5 N1). It is the ONE body that
+// re-projects a durable workflow-terminal event and completes its owed compensation: hydrate calls it on
+// first touch, and the LA-C7 route-recovery stage (route_recovery.go completeAwaitingRoutes) calls it
+// before it gates or completes a committed route (LA-C7 HIGH-1/2). Both callers apply the same rules.
+//
+// It applies when the log's last workflow-terminal-class event is not WorkflowCompensating; applied
+// reports whether it did, and the caller then stops its own recovery. Successor rule (compensation.go
+// runCompensation, EDR-011 §6): the only lifecycle event that may follow WorkflowFailed is the
+// compensation bracket opener WorkflowCompensating, and only when the definition has a plan and ≥1 step
+// completed. Compensation-in-progress recovery is LA-D1 (deferred): when the last terminal-class event is
+// WorkflowCompensating the bracket is open, so nothing is done here (applied is false). Errors are
+// returned, never swallowed.
+func (e *Engine) applyTerminalFence(ctx context.Context, dv *defView, inst core.WorkflowInstance, evs []core.ExecutionEvent) (bool, error) {
+	lastTerm, sawCompensating := terminalFenceState(evs)
+	if lastTerm == nil || lastTerm.EventType == core.EventTypeWorkflowCompensating {
+		return false, nil
+	}
+	if err := e.reprojectTerminal(ctx, inst, *lastTerm); err != nil {
+		return true, err
+	}
+	// LA-C4a: completes the committed route (3) — compensation owed by a durable
+	// WorkflowFailed (EDR-011 §6). Route (3) is failure.go's emitWorkflowFailed followed by
+	// maybeCompensate; a crash or projection fault between the two leaves the bracket
+	// owed. Only the case with no WorkflowCompensating in the log is owed; maybeCompensate
+	// applies the plan and ≥1-completed-step rule itself.
+	if lastTerm.EventType == core.EventTypeWorkflowFailed && !sawCompensating &&
+		dv.def.Compensation != nil && !e.compensationRecoveryQueued(inst.InstanceID) {
+		// LA-C5 N1: owed only for a WorkflowFailed that NAMES a step. CE-verified emission map
+		// (grep over the tracked tree, base db9fd36): emitWorkflowFailed has four call sites.
+		// Each non-empty step_id site runs maybeCompensate on its no-fault path: failure.go
+		// routeTerminalFailure route (3) (also reached by the signal_timeout "fail" action);
+		// hydrate.go completeCommittedRoutes route (3) (LA-C3); signal_timeout.go
+		// routeTimedOutWait (timeout_action compensate). The only empty step_id site, the
+		// processInstance completion check in tick.go (stalled, SEC-08), never compensates, so
+		// its recovery must not compensate either.
+		var wf workflowFailedPayload
+		if err := json.Unmarshal(lastTerm.Payload, &wf); err != nil {
+			return true, fmt.Errorf("engine: hydrate decode WorkflowFailed %s: %w", inst.InstanceID, err)
+		}
+		cur, found, err := e.getInstance(ctx, inst.InstanceID)
+		if err != nil {
+			return true, err
+		}
+		if found && wf.StepID != "" { // LA-C5 N1: see the emission map above.
+			if err := e.maybeCompensate(ctx, dv, cur, wf.StepID); err != nil {
+				return true, fmt.Errorf("engine: hydrate owed compensation %s: %w", inst.InstanceID, err)
+			}
+		}
+	}
+	return true, nil
+}
+
 // settleStrandedCancelled settles one stranded StepStarted while cancellation is
 // requested (LA-C4a F-C; Finalization B4 step 3). It never re-enters a wait and never
 // routes: no fallback, no on_error, no WorkflowFailed.
@@ -472,7 +520,7 @@ func (e *Engine) reprojectTerminal(ctx context.Context, inst core.WorkflowInstan
 //   - signal step: a SignalReceived after its latest StepStarted completes it through
 //     CompleteStep (completing an in-flight step is not an activation). Otherwise its
 //     wait_record is deleted and StepFailed{code:"cancelled", retrying:false} is emitted
-//     with cancel.go's waiting-step message (cancel.go:92).
+//     with cancel.go Cancel's waiting-step message.
 //   - non-signal step: StepFailed{code:"worker_crash", retrying:false} with RC-1's message,
 //     and nothing else (no routeTerminalFailure).
 //
@@ -524,48 +572,11 @@ type committedFailure struct {
 	fallbackDone bool           // a StepFallbackActivated(stepID) follows that StepFailed
 }
 
-// completeCommittedRoutes completes, after a transient append failure, the terminal
-// routing that StepFailed{retrying:false} already made durable (LA-C3, L7/L8).
-// routeTerminalFailure emits the follow-on event right after StepFailed; when that
-// append failed, the route was lost and the instance stalled into SEC-08. cands is in
-// commit order, so the earliest committed decision is completed first.
-//
-//   - route (1), Fallback set: when no StepFallbackActivated follows the StepFailed,
-//     emit it (same helper and payload as routeTerminalFailure) and mark the fallback
-//     pending.
-//   - route (2), or any step with an on_error transition: never completed here (static
-//     classification, below); the pending block in hydrate re-derives those targets.
-//   - route (3): WorkflowFailed carrying the step's id and error, then maybeCompensate,
-//     exactly as routeTerminalFailure does. The instance is terminal afterwards, so no
-//     later candidate is applied.
-//
-// Route classification uses ONLY static definition structure (CE ruling LA-C3 round 2):
-// route (1) iff step.Fallback != ""; route (3) only for a step with no Fallback and NO
-// on_error transition at all, conditional or not. A condition-dependent route is never
-// decided here. LA-C3: route decided from static structure only; a condition-dependent
-// route is not reconstructable from the EventLog (residual R-1, pre-existing).
-//
-// Guards (CE ruling LA-C3, binding; all applied, belt and braces). None of these
-// StepFailed rows carries a routing decision, so no route is completed for them:
-//   - (a) cancellationRequested: the instance is cancel-requested; the B4 cancellation
-//     gate owns it (Finalization B4 step 3; cancel.go:92,190).
-//   - (b) the step's latest StepFailed code is "cancelled": cancel.go:92,190 emit it
-//     with no routing decision (Finalization B4 step 3).
-//   - (c) the step's latest StepFailed code is "signal_timeout": signal_timeout.go:58-60
-//     deletes the wait_record before routing, and the compensate action (lines 95-114)
-//     skips fallback and on_error. The timeout action is not durable after expiry, so
-//     recovery cannot reconstruct which route was decided.
-//
-// Also: no WorkflowFailed may be durable. A WorkflowFailed event is checked directly,
-// not only through the projected status, because emit appends before it projects.
-//
-// flagged is the instance's cancellation flag, read once by hydrate (LA-C4a F-C).
-func (e *Engine) completeCommittedRoutes(ctx context.Context, dv *defView, inst core.WorkflowInstance, cands []committedFailure, workflowFailed, flagged bool) error {
-	if len(cands) == 0 || workflowFailed {
+// completeCommittedRoutes finishes a pending fallback or workflow failure
+// in commit order. The caller reconstructs any on_error targets for dispatch.
+func (e *Engine) completeCommittedRoutes(ctx context.Context, dv *defView, inst core.WorkflowInstance, routes []recoveredFailureRoute, workflowFailed, flagged bool) error {
+	if len(routes) == 0 || workflowFailed || flagged {
 		return nil
-	}
-	if flagged {
-		return nil // guard (a): B4 cancellation gate owns a cancel-requested instance.
 	}
 	cur, found, err := e.getInstance(ctx, inst.InstanceID)
 	if err != nil {
@@ -574,32 +585,22 @@ func (e *Engine) completeCommittedRoutes(ctx context.Context, dv *defView, inst 
 	if !found || isTerminalStatus(cur.Status) {
 		return nil
 	}
-	for _, c := range cands {
-		if c.err.Code == "cancelled" {
-			continue // guard (b): cancel.go:92,190 emit this code with no routing decision.
-		}
-		if c.err.Code == "signal_timeout" {
-			continue // guard (c): signal_timeout.go:58-60,95-114; the action is not durable.
-		}
-		step, ok := dv.steps[c.stepID]
-		if !ok {
-			continue
-		}
+	for _, route := range routes {
+		c := route.failure
 		switch {
-		case step.Fallback != "": // route (1)
+		case route.fallback != "":
 			if c.fallbackDone {
 				continue
 			}
-			if err := e.emitStepFallbackActivated(ctx, cur, c.stepID, step.Fallback, c.err.Code); err != nil {
+			if err := e.emitStepFallbackActivated(ctx, cur, c.stepID, route.fallback, c.err.Code); err != nil {
 				return err
 			}
-			e.addPending(cur.InstanceID, step.Fallback)
+			e.addPending(cur.InstanceID, route.fallback)
 			e.log().Info("settle", "instance_id", string(cur.InstanceID), "step_id", c.stepID, "outcome", "fallback")
-		case hasOnErrorTransition(dv, c.stepID):
-			// LA-C3: route decided from static structure only; a condition-dependent route
-			// is not reconstructable from the EventLog (residual R-1, pre-existing).
-			continue
-		default: // route (3): no Fallback and no on_error transition at all.
+		case len(route.onError) == 0:
+			if store, ok := e.storage.(compensationRecoveryStore); ok && cur.Status == core.InstanceStatusWaiting {
+				return e.recoverParkedFailure(ctx, store, dv, cur, c)
+			}
 			if err := e.emitWorkflowFailed(ctx, cur, c.stepID, c.err); err != nil {
 				return err
 			}
@@ -608,18 +609,6 @@ func (e *Engine) completeCommittedRoutes(ctx context.Context, dv *defView, inst 
 		}
 	}
 	return nil
-}
-
-// hasOnErrorTransition reports whether stepID has ANY on_error transition in the
-// definition, conditional or not. It reads static structure only (LA-C3 round 2):
-// buildEnv-dependent conditions are never consulted by route completion.
-func hasOnErrorTransition(dv *defView, stepID string) bool {
-	for _, t := range dv.def.Transitions {
-		if t.From == stepID && t.OnError {
-			return true
-		}
-	}
-	return false
 }
 
 // resetInstanceRecovery discards this process's recovery bookkeeping for iid, so
@@ -650,6 +639,8 @@ func hasOnErrorTransition(dv *defView, stepID string) bool {
 //     durable wait_records by recoverWait (Resolve), exactly as after a restart.
 //   - e.cancels, e.defs: a cancel intent is not reconstructed from the EventLog and is
 //     not recovery bookkeeping; the definition cache is keyed by immutable (id, version).
+//   - e.routeRecovery (LA-C6 R3-M1): re-derived from the EventLog on every check
+//     (committedRouteAwaitingTerminal, route_recovery.go); not reset here.
 //
 // Call-site invariant (verified at each caller): no dispatch goroutine for iid is in
 // flight. processInstance joins its dispatch goroutines (wg.Wait) before SETTLE, and

@@ -17,7 +17,6 @@ package engine
 import (
 	"context"
 	"fmt"
-	"os"
 	"sync"
 	"testing"
 	"time"
@@ -255,17 +254,7 @@ func TestLA_L8_WorkflowFailedAppendFails_AfterRestart(t *testing.T) {
 	laScenarioL8(t, true)
 }
 
-// ── L9a / L9b: DEFERRED (CE ruling LA-C3, binding). A compensation emission that fails
-// once after WorkflowFailed is committed is not recovered by any path: L9a fails
-// WorkflowCompensating (status ends failed, no compensation ever runs); L9b fails
-// WorkflowCompensated after the undo handlers ran (status ends compensating). Recovery
-// needs a scan of non-running instances, which is a new tick stage (design, not a
-// fix-only change). These reproducers are gated: they run only when LA_DEFERRED=1, and
-// they must FAIL on current code. See STATE.md LOOP-A BACKLOG.
-//
-// Expected (no-fault path): status compensated, undo order undo-c,undo-b,undo-a, and
-// the same (event_type, step_id) sequence as the no-fault run.
-
+// Lost compensation bracket writes recover without rerunning completed undos.
 func laScenarioL9(t *testing.T, restart bool, et core.EventType) {
 	t.Helper()
 	label := laLabel("L9 "+string(et), restart)
@@ -285,30 +274,18 @@ func laScenarioL9(t *testing.T, restart bool, et core.EventType) {
 }
 
 func TestLA_L9a_CompensatingAppendFails(t *testing.T) {
-	if os.Getenv("LA_DEFERRED") != "1" {
-		t.Skip("LA-L9 deferred to backlog: compensation append failure — see STATE.md LOOP-A BACKLOG")
-	}
 	laScenarioL9(t, false, core.EventTypeWorkflowCompensating)
 }
 
 func TestLA_L9a_CompensatingAppendFails_AfterRestart(t *testing.T) {
-	if os.Getenv("LA_DEFERRED") != "1" {
-		t.Skip("LA-L9 deferred to backlog: compensation append failure — see STATE.md LOOP-A BACKLOG")
-	}
 	laScenarioL9(t, true, core.EventTypeWorkflowCompensating)
 }
 
 func TestLA_L9b_CompensatedAppendFails(t *testing.T) {
-	if os.Getenv("LA_DEFERRED") != "1" {
-		t.Skip("LA-L9 deferred to backlog: compensation append failure — see STATE.md LOOP-A BACKLOG")
-	}
 	laScenarioL9(t, false, core.EventTypeWorkflowCompensated)
 }
 
 func TestLA_L9b_CompensatedAppendFails_AfterRestart(t *testing.T) {
-	if os.Getenv("LA_DEFERRED") != "1" {
-		t.Skip("LA-L9 deferred to backlog: compensation append failure — see STATE.md LOOP-A BACKLOG")
-	}
 	laScenarioL9(t, true, core.EventTypeWorkflowCompensated)
 }
 
@@ -420,7 +397,7 @@ func laEngineManual(st core.StoragePort, clk *manualClock, ids func() string, ha
 // Its timeout commits StepFailed{code:"signal_timeout", retrying:false}; then one
 // transient fault hits the next append (WorkflowFailed for compensate, which skips
 // routing; StepFallbackActivated for fail). The wait_record is already deleted and the
-// action is not durable (signal_timeout.go:58-60), so recovery must not complete a
+// action is not durable (signal_timeout.go processTimeout), so recovery must not complete a
 // route for w: no StepFallbackActivated is ever emitted for it. The instance parks in
 // waiting, so a second signal "go2" to wb makes it running; hydrate then runs on a
 // fresh engine (AfterRestart) or after the in-process reset Tick applies on error.
@@ -491,14 +468,21 @@ func laScenarioSignalTimeoutFallback(t *testing.T, action string, faultOn core.E
 	t.Logf("%s: ticks=%d tick_errors=%d handler_exec_count fb=%d (timeout tick errors=%d)",
 		label, n, len(errs), laCalls(hfb), len(tickErrs))
 	evs := laEvents(t, s, iid)
-	if got := laCount(evs, core.EventTypeStepFallbackActivated); got != 0 {
-		t.Errorf("%s: LA-C3 guard (c): StepFallbackActivated count = %d, want 0 (recovery must not route a signal_timeout)", label, got)
+	wantFallback := 0
+	if action == "fail" {
+		wantFallback = 1
 	}
-	if got := laCalls(hfb); got != 0 {
-		t.Errorf("%s: fallback fb executions = %d, want 0", label, got)
+	if got := laCount(evs, core.EventTypeStepFallbackActivated); got != wantFallback {
+		t.Errorf("%s: StepFallbackActivated count = %d, want %d", label, got, wantFallback)
 	}
-	laCheck(t, s, iid, label, core.InstanceStatusCompleted,
-		laExpect{"w", "StepFailed(code=signal_timeout,retrying=false)"})
+	if got := laCalls(hfb); int(got) != wantFallback {
+		t.Errorf("%s: fallback executions = %d, want %d", label, got, wantFallback)
+	}
+	wantStatus := core.InstanceStatusFailed
+	if action == "fail" {
+		wantStatus = core.InstanceStatusCompleted
+	}
+	laCheck(t, s, iid, label, wantStatus, laExpect{"w", "StepFailed(code=signal_timeout,retrying=false)"})
 }
 
 func TestLA_C3_Guard_SignalTimeoutCompensateFallback_NoRouting(t *testing.T) {
@@ -509,23 +493,16 @@ func TestLA_C3_Guard_SignalTimeoutCompensateFallback_NoRouting_AfterRestart(t *t
 	laScenarioSignalTimeoutFallback(t, "compensate", core.EventTypeWorkflowFailed, true)
 }
 
-func TestLA_C3_Guard_SignalTimeoutFailFallback_NoRouting(t *testing.T) {
+func TestLA_C3_Guard_SignalTimeoutFailFallback_RecoversRoute(t *testing.T) {
 	laScenarioSignalTimeoutFallback(t, "fail", core.EventTypeStepFallbackActivated, false)
 }
 
-func TestLA_C3_Guard_SignalTimeoutFailFallback_NoRouting_AfterRestart(t *testing.T) {
+func TestLA_C3_Guard_SignalTimeoutFailFallback_RecoversRoute_AfterRestart(t *testing.T) {
 	laScenarioSignalTimeoutFallback(t, "fail", core.EventTypeStepFallbackActivated, true)
 }
 
-// ── Static classification, CE ruling LA-C3 round 2 (residual R-1, pre-existing) ─
-// Step a (2 attempts, immediate retry) has ONE on_error transition a→h whose condition
-// steps.a.status == "running" is TRUE when the attempt-2 failure is settled (a is still
-// in current_steps, so buildEnv marks it running) and FALSE at recovery (StepFailed
-// removed a from current_steps and it is not in Variables, so steps.a.status is null).
-// Route completion must not treat a as route (3): no WorkflowFailed for step a may be
-// emitted by LA-C3. The outcome must be the pre-fix one: failed via SEC-08 (the stall
-// that predates LA-C3), and h never runs. Pre-fix and post-fix results are identical.
-
+// Attempt two sees its own retrying state before gather. Recovery must use
+// that snapshot after the failure clears the step from the live projection.
 func laDefOnErrorStatusDrift() core.WorkflowDefinition {
 	a := nativeStep("a", "la_a")
 	a.Retry = &core.RetryPolicy{Attempts: 2, Backoff: "immediate"}
@@ -542,7 +519,7 @@ func laDefOnErrorStatusDrift() core.WorkflowDefinition {
 
 func laScenarioOnErrorStatusDrift(t *testing.T, restart bool) {
 	t.Helper()
-	label := laLabel("LA-C3 guard on_error static classification", restart)
+	label := laLabel("LA-R1 restore on_error using settle-time status", restart)
 	def := laDefOnErrorStatusDrift()
 	s, fs := laSetup(t, def)
 	clk := newFakeClock(engineStart, 10*time.Millisecond)
@@ -568,18 +545,17 @@ func laScenarioOnErrorStatusDrift(t *testing.T, restart bool) {
 				label, p.Error.Code)
 		}
 	}
-	// Pre-fix outcome: no route completion; SEC-08 fails the instance; h never runs.
-	laCheck(t, s, iid, label, core.InstanceStatusFailed,
+	laCheck(t, s, iid, label, core.InstanceStatusCompleted,
 		laExpect{"a", "StepFailed(code=handler_error,retrying=false)"})
-	if got := laCalls(hh); got != 0 {
-		t.Errorf("%s: pre-fix outcome requires h never run (R-1 pending drift, pre-existing): h executions = %d", label, got)
+	if got := laCalls(hh); got != 1 {
+		t.Errorf("%s: recovery target executions = %d, want 1", label, got)
 	}
 }
 
-func TestLA_C3_Guard_OnErrorStaticClassification_NoRoute3Completion(t *testing.T) {
+func TestLA_C3_Guard_OnErrorStatusDrift_RestoresTarget(t *testing.T) {
 	laScenarioOnErrorStatusDrift(t, false)
 }
 
-func TestLA_C3_Guard_OnErrorStaticClassification_NoRoute3Completion_AfterRestart(t *testing.T) {
+func TestLA_C3_Guard_OnErrorStatusDrift_RestoresTarget_AfterRestart(t *testing.T) {
 	laScenarioOnErrorStatusDrift(t, true)
 }

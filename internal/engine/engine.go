@@ -50,10 +50,8 @@ type Runner interface {
 // UsageRunner is the optional side-channel a Runner implements to report a
 // per-dispatch core.Usage alongside its result (ADJ-8). core.StepResult stays
 // frozen (no usage field), so the engine type-asserts UsageRunner before falling
-// back to Runner.Run; the intelligence runner implements both. Usage is a live
-// provider-call metric — it is NOT cached, so a cache-hit dispatch reports no
-// usage (correct: no provider call happened) and its StepCompleted omits the
-// {adapter, model, tokens_used} triple.
+// back to Runner.Run; the intelligence runner implements both. Usage is cached
+// alongside the result so recovery can attribute the original provider call.
 type UsageRunner interface {
 	RunWithUsage(ctx context.Context, sc core.StepContext, step core.Step) (core.StepResult, *core.Usage, *core.StepError)
 }
@@ -94,6 +92,15 @@ type Engine struct {
 	// terminally-failed-step guard.
 	hydrated map[core.InstanceID]bool            // set once hydrate(iid) has run this process (hydrate.go)
 	failed   map[core.InstanceID]map[string]bool // terminally-failed steps, never re-activated (B-4, failure.go)
+
+	// routeRecovery (LA-C6 R3-M1) holds the instances whose committed route (3) awaits its terminal
+	parkedRecoveryStopped map[core.InstanceID]bool // guarded by tickMu
+	// event, recorded when the signal or timeout gate refused them (route_recovery.go). Membership is
+	// advisory: committedRouteAwaitingTerminal re-derives the fact from the EventLog each time. Guarded
+	// by mu.
+	routeRecovery        map[core.InstanceID]bool
+	compensationRecovery map[core.InstanceID]error // guarded by mu
+	compensationScanDone bool                      // guarded by tickMu
 
 	// claimLostStreak counts CONSECUTIVE lost-claim ticks per (instance, step),
 	// reset to absent on the next win (tick.go noteClaimLost /
@@ -180,6 +187,7 @@ func New(storage core.StoragePort, runners map[core.StepType]Runner, cfg Config,
 		hydrated: make(map[core.InstanceID]bool),
 		failed:   make(map[core.InstanceID]map[string]bool),
 
+		routeRecovery:   make(map[core.InstanceID]bool),
 		claimLostStreak: make(map[retryKey]int),
 	}
 	e.loggerPtr.Store(logger)

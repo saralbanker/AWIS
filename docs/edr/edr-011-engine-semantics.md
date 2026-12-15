@@ -76,7 +76,8 @@ fan-out rule; no WorkflowFailed — the definition declared an error route);
 
 **Activation bookkeeping:** failure-driven activations (fallback targets, on_error targets)
 bypass the join gate — they are DIRECT activations recorded in an engine in-memory pending set
-consumed by the next scan (V1 single-process). On restart the set is reconstructible from the
+consumed by the next runnable scan (V1 single-process). While the workflow waits
+on a sibling signal, the targets stay pending until it resumes. On restart the set is reconstructible from the
 event log (StepFallbackActivated / terminal StepFailed events whose routed targets have no
 later StepStarted); V1 documents this recovery derivation without exercising multi-process
 restart. Rebuild resets `cancellation_requested` to 0 (EDR-007) — a crash mid-cancellation

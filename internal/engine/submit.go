@@ -27,8 +27,28 @@ func (e *Engine) Submit(ctx context.Context, definitionID string, version core.S
 		return "", fmt.Errorf("engine: Submit load %s@%s: %w", definitionID, version, err)
 	}
 
+	return e.submitDefinition(ctx, def, inputs)
+}
+
+// SubmitExact starts the requested immutable definition within namespace.
+// The checked definition is the one used to start the instance.
+func (e *Engine) SubmitExact(ctx context.Context, namespace, definitionID string, version core.SemVer, inputs map[string]any) (core.InstanceID, error) {
+	if namespace == "" || definitionID == "" || version == "" {
+		return "", fmt.Errorf("engine: exact submit requires namespace, definition id and version")
+	}
+	def, err := e.storage.GetWorkflow(ctx, definitionID, version)
+	if err != nil {
+		return "", fmt.Errorf("engine: exact submit load %s@%s: %w", definitionID, version, err)
+	}
+	if def.Namespace != namespace || def.ID != definitionID || def.Version != version {
+		return "", fmt.Errorf("engine: no workflow %s@%s in namespace %q", definitionID, version, namespace)
+	}
+	return e.submitDefinition(ctx, def, inputs)
+}
+
+func (e *Engine) submitDefinition(ctx context.Context, def core.WorkflowDefinition, inputs map[string]any) (core.InstanceID, error) {
 	if issues := validate.Validate(def); len(issues) > 0 {
-		return "", fmt.Errorf("engine: Submit rejected %s@%s: %s", definitionID, version, formatIssues(issues))
+		return "", fmt.Errorf("engine: Submit rejected %s@%s: %s", def.ID, def.Version, formatIssues(issues))
 	}
 
 	dv, err := buildDefView(def)

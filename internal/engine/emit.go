@@ -113,7 +113,9 @@ type workflowFailedPayload struct {
 // (and its reactive recovery round-trip) per instance. The reactive recovery
 // below is KEPT as a backstop for genuine races (e.g. a concurrent writer).
 func (e *Engine) appendEvent(ctx context.Context, ev *core.ExecutionEvent) error {
-	ev.EventID = e.newID()
+	if ev.EventID == "" {
+		ev.EventID = e.newID()
+	}
 	ev.SchemaVersion = 1
 
 	e.mu.Lock()

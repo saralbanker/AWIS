@@ -1,0 +1,19 @@
+schema_version: 1
+kind: graph
+id: artifact-publication
+version: 1.0.0
+name: Artifact publication
+graph:
+  inputs: {body: string}
+  initial: normalize
+  steps:
+    - id: normalize
+      name: Normalize artifact
+      component: normalize@1.0.0
+      inputs: {body: workflow.inputs.body}
+    - id: publish
+      name: Write artifact
+      component: publish@1.0.0
+      inputs: {body: steps.normalize.outputs.body}
+  transitions:
+    - {from: normalize, to: publish}
