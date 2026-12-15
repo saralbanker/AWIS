@@ -129,8 +129,8 @@ func validPorts(ports map[string]Port, allowBoolean bool) bool {
 		return false
 	}
 	for key, port := range ports {
-		if !portRE.MatchString(key) || !meaningRE.MatchString(port.Meaning) ||
-			(port.Type != "string" && !(allowBoolean && port.Type == "boolean")) {
+		validType := port.Type == "string" || (allowBoolean && port.Type == "boolean")
+		if !portRE.MatchString(key) || !meaningRE.MatchString(port.Meaning) || !validType {
 			return false
 		}
 	}

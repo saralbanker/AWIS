@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "namespace": "heldout",
+  "operations": [
+    {
+      "id": "normalize-species",
+      "version": "1.0.0",
+      "inputs": {
+        "name": {
+          "type": "string",
+          "meaning": "observation.species.raw.v1"
+        }
+      },
+      "outputs": {
+        "species": {
+          "type": "string",
+          "meaning": "observation.species.normalized.v1"
+        }
+      },
+      "effect": "none",
+      "attempts": 1,
+      "timeout": "1s"
+    },
+    {
+      "id": "classify-species",
+      "version": "1.0.0",
+      "inputs": {
+        "species": {
+          "type": "string",
+          "meaning": "observation.species.normalized.v1"
+        }
+      },
+      "outputs": {
+        "group": {
+          "type": "string",
+          "meaning": "observation.group.v1"
+        }
+      },
+      "effect": "none",
+      "attempts": 1,
+      "timeout": "1s"
+    },
+    {
+      "id": "label-observation",
+      "version": "1.0.0",
+      "inputs": {
+        "species": {
+          "type": "string",
+          "meaning": "observation.species.normalized.v1"
+        },
+        "group": {
+          "type": "string",
+          "meaning": "observation.group.v1"
+        }
+      },
+      "outputs": {
+        "label": {
+          "type": "string",
+          "meaning": "observation.label.v1"
+        }
+      },
+      "effect": "none",
+      "attempts": 1,
+      "timeout": "1s"
+    }
+  ]
+}

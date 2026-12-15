@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "known-bird",
+      "inputs": {
+        "name": "  ROBIN  "
+      },
+      "path": [
+        "normalize",
+        "classify",
+        "label"
+      ],
+      "outputs": {
+        "label": "bird: robin"
+      }
+    },
+    {
+      "id": "other-species",
+      "inputs": {
+        "name": " Moss "
+      },
+      "path": [
+        "normalize",
+        "classify",
+        "label"
+      ],
+      "outputs": {
+        "label": "other: moss"
+      }
+    },
+    {
+      "id": "empty-species",
+      "inputs": {
+        "name": "   "
+      },
+      "path": [
+        "normalize"
+      ],
+      "error_code": "handler_error"
+    }
+  ]
+}

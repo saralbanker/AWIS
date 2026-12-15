@@ -165,6 +165,8 @@ func Build(manifestRaw, planRaw []byte, trust Trust) (Package, error) {
 	if err != nil {
 		return Package{}, err
 	}
+	canonical = append(canonical, '\n')
+	files["composition.json"] = canonical
 	lock := Lock{SchemaVersion: 1, Namespace: catalog.Namespace, Profile: Profile, PlanSHA256: digest(canonical), PackageInfo: info}
 	for _, ref := range info.Components {
 		lock.Dependencies = append(lock.Dependencies, dependency{ref, byRef[ref].SHA256, bindings[ref].Contract.Handler})
@@ -218,6 +220,9 @@ func (p Package) Publish(ctx context.Context, ws *workspace.Workspace, directory
 // Verify compares required files against regenerated artifacts. Execution uses
 // this compiled snapshot, so later file edits cannot affect the run.
 func (p Package) Verify(ctx context.Context, ws *workspace.Workspace, directory string) error {
+	if p.definition == nil {
+		return problem("invalid_package", "a compiled composition is required")
+	}
 	for _, name := range slices.Sorted(maps.Keys(p.files)) {
 		if err := ctx.Err(); err != nil {
 			return err

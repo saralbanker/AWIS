@@ -24,6 +24,7 @@ record() {
 record cli-workspace.txt bash examples/authoring/demo.sh "$evidence/awis" "$evidence"
 record mcp.json python3 examples/authoring/mcp_demo.py "$evidence/awis"
 record authoring.jsonl go test -mod=readonly -count=1 -json ./workflowhost ./internal/authoring/... ./internal/authormcp ./cmd/awis
+record contract-composition.jsonl env AWIS_FOUNDATION_EVIDENCE="$evidence" go test -mod=readonly -count=1 -json ./examples/foundation
 record engine.jsonl env LA_DEFERRED=0 go test -mod=readonly -count=1 -json ./internal/engine ./internal/storage \
     -run '^Test(LA|E1|DeliverSignal_|CrashDurability|Cancel|Compensation|Retry|Restart|ReadEventsRejectsRowAboveSchemaVersionCeiling|Rebuild(IsIdempotentAcrossNonEventedState|RefusesUnsupportedSchemaVersion)|ClaimStepReclaim_|Fixture[AB]_|Activatable_JoinGate_|Stall_|Hydrate_Retry|SignalScan_|SubmitExact|D17_)'
 record execution-model.jsonl go test -mod=readonly -count=1 -json ./internal/engine -run '^TestExecutionModel'

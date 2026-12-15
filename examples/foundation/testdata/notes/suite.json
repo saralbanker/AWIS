@@ -12,6 +12,24 @@
       ],
       "outputs": {
         "task": "Task: File report"
+      },
+      "observations": {
+        "normalize": {
+          "inputs": {
+            "text": "  File report  "
+          },
+          "outputs": {
+            "text": "File report"
+          }
+        },
+        "draft": {
+          "inputs": {
+            "text": "File report"
+          },
+          "outputs": {
+            "task": "Task: File report"
+          }
+        }
       }
     },
     {
@@ -22,7 +40,14 @@
       "path": [
         "normalize"
       ],
-      "error_code": "handler_error"
+      "error_code": "handler_error",
+      "observations": {
+        "normalize": {
+          "inputs": {
+            "text": "  "
+          }
+        }
+      }
     }
   ]
 }

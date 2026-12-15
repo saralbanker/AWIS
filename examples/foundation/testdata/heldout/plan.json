@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "observation-label",
+  "version": "1.0.0",
+  "name": "Label a synthetic field observation",
+  "inputs": {
+    "name": {
+      "type": "string",
+      "meaning": "observation.species.raw.v1"
+    }
+  },
+  "initial": "normalize",
+  "steps": [
+    {
+      "id": "normalize",
+      "name": "Normalize species",
+      "component": "normalize-species@1.0.0",
+      "inputs": {
+        "name": "workflow.inputs.name"
+      }
+    },
+    {
+      "id": "classify",
+      "name": "Classify species",
+      "component": "classify-species@1.0.0",
+      "inputs": {
+        "species": "steps.normalize.outputs.species"
+      }
+    },
+    {
+      "id": "label",
+      "name": "Label observation",
+      "component": "label-observation@1.0.0",
+      "inputs": {
+        "species": "steps.normalize.outputs.species",
+        "group": "steps.classify.outputs.group"
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "from": "normalize",
+      "to": "classify"
+    },
+    {
+      "from": "classify",
+      "to": "label"
+    }
+  ]
+}

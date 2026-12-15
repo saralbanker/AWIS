@@ -16,11 +16,17 @@ import (
 )
 
 type fixture struct {
-	ID        string         `json:"id"`
-	Inputs    map[string]any `json:"inputs"`
-	Path      []string       `json:"path"`
-	Outputs   map[string]any `json:"outputs,omitempty"`
-	ErrorCode string         `json:"error_code,omitempty"`
+	ID           string                 `json:"id"`
+	Inputs       map[string]any         `json:"inputs"`
+	Path         []string               `json:"path"`
+	Outputs      map[string]any         `json:"outputs,omitempty"`
+	ErrorCode    string                 `json:"error_code,omitempty"`
+	Observations map[string]observation `json:"observations,omitempty"`
+}
+
+type observation struct {
+	Inputs  map[string]any `json:"inputs"`
+	Outputs map[string]any `json:"outputs,omitempty"`
 }
 
 type Trace struct {
@@ -101,6 +107,14 @@ func (p Package) runSuite(ctx context.Context, raw []byte) (Receipt, error) {
 			}
 		}
 		last := tc.Path[len(tc.Path)-1]
+		for id, expected := range tc.Observations {
+			ports := p.operations[id]
+			failed := tc.ErrorCode != "" && id == last
+			if !slices.Contains(tc.Path, id) || !validValues(expected.Inputs, ports.Inputs) ||
+				(failed && expected.Outputs != nil) || (!failed && !validValues(expected.Outputs, ports.Outputs)) {
+				return Receipt{}, problem("invalid_suite", "case %s has an invalid step observation", tc.ID)
+			}
+		}
 		if tc.ErrorCode == "" {
 			if !slices.Contains(p.definition.FinalSteps, last) || !validValues(tc.Outputs, p.operations[last].Outputs) {
 				return Receipt{}, problem("invalid_suite", "case %s requires expected outputs from a final step", tc.ID)
@@ -219,6 +233,7 @@ func (p Package) checkPayload(tc fixture, event sdk.ExecutionEvent) error {
 	var payload struct {
 		Attempt int            `json:"attempt"`
 		StepID  string         `json:"step_id"`
+		Inputs  map[string]any `json:"inputs"`
 		Outputs map[string]any `json:"outputs"`
 		Error   struct {
 			Code string `json:"code"`
@@ -228,13 +243,15 @@ func (p Package) checkPayload(tc fixture, event sdk.ExecutionEvent) error {
 	if err := json.Unmarshal(event.Payload, &payload); err != nil {
 		return err
 	}
+	expected, assertValues := tc.Observations[event.StepID]
 	switch event.EventType {
 	case core.EventTypeStepStarted:
-		if payload.Attempt == 1 {
+		if payload.Attempt == 1 && (!assertValues || maps.Equal(payload.Inputs, expected.Inputs)) {
 			return nil
 		}
 	case core.EventTypeStepCompleted:
-		if payload.Attempt == 1 && validValues(payload.Outputs, p.operations[event.StepID].Outputs) {
+		if payload.Attempt == 1 && validValues(payload.Outputs, p.operations[event.StepID].Outputs) &&
+			(!assertValues || maps.Equal(payload.Outputs, expected.Outputs)) {
 			return nil
 		}
 	case core.EventTypeStepFailed:
