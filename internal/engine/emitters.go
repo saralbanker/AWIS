@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/awis/awis/internal/core"
+	"github.com/awis/awis/internal/storage"
 )
 
 // marshalPayload marshals a typed payload struct to json.RawMessage.
@@ -118,6 +119,9 @@ func (e *Engine) emitStepCompletedUsage(ctx context.Context, inst core.WorkflowI
 // emitStepFailed emits StepFailed. C1 only ever emits retrying=false (the
 // degenerate no-retry path); C2 adds the retrying=true site.
 func (e *Engine) emitStepFailed(ctx context.Context, inst core.WorkflowInstance, stepID string, attempt int, stepErr core.StepError, retrying bool) error {
+	if stepErr.Code == "signal_timeout" {
+		ctx = storage.GuardForwardAppend(ctx)
+	}
 	payload, err := marshalPayload(stepFailedPayload{
 		StepID:   stepID,
 		Attempt:  attempt,

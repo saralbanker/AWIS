@@ -20,6 +20,18 @@ type compensationRecoveryStore interface {
 	UseWorkflowRecoveryAttempt(context.Context, core.InstanceID, string, time.Time) (bool, error)
 }
 
+func (e *Engine) reserveRecoveryAttempt(ctx context.Context, store compensationRecoveryStore, id core.InstanceID) (bool, error) {
+	allowed, err := store.UseWorkflowRecoveryAttempt(ctx, id, e.cfg.WorkerID, e.now())
+	if err == nil {
+		return allowed, nil
+	}
+	// An uncertain acknowledgement cannot authorize work. If the first
+	// reservation failed before writing, persist the spent budget when
+	// possible. The conditional insert also handles an already durable row.
+	_, fenceErr := store.UseWorkflowRecoveryAttempt(ctx, id, e.cfg.WorkerID, e.now())
+	return false, errors.Join(err, fenceErr)
+}
+
 func bracketMarker(ev core.ExecutionEvent) core.IdempotencyKey {
 	return core.IdempotencyKey("undo-tracking/" + ev.EventID)
 }
@@ -41,14 +53,17 @@ func (e *Engine) completedUndo(ctx context.Context, step string, start, done cor
 	if err != nil {
 		return false, err
 	}
-	if finished {
-		return true, nil
-	}
 	_, started, err := e.storage.GetCachedResult(ctx, start)
-	if err == nil && started {
-		err = fmt.Errorf("outcome of undo for %s is unknown", step)
+	if err != nil {
+		return false, err
 	}
-	return false, err
+	if finished && !started {
+		return false, fmt.Errorf("completion evidence for undo %s has no start record", step)
+	}
+	if started && !finished {
+		return false, fmt.Errorf("outcome of undo for %s is unknown", step)
+	}
+	return finished, nil
 }
 
 func (e *Engine) queueCompensationRecovery(id core.InstanceID, cause error) {
@@ -111,24 +126,57 @@ func (e *Engine) recoverCompensationBrackets(ctx context.Context) []error {
 
 func (e *Engine) recoverCompensation(ctx context.Context, store compensationRecoveryStore, id core.InstanceID, cause error) error {
 	inst, found, err := e.getInstance(ctx, id)
+	if err != nil {
+		e.queueCompensationRecovery(id, cause)
+	}
 	if err != nil || !found {
-		return err
-	}
-	if inst.Status == core.InstanceStatusWaiting {
-		// The existing stage owns reconstruction and acknowledgement handling.
-		e.setRouteRecovery(id, true)
-		return nil
-	}
-	dv, err := e.defViewFor(ctx, inst)
-	if err != nil || dv.def.Compensation == nil {
 		return err
 	}
 	events, err := e.storage.ReadEvents(ctx, id, 0)
 	if err != nil {
+		e.queueCompensationRecovery(id, cause)
 		return err
 	}
 	last, _ := terminalFenceState(events)
+	if last != nil && last.EventType == core.EventTypeWorkflowCancelled {
+		if err := e.reprojectTerminal(ctx, inst, *last); err != nil {
+			e.queueCompensationRecovery(id, cause)
+			return err
+		}
+		return nil
+	}
+	if inst.Status == core.InstanceStatusWaiting || inst.Status == core.InstanceStatusPending {
+		if last == nil {
+			requested, err := e.cancellationRequested(ctx, id)
+			if err != nil {
+				e.queueCompensationRecovery(id, cause)
+				return err
+			}
+			if requested {
+				return e.recoverParkedCancellation(ctx, store, inst, events, cause)
+			}
+		}
+		if last == nil || last.EventType == core.EventTypeWorkflowCompleted {
+			// The parked route stage owns forward terminal projection and routing.
+			e.setRouteRecovery(id, true)
+			return nil
+		}
+	}
 	if last == nil {
+		return nil
+	}
+	if last.EventType == core.EventTypeWorkflowFailed {
+		if err := e.reprojectTerminal(ctx, inst, *last); err != nil {
+			e.queueCompensationRecovery(id, cause)
+			return err
+		}
+	}
+	dv, err := e.defViewFor(ctx, inst)
+	if err != nil {
+		e.queueCompensationRecovery(id, cause)
+		return err
+	}
+	if dv.def.Compensation == nil {
 		return nil
 	}
 	var from, crashPoint string
@@ -146,13 +194,17 @@ func (e *Engine) recoverCompensation(ctx context.Context, store compensationReco
 	case core.EventTypeWorkflowCompensating:
 		crashPoint = "compensation_interrupted"
 	case core.EventTypeWorkflowCompensated, core.EventTypeWorkflowCompensationFailed:
-		return e.projectCompensationTail(ctx, inst, *last)
+		if err := e.projectCompensationTail(ctx, inst, *last); err != nil {
+			e.queueCompensationRecovery(id, cause)
+			return err
+		}
+		return nil
 	default:
 		return nil
 	}
 
 	e.recoveryEvidence(ctx, store, inst, events, crashPoint, cause)
-	permitted, err := store.UseWorkflowRecoveryAttempt(ctx, id, e.cfg.WorkerID, e.now())
+	permitted, err := e.reserveRecoveryAttempt(ctx, store, id)
 	if err == nil {
 		switch {
 		case !permitted:
@@ -176,7 +228,11 @@ func (e *Engine) recoverCompensation(ctx context.Context, store compensationReco
 	}
 	tail, _ := terminalFenceState(fresh)
 	if tail != nil && (tail.EventType == core.EventTypeWorkflowCompensated || tail.EventType == core.EventTypeWorkflowCompensationFailed) {
-		return e.projectCompensationTail(ctx, inst, *tail)
+		if err := e.projectCompensationTail(ctx, inst, *tail); err != nil {
+			e.queueCompensationRecovery(id, cause)
+			return err
+		}
+		return nil
 	}
 	details := e.recoveryEvidence(ctx, store, inst, fresh, crashPoint, err)
 	return e.emitWorkflowCompensationFailed(ctx, inst, "", core.StepError{

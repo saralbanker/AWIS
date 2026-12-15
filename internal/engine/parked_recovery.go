@@ -7,6 +7,7 @@ import (
 	"slices"
 
 	"github.com/awis/awis/internal/core"
+	"github.com/awis/awis/internal/storage"
 )
 
 func (e *Engine) recoverParkedFailure(ctx context.Context, store compensationRecoveryStore, dv *defView, inst core.WorkflowInstance, failure committedFailure) error {
@@ -25,7 +26,7 @@ func (e *Engine) recoverParkedFailure(ctx context.Context, store compensationRec
 		point = "timeout_route_lost"
 	}
 	e.recoveryEvidence(ctx, store, inst, events, point, nil)
-	permitted, err := store.UseWorkflowRecoveryAttempt(ctx, inst.InstanceID, e.cfg.WorkerID, e.now())
+	permitted, err := e.reserveRecoveryAttempt(ctx, store, inst.InstanceID)
 	if err == nil && !permitted {
 		err = errors.New("parked route recovery attempt already used")
 	}
@@ -41,6 +42,9 @@ func (e *Engine) recoverParkedFailure(ctx context.Context, store compensationRec
 		}
 	}
 	if err := e.emitWorkflowFailed(ctx, inst, failure.stepID, failure.err); err != nil {
+		if errors.Is(err, storage.ErrExecutionDecided) {
+			return nil
+		}
 		return e.stopParkedRecovery(ctx, store, inst, point, err)
 	}
 	if err := e.maybeCompensate(ctx, dv, inst, failure.stepID); err != nil {

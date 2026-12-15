@@ -80,8 +80,10 @@ consumed by the next runnable scan (V1 single-process). While the workflow waits
 on a sibling signal, the targets stay pending until it resumes. On restart the set is reconstructible from the
 event log (StepFallbackActivated / terminal StepFailed events whose routed targets have no
 later StepStarted); V1 documents this recovery derivation without exercising multi-process
-restart. Rebuild resets `cancellation_requested` to 0 (EDR-007) — a crash mid-cancellation
-loses the request; the caller re-issues Cancel (documented limitation).
+restart. B4 cancellation intent survives process restart in the SQLite
+projection. Explicit offline rebuild resets `cancellation_requested` to 0
+(EDR-007). The engine arbitrates intent and the workflow failure append
+inside the corresponding storage writes.
 
 **SignalReceived at M06:** the engine has no emission site (signals are M07). The 12/12
 event-type coverage item is satisfied for SignalReceived at projection level (direct append +

@@ -12,6 +12,7 @@ import (
 
 	"github.com/awis/awis/internal/core"
 	"github.com/awis/awis/internal/signal"
+	"github.com/awis/awis/internal/storage"
 )
 
 // Run drives the pull loop at Config.TickInterval until ctx is cancelled. A tick
@@ -184,6 +185,7 @@ func (e *Engine) tick(ctx context.Context, stop <-chan struct{}) error {
 	// applies to it. Skipping it here left an instance that errored in a stopped tick unrecorded:
 	// it stayed `waiting` with no later tick to revisit it.
 	errs = append(errs, e.completeRouteRecovery(ctx, errored)...)
+	errs = append(errs, e.finishQueuedCancellations(ctx)...)
 
 	// SIGNAL_SCAN — deliver undelivered inbox signals (M07-C2). Runs
 	// regardless of any error above (D-17 point 2). LA-C2 (d): skipped once
@@ -281,7 +283,7 @@ func (e *Engine) processInstance(ctx context.Context, inst core.WorkflowInstance
 		return err
 	}
 	if flagged {
-		return e.handleCancellation(ctx, dv, inst)
+		return e.drainCancellation(ctx, dv, inst)
 	}
 
 	// ── LA-C2 (c): stop gate before any claim ─────────────────────────────────
@@ -367,6 +369,9 @@ func (e *Engine) processInstance(ctx context.Context, inst core.WorkflowInstance
 		)
 		if r.stepErr != nil {
 			terminal, err = e.settleFailure(ctx, dv, inst, it.step, it.sc.Attempt, *r.stepErr)
+			if errors.Is(err, storage.ErrExecutionDecided) {
+				terminal, err = false, nil // cancellation owns the workflow decision
+			}
 		} else {
 			err = e.settleSuccess(ctx, inst, it, r)
 		}
@@ -417,7 +422,7 @@ func (e *Engine) processInstance(ctx context.Context, inst core.WorkflowInstance
 			return err
 		}
 		if found {
-			return e.handleCancellation(ctx, dv, cur)
+			return e.drainCancellation(ctx, dv, cur)
 		}
 		return nil
 	}

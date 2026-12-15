@@ -31,14 +31,51 @@ func (s *SQLiteStorage) ListWorkflowRecoveryCandidates(ctx context.Context) ([]c
 	rows, err := s.db.db.QueryContext(ctx, `
 		SELECT i.instance_id
 		FROM workflow_instances AS i
-		JOIN workflow_definitions AS d ON d.id = i.definition_id AND d.version = i.definition_version
+		LEFT JOIN workflow_definitions AS d ON d.id = i.definition_id AND d.version = i.definition_version
 		WHERE i.status = 'compensating'
 			OR (i.status = 'failed' AND json_type(d.definition, '$.compensation') = 'object')
+			OR (i.status IN ('waiting', 'pending') AND i.cancellation_requested = 1)
+			OR (i.status = 'running' AND EXISTS (
+				SELECT 1 FROM execution_events AS e WHERE e.instance_id = i.instance_id
+				AND e.event_type IN ('WorkflowFailed', 'WorkflowCompensating')
+			))
 			OR (i.status = 'waiting' AND EXISTS (
 				SELECT 1 FROM execution_events AS e WHERE e.instance_id = i.instance_id
-				AND e.event_type IN ('StepFailed', 'WorkflowFailed', 'WorkflowCompleted', 'WorkflowCancelled')
+				AND e.event_type IN ('StepFailed', 'WorkflowFailed', 'WorkflowCompleted', 'WorkflowCancelled',
+				    'WorkflowCompensating', 'WorkflowCompensated', 'WorkflowCompensationFailed')
+			))
+			OR (i.status = 'waiting' AND EXISTS (
+				SELECT 1 FROM execution_events AS e WHERE e.instance_id = i.instance_id
+				AND e.event_type = 'StepStarted'
+				AND NOT EXISTS (SELECT 1 FROM json_each(i.current_steps) WHERE value = e.step_id)
+				AND NOT EXISTS (
+					SELECT 1 FROM execution_events AS newer
+					WHERE newer.instance_id = i.instance_id AND newer.step_id = e.step_id
+					AND newer.sequence_num > e.sequence_num
+					AND newer.event_type IN ('StepStarted', 'StepCompleted', 'StepFailed')
+				)
 			))
 		ORDER BY i.instance_id`)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = rows.Close() }()
+	var ids []core.InstanceID
+	for rows.Next() {
+		var id core.InstanceID
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		ids = append(ids, id)
+	}
+	return ids, rows.Err()
+}
+
+// ListParkedCancellationRequests discovers requests written by another
+// process, including the CLI, while the dispatcher is already running.
+func (s *SQLiteStorage) ListParkedCancellationRequests(ctx context.Context) ([]core.InstanceID, error) {
+	rows, err := s.db.db.QueryContext(ctx, `SELECT instance_id FROM workflow_instances
+		WHERE status IN ('waiting', 'pending') AND cancellation_requested = 1`)
 	if err != nil {
 		return nil, err
 	}

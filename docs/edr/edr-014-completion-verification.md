@@ -47,6 +47,11 @@ look up `instance/step/attempt` in `step_results_cache`.
 This answers LA-Q1 for every runner type that reaches `dispatchOne` (native, plugin, subprocess,
 intelligence).
 
+The approved Phase 1 records intelligence usage with a second cache key.
+Recovery emits the usage triple once when present and omits it when unknown.
+A durable completion has precedence. A fresh result for the unsettled attempt
+can complete the step before B4 cancellation drains it.
+
 **Phase 2 (verifier interface, CONTRA).** Add an optional verifier per handler type. Use it only
 when S2 misses and the step has a verifier, or to cross-check an S2 hit when the step declares
 `verify: required`.

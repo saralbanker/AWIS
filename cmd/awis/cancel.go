@@ -10,14 +10,12 @@ import (
 	"fmt"
 
 	"github.com/awis/awis/internal/core"
-	"github.com/awis/awis/sdk"
 )
 
-// cancellationSetter is the additive storage interface for the cancellation flag
-// (internal/storage/cancellation.go); type-asserted at runtime so cmd/awis does
-// not depend on the concrete *storage.SQLiteStorage type.
+// cancellationSetter records a request for the dispatcher that owns execution.
 type cancellationSetter interface {
-	SetCancellationRequested(ctx context.Context, instanceID core.InstanceID) error
+	TrySetCancellationIntent(ctx context.Context, instanceID core.InstanceID, reason string, compensate bool) (bool, error)
+	CancellationIntent(ctx context.Context, instanceID core.InstanceID) (reason string, compensate bool, requested bool, err error)
 }
 
 func init() {
@@ -71,43 +69,20 @@ func runCancel(args []string) {
 			"awis trace "+string(instanceID))
 	}
 
-	// Use engine.Cancel directly for --compensate support.
-	// sdk.Runtime.Cancel does not expose the compensate flag (V1 sdk surface);
-	// we call the engine directly via the internal engine package which is available
-	// within the platform module.
-	rt, rerr := sdk.NewRuntime(sdk.Config{
-		Namespace: string(inst.Namespace),
-		Storage:   store,
-	})
-	if rerr != nil {
-		fail(1, fmt.Sprintf("cancel: cannot create runtime: %s", rerr), "", "")
+	cs, ok := store.(cancellationSetter)
+	if !ok {
+		fail(1, "cancel: storage does not support durable cancellation intent", string(instanceID), "")
 	}
-
-	if compensate {
-		// Compensate path: set cancellation_requested in storage (M06 path).
-		// The engine picks this up on next tick and handles compensation.
-		// Note: the in-engine compensate=true flag requires the engine to be running;
-		// this storage write triggers the cancellation; compensation handling is
-		// engine-internal (V1 design; sdk does not expose compensate flag).
-		if cs, ok := store.(cancellationSetter); ok {
-			if err := cs.SetCancellationRequested(ctx, instanceID); err != nil {
-				fail(1, fmt.Sprintf("cancel: compensation request failed: %s", err),
-					string(instanceID),
-					"awis trace "+string(instanceID))
-			}
-		} else {
-			// Fallback if storage doesn't implement CancellationStore.
-			if err := rt.Cancel(ctx, instanceID, reason); err != nil {
-				fail(1, fmt.Sprintf("cancel: %s", err),
-					string(instanceID),
-					"awis trace "+string(instanceID))
-			}
-		}
-	} else {
-		if err := rt.Cancel(ctx, instanceID, reason); err != nil {
-			fail(1, fmt.Sprintf("cancel: %s", err),
-				string(instanceID),
-				"awis trace "+string(instanceID))
+	first, err := cs.TrySetCancellationIntent(ctx, instanceID, reason, compensate)
+	if err != nil {
+		fail(1, fmt.Sprintf("cancel: %s", err), string(instanceID), "awis trace "+string(instanceID))
+	}
+	if !first {
+		var requested bool
+		reason, compensate, requested, err = cs.CancellationIntent(ctx, instanceID)
+		if err != nil || !requested {
+			fail(1, fmt.Sprintf("instance %q already has a workflow decision", instanceID),
+				string(instanceID), "awis trace "+string(instanceID))
 		}
 	}
 

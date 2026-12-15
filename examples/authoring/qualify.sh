@@ -27,6 +27,8 @@ record authoring.jsonl go test -mod=readonly -count=1 -json ./workflowhost ./int
 record engine.jsonl env LA_DEFERRED=0 go test -mod=readonly -count=1 -json ./internal/engine ./internal/storage \
     -run '^Test(LA|E1|DeliverSignal_|CrashDurability|Cancel|Compensation|Retry|Restart|ReadEventsRejectsRowAboveSchemaVersionCeiling|Rebuild(IsIdempotentAcrossNonEventedState|RefusesUnsupportedSchemaVersion)|ClaimStepReclaim_|Fixture[AB]_|Activatable_JoinGate_|Stall_|Hydrate_Retry|SignalScan_|SubmitExact|D17_)'
 record execution-model.jsonl go test -mod=readonly -count=1 -json ./internal/engine -run '^TestExecutionModel'
-record execution-crash.jsonl env LA_DEFERRED=1 go test -mod=readonly -count=1 -json ./internal/engine -run '^TestExecutionCrashCuts$'
+record execution-crash.jsonl env LA_DEFERRED=1 go test -mod=readonly -count=1 -json ./internal/engine -run '^TestExecution(CrashCuts|StrandedStartRecovery)$'
 record recovery-strict.jsonl env LA_DEFERRED=1 go test -mod=readonly -count=1 -json ./internal/engine -run '^TestLA_'
+record recovery-acceptance.jsonl go test -mod=readonly -count=1 -json ./internal/engine \
+    -run '^Test(Cancellation(WaitingRecovery|AfterWorkflowFailure|RecoveryReservation|ProcessExit|ExternalRequest)|FailureRouteSeededMatrix)'
 exit "$failed"

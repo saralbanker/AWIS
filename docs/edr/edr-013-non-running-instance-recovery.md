@@ -1,9 +1,9 @@
 # EDR-013 — Recovery of Non-Running Instances: Evidence, Retry Once, Stop (LA-D1)
 
 **Status:** Approved with amendments at Loop A Founder Checkpoint 1 (2026-10-20).
-The local candidate implements compensation-bracket and parked failure recovery.
-The founder confirmed that restarts do not replenish the retry budget. See STATE.md
-for the waiting-cancellation case and remaining evidence gaps.
+The candidate implements compensation-bracket, parked failure and interrupted
+waiting-cancellation recovery. The founder confirmed that restarts do not
+replenish the retry budget. The pre-bracket W9 stop disposition is open.
 **Authored:** Loop A, CE (2026-10-18)
 **Coordinates:** EDR-011 §5/§6 (compensation), §8 · Finalization B3/B4 · STATE.md "LOOP A" → LA-D1,
 N4, LA-C5 STOP-1, L9a/L9b · EDR-012
@@ -29,6 +29,7 @@ succeeded.
 | W5 (LA-C5 STOP-1) | `StepFailed(signal_timeout)` with action fail/compensate, no `WorkflowFailed` after it | `waiting`, no wait_record | stuck forever | `timeout_route_lost` |
 | W7 (review 5, finding 1) | compensation-bracket write fault: `WorkflowCompensating` durable but ack-lost, or its projection write failed → row still `failed`, **zero undos ran**; or `WorkflowCompensated` durable but its projection was lost | `failed` / `compensating` | silently abandoned (the terminal fence leaves compensating-last logs alone, by LA-D1 design) | `compensation_bracket_write_lost` |
 | W6 (review 4, LOW-1/HIGH-2) | committed route-(3) `StepFailed{retrying:false}` with no terminal event, **or** a durable `WorkflowFailed` whose projection write was lost, on an instance parked by a sibling wait; **no further signal or timeout arrives** | `waiting` | in-process: handled by the LA-C6/LA-C7 committed-route stage, **except** when a stop is requested in the same tick (the stage is skipped and the instance is never recorded; review 5 finding 2, fix pending). After a restart nothing touches the instance, so nothing triggers recovery; stuck forever | `parked_route_unfinished` |
+| W9 | Durable B4 intent with interrupted wait deletion, step settlement or lifecycle projection | `waiting` or a stale projection | Reconcile committed evidence, drain admitted work and preserve the stored reason and compensation mode | `waiting_cancellation_interrupted` |
 
 Out of scope here: LA-R6 (a `running` instance whose sibling wait cannot be delivered) is a
 projection-status issue, not a non-running recovery issue.
@@ -100,8 +101,8 @@ Undo handlers are never re-run on ambiguity, because the frozen `CompensationSte
    - W4: no second opener; re-project and continue the bracket;
    - W5: append the committed `WorkflowFailed` and compensate (timeout action from the definition).
 4. **Retry budget.** The audit log records each attempt (`EventType: "RecoveryAttempt"`, instance +
-   crash point), so "once" holds across restarts. **Founder confirmation needed:** whether a
-   restart should grant a fresh attempt. Proposed: no.
+   crash point), so "once" holds across restarts. The approved budget is one
+   reservation per instance across the affected recovery paths.
 5. **Stop.** If the single retry fails, or §3 says "stop":
    - compensation cases (W1–W4) append `WorkflowCompensationFailed{step_id, error{code:
      "recovery_stopped", message, details: <evidence>}}`, an existing terminal event whose
@@ -111,6 +112,28 @@ Undo handlers are never re-run on ambiguity, because the frozen `CompensationSte
      compensation;
    - if even the stop write fails (storage persistently down), the evidence stays in the log file
      and the in-memory set, and no further attempts are made in this process.
+
+## Waiting cancellation
+
+The committed B4 intent prevents further starts, error-route activation and
+signal or timeout settlement. SQLite orders it against the workflow failure
+append. A prior StepFailed still identifies the step failure and its route.
+A prior WorkflowFailed owns the terminal path and its eligible compensation.
+
+W9 recovery reads the stored intent and terminal history before its first
+effect. It removes waits, reconciles each admitted step and uses the same
+plain or compensating tail as live cancellation. Durable closing events
+are projected on acknowledgement loss. Once an opener is durable, the
+compensation evidence rules apply.
+
+**Founder disposition requested.** When W9 exhausts its retry before a cancellation
+terminal event or compensation opener, the candidate keeps the intent and
+projection, records RecoveryEvidence and stops automatic work. The frozen
+events have no W9 stopped outcome that preserves the requested mode. Decide
+whether this durably fenced, diagnostic state satisfies Loop A closure or
+whether an operator-visible terminal outcome needs a separate contract
+amendment. A historical interruption that deleted waits before writing any
+intent cannot establish its reason or mode from that absence.
 
 Changes needed:
 - new engine code: the startup sweep, the RECOVERY stage, and the undo records;

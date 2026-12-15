@@ -1,11 +1,62 @@
 package engine
 
 import (
+	"errors"
 	"testing"
 	"time"
 
 	"github.com/awis/awis/internal/core"
 )
+
+func TestLA_ParkedRecoveryReconcilesMissingStart(t *testing.T) {
+	for _, restart := range []bool{false, true} {
+		name := "live"
+		if restart {
+			name = "restart"
+		}
+		t.Run(name, func(t *testing.T) {
+			def := c6SiblingDef(signalStep("w", "go"))
+			store, fault := laSetup(t, def)
+			clk, ids := newFakeClock(engineStart, time.Millisecond), laIDs()
+			native := &stepHandler{id: "la_b1"}
+			var undo c5Undo
+			handlers := []core.StepHandler{&stepHandler{id: "la_root"}, native, undo.handler("undo-root")}
+			run := laEngine(fault, clk, ids, 2, handlers...)
+			id := laSubmit(t, run, def.ID)
+			if err := run.Tick(t.Context()); err != nil {
+				t.Fatal(err)
+			}
+			fault.arm(laFault{op: laOpAppendEvent, nth: 1, eventType: core.EventTypeStepStarted, stepID: "b1", model: laModelAckLost})
+			if restart {
+				inst := laInstance(t, store, id)
+				dv, err := run.defViewFor(t.Context(), inst)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if _, err := run.gatherDispatch(t.Context(), dv, inst); !errors.Is(err, errLAInjected) {
+					t.Fatalf("start acknowledgement fault: %v", err)
+				}
+				laCheck(t, store, id, "crash prefix", core.InstanceStatusWaiting)
+				run = laEngine(fault, clk, ids, 2, handlers...)
+			} else if err := run.Tick(t.Context()); !errors.Is(err, errLAInjected) {
+				t.Fatalf("start acknowledgement fault: %v", err)
+			}
+			if err := run.Tick(t.Context()); err != nil {
+				t.Fatal(err)
+			}
+			laCheck(t, store, id, name, core.InstanceStatusCompensated)
+			events := laEvents(t, store, id)
+			var p workflowFailedPayload
+			decodePayload(t, findEvent(t, events, core.EventTypeWorkflowFailed, ""), &p)
+			if p.StepID != "b1" || p.Error.Code != "worker_crash" || laCalls(native) != 0 || undo.calls() != "undo-root" {
+				t.Fatalf("failure=%+v native calls=%d undos=%q", p, laCalls(native), undo.calls())
+			}
+			if fault.trippedCount() != 1 {
+				t.Fatal("expected one start acknowledgement fault")
+			}
+		})
+	}
+}
 
 func TestLA_ParkedRecoveryStartupCompletesDurableDecision(t *testing.T) {
 	for _, model := range []string{"before_terminal", "terminal_ack_lost"} {

@@ -14,8 +14,8 @@ package engine
 //	    instance in e.routeRecovery;
 //	(3) completeRouteRecovery (tick, before SIGNAL_SCAN) completes the committed route for the
 //	    recorded instances and for every instance whose processInstance failed while it was not
-//	    running. It runs ONLY the committed-route completion (completeCommittedRoutes): it never
-//	    calls gatherDispatch and never runs RC-1 (hydrate's in-flight recovery).
+//	    running. It completes a committed route or reconciles a missing start
+//	    projection. It never gathers or dispatches steps.
 //
 // Scope: LA-C6 R3-M1: completes an already-committed route (3); not the LA-D1 recovery stage
 // (design pending founder approval). A condition-dependent route (settle-time route (3) through an
@@ -27,6 +27,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 	"sort"
 
 	"github.com/awis/awis/internal/core"
@@ -177,8 +178,8 @@ func projectionBehindTerminal(cur core.WorkflowInstance, evs []core.ExecutionEve
 }
 
 // completeAwaitingRoutes completes the committed route(s) of a non-terminal instance by the
-// LA-C3 rule (completeCommittedRoutes) and nothing else. It never gathers dispatch and never runs
-// RC-1: a waiting instance has no dispatch to settle, and RC-1 would re-enter or settle its wait.
+// LA-C3 rule (completeCommittedRoutes). It also recovers a missing start projection
+// when a waiting sibling kept the workflow out of the runnable scan.
 // LA-C7 HIGH-1/2: a log that already holds a workflow-terminal event is re-projected by the terminal
 // fence (applyTerminalFence, the body hydrate runs) before any committed route is completed or gated.
 func (e *Engine) completeAwaitingRoutes(ctx context.Context, iid core.InstanceID) error {
@@ -199,6 +200,18 @@ func (e *Engine) completeAwaitingRoutes(ctx context.Context, iid core.InstanceID
 	cands, err := logFailedCandidates(evs)
 	if err != nil {
 		return err
+	}
+	if cur.Status == core.InstanceStatusWaiting && missingProjectedStart(cur, evs) {
+		flagged, err := e.cancellationRequested(ctx, iid)
+		if err != nil || flagged {
+			return err // the waiting cancellation stage owns a flagged instance
+		}
+		dv, err := e.defViewFor(ctx, cur)
+		if err != nil {
+			return err
+		}
+		e.resetInstanceRecovery(iid)
+		return e.hydrate(ctx, dv, cur)
 	}
 	if len(cands) == 0 {
 		return nil
@@ -226,6 +239,22 @@ func (e *Engine) completeAwaitingRoutes(ctx context.Context, iid core.InstanceID
 		return err
 	}
 	return nil
+}
+
+func missingProjectedStart(inst core.WorkflowInstance, events []core.ExecutionEvent) bool {
+	settled := make(map[string]bool)
+	for i := len(events) - 1; i >= 0; i-- {
+		ev := events[i]
+		switch ev.EventType {
+		case core.EventTypeStepCompleted, core.EventTypeStepFailed:
+			settled[ev.StepID] = true
+		case core.EventTypeStepStarted:
+			if !settled[ev.StepID] && !slices.Contains(inst.CurrentSteps, ev.StepID) {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // applyLoggedTerminal applies the terminal fence (applyTerminalFence) to cur from its log evs when

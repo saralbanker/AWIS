@@ -87,6 +87,10 @@ func (e *Engine) signalTimeoutScan(ctx context.Context) {
 // returned (its dispatch goroutines joined by wg.Wait), and tick holds tickMu for its
 // whole body (LA-C4b F-M), so no dispatch for wr.InstanceID is in flight.
 func (e *Engine) processTimeout(ctx context.Context, store signalTimeoutStore, wr storage.WaitRecord) (err error) {
+	requested, err := e.cancellationRequested(ctx, wr.InstanceID)
+	if err != nil || requested {
+		return err
+	}
 	defer func() {
 		if err != nil {
 			e.resetInstanceRecovery(wr.InstanceID)
@@ -108,6 +112,9 @@ func (e *Engine) processTimeout(ctx context.Context, store signalTimeoutStore, w
 	e.clearWait(wr.InstanceID, wr.SignalName)
 
 	if err := e.routeTimedOutWait(ctx, wr); err != nil {
+		if errors.Is(err, storage.ErrExecutionDecided) {
+			return nil
+		}
 		// LA-C4c F-W: best-effort restore; the ORIGINAL routing error is returned.
 		e.restoreTimedOutWait(ctx, wr, baseline, err)
 		e.setRouteRecovery(wr.InstanceID, true)
@@ -189,7 +196,7 @@ func (e *Engine) routeTimedOutWait(ctx context.Context, wr storage.WaitRecord) e
 			return err
 		}
 		startedAt := e.now()
-		return e.emitStepCompleted(ctx, cur, wr.StepID, 1, map[string]any{}, startedAt)
+		return e.emitStepCompleted(storage.GuardForwardAppend(ctx), cur, wr.StepID, 1, map[string]any{}, startedAt)
 
 	default:
 		e.log().Warn("signal timeout: unknown timeout_action; treating as fail",

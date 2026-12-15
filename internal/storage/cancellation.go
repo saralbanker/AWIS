@@ -10,9 +10,8 @@ package storage
 // through an internal interface it type-asserts (same pattern as the M03
 // RebuildState library method and the T5 trigger store).
 //
-// The column is DB-internal projection state, not evented: RebuildState always
-// resets it to 0 (rebuild.go), so a crash mid-cancellation loses the request and
-// the caller re-issues Cancel (EDR-011 §8 documents this V1 limitation).
+// Intent survives a process restart. An explicit RebuildState resets this
+// non-evented state (EDR-011 §8).
 
 import (
 	"context"
@@ -23,26 +22,71 @@ import (
 	"github.com/awis/awis/internal/core"
 )
 
-// SetCancellationIntent sets workflow_instances.cancellation_requested=1,
-// cancellation_reason, and cancellation_compensate for instanceID.
+// ErrExecutionDecided indicates that a durable decision refused a forward write.
+var ErrExecutionDecided = errors.New("storage: execution already decided")
+
+// noWorkflowDecision is used in the write transaction, including while an
+// event's projection is stale. The compensation opener is also a decision.
+const noWorkflowDecision = `NOT EXISTS (
+	SELECT 1 FROM execution_events AS ev
+	WHERE ev.instance_id = workflow_instances.instance_id
+	  AND ev.event_type IN ('WorkflowCompleted', 'WorkflowFailed', 'WorkflowCancelled',
+	    'WorkflowCompensating', 'WorkflowCompensated', 'WorkflowCompensationFailed')
+)`
+
 func (s *SQLiteStorage) SetCancellationIntent(ctx context.Context, instanceID core.InstanceID, reason string, compensate bool) error {
+	_, err := s.TrySetCancellationIntent(ctx, instanceID, reason, compensate)
+	return err
+}
+
+// TrySetCancellationIntent reports whether this call recorded a new intent.
+// Its conditional write arbitrates against the guarded event append.
+func (s *SQLiteStorage) TrySetCancellationIntent(ctx context.Context, instanceID core.InstanceID, reason string, compensate bool) (bool, error) {
 	compInt := 0
 	if compensate {
 		compInt = 1
 	}
 	res, err := s.db.db.ExecContext(ctx,
-		`UPDATE workflow_instances SET cancellation_requested = 1, cancellation_reason = ?, cancellation_compensate = ? WHERE instance_id = ?`,
+		`UPDATE workflow_instances SET cancellation_requested = 1, cancellation_reason = ?, cancellation_compensate = ?
+		WHERE instance_id = ? AND cancellation_requested = 0
+		  AND status IN ('pending', 'running', 'waiting') AND `+noWorkflowDecision,
 		reason, compInt, string(instanceID),
 	)
 	if err != nil {
-		return fmt.Errorf("storage: SetCancellationIntent update: %w", err)
+		return false, fmt.Errorf("storage: SetCancellationIntent update: %w", err)
 	}
 	n, err := res.RowsAffected()
 	if err != nil {
-		return fmt.Errorf("storage: SetCancellationIntent rows affected: %w", err)
+		return false, fmt.Errorf("storage: SetCancellationIntent rows affected: %w", err)
 	}
 	if n == 0 {
-		return fmt.Errorf("%w: %s", ErrInstanceNotFound, instanceID)
+		_, err := s.CancellationRequested(ctx, instanceID)
+		return false, err
+	}
+	return true, nil
+}
+
+type forwardAppendKey struct{}
+
+// GuardForwardAppend asks SQLite to check cancellation and lifecycle events
+// within the AppendEvent transaction. The raw event-log port keeps its existing
+// semantics. Engine decorators that wrap AppendEvent pass its context through.
+func GuardForwardAppend(ctx context.Context) context.Context {
+	return context.WithValue(ctx, forwardAppendKey{}, true)
+}
+
+func checkForwardAppend(ctx context.Context, tx *sql.Tx, id core.InstanceID) error {
+	if ctx.Value(forwardAppendKey{}) == nil {
+		return nil
+	}
+	var allowed bool
+	err := tx.QueryRowContext(ctx, `SELECT cancellation_requested = 0 AND `+noWorkflowDecision+
+		` FROM workflow_instances WHERE instance_id = ?`, id).Scan(&allowed)
+	if err != nil {
+		return fmt.Errorf("storage: append forward event guard: %w", err)
+	}
+	if !allowed {
+		return ErrExecutionDecided
 	}
 	return nil
 }

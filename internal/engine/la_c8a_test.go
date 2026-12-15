@@ -10,7 +10,7 @@ package engine
 //     stopped tick, so these tests fail on the pre-fix tick.go.
 //   - W6 (TestLA_C8a_W6_*, gated by LA_DEFERRED=1): the restart residual of R5-2. The stopped tick's
 //     WorkflowFailed fails and so does the stage's completion; the process then exits.
-//   - R5-5 / LA-R7 (TestLA_C8a_R55_*, gated by LA_DEFERRED=1): Cancel during a tick's WorkflowFailed
+//   - R5-5 / LA-R7 (TestLA_C8a_R55_*): Cancel during a tick's WorkflowFailed
 //     append.
 //
 // Fault models: laModelFailBeforeWrite (the append does not commit) and ack-lost (the append commits,
@@ -19,7 +19,6 @@ package engine
 import (
 	"context"
 	"errors"
-	"os"
 	"sync"
 	"testing"
 	"time"
@@ -369,9 +368,8 @@ func (f *c8aBlockWF) AppendEvent(ctx context.Context, ev core.ExecutionEvent) er
 }
 
 // c8aCancelInWindow runs the sibling fixture to its trip tick, pauses that tick's blockAt-th
-// WorkflowFailed append, runs Cancel while it is paused, then resumes the tick. The LA-R7 invariant:
-// once Cancel has appended WorkflowCancelled, the tick appends no WorkflowFailed, WorkflowCompensating
-// or WorkflowCompensated, and no undo handler runs after Cancel returned.
+// WorkflowFailed append, commits cancellation intent while it is paused, then
+// resumes the tick. That intent wins and no failure or undo follows it.
 func c8aCancelInWindow(t *testing.T, label string, blockAt int, failFirst bool) {
 	t.Helper()
 	w := signalStep("w", "go")
@@ -404,7 +402,7 @@ func c8aCancelInWindow(t *testing.T, label string, blockAt int, failFirst bool) 
 		t.Fatalf("%s: the tick never reached its paused WorkflowFailed append", label)
 	}
 
-	// Cancel runs while the tick is paused. Today it does not take tickMu, so it returns at once.
+	// Cancel commits the intent while the tick is paused.
 	cancelDone := make(chan error, 1)
 	go func() { cancelDone <- e.Cancel(ctx, iid, "c8a-cancel", false) }()
 	var cerr error
@@ -413,10 +411,15 @@ func c8aCancelInWindow(t *testing.T, label string, blockAt int, failFirst bool) 
 	case cerr = <-cancelDone:
 		inWindow = true
 	case <-time.After(laHang):
+		t.Error("Cancel blocked while the terminal append was paused")
 	}
 	undoAtCancel := ""
 	if inWindow {
-		undoAtCancel = u.calls() // the tick is paused, so no undo ran after Cancel returned
+		undoAtCancel = u.calls()
+		reason, compensate, requested, err := s.CancellationIntent(ctx, iid)
+		if err != nil || !requested || compensate || reason != "c8a-cancel" {
+			t.Errorf("wrong durable intent at cut: %q, compensate=%t, requested=%t, err=%v", reason, compensate, requested, err)
+		}
 	}
 	release()
 	select {
@@ -444,8 +447,13 @@ func c8aCancelInWindow(t *testing.T, label string, blockAt int, failFirst bool) 
 			wcSeq = ev.SequenceNum
 		}
 	}
-	if wcSeq == 0 || cerr != nil {
-		t.Fatalf("%s: Cancel did not append WorkflowCancelled (err=%v)", label, cerr)
+	if wcSeq == 0 || cerr != nil || laInstance(t, s, iid).Status != core.InstanceStatusCancelled {
+		t.Fatalf("%s: cancellation did not settle (err=%v)", label, cerr)
+	}
+	for _, ev := range evs {
+		if ev.EventType == core.EventTypeWorkflowFailed || ev.EventType == core.EventTypeWorkflowCompensating {
+			t.Errorf("%s: cancellation winner allowed %s at sequence %d", label, ev.EventType, ev.SequenceNum)
+		}
 	}
 	if late := c8aLateTerminal(evs, wcSeq); len(late) > 0 {
 		t.Errorf("%s: %d terminal-class event(s) appended after WorkflowCancelled (seq %d): %s",
@@ -456,24 +464,13 @@ func c8aCancelInWindow(t *testing.T, label string, blockAt int, failFirst bool) 
 	}
 }
 
-// TestLA_C8a_R55_CancelDuringStageWFAppend (R5-5 (i); gated). LA-R7 (P2, pre-existing since v1.0.0):
-// Cancel is not serialized with the tick's terminal appends; fix designed separately (Cancel under
-// tickMu deadlocks handler-called Cancel). Here the settle's route (3) WorkflowFailed fails before its
-// write, so the route-recovery stage's WorkflowFailed (the second append) is the paused one.
+// Here the settle's WorkflowFailed fails before its write, so the route-recovery
+// stage's WorkflowFailed is the paused append.
 func TestLA_C8a_R55_CancelDuringStageWFAppend(t *testing.T) {
-	if os.Getenv("LA_DEFERRED") != "1" {
-		t.Skip("LA-R7 gated reproducer (P2, pre-existing since v1.0.0; fix designed separately): run with LA_DEFERRED=1")
-	}
 	c8aCancelInWindow(t, "LA-R7 (R5-5 i) Cancel during the route-recovery stage's WorkflowFailed append", 2, true)
 }
 
-// TestLA_C8a_R55_CancelDuringSettleWFAppend_NoFault (R5-5 (ii); gated): no fault. The settle's own
-// route (3) WorkflowFailed (the first append) is the paused one. LA-R7 (P2, pre-existing since v1.0.0):
-// Cancel is not serialized with the tick's terminal appends; fix designed separately (Cancel under
-// tickMu deadlocks handler-called Cancel).
+// The settle's own WorkflowFailed is the paused append.
 func TestLA_C8a_R55_CancelDuringSettleWFAppend_NoFault(t *testing.T) {
-	if os.Getenv("LA_DEFERRED") != "1" {
-		t.Skip("LA-R7 gated reproducer (P2, pre-existing since v1.0.0; fix designed separately): run with LA_DEFERRED=1")
-	}
 	c8aCancelInWindow(t, "LA-R7 (R5-5 ii) Cancel during the settle's own WorkflowFailed append, no fault", 1, false)
 }

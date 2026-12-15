@@ -154,16 +154,21 @@ func (e *Engine) hydrate(ctx context.Context, dv *defView, inst core.WorkflowIns
 		return nil
 	}
 
-	// ── LA-C4a F-P: settled-step projection catch-up (#6, non-terminal case) ─────
+	// ── Step projection catch-up (non-terminal case) ─────────────────────────
 	// A step still in the projected current_steps whose LATEST relevant event is
 	// StepCompleted, or StepFailed{retrying:false}, has a durable event the projection
 	// did not absorb (its UpsertInstance failed; the LA-C1 reset re-runs this hydrate).
 	// Re-apply exactly that event, in sequence order, before RC-1 and before anything
 	// below reads the projection (completedSet, the committed-route completion).
-	// StepFailed{retrying:true} keeps the step in current_steps by design (project());
-	// a latest StepStarted is RC-1's to settle.
+	// StepFailed{retrying:true} keeps the step in current_steps by design (project()).
+	// Conversely, a latest durable StepStarted absent from current_steps was appended
+	// before its projection was saved. Restore it so RC-1 settles the existing attempt
+	// instead of letting normal scheduling dispatch it again. A claim alone does not
+	// establish a start and must not be projected here.
 	var catchUp []core.ExecutionEvent
+	projectedCurrent := make(map[string]bool, len(inst.CurrentSteps))
 	for _, stepID := range inst.CurrentSteps {
+		projectedCurrent[stepID] = true
 		lev, ok := latest[stepID]
 		if !ok {
 			continue
@@ -175,6 +180,11 @@ func (e *Engine) hydrate(ctx context.Context, dv *defView, inst core.WorkflowIns
 			if lf, ok := last[stepID]; ok && !lf.retrying {
 				catchUp = append(catchUp, lev)
 			}
+		}
+	}
+	for stepID, ev := range latest {
+		if ev.EventType == core.EventTypeStepStarted && !projectedCurrent[stepID] {
+			catchUp = append(catchUp, ev)
 		}
 	}
 	if len(catchUp) > 0 {
@@ -637,7 +647,7 @@ func (e *Engine) completeCommittedRoutes(ctx context.Context, dv *defView, inst 
 //     internal/storage has no sequence_num contiguity check.
 //   - e.waits: a hit is removed by OnDelivered/clearWait; a miss is re-derived from the
 //     durable wait_records by recoverWait (Resolve), exactly as after a restart.
-//   - e.cancels, e.defs: a cancel intent is not reconstructed from the EventLog and is
+//   - e.defs: a cancel intent is not reconstructed from the EventLog and is
 //     not recovery bookkeeping; the definition cache is keyed by immutable (id, version).
 //   - e.routeRecovery (LA-C6 R3-M1): re-derived from the EventLog on every check
 //     (committedRouteAwaitingTerminal, route_recovery.go); not reset here.

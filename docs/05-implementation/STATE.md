@@ -1133,3 +1133,61 @@ REMAINING BLOCKERS:
     TestLA_C8a_R55_CancelDuringSettleWFAppend_NoFault.
   - The Checkpoint 2 profile remains interoperable evidence for its isolated
     application run. It does not qualify these engine recovery paths.
+
+
+## Loop A final qualification
+
+**Status:** Candidate for founder closure review. The W9 stop disposition remains
+open. The previous remaining-blocker list above records the pre-remediation
+state.
+
+- **VERIFIED baseline.** The uncommitted integrated overlay was preserved and
+  pushed as `9392c37d1db37e2cc81d05facaec63707d118fe8` on
+  `loop-a-final-baseline`. It reproduced the stranded start and both R55
+  schedules. The lab counted 10 of 11 process cuts and 163 passing top-level
+  `^TestLA_` tests with two failures. The earlier 108-pass result used a
+  different review selection.
+- **VERIFIED remediation.** Durable starts missing from the projection enter
+  RC-1 without another initial dispatch. The stage also detects a missing
+  start behind a parked sibling. SQLite orders the first cancellation intent
+  against the workflow failure append. A winning intent bars further starts
+  and the failure path. A durable WorkflowFailed retains its owed compensation.
+  The dispatcher drains waiting intent under the stored mode, including
+  requests submitted through the CLI. Neither request handling nor retry
+  arbitration depends on the tick mutex for durability.
+- **VERIFIED recovery evidence.** Ordinary verification now enforces the
+  stranded start and both R55 schedules. The lab covers W9 process exit and
+  acknowledgement loss, failure-first restart, durable reservation loss and
+  reissued Cancel, and a seeded conditional-route fault matrix. Compensation
+  process exits verify an undo receipt without completion evidence, a proven
+  completed undo, a failed stop write and restart under a spent reservation.
+  The EC register names the selectors and bounds.
+- **Review dispositions.** A repeated Cancel now observes the existing intent
+  without authorizing another drain. Transient recovery discovery and terminal
+  reprojection failures retain their queue entry. The route StepFailed remains
+  authoritative for step settlement and recovery routing. WorkflowFailed is
+  the arbitration point for the workflow terminal outcome in R55. The timeout
+  concern was withdrawn after checking the guard at the StepFailed emitter.
+- **PROPOSED closure disposition.** Approve the pre-bracket W9 diagnostic stop
+  as a valid Loop A outcome, or authorize a separate frozen-contract decision
+  for an operator-visible terminal state. The candidate retains the durable
+  intent and evidence and refuses further effects after a spent retry.
+  [EDR-013](../edr/edr-013-non-running-instance-recovery.md)
+- **Approved limits and deferred work.** The local SQLite model uses one
+  dispatcher. A handler result does not attest external effects. LA-Q2 parked
+  activation, EDR-012 gather reconstruction limits, EDR-014 Phase 2 and LA-R9
+  retain their approved scope. Explicit offline rebuild still resets
+  cancellation intent. Historic waiting cancellations with no durable intent
+  cannot recover the original mode from missing waits.
+- **Delegation.** GPT-6.1 Terra High investigated W9 requirements, implemented
+  the start repair and its tests, and developed the W9 and conditional-route
+  evidence. Two read-only review passes reported ordering, budget and queue
+  findings. The principal integrated the accepted findings and extended the
+  route matrix. Coordination included non-overlapping file assignments,
+  one storage-method interface handoff, and follow-up verification after a
+  temporary-directory quota error. Review was separate from each reviewer's
+  own implementation files.
+- **Reproduction.** Run `bash examples/authoring/qualify.sh`, `make verify`,
+  `make contract`, `make integration`, and `bash scripts/docs-lint.sh`.
+  Run the standalone consumer with `GOWORK=off`. Compare the CI head with
+  the exact review commit on `loop-a-final-qualification`.

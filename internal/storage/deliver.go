@@ -164,7 +164,8 @@ func (s *SQLiteStorage) DeliverSignal(ctx context.Context, in DeliverInput) (Del
 	res3, err := tx.ExecContext(ctx, `
 		UPDATE workflow_instances
 		SET status = 'running', updated_at = ?, version = version + 1
-		WHERE instance_id = ? AND status = 'waiting' AND version = ?`,
+		WHERE instance_id = ? AND status = 'waiting' AND version = ?
+		  AND cancellation_requested = 0 AND `+noWorkflowDecision,
 		nowStr, string(in.InstanceID), in.ExpectedVersion,
 	)
 	if err != nil {

@@ -142,6 +142,9 @@ func TestExecutionCutWorker(t *testing.T) {
 		Steps:    []core.Step{nativeStep("a", "record")}, InitialStep: "a", FinalSteps: []string{"a"},
 		Metadata: map[string]any{},
 	}
+	if os.Getenv("AWIS_TEST_CUT_RETRY") == "1" {
+		def.Steps[0].Retry = &core.RetryPolicy{Attempts: 2, Backoff: "immediate"}
+	}
 	if err := s.RegisterWorkflow(t.Context(), def); err != nil {
 		t.Fatal(err)
 	}
@@ -153,6 +156,112 @@ func TestExecutionCutWorker(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Fatalf("cut %s was never reached", cutNames[n])
+}
+
+// Exercise recovery of the missing start projection with results that may have
+// been written independently of the projection, and with a retry or cancellation.
+func TestExecutionStrandedStartRecovery(t *testing.T) {
+	for _, mode := range []string{"cache", "wrong-attempt", "retry", "cancel", "cancel-cache"} {
+		t.Run(mode, func(t *testing.T) {
+			dir := t.TempDir()
+			ctx, cancel := context.WithTimeout(t.Context(), 20*time.Second)
+			defer cancel()
+			child := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestExecutionCutWorker$")
+			child.Env = append(os.Environ(), "AWIS_TEST_CUT_DIR="+dir, fmt.Sprintf("AWIS_TEST_CUT_INDEX=%d", afterStartEvent))
+			if mode == "retry" {
+				child.Env = append(child.Env, "AWIS_TEST_CUT_RETRY=1")
+			}
+			output, err := child.CombinedOutput()
+			var exit *exec.ExitError
+			if !errors.As(err, &exit) || exit.ExitCode() != cutExit {
+				t.Fatalf("cut was not observed: %v\n%s", err, output)
+			}
+			clock := newManualClock(engineStart)
+			db, store := openCrashDB(t, dir, clock.now)
+			rows, err := store.ListInstances(ctx, core.InstanceFilter{})
+			if err != nil || len(rows) != 1 {
+				t.Fatalf("instances=%v err=%v", rows, err)
+			}
+			id := rows[0].InstanceID
+			if len(rows[0].CurrentSteps) != 0 || crashClaimCount(t, ctx, db, id) != 1 {
+				t.Fatalf("expected missing projection and live claim: %+v", rows[0])
+			}
+			if mode == "cache" || mode == "cancel-cache" || mode == "wrong-attempt" {
+				attempt := 1
+				if mode == "wrong-attempt" {
+					attempt = 2
+				}
+				if err := store.CacheResult(ctx, resultCacheKey(id, "a", attempt), core.StepResult{Outputs: map[string]any{"receipt": string(id)}}, time.Hour); err != nil {
+					t.Fatal(err)
+				}
+			}
+			clock.advance(6 * time.Minute)
+			e := crashEngine(store, clock.now, receiptHandler{dir: dir})
+			if mode == "cancel" || mode == "cancel-cache" {
+				if err := e.Cancel(ctx, id, "stop", false); err != nil {
+					t.Fatal(err)
+				}
+			}
+			for range 8 {
+				if err := e.Tick(ctx); err != nil {
+					t.Fatal(err)
+				}
+			}
+			inst, err := store.GetInstance(ctx, id)
+			if err != nil {
+				t.Fatal(err)
+			}
+			pairs, events := eventPairs(t, store, id)
+			want := core.InstanceStatusFailed
+			if mode == "cache" || mode == "retry" {
+				want = core.InstanceStatusCompleted
+			}
+			if mode == "cancel" || mode == "cancel-cache" {
+				want = core.InstanceStatusCancelled
+			}
+			if inst.Status != want || len(inst.CurrentSteps) != 0 || crashClaimCount(t, ctx, db, id) != 0 {
+				t.Fatalf("status=%s current=%v claims=%d events=%v", inst.Status, inst.CurrentSteps, crashClaimCount(t, ctx, db, id), pairs)
+			}
+			wantEffects := 0
+			if mode == "retry" {
+				wantEffects = 1
+			}
+			if got := countEffects(t, dir); got != wantEffects {
+				t.Fatalf("effects=%d want=%d events=%v", got, wantEffects, pairs)
+			}
+			wantStarts, wantFailures, wantCompletions := 1, 1, 0
+			switch mode {
+			case "cache", "cancel-cache":
+				wantFailures, wantCompletions = 0, 1
+			case "retry":
+				wantStarts, wantCompletions = 2, 1
+			}
+			if laCount(events, core.EventTypeStepStarted) != wantStarts || laCount(events, core.EventTypeStepFailed) != wantFailures || laCount(events, core.EventTypeStepCompleted) != wantCompletions {
+				t.Fatalf("unexpected recovery history: %v", pairs)
+			}
+			for _, ev := range events {
+				if ev.EventType == core.EventTypeStepFailed {
+					var p stepFailedPayload
+					decodePayload(t, ev, &p)
+					if p.Attempt != 1 || p.Error.Code != "worker_crash" || p.Retrying != (mode == "retry") {
+						t.Fatalf("failure=%+v", p)
+					}
+				}
+				if ev.EventType == core.EventTypeStepCompleted {
+					var p stepCompletedPayload
+					decodePayload(t, ev, &p)
+					attempt := 1
+					if mode == "retry" {
+						attempt = 2
+					}
+					if p.Attempt != attempt || p.Outputs["receipt"] != string(id) {
+						t.Fatalf("completion=%+v", p)
+					}
+				}
+			}
+			assertProjectionEquivalence(t, store, id)
+		})
+	}
 }
 
 func countEffects(t *testing.T, dir string) int {
@@ -284,15 +393,7 @@ func checkExecutionCut(t *testing.T, cut executionCut, age time.Duration) {
 		}
 	}
 	if inst.Status != wantStatus || !slices.Equal(pairs, wantEvents) {
-		// Keep the known stranded prefix visible in ordinary CI. Qualification
-		// enforces the reference outcome. Cache recovery is unconditional.
-		missingStartProjection := cut == afterStartEvent && inst.Status == core.InstanceStatusRunning &&
-			len(inst.CurrentSteps) == 0 && slices.Equal(pairs, model.events) && crashClaimCount(t, ctx, db, id) == 1
-		msg := fmt.Sprintf("EC-03/EC-09: after 8 ticks status=%s current=%v history=%v; want %s %v", inst.Status, inst.CurrentSteps, pairs, wantStatus, wantEvents)
-		if missingStartProjection && os.Getenv("LA_DEFERRED") != "1" {
-			t.Skipf("%s (set LA_DEFERRED=1 to enforce)", msg)
-		}
-		t.Fatal(msg)
+		t.Fatalf("EC-03/EC-09: after 8 ticks status=%s current=%v history=%v; want %s %v", inst.Status, inst.CurrentSteps, pairs, wantStatus, wantEvents)
 	}
 	if claims := crashClaimCount(t, ctx, db, id); claims != 0 || len(inst.CurrentSteps) != 0 {
 		t.Fatalf("EC-02/03: terminal workflow has %d claims and current steps %v", claims, inst.CurrentSteps)

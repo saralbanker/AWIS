@@ -2,7 +2,10 @@ package engine
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"maps"
+	"slices"
 
 	"github.com/awis/awis/internal/core"
 )
@@ -23,9 +26,8 @@ import (
 // for the cancellation flag. It is NOT part of the frozen StoragePort (Blueprint
 // §20); the concrete adapter satisfies it (cancellation.go).
 type cancellationStore interface {
-	SetCancellationRequested(ctx context.Context, instanceID core.InstanceID) error
 	CancellationRequested(ctx context.Context, instanceID core.InstanceID) (bool, error)
-	SetCancellationIntent(ctx context.Context, instanceID core.InstanceID, reason string, compensate bool) error
+	TrySetCancellationIntent(ctx context.Context, instanceID core.InstanceID, reason string, compensate bool) (bool, error)
 	CancellationIntent(ctx context.Context, instanceID core.InstanceID) (reason string, compensate bool, requested bool, err error)
 }
 
@@ -35,17 +37,9 @@ type waitDeleteByInstanceStore interface {
 	DeleteWaitRecordsByInstance(ctx context.Context, instanceID core.InstanceID) error
 }
 
-// Cancel requests cancellation of an instance (Finalization B4). Behavior by
-// current status:
-//
-//   - terminal (completed|failed|cancelled|compensated|compensation_failed) ⇒
-//     no-op returning nil, with the EXACT B4 warning logged;
-//   - pending ⇒ WorkflowCancelled{reason} immediately (cancelled, no steps run);
-//   - otherwise (running) ⇒ set cancellation_requested=1 and remember (reason,
-//     compensate) for the tick that drains in-flight work.
-//
-// V1 single-process: the (reason, compensate) memory is in-engine; a crash loses
-// it and rebuild resets the flag to 0 (EDR-011 §8) so the caller re-issues Cancel.
+// Cancel records the B4 intent before removing waits or settling steps. The
+// write arbitrates with the workflow decision in storage. A handler can call
+// Cancel while the tick waits for that handler, so Cancel never waits for tickMu.
 func (e *Engine) Cancel(ctx context.Context, instanceID core.InstanceID, reason string, compensate bool) error {
 	inst, found, err := e.getInstance(ctx, instanceID)
 	if err != nil {
@@ -54,91 +48,176 @@ func (e *Engine) Cancel(ctx context.Context, instanceID core.InstanceID, reason 
 	if !found {
 		return fmt.Errorf("engine: Cancel: instance %s not found", instanceID)
 	}
-
 	if isTerminalStatus(inst.Status) {
-		// EXACT B4 idempotency warning (do not reformat).
 		e.log().Warn(fmt.Sprintf("instance %s is already in terminal state %s; cancel is a no-op",
 			instanceID, inst.Status))
 		return nil
 	}
-
-	if inst.Status == core.InstanceStatusPending {
-		// Cancelled immediately; no steps were executed (B4).
-		return e.emitWorkflowCancelled(ctx, inst, reason)
+	store, ok := e.storage.(cancellationStore)
+	if !ok {
+		return fmt.Errorf("engine: Cancel: storage does not support cancellation intent")
+	}
+	first, err := store.TrySetCancellationIntent(ctx, instanceID, reason, compensate)
+	if err != nil {
+		// The request may have committed. Recovery reads the intent before
+		// deleting a wait, emitting an event or invoking an undo.
+		e.queueCompensationRecovery(instanceID, err)
+		return fmt.Errorf("engine: Cancel: set intent: %w", err)
+	}
+	if !first {
+		return nil // repeat requests cannot replace intent or start another attempt
 	}
 
-	if inst.Status == core.InstanceStatusWaiting {
-		// A waiting instance has signal steps parked in current_steps but no
-		// in-flight runner execution. Cancel it immediately (like pending) after
-		// cleaning up the wait infrastructure.
-		//
-		// semantics-bearing: B4 step 6 (Finalization) — pending wait_records
-		// deleted on cancellation.
-		if ds, ok := e.storage.(waitDeleteByInstanceStore); ok {
-			if err := ds.DeleteWaitRecordsByInstance(ctx, instanceID); err != nil {
-				return fmt.Errorf("engine: Cancel waiting: delete wait_records (B4.6): %w", err)
-			}
-		}
-		e.mu.Lock()
-		delete(e.waits, instanceID) // clear in-memory waits (B4.6)
-		e.cancels[instanceID] = cancelIntent{reason: reason, compensate: compensate}
-		e.mu.Unlock()
+	e.mu.Lock()
+	e.parkedCancels[instanceID] = true
+	e.mu.Unlock()
+	if !e.tickMu.TryLock() {
+		return nil
+	}
+	defer e.tickMu.Unlock()
+	return e.finishQueuedCancellation(ctx, instanceID)
+}
 
-		// Emit StepFailed(cancelled) for each waiting step so current_steps drains
-		// to [] before WorkflowCancelled (the 12-type closed vocabulary has no
-		// dedicated "WaitCancelled" event; StepFailed{code:cancelled} removes the
-		// step from current_steps, matching the retry-wait cancellation pattern in
-		// handleCancellation — TDS-01 §2).
-		serr := core.StepError{Code: "cancelled", Message: "step cancelled while waiting for signal"}
-		for _, stepID := range inst.CurrentSteps {
-			if err := e.emitStepFailed(ctx, inst, stepID, 1, serr, false); err != nil {
-				return err
-			}
-		}
+// finishQueuedCancellation and the tick drain share tickMu. Waiting is a
+// projection status and may be set by one sibling while another runs.
+func (e *Engine) finishQueuedCancellation(ctx context.Context, id core.InstanceID) error {
+	e.mu.Lock()
+	delete(e.parkedCancels, id)
+	e.mu.Unlock()
+	inst, found, err := e.getInstance(ctx, id)
+	if err == nil && found && (inst.Status == core.InstanceStatusPending || inst.Status == core.InstanceStatusWaiting) {
+		err = e.finishParkedCancellation(ctx, inst)
+	}
+	if err != nil {
+		e.queueCompensationRecovery(id, err)
+	}
+	return err
+}
 
-		// Load defView and finalize (checks compensation plan).
-		dv, err := e.defViewFor(ctx, inst)
+func (e *Engine) finishQueuedCancellations(ctx context.Context) []error {
+	e.mu.Lock()
+	pending := maps.Clone(e.parkedCancels)
+	e.mu.Unlock()
+	var errs []error
+	if store, ok := e.storage.(interface {
+		ListParkedCancellationRequests(context.Context) ([]core.InstanceID, error)
+	}); ok && e.compensationScanDone {
+		ids, err := store.ListParkedCancellationRequests(ctx)
 		if err != nil {
-			return fmt.Errorf("engine: Cancel waiting: load defView: %w", err)
+			errs = append(errs, fmt.Errorf("engine: list parked cancellations: %w", err))
 		}
-		cur, found, err := e.getInstance(ctx, instanceID)
+		for _, id := range ids {
+			pending[id] = true
+		}
+	}
+	for _, id := range slices.Sorted(maps.Keys(pending)) {
+		if err := e.finishQueuedCancellation(ctx, id); err != nil {
+			errs = append(errs, err)
+		}
+	}
+	return errs
+}
+
+func (e *Engine) finishParkedCancellation(ctx context.Context, inst core.WorkflowInstance) error {
+	if e.parkedRecoveryStopped[inst.InstanceID] || e.compensationRecoveryQueued(inst.InstanceID) {
+		return nil
+	}
+	requested, err := e.cancellationRequested(ctx, inst.InstanceID)
+	if err != nil || !requested {
+		return err
+	}
+	if inst.Status == core.InstanceStatusPending {
+		events, err := e.storage.ReadEvents(ctx, inst.InstanceID, 0)
 		if err != nil {
 			return err
 		}
-		if !found {
-			return nil
+		if tail, _ := terminalFenceState(events); tail != nil {
+			return e.reprojectTerminal(ctx, inst, *tail)
 		}
-		return e.finalizeCancellation(ctx, dv, cur)
+		return e.finalizeCancellation(ctx, nil, inst)
 	}
+	dv, err := e.defViewFor(ctx, inst)
+	if err != nil {
+		return err
+	}
+	return e.drainCancellation(ctx, dv, inst)
+}
 
-	// Running (or any non-terminal, non-pending, non-waiting status): flag it
-	// and remember the mode; the tick finalizes once in-flight work settles.
-	if cis, ok := e.storage.(interface {
-		SetCancellationIntent(ctx context.Context, instanceID core.InstanceID, reason string, compensate bool) error
-	}); ok {
-		if err := cis.SetCancellationIntent(ctx, instanceID, reason, compensate); err != nil {
-			return fmt.Errorf("engine: Cancel: set intent: %w", err)
-		}
-	} else if store, ok := e.storage.(cancellationStore); ok {
-		if err := store.SetCancellationRequested(ctx, instanceID); err != nil {
-			return fmt.Errorf("engine: Cancel: set flag: %w", err)
-		}
-	} else {
-		return fmt.Errorf("engine: Cancel: storage does not support the cancellation flag")
+func (e *Engine) recoverParkedCancellation(ctx context.Context, store compensationRecoveryStore, inst core.WorkflowInstance, events []core.ExecutionEvent, cause error) error {
+	const point = "waiting_cancellation_interrupted"
+	id := inst.InstanceID
+	if e.parkedRecoveryStopped[id] {
+		return nil
 	}
-	// B4.6: delete wait_records alongside the cancellation flag write so the
-	// timeout scan cannot fire on a wait_record after cancellation is requested.
-	// semantics-bearing: B4 step 6 (Finalization).
+	e.recoveryEvidence(ctx, store, inst, events, point, cause)
+	permitted, err := e.reserveRecoveryAttempt(ctx, store, id)
+	switch {
+	case err != nil:
+		// An uncertain reservation does not authorize a retry.
+	case !permitted:
+		err = errors.New("waiting cancellation recovery attempt already used")
+	default:
+		err = e.finishParkedCancellation(ctx, inst)
+	}
+	if err == nil {
+		return nil
+	}
+	fresh, readErr := e.storage.ReadEvents(ctx, id, 0)
+	if readErr == nil {
+		last, _ := terminalFenceState(fresh)
+		if last != nil {
+			switch last.EventType {
+			case core.EventTypeWorkflowCancelled:
+				if err := e.reprojectTerminal(ctx, inst, *last); err != nil {
+					e.queueCompensationRecovery(id, err)
+					return err
+				}
+				return nil
+			case core.EventTypeWorkflowCompensated, core.EventTypeWorkflowCompensationFailed:
+				if err := e.projectCompensationTail(ctx, inst, *last); err != nil {
+					e.queueCompensationRecovery(id, err)
+					return err
+				}
+				return nil
+			case core.EventTypeWorkflowCompensating:
+				e.queueCompensationRecovery(id, err)
+				return err
+			}
+		}
+	}
+	// Before a bracket opens, the frozen lifecycle has no stopped state
+	// that preserves the requested cancellation mode. Retain intent and
+	// evidence and fence further effectful recovery.
+	e.markParkedRecoveryStopped(id)
+	if readErr != nil {
+		e.log().Error("waiting cancellation recovery stopped", "instance_id", id, "error", errors.Join(err, readErr))
+		return errors.Join(err, readErr)
+	}
+	e.recoveryEvidence(ctx, store, inst, fresh, point, err)
+	return err
+}
+
+// drainCancellation runs after dispatch has joined or before gathering. Replay
+// reconciles durable starts, signal deliveries, cached results and settlements.
+func (e *Engine) drainCancellation(ctx context.Context, dv *defView, inst core.WorkflowInstance) error {
 	if ds, ok := e.storage.(waitDeleteByInstanceStore); ok {
-		if err := ds.DeleteWaitRecordsByInstance(ctx, instanceID); err != nil {
-			return fmt.Errorf("engine: Cancel: delete wait_records (B4.6): %w", err)
+		if err := ds.DeleteWaitRecordsByInstance(ctx, inst.InstanceID); err != nil {
+			return fmt.Errorf("engine: cancel: delete wait records: %w", err)
 		}
 	}
 	e.mu.Lock()
-	e.cancels[instanceID] = cancelIntent{reason: reason, compensate: compensate}
-	delete(e.waits, instanceID) // clear in-memory waits (B4.6)
+	delete(e.waits, inst.InstanceID)
 	e.mu.Unlock()
-	return nil
+	e.resetInstanceRecovery(inst.InstanceID)
+	if err := e.hydrate(ctx, dv, inst); err != nil {
+		return err
+	}
+	cur, found, err := e.getInstance(ctx, inst.InstanceID)
+	if err != nil || !found || isTerminalStatus(cur.Status) || cur.Status == core.InstanceStatusCompensating ||
+		e.compensationRecoveryQueued(inst.InstanceID) {
+		return err
+	}
+	return e.handleCancellation(ctx, dv, cur)
 }
 
 // isTerminalStatus reports whether s is a terminal instance status (Finalization
@@ -178,9 +257,8 @@ func (e *Engine) cancellationRequested(ctx context.Context, instanceID core.Inst
 //   - when current_steps has drained, finalizes: WorkflowCancelled{reason}
 //     (default) or the compensation plan (--compensate).
 //
-// It returns without finalizing if steps remain in flight (they settle on a
-// later tick — cannot occur in V1's single-tick dispatch, but the drain guard is
-// the correct general rule).
+// The caller has joined dispatch and reconciled durable starts. Remaining
+// current steps mean the evidence was insufficient to finalize cancellation.
 func (e *Engine) handleCancellation(ctx context.Context, dv *defView, inst core.WorkflowInstance) error {
 	// Terminally fail retry-waiting steps (they are in current_steps but will
 	// never be re-dispatched under cancellation).
@@ -200,8 +278,11 @@ func (e *Engine) handleCancellation(ctx context.Context, dv *defView, inst core.
 	if err != nil {
 		return err
 	}
-	if !found || len(cur.CurrentSteps) != 0 {
-		return nil // in-flight steps remain; finalize on a later tick.
+	if !found {
+		return nil
+	}
+	if len(cur.CurrentSteps) != 0 {
+		return fmt.Errorf("engine: cancellation cannot reconcile current steps %v for %s", cur.CurrentSteps, cur.InstanceID)
 	}
 	return e.finalizeCancellation(ctx, dv, cur)
 }
@@ -210,24 +291,16 @@ func (e *Engine) handleCancellation(ctx context.Context, dv *defView, inst core.
 // has drained (Finalization B4 steps 4/5). compensate=true reuses the
 // compensation machinery WITHOUT a prior WorkflowFailed (B4 step 4).
 func (e *Engine) finalizeCancellation(ctx context.Context, dv *defView, inst core.WorkflowInstance) error {
-	e.mu.Lock()
-	intent, hasIntent := e.cancels[inst.InstanceID]
-	delete(e.cancels, inst.InstanceID)
-	e.mu.Unlock()
-
-	if !hasIntent {
-		if cis, ok := e.storage.(interface {
-			CancellationIntent(ctx context.Context, instanceID core.InstanceID) (string, bool, bool, error)
-		}); ok {
-			if r, comp, req, err := cis.CancellationIntent(ctx, inst.InstanceID); err == nil && req {
-				intent = cancelIntent{reason: r, compensate: comp}
-			}
-		}
+	store, ok := e.storage.(cancellationStore)
+	if !ok {
+		return errors.New("engine: cancel: cannot read durable intent")
 	}
-
-	if intent.compensate && dv.def.Compensation != nil && len(completedSet(inst)) > 0 {
-		// --compensate ⇒ compensating → compensated (from_step empty: no failure).
+	reason, compensate, requested, err := store.CancellationIntent(ctx, inst.InstanceID)
+	if err != nil || !requested {
+		return err
+	}
+	if compensate && dv != nil && dv.def.Compensation != nil && len(completedSet(inst)) > 0 {
 		return e.runCompensation(ctx, dv, inst, "")
 	}
-	return e.emitWorkflowCancelled(ctx, inst, intent.reason)
+	return e.emitWorkflowCancelled(ctx, inst, reason)
 }
