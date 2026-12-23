@@ -1,0 +1,46 @@
+{
+  "profile": "experimental-go-fixture-v1",
+  "workflow_sha256": "aba8fdfe61ede63976382e3a42d75a517fa9f3bcdfc0026f3b507a7a4a7e8bbd",
+  "file_sha256": {
+    "README.md": "bc9b5fee73e10a1c2f3708fdf56f2f24a64d7e7ea72a3b19668f395de5ecae69",
+    "bindings_gen.go": "6fdf0064842812c2fcc1b9519793af4d5e56bf8271dbf71250bbc1751d0ebd91",
+    "compile_gen_test.go": "461ea509d1b57b177c01279816ea203f95db84fc11d81d07c8457d5e870e33e5",
+    "contracts_gen.go": "b6a539cf124ebf94569e47555f537f4b2f1f2e1081fa850a42e4a57a7011bacd",
+    "host_gen.go": "8ba0142642ba9ab3388d49b8049ea50e9d350193eb9f670987597cda2a0a52d0",
+    "workflow.intent.yaml": "be9aa4e4ce817a0b245685d5b930510b7b82c928a9fec7c55dc0955b7092fd19"
+  },
+  "steps": [
+    {
+      "id": "screen",
+      "effect": "pure",
+      "inputs": {
+        "classification": "workflow.inputs.classification",
+        "dataset": "workflow.inputs.dataset"
+      },
+      "outputs": {
+        "dataset": "string",
+        "publishable": "boolean"
+      }
+    },
+    {
+      "id": "manifest",
+      "effect": "pure",
+      "inputs": {
+        "dataset": "steps.screen.outputs.dataset"
+      },
+      "outputs": {
+        "manifest": "string"
+      }
+    },
+    {
+      "id": "hold",
+      "effect": "pure",
+      "inputs": {
+        "dataset": "steps.screen.outputs.dataset"
+      },
+      "outputs": {
+        "reason": "string"
+      }
+    }
+  ]
+}

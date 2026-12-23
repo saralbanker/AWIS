@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "dataset-release",
+  "version": "1.0.0",
+  "name": "Dataset release screening",
+  "namespace": "research-demo",
+  "inputs": ["dataset", "classification"],
+  "steps": [
+    {"id":"screen", "effect":"pure", "inputs":{"dataset":"workflow.inputs.dataset","classification":"workflow.inputs.classification"}, "outputs":{"dataset":"string","publishable":"boolean"}},
+    {"id":"manifest", "effect":"pure", "inputs":{"dataset":"steps.screen.outputs.dataset"}, "outputs":{"manifest":"string"}},
+    {"id":"hold", "effect":"pure", "inputs":{"dataset":"steps.screen.outputs.dataset"}, "outputs":{"reason":"string"}}
+  ],
+  "routes": [
+    {"from":"screen","to":"manifest","when":{"output":"publishable","equals":true}},
+    {"from":"screen","to":"hold","when":{"output":"publishable","equals":false}}
+  ]
+}
