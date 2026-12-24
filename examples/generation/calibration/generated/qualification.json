@@ -1,0 +1,61 @@
+{
+  "profile": "experimental-go-fixture-v1",
+  "workflow_sha256": "2e7dd8b7f6547403f29b0da4ba8a41699b0a4c5c8d378a9493ff05de989280d5",
+  "file_sha256": {
+    "README.md": "82b2921fe4526f5271da1782dae10437c5a5a4119a5f75f8adf0638a614f7fe4",
+    "bindings_gen.go": "74b2e9b43d466bcaeb07c15a51990b4ffb19b4f1e97b0dc5f59643edabfd1d86",
+    "compile_gen_test.go": "f6cb8dd65c7ad4eb6b0c059e08d669401ccd6baebb633d1505cceca941c3f384",
+    "contracts_gen.go": "bc3fb5885f1b23ee0ad08db5d841bee334d52ce40885cedf702b41ff7d5281a9",
+    "host_gen.go": "9eba0cd18bf5d5cba6776323ff86327cd6c197ed24c8cafa1f69dc7b57641568",
+    "workflow.intent.yaml": "600d2a541c67901ad99f463eed0fab7b1a4ae6a17269ed53bb7c73f3c3fc9a68"
+  },
+  "steps": [
+    {
+      "id": "normalize",
+      "effect": "pure",
+      "inputs": {
+        "reading": "workflow.inputs.reading",
+        "sensor": "workflow.inputs.sensor"
+      },
+      "outputs": {
+        "millivolts": "string",
+        "reference": "string",
+        "sensor": "string"
+      }
+    },
+    {
+      "id": "measure",
+      "effect": "pure",
+      "inputs": {
+        "millivolts": "steps.normalize.outputs.millivolts",
+        "reference": "steps.normalize.outputs.reference"
+      },
+      "outputs": {
+        "delta": "string",
+        "in_range": "boolean"
+      }
+    },
+    {
+      "id": "certify",
+      "effect": "pure",
+      "inputs": {
+        "delta": "steps.measure.outputs.delta",
+        "sensor": "steps.normalize.outputs.sensor"
+      },
+      "outputs": {
+        "record": "string"
+      }
+    },
+    {
+      "id": "quarantine",
+      "effect": "pure",
+      "inputs": {
+        "delta": "steps.measure.outputs.delta",
+        "sensor": "steps.normalize.outputs.sensor"
+      },
+      "outputs": {
+        "record": "string"
+      }
+    }
+  ]
+}

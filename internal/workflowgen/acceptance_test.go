@@ -20,7 +20,7 @@ import (
 const examples = "../../examples/generation"
 
 func TestDemonstrationsMatchFreshGeneration(t *testing.T) {
-	for _, name := range []string{"checkout", "release"} {
+	for _, name := range []string{"checkout", "release", "calibration"} {
 		t.Run(name, func(t *testing.T) {
 			requirements := filepath.Join(examples, "specs", name+".json")
 			root := t.TempDir()

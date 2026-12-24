@@ -67,6 +67,10 @@ jobs:
           go version
           golangci-lint version
 
+      - name: Linux workflow generation lifecycle
+        if: matrix.os == 'ubuntu-latest'
+        run: bash examples/generation/qualify-linux.sh
+
       # Individual gates are run as named steps so a failure is legible in the
       # UI without opening logs. `make verify` runs the identical set and is
       # what developers run locally.

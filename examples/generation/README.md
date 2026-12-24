@@ -75,3 +75,11 @@ The application must scope keys to authenticated callers before admitting
 requests. Real identity, inventory and payment APIs, transaction boundaries,
 late effects, taxes, discounts, currencies, and receipt delivery remain
 application work.
+
+## Linux lifecycle qualification
+
+Run `bash examples/generation/qualify-linux.sh /tmp` from the repository root.
+It exercises the three clean packages in a separate consumer module. The
+calibration demonstration includes worker interruption, SQLite recovery and
+regeneration from a revised requirement. See the
+[scope, results and regression instructions](evidence/linux-qualification.md).

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "kind": "graph",
+  "id": "sensor-calibration",
+  "version": "1.0.0",
+  "name": "Sensor calibration verification",
+  "graph": {
+    "inputs": {
+      "reading": "string",
+      "sensor": "string"
+    },
+    "initial": "normalize",
+    "steps": [
+      {
+        "id": "normalize",
+        "name": "normalize",
+        "component": "normalize@1.0.0",
+        "inputs": {
+          "reading": "workflow.inputs.reading",
+          "sensor": "workflow.inputs.sensor"
+        }
+      },
+      {
+        "id": "measure",
+        "name": "measure",
+        "component": "measure@1.0.0",
+        "inputs": {
+          "millivolts": "steps.normalize.outputs.millivolts",
+          "reference": "steps.normalize.outputs.reference"
+        }
+      },
+      {
+        "id": "certify",
+        "name": "certify",
+        "component": "certify@1.0.0",
+        "inputs": {
+          "delta": "steps.measure.outputs.delta",
+          "sensor": "steps.normalize.outputs.sensor"
+        }
+      },
+      {
+        "id": "quarantine",
+        "name": "quarantine",
+        "component": "quarantine@1.0.0",
+        "inputs": {
+          "delta": "steps.measure.outputs.delta",
+          "sensor": "steps.normalize.outputs.sensor"
+        }
+      }
+    ],
+    "transitions": [
+      {
+        "from": "normalize",
+        "to": "measure"
+      },
+      {
+        "from": "measure",
+        "to": "certify",
+        "when": {
+          "output": "in_range",
+          "equals": true
+        }
+      },
+      {
+        "from": "measure",
+        "to": "quarantine",
+        "when": {
+          "output": "in_range",
+          "equals": false
+        }
+      }
+    ]
+  }
+}
