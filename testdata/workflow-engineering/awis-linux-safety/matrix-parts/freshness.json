@@ -1,0 +1,50 @@
+[
+  {
+    "id": "freshness.unchanged",
+    "expected": "pass",
+    "assertion": "A successful, specifically scoped, present and unchanged proof qualifies its exact subject.",
+    "classification": "positive-control"
+  },
+  {
+    "id": "freshness.effects",
+    "expected": "fail",
+    "assertion": "An effect classification change preserves the compiled graph digest while changing render metadata and invalidating the old proof.",
+    "classification": "seeded-negative-control"
+  },
+  {
+    "id": "freshness.application-provider",
+    "expected": "fail",
+    "assertion": "A changed application provider source identity invalidates the original subject.",
+    "classification": "seeded-negative-control"
+  },
+  {
+    "id": "freshness.build",
+    "expected": "fail",
+    "assertion": "A separately compiled alternate binary identity invalidates the original subject.",
+    "classification": "seeded-negative-control"
+  },
+  {
+    "id": "freshness.suite",
+    "expected": "fail",
+    "assertion": "A changed suite source identity invalidates the original subject.",
+    "classification": "seeded-negative-control"
+  },
+  {
+    "id": "freshness.skipped",
+    "expected": "fail",
+    "assertion": "A skipped verification never qualifies.",
+    "classification": "seeded-negative-control"
+  },
+  {
+    "id": "freshness.missing",
+    "expected": "fail",
+    "assertion": "An absent verification receipt never qualifies.",
+    "classification": "seeded-negative-control"
+  },
+  {
+    "id": "freshness.missing-proof",
+    "expected": "fail",
+    "assertion": "An absent execution log never qualifies, even with an otherwise matching receipt.",
+    "classification": "seeded-negative-control"
+  }
+]

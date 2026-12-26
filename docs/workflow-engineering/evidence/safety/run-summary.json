@@ -1,0 +1,31 @@
+{
+  "case_matrix": true,
+  "checks": "all",
+  "command_wall_seconds_sum": 317.2734,
+  "harness_error": null,
+  "harness_revision_sha256": "16ef2a3f5412fe721557cfc17c2bc6bc6a569e0a9141872ede47ed898669797e",
+  "integrity": true,
+  "machine_scope": "Runner wall time includes setup, builds, concurrent baseline tests, witness and integrity checks.",
+  "profiles": {
+    "generator-negative-original": true,
+    "linux-lifecycle": true,
+    "nine-lane": true,
+    "original-generated-byte-equivalence": true,
+    "qualification-freshness": true,
+    "race-regression": true,
+    "scratch-source-clean": true,
+    "w1-generated-safety-fixtures": true,
+    "w1-generated-shared": true,
+    "w1-generated-workspace": true,
+    "w1-handwritten-safety-fixtures": true,
+    "w1-handwritten-shared": true,
+    "w1-handwritten-workspace": true,
+    "w2-generated-safety-fixtures": true,
+    "w2-generated-shared": true,
+    "w2-generated-workspace": true,
+    "w2-handwritten-safety-fixtures": true,
+    "w2-handwritten-shared": true,
+    "w2-handwritten-workspace": true
+  },
+  "wall_seconds": 183.1156
+}

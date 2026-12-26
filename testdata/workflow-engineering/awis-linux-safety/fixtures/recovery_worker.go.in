@@ -1,0 +1,121 @@
+package @PACKAGE@
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"io"
+	"os"
+	"strings"
+	"testing"
+
+	"github.com/awis/awis/sdk"
+	"github.com/awis/awis/workflowhost"
+	@IMPORTS@
+)
+
+// Observe original handler calls through a separate local destination.
+type safetyRecoveryObserver struct {
+	sdk.StepHandler
+	sink *os.File
+	phase string
+}
+
+func (o safetyRecoveryObserver) Execute(ctx sdk.StepContext) (sdk.StepResult, error) {
+	emit := func(state string) error {
+		receipt := map[string]any{
+			"instance": ctx.InstanceID, "step": strings.ReplaceAll(ctx.StepID, "-", "_"),
+			"attempt": ctx.Attempt, "phase": o.phase, "state": state, "handler": o.ID(),
+		}
+		if err := json.NewEncoder(o.sink).Encode(receipt); err != nil {
+			return err
+		}
+		return o.sink.Sync()
+	}
+	if err := emit("entered"); err != nil {
+		return sdk.StepResult{}, err
+	}
+	result, err := o.StepHandler.Execute(ctx)
+	if err != nil {
+		return result, err
+	}
+	if err := emit("returned"); err != nil {
+		return sdk.StepResult{}, err
+	}
+	return result, nil
+}
+
+func safetyRecoveryBindings(stores *Stores) ([]*sdk.WorkflowDefinition, []sdk.StepHandler, error) {
+	@BINDINGS@
+}
+
+func TestSafetyRecoveryWorker(t *testing.T) {
+	phase := os.Getenv("AWIS_SAFETY_RECOVERY_PHASE")
+	if phase == "" {
+		t.Skip("fixture worker for the external Linux recovery observer")
+	}
+	ctx := context.Background()
+	stores := NewStores()
+	defs, handlers, err := safetyRecoveryBindings(stores)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sink, err := os.OpenFile(os.Getenv("AWIS_SAFETY_RECOVERY_RECEIPTS"), os.O_WRONLY|os.O_APPEND, 0600)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer sink.Close()
+	for i, handler := range handlers {
+		handlers[i] = safetyRecoveryObserver{StepHandler: handler, sink: sink, phase: phase}
+	}
+	profile := @HOST_FIELDS@
+	host, err := workflowhost.Open(os.Getenv("AWIS_SAFETY_RECOVERY_DB"), handlers...)
+	if err != nil {
+		t.Fatal(err)
+	}
+	profile.host = host
+	defer func() {
+		if err := profile.Close(); err != nil {
+			t.Error(err)
+		}
+	}()
+	emit := func(observation any) {
+		data, err := json.Marshal(observation)
+		if err != nil {
+			t.Fatal(err)
+		}
+		fmt.Printf("AWIS_RECOVERY_WORKER %s\n", data)
+	}
+	switch phase {
+	case "cut":
+		for _, def := range defs {
+			if err := host.Register(ctx, *def); err != nil {
+				t.Fatal(err)
+			}
+		}
+		var input map[string]any
+		if err := json.Unmarshal([]byte(os.Getenv("AWIS_SAFETY_RECOVERY_INPUT")), &input); err != nil {
+			t.Fatal(err)
+		}
+		id, err := profile.StartVersion(ctx, os.Getenv("AWIS_SAFETY_RECOVERY_VERSION"), input)
+		if err != nil {
+			t.Fatal(err)
+		}
+		// The parent queries the committed events through a separate connection.
+		if err := host.Tick(ctx); err != nil {
+			t.Fatal(err)
+		}
+		emit(map[string]any{"instance": id, "stores": stores})
+		_, _ = io.Copy(io.Discard, os.Stdin)
+		t.Fatal("recovery observer did not kill the parked worker")
+	case "resume":
+		id := os.Getenv("AWIS_SAFETY_RECOVERY_INSTANCE")
+		result, err := profile.RunUntilDone(ctx, id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		emit(map[string]any{"result": result, "stores": stores})
+	default:
+		t.Fatalf("invalid recovery test phase %q", phase)
+	}
+}

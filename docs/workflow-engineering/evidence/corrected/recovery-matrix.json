@@ -1,0 +1,26 @@
+[
+  {
+    "actual": "pass",
+    "error": null,
+    "evidence": "recovery/recovery.w2-handwritten.v1",
+    "id": "recovery.w2-handwritten.v1"
+  },
+  {
+    "actual": "pass",
+    "error": null,
+    "evidence": "recovery/recovery.w2-handwritten.v2",
+    "id": "recovery.w2-handwritten.v2"
+  },
+  {
+    "actual": "pass",
+    "error": null,
+    "evidence": "recovery/recovery.w2-generated.v1",
+    "id": "recovery.w2-generated.v1"
+  },
+  {
+    "actual": "pass",
+    "error": null,
+    "evidence": "recovery/recovery.w2-generated.v2",
+    "id": "recovery.w2-generated.v2"
+  }
+]

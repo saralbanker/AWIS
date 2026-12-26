@@ -1,0 +1,24 @@
+# Principal strategic review
+
+**Approve the disposable Linux safety harness in G.** Its deliverable is a verifier-owned set of controls that distinguishes correct outcomes from the historical failures. Preserve the original artifacts and record the known failures as expected results of the controls. Approve corrections in separate scratch implementations before scoring productivity. [First assignment](07-first-assignment.md)
+
+The evidence supports keeping the current JSON and compiler, then testing three complementary changes independently. The report has to reduce accepted delivery effort over the same documented generator. A shared host and thin generated calls each have to save integration work over the cheapest safe equivalent. An optional Go binding has to beat direct forwarding to the same approved provider. The two-workflow trial showed less handwritten source while aggregate time changed by 1.1% and reported uncached input plus output increased by 11.3%. Provider charges and independent review time are unavailable. [Evidence](08-evidence.md) · [Economics](06-economics.md)
+
+## What would falsify the proposed approach
+
+|Proposal|Required proof and stopping condition|
+|---|---|
+|Safety baseline|The representable large EUR result routes to review at `132000000000000000` cents with unchanged budget and no reservation, journal or audit. Unchanged triage reopens and escalates. Seeded namespace and routing differences are detected, and a future guarded path refuses them before admitting or driving work. Effect-only drift invalidates the relevant proof despite the same compiled graph digest. A missed control or failed positive stops scoring.|
+|Derived report and generation completeness|One compiler result supplies the graph, names and selectors. Track each known obligation with its owner, artifact, blocking stage and independent evidence. Rendered, built, host-ready, qualified and adopted claims each have their own evidence. An embedded compile-only adapter can pass smoke. Exercise concrete implementations on all supported paths, including negative cases and state before and after application commit. Keep unknown business requirements visible. If the report hides work or fails to save accepted effort over docs and diagnostics alone, drop it.|
+|Persistent host|Use exclusive startup ownership of a dedicated app database. Check all work the existing DB-wide worker could dispatch or recover, including an unselected live version and versions closed to admission. Require lossless stored definition comparison and separately approved handler/build/config compatibility. Use verified cold reopen and compare the raw event prefix, exact version, outcome and independent effect observations at the named pre-mutation cut. If the stored scope or comparison cannot be verified through existing boundaries, stop the persistent experiment.|
+|Optional binding generation|Demonstrate one exact, already approved local provider and one closed lossless projection via a normal Go consumer. Freeze signature, units, build context, version and provider semantics. A same-shaped wrong value must fail its independent case. Keep policies, credentials, transactions, effects and composition approval with the app. A blueprint may reference a suite, while the verifier independently controls required proof. Drop declarations or the whole overlay if direct Go meets the same bar more cheaply.|
+
+Details and controls are in the [target architecture](02-target-architecture.md), [generation obligations](04-generation-context.md) and [roadmap](05-roadmap.md).
+
+## Founder decisions
+
+- **Now.** Name the application policy owner and independent verifier. Authorize the disposable harness. Confirm the application’s numeric range and refusal policy before scoring any cases whose exact result falls outside that range.
+- **Before persistent work.** Approve the supported database scope, startup ownership, stored equality rule, deployment evidence and version retirement policy. Any change to a frozen boundary requires a separate decision.
+- **Before binding and economic trials.** Approve the minimal provider/projection and held-out change, practically useful savings, acceptable reliability and review limits, first-use investment and payback horizon. Require measured repeated use before expanding capability or distribution.
+
+I reviewed the founder packet against the six earlier investigation documents, trial evidence and relevant source. I verified the preservation checksums and Git ancestry locally. Runtime results are attributed to the cited replays. Existing crash evidence concerns named cuts with simulated effects on local SQLite. App-state durability after mutation, production adoption, portable reuse and positive payback remain open. [Verification record and limits](08-evidence.md)

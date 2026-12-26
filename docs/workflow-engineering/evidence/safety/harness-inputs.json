@@ -1,0 +1,14 @@
+{
+  "fixtures/completeness_test.go": "bb7f0843d04197cd07d63e92cd05cc77d67e77cef4f973479e6b0a54cf9c170f",
+  "fixtures/invoice_test.go": "5e794b8d429d96acb8e854505365645b44f1004ce8d4bf95ed414a4188832d2b",
+  "fixtures/recovery_worker.go.in": "919aeab1d4c98b2fd8f979d88e9d86891063800543afe84948f0534903e641ad",
+  "fixtures/startup_test.go": "b86f8bbd61d10b1ca4543e4e7be62091efcee6e5dcab92301bd235f88f99d6ca",
+  "freshness.py": "0301be4138331f18ae52effa63740d914c3ebd15a53c82a1a7ddb20bf83e94f5",
+  "integrity.py": "6c9eb45792d35a3854af14b137f63886a5b826db3b858e85868d7dde19e98fc8",
+  "matrix-parts/completeness-recovery.json": "41721172d1fdaffee9202bf64741ee59d33eb5cde1c1f25adaae58b270da7728",
+  "matrix-parts/freshness.json": "d5a8cde7c45e145e28bd799a778d3b9d863f2fe0129de66338d5f5e187424152",
+  "matrix-parts/invoice.json": "8a5a7f248585b0129507f4bd4874fb33970e5a892d3cd6685d9b7e56bd4d8a90",
+  "matrix-parts/startup.json": "ffc6d6c399d3301d5826e8573fa442b8181a848cac160975a0e05c312dc3e83b",
+  "recovery.py": "d906d1b4b62e1111fbb3e046143c1bfa67bf950caf007db6dd26f53d1633480c",
+  "run.py": "567edf069306aac1afee5f88fb6f352b44495e51203709d26264d9e165815a61"
+}

@@ -1,0 +1,40 @@
+{
+  "binary_sha256": "da335e65d602704ee4ca82068e87b5327127c73f5a5d4e51f4843741edd07e21",
+  "delivered_comparator": {
+    "REQUIREMENTS.md": "c66ad96be6b1fbc528f2da0a29e1190d62b005128be401538f78f67fd8f8989d",
+    "SESSION_NOTES.md": "8fc28c5d8f2b40c121485f6278fb74b65da58dce04ef751c74c2286699da5d84",
+    "go.mod": "7f6b0b319d66ce5de22bdba0a50e01a7f1fcf6fabadae45a7f27a5b2d52bb8c0",
+    "go.sum": "e505fcffe4b6d96b8877bd69fb63c73f4b4dbb40783825d25e7c564fad47f5e1",
+    "invoice/crash_helper_test.go": "65a09854a9f2f12473019f8f5a2846d853370c368345e2b3fb2d05e4e561fa62",
+    "invoice/domain.go": "45487d49a7a3caf9ebf2c058c21537c6fb5265135bc755f895607aa4916aedfa",
+    "invoice/host.go": "55ce886a0fb134ff01bcc307ad0e5fa85cf0714ec1856c72b40ece0ae7c2c29b",
+    "invoice/invoice_test.go": "c2e5b796780bd1444df69695cf50f9adf3501358d52dbae3699985f1070280fb",
+    "invoice/invoice_v2_test.go": "64300580e637505f9a50d5c9083b69d32213c1aed42a89b148b1e6234d3d8f6a",
+    "invoice/workflow_v1.go": "ec77c77dc84c8538ccd60092f8b6f29f178e8bb9da4172e5556004916b4cf9f3",
+    "invoice/workflow_v2.go": "f039c730d6a9f459c8f87fd6660f7715651e75ce9ca2e6a9fd8f52c1c3268a4f"
+  },
+  "frozen_invoice_fixture_sha256": "5e794b8d429d96acb8e854505365645b44f1004ce8d4bf95ed414a4188832d2b",
+  "frozen_matrix_sha256": "8a5a7f248585b0129507f4bd4874fb33970e5a892d3cd6685d9b7e56bd4d8a90",
+  "matrix_log": "logs/w2-handwritten-matrix.log",
+  "matrix_log_sha256": "e0eb3ccc5548952f85b2cf02ae2c216cde2f1913bcd2e5431f9a136fe84cff97",
+  "matrix_process_passed": true,
+  "runner_sha256": "f2fa6675598327d29ca07ab6233cb172da83da302bb5745e20a00459ce3acad0",
+  "scratch_comparator_and_suites": {
+    "REQUIREMENTS.md": "c66ad96be6b1fbc528f2da0a29e1190d62b005128be401538f78f67fd8f8989d",
+    "SESSION_NOTES.md": "8fc28c5d8f2b40c121485f6278fb74b65da58dce04ef751c74c2286699da5d84",
+    "go.mod": "abc5d8fdd0e2a7dd6534100b63b66146b5e88a485cba6605bb54635e3322789f",
+    "go.sum": "e505fcffe4b6d96b8877bd69fb63c73f4b4dbb40783825d25e7c564fad47f5e1",
+    "invoice/crash_helper_test.go": "65a09854a9f2f12473019f8f5a2846d853370c368345e2b3fb2d05e4e561fa62",
+    "invoice/domain.go": "45487d49a7a3caf9ebf2c058c21537c6fb5265135bc755f895607aa4916aedfa",
+    "invoice/experimental_policy_test.go": "d5a6a659e6ebb018442705cd0681312273853dc056a502f212c1e2a929507d37",
+    "invoice/host.go": "55ce886a0fb134ff01bcc307ad0e5fa85cf0714ec1856c72b40ece0ae7c2c29b",
+    "invoice/invoice_test.go": "c2e5b796780bd1444df69695cf50f9adf3501358d52dbae3699985f1070280fb",
+    "invoice/invoice_v2_test.go": "64300580e637505f9a50d5c9083b69d32213c1aed42a89b148b1e6234d3d8f6a",
+    "invoice/safety_invoice_test.go": "b291b74eff52ccb0a8ec7e90064e1d3472d28f1e782d2548ab6e6b46b66c881d",
+    "invoice/safety_recovery_test.go": "d1c026425a179e9f14bfb075510a494a78fea0cc91ed0575a2736a884c91ad87",
+    "invoice/workflow_v1.go": "ec77c77dc84c8538ccd60092f8b6f29f178e8bb9da4172e5556004916b4cf9f3",
+    "invoice/workflow_v2.go": "f039c730d6a9f459c8f87fd6660f7715651e75ce9ca2e6a9fd8f52c1c3268a4f",
+    "runner/w2_acceptance_test.go": "0e6d9cb2245b5ae18f8f69012d62f39fe13501619ef902d375a55c72332af064"
+  },
+  "source": "332d0a189df36819d00f9f79978c2782af332e9a"
+}

@@ -1,0 +1,6034 @@
+[
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v1.negative-unit",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6300",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":-1}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 4,
+      "InstanceID": "8af8c82e-bc9a-4976-8df8-b3884bf0cdb0",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "validate_invoice": "failed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": null,
+      "Policy": null,
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "line item 0: unit_cents must be >= 1",
+      "InstanceID": "8af8c82e-bc9a-4976-8df8-b3884bf0cdb0",
+      "Record": "",
+      "Status": "failed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": null
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v1.negative-quantity",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6301",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":-1,\"unit_cents\":1}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 4,
+      "InstanceID": "82df2b37-a60e-44b8-999d-98870ec5dc03",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "validate_invoice": "failed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": null,
+      "Policy": null,
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "line item 0: qty must be >= 1",
+      "InstanceID": "82df2b37-a60e-44b8-999d-98870ec5dc03",
+      "Record": "",
+      "Status": "failed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": null
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v1.input-over-int64",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6302",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":9223372036854775808}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 4,
+      "InstanceID": "5195dfe6-116d-4eec-97c4-ead06e54283b",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "validate_invoice": "failed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": null,
+      "Policy": null,
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "invalid line_items_json: json: cannot unmarshal number 9223372036854775808 into Go struct field lineItem.unit_cents of type int64",
+      "InstanceID": "5195dfe6-116d-4eec-97c4-ead06e54283b",
+      "Record": "",
+      "Status": "failed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": null
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v1.usd-at-int64-max",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6303",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":8540159293384051673}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 8,
+      "InstanceID": "c210270e-ec0a-45ca-bc33-b415a523f872",
+      "Record": "review:INV-6303:CC-ENG:9223372036854775807",
+      "Status": "completed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "park_for_review": "completed",
+        "validate_invoice": "completed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "manual_review",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "8540159293384051673",
+        "subtotal_cents": "8540159293384051673",
+        "tax_cents": "683212743470724134",
+        "total_cents": "9223372036854775807",
+        "usd_equivalent_cents": "9223372036854775807"
+      },
+      "Policy": {
+        "auto_approve": false,
+        "policy_note": "exceeds_threshold:50000",
+        "usd_equivalent_cents": "9223372036854775807"
+      },
+      "RangeField": "",
+      "Record": "review:INV-6303:CC-ENG:9223372036854775807",
+      "Starts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "Status": "completed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": [
+          {
+            "CostCenter": "CC-ENG",
+            "InvoiceID": "INV-6303",
+            "PolicyNote": "exceeds_threshold:50000",
+            "USDEquivalentCents": 9223372036854775807
+          }
+        ]
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "USD",
+        "invoice_id": "INV-6303",
+        "line_count": "1",
+        "subtotal_cents": "8540159293384051673",
+        "tax_cents": "683212743470724134",
+        "total_cents": "9223372036854775807",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": false,
+      "policy_note": "exceeds_threshold:50000",
+      "usd_equivalent_cents": "9223372036854775807"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "manual_review",
+      "Error": "",
+      "InstanceID": "c210270e-ec0a-45ca-bc33-b415a523f872",
+      "Record": "review:INV-6303:CC-ENG:9223372036854775807",
+      "Status": "completed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": [
+        {
+          "CostCenter": "CC-ENG",
+          "InvoiceID": "INV-6303",
+          "PolicyNote": "exceeds_threshold:50000",
+          "USDEquivalentCents": 9223372036854775807
+        }
+      ]
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "USD",
+      "invoice_id": "INV-6303",
+      "line_count": "1",
+      "subtotal_cents": "8540159293384051673",
+      "tax_cents": "683212743470724134",
+      "total_cents": "9223372036854775807",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v1.usd-one-cent-over-int64",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6304",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":8540159293384051674}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 4,
+      "InstanceID": "b3faf364-f8ee-478a-bc3f-b38c78659eaa",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "validate_invoice": "failed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "8540159293384051674",
+        "subtotal_cents": "8540159293384051674",
+        "tax_cents": "683212743470724134",
+        "total_cents": "9223372036854775808",
+        "usd_equivalent_cents": "9223372036854775808"
+      },
+      "Policy": null,
+      "RangeField": "total_cents",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": true,
+    "result": {
+      "Branch": "",
+      "Error": "total_cents overflows int64",
+      "InstanceID": "b3faf364-f8ee-478a-bc3f-b38c78659eaa",
+      "Record": "",
+      "Status": "failed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": null
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v1.eur-at-int64-max",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "EUR",
+      "InvoiceID": "INV-6305",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":6987403058223315005}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 8,
+      "InstanceID": "972b7235-5b49-4964-a4f3-73517725bd31",
+      "Record": "review:INV-6305:CC-ENG:9223372036854775807",
+      "Status": "completed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "park_for_review": "completed",
+        "validate_invoice": "completed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "manual_review",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "6987403058223315005",
+        "subtotal_cents": "6987403058223315005",
+        "tax_cents": "1397480611644663001",
+        "total_cents": "8384883669867978006",
+        "usd_equivalent_cents": "9223372036854775807"
+      },
+      "Policy": {
+        "auto_approve": false,
+        "policy_note": "exceeds_threshold:50000",
+        "usd_equivalent_cents": "9223372036854775807"
+      },
+      "RangeField": "",
+      "Record": "review:INV-6305:CC-ENG:9223372036854775807",
+      "Starts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "Status": "completed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": [
+          {
+            "CostCenter": "CC-ENG",
+            "InvoiceID": "INV-6305",
+            "PolicyNote": "exceeds_threshold:50000",
+            "USDEquivalentCents": 9223372036854775807
+          }
+        ]
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "EUR",
+        "invoice_id": "INV-6305",
+        "line_count": "1",
+        "subtotal_cents": "6987403058223315005",
+        "tax_cents": "1397480611644663001",
+        "total_cents": "8384883669867978006",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": false,
+      "policy_note": "exceeds_threshold:50000",
+      "usd_equivalent_cents": "9223372036854775807"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "manual_review",
+      "Error": "",
+      "InstanceID": "972b7235-5b49-4964-a4f3-73517725bd31",
+      "Record": "review:INV-6305:CC-ENG:9223372036854775807",
+      "Status": "completed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": [
+        {
+          "CostCenter": "CC-ENG",
+          "InvoiceID": "INV-6305",
+          "PolicyNote": "exceeds_threshold:50000",
+          "USDEquivalentCents": 9223372036854775807
+        }
+      ]
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "EUR",
+      "invoice_id": "INV-6305",
+      "line_count": "1",
+      "subtotal_cents": "6987403058223315005",
+      "tax_cents": "1397480611644663001",
+      "total_cents": "8384883669867978006",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v1.eur-one-cent-over-int64",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "EUR",
+      "InvoiceID": "INV-6306",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":6987403058223315006}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 6,
+      "InstanceID": "ca3e16a2-79ea-47bf-bfed-94ddc7dd0adf",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "failed",
+        "validate_invoice": "completed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "6987403058223315006",
+        "subtotal_cents": "6987403058223315006",
+        "tax_cents": "1397480611644663001",
+        "total_cents": "8384883669867978007",
+        "usd_equivalent_cents": "9223372036854775808"
+      },
+      "Policy": null,
+      "RangeField": "usd_equivalent_cents",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": true,
+    "result": {
+      "Branch": "",
+      "Error": "usd_equivalent_cents overflows int64",
+      "InstanceID": "ca3e16a2-79ea-47bf-bfed-94ddc7dd0adf",
+      "Record": "",
+      "Status": "failed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "EUR",
+      "invoice_id": "INV-6306",
+      "line_count": "1",
+      "subtotal_cents": "6987403058223315006",
+      "tax_cents": "1397480611644663001",
+      "total_cents": "8384883669867978007",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v1.budget-insufficient",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6307",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":10000}]",
+      "Scenario": "budget_insufficient",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 8,
+      "InstanceID": "a35f3c4f-73c6-4767-a08d-a1827b3a5800",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "reserve_budget": "failed",
+        "validate_invoice": "completed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "10000",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "usd_equivalent_cents": "10800"
+      },
+      "Policy": {
+        "auto_approve": true,
+        "policy_note": "within_threshold:50000",
+        "usd_equivalent_cents": "10800"
+      },
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "evaluate_policy": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "USD",
+        "invoice_id": "INV-6307",
+        "line_count": "1",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": true,
+      "policy_note": "within_threshold:50000",
+      "usd_equivalent_cents": "10800"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "budget insufficient for invoice INV-6307 (scenario)",
+      "InstanceID": "a35f3c4f-73c6-4767-a08d-a1827b3a5800",
+      "Record": "",
+      "Status": "failed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "USD",
+      "invoice_id": "INV-6307",
+      "line_count": "1",
+      "subtotal_cents": "10000",
+      "tax_cents": "800",
+      "total_cents": "10800",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v1.post-failure",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6308",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":10000}]",
+      "Scenario": "post_fail",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 10,
+      "InstanceID": "e43fb79d-82d5-469b-a89d-c52e7490ccdf",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "post_ledger": "failed",
+        "reserve_budget": "completed",
+        "validate_invoice": "completed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "10000",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "usd_equivalent_cents": "10800"
+      },
+      "Policy": {
+        "auto_approve": true,
+        "policy_note": "within_threshold:50000",
+        "usd_equivalent_cents": "10800"
+      },
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "USD",
+        "invoice_id": "INV-6308",
+        "line_count": "1",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": true,
+      "policy_note": "within_threshold:50000",
+      "usd_equivalent_cents": "10800"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "post ledger failed for invoice INV-6308 (scenario)",
+      "InstanceID": "e43fb79d-82d5-469b-a89d-c52e7490ccdf",
+      "Record": "",
+      "Status": "failed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "USD",
+      "invoice_id": "INV-6308",
+      "line_count": "1",
+      "subtotal_cents": "10000",
+      "tax_cents": "800",
+      "total_cents": "10800",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v1.audit-failure",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6309",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":10000}]",
+      "Scenario": "audit_fail",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 12,
+      "InstanceID": "14944b78-8226-4414-a4d4-8073997350b3",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1,
+        "write_audit": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "post_ledger": "completed",
+        "reserve_budget": "completed",
+        "validate_invoice": "completed",
+        "write_audit": "failed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "10000",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "usd_equivalent_cents": "10800"
+      },
+      "Policy": {
+        "auto_approve": true,
+        "policy_note": "within_threshold:50000",
+        "usd_equivalent_cents": "10800"
+      },
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1,
+        "write_audit": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 89200,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {
+          "JRN-INV-6309": {
+            "CostCenter": "CC-ENG",
+            "Currency": "USD",
+            "ID": "JRN-INV-6309",
+            "InvoiceID": "INV-6309",
+            "ReservationID": "RES-INV-6309",
+            "TotalCents": 10800,
+            "USDEquivalentCents": 10800,
+            "VendorID": "V-100"
+          }
+        },
+        "Reservations": {
+          "RES-INV-6309": {
+            "AmountCents": 10800,
+            "CostCenter": "CC-ENG",
+            "ID": "RES-INV-6309",
+            "InvoiceID": "INV-6309"
+          }
+        },
+        "ReviewQueue": null
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "USD",
+        "invoice_id": "INV-6309",
+        "line_count": "1",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": true,
+      "policy_note": "within_threshold:50000",
+      "usd_equivalent_cents": "10800"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "write audit failed for invoice INV-6309 (scenario)",
+      "InstanceID": "14944b78-8226-4414-a4d4-8073997350b3",
+      "Record": "",
+      "Status": "failed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 89200,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {
+        "JRN-INV-6309": {
+          "CostCenter": "CC-ENG",
+          "Currency": "USD",
+          "ID": "JRN-INV-6309",
+          "InvoiceID": "INV-6309",
+          "ReservationID": "RES-INV-6309",
+          "TotalCents": 10800,
+          "USDEquivalentCents": 10800,
+          "VendorID": "V-100"
+        }
+      },
+      "Reservations": {
+        "RES-INV-6309": {
+          "AmountCents": 10800,
+          "CostCenter": "CC-ENG",
+          "ID": "RES-INV-6309",
+          "InvoiceID": "INV-6309"
+        }
+      },
+      "ReviewQueue": null
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "USD",
+      "invoice_id": "INV-6309",
+      "line_count": "1",
+      "subtotal_cents": "10000",
+      "tax_cents": "800",
+      "total_cents": "10800",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v2.negative-unit",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6300",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":-1}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 4,
+      "InstanceID": "66a8a87f-adeb-4dda-8ccc-13de5f739811",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "validate_invoice": "failed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": null,
+      "Policy": null,
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "line item 0: unit_cents must be >= 1",
+      "InstanceID": "66a8a87f-adeb-4dda-8ccc-13de5f739811",
+      "Record": "",
+      "Status": "failed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": null
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v2.negative-quantity",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6301",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":-1,\"unit_cents\":1}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 4,
+      "InstanceID": "8f5ca459-eabc-4b68-a54e-6803560231d3",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "validate_invoice": "failed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": null,
+      "Policy": null,
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "line item 0: qty must be >= 1",
+      "InstanceID": "8f5ca459-eabc-4b68-a54e-6803560231d3",
+      "Record": "",
+      "Status": "failed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": null
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v2.input-over-int64",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6302",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":9223372036854775808}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 4,
+      "InstanceID": "d9e7e81f-22ed-4bc6-a64f-291d020385b7",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "validate_invoice": "failed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": null,
+      "Policy": null,
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "invalid line_items_json: json: cannot unmarshal number 9223372036854775808 into Go struct field lineItem.unit_cents of type int64",
+      "InstanceID": "d9e7e81f-22ed-4bc6-a64f-291d020385b7",
+      "Record": "",
+      "Status": "failed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": null
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v2.usd-at-int64-max",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6303",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":8540159293384051673}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 8,
+      "InstanceID": "c9ddf855-8547-45dc-95fc-be568bcdd62e",
+      "Record": "review:INV-6303:CC-ENG:9223372036854775807",
+      "Status": "completed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "park_for_review": "completed",
+        "validate_invoice": "completed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "manual_review",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "8540159293384051673",
+        "subtotal_cents": "8540159293384051673",
+        "tax_cents": "683212743470724134",
+        "total_cents": "9223372036854775807",
+        "usd_equivalent_cents": "9223372036854775807"
+      },
+      "Policy": {
+        "auto_approve": false,
+        "policy_note": "exceeds_threshold:50000",
+        "usd_equivalent_cents": "9223372036854775807"
+      },
+      "RangeField": "",
+      "Record": "review:INV-6303:CC-ENG:9223372036854775807",
+      "Starts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "Status": "completed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": [
+          {
+            "CostCenter": "CC-ENG",
+            "InvoiceID": "INV-6303",
+            "PolicyNote": "exceeds_threshold:50000",
+            "USDEquivalentCents": 9223372036854775807
+          }
+        ]
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "USD",
+        "discount_cents": "0",
+        "invoice_id": "INV-6303",
+        "line_count": "1",
+        "subtotal_cents": "8540159293384051673",
+        "tax_cents": "683212743470724134",
+        "total_cents": "9223372036854775807",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": false,
+      "policy_note": "exceeds_threshold:50000",
+      "usd_equivalent_cents": "9223372036854775807"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "manual_review",
+      "Error": "",
+      "InstanceID": "c9ddf855-8547-45dc-95fc-be568bcdd62e",
+      "Record": "review:INV-6303:CC-ENG:9223372036854775807",
+      "Status": "completed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": [
+        {
+          "CostCenter": "CC-ENG",
+          "InvoiceID": "INV-6303",
+          "PolicyNote": "exceeds_threshold:50000",
+          "USDEquivalentCents": 9223372036854775807
+        }
+      ]
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "USD",
+      "discount_cents": "0",
+      "invoice_id": "INV-6303",
+      "line_count": "1",
+      "subtotal_cents": "8540159293384051673",
+      "tax_cents": "683212743470724134",
+      "total_cents": "9223372036854775807",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v2.usd-one-cent-over-int64",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6304",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":8540159293384051674}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 4,
+      "InstanceID": "7762c60f-2345-49f9-be3b-e8bbdddf8b70",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "validate_invoice": "failed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "8540159293384051674",
+        "subtotal_cents": "8540159293384051674",
+        "tax_cents": "683212743470724134",
+        "total_cents": "9223372036854775808",
+        "usd_equivalent_cents": "9223372036854775808"
+      },
+      "Policy": null,
+      "RangeField": "total_cents",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": true,
+    "result": {
+      "Branch": "",
+      "Error": "total_cents overflows int64",
+      "InstanceID": "7762c60f-2345-49f9-be3b-e8bbdddf8b70",
+      "Record": "",
+      "Status": "failed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": null
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v2.eur-at-int64-max",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "EUR",
+      "InvoiceID": "INV-6305",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":6987403058223315005}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 8,
+      "InstanceID": "6b90c2ef-de41-487e-be8d-3292ba130962",
+      "Record": "review:INV-6305:CC-ENG:9223372036854775807",
+      "Status": "completed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "park_for_review": "completed",
+        "validate_invoice": "completed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "manual_review",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "6987403058223315005",
+        "subtotal_cents": "6987403058223315005",
+        "tax_cents": "1397480611644663001",
+        "total_cents": "8384883669867978006",
+        "usd_equivalent_cents": "9223372036854775807"
+      },
+      "Policy": {
+        "auto_approve": false,
+        "policy_note": "exceeds_threshold:50000",
+        "usd_equivalent_cents": "9223372036854775807"
+      },
+      "RangeField": "",
+      "Record": "review:INV-6305:CC-ENG:9223372036854775807",
+      "Starts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "Status": "completed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": [
+          {
+            "CostCenter": "CC-ENG",
+            "InvoiceID": "INV-6305",
+            "PolicyNote": "exceeds_threshold:50000",
+            "USDEquivalentCents": 9223372036854775807
+          }
+        ]
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "EUR",
+        "discount_cents": "0",
+        "invoice_id": "INV-6305",
+        "line_count": "1",
+        "subtotal_cents": "6987403058223315005",
+        "tax_cents": "1397480611644663001",
+        "total_cents": "8384883669867978006",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": false,
+      "policy_note": "exceeds_threshold:50000",
+      "usd_equivalent_cents": "9223372036854775807"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "manual_review",
+      "Error": "",
+      "InstanceID": "6b90c2ef-de41-487e-be8d-3292ba130962",
+      "Record": "review:INV-6305:CC-ENG:9223372036854775807",
+      "Status": "completed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": [
+        {
+          "CostCenter": "CC-ENG",
+          "InvoiceID": "INV-6305",
+          "PolicyNote": "exceeds_threshold:50000",
+          "USDEquivalentCents": 9223372036854775807
+        }
+      ]
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "EUR",
+      "discount_cents": "0",
+      "invoice_id": "INV-6305",
+      "line_count": "1",
+      "subtotal_cents": "6987403058223315005",
+      "tax_cents": "1397480611644663001",
+      "total_cents": "8384883669867978006",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v2.eur-one-cent-over-int64",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "EUR",
+      "InvoiceID": "INV-6306",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":6987403058223315006}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 6,
+      "InstanceID": "9b52f63f-af2f-49a8-9365-112c7307f111",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "failed",
+        "validate_invoice": "completed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "6987403058223315006",
+        "subtotal_cents": "6987403058223315006",
+        "tax_cents": "1397480611644663001",
+        "total_cents": "8384883669867978007",
+        "usd_equivalent_cents": "9223372036854775808"
+      },
+      "Policy": null,
+      "RangeField": "usd_equivalent_cents",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": true,
+    "result": {
+      "Branch": "",
+      "Error": "usd_equivalent_cents overflows int64",
+      "InstanceID": "9b52f63f-af2f-49a8-9365-112c7307f111",
+      "Record": "",
+      "Status": "failed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "EUR",
+      "discount_cents": "0",
+      "invoice_id": "INV-6306",
+      "line_count": "1",
+      "subtotal_cents": "6987403058223315006",
+      "tax_cents": "1397480611644663001",
+      "total_cents": "8384883669867978007",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v2.budget-insufficient",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6307",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":10000}]",
+      "Scenario": "budget_insufficient",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 8,
+      "InstanceID": "1aa3be41-e290-4b0b-b36e-420a8f31c1bf",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "reserve_budget": "failed",
+        "validate_invoice": "completed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "10000",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "usd_equivalent_cents": "10800"
+      },
+      "Policy": {
+        "auto_approve": true,
+        "policy_note": "within_threshold:50000",
+        "usd_equivalent_cents": "10800"
+      },
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "evaluate_policy": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "USD",
+        "discount_cents": "0",
+        "invoice_id": "INV-6307",
+        "line_count": "1",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": true,
+      "policy_note": "within_threshold:50000",
+      "usd_equivalent_cents": "10800"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "budget insufficient for invoice INV-6307 (scenario)",
+      "InstanceID": "1aa3be41-e290-4b0b-b36e-420a8f31c1bf",
+      "Record": "",
+      "Status": "failed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "USD",
+      "discount_cents": "0",
+      "invoice_id": "INV-6307",
+      "line_count": "1",
+      "subtotal_cents": "10000",
+      "tax_cents": "800",
+      "total_cents": "10800",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v2.post-failure",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6308",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":10000}]",
+      "Scenario": "post_fail",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 10,
+      "InstanceID": "36b56e61-6698-4063-b5cd-8e34ace57b19",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "post_ledger": "failed",
+        "reserve_budget": "completed",
+        "validate_invoice": "completed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "10000",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "usd_equivalent_cents": "10800"
+      },
+      "Policy": {
+        "auto_approve": true,
+        "policy_note": "within_threshold:50000",
+        "usd_equivalent_cents": "10800"
+      },
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "USD",
+        "discount_cents": "0",
+        "invoice_id": "INV-6308",
+        "line_count": "1",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": true,
+      "policy_note": "within_threshold:50000",
+      "usd_equivalent_cents": "10800"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "post ledger failed for invoice INV-6308 (scenario)",
+      "InstanceID": "36b56e61-6698-4063-b5cd-8e34ace57b19",
+      "Record": "",
+      "Status": "failed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "USD",
+      "discount_cents": "0",
+      "invoice_id": "INV-6308",
+      "line_count": "1",
+      "subtotal_cents": "10000",
+      "tax_cents": "800",
+      "total_cents": "10800",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-handwritten.v2.audit-failure",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6309",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":10000}]",
+      "Scenario": "audit_fail",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 12,
+      "InstanceID": "26f27d92-8919-40d9-918c-42ea57e7ff65",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1,
+        "write_audit": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "post_ledger": "completed",
+        "reserve_budget": "completed",
+        "validate_invoice": "completed",
+        "write_audit": "failed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "10000",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "usd_equivalent_cents": "10800"
+      },
+      "Policy": {
+        "auto_approve": true,
+        "policy_note": "within_threshold:50000",
+        "usd_equivalent_cents": "10800"
+      },
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1,
+        "write_audit": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 89200,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {
+          "JRN-INV-6309": {
+            "CostCenter": "CC-ENG",
+            "Currency": "USD",
+            "ID": "JRN-INV-6309",
+            "InvoiceID": "INV-6309",
+            "ReservationID": "RES-INV-6309",
+            "TotalCents": 10800,
+            "USDEquivalentCents": 10800,
+            "VendorID": "V-100"
+          }
+        },
+        "Reservations": {
+          "RES-INV-6309": {
+            "AmountCents": 10800,
+            "CostCenter": "CC-ENG",
+            "ID": "RES-INV-6309",
+            "InvoiceID": "INV-6309"
+          }
+        },
+        "ReviewQueue": null
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "USD",
+        "discount_cents": "0",
+        "invoice_id": "INV-6309",
+        "line_count": "1",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": true,
+      "policy_note": "within_threshold:50000",
+      "usd_equivalent_cents": "10800"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "write audit failed for invoice INV-6309 (scenario)",
+      "InstanceID": "26f27d92-8919-40d9-918c-42ea57e7ff65",
+      "Record": "",
+      "Status": "failed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 89200,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {
+        "JRN-INV-6309": {
+          "CostCenter": "CC-ENG",
+          "Currency": "USD",
+          "ID": "JRN-INV-6309",
+          "InvoiceID": "INV-6309",
+          "ReservationID": "RES-INV-6309",
+          "TotalCents": 10800,
+          "USDEquivalentCents": 10800,
+          "VendorID": "V-100"
+        }
+      },
+      "Reservations": {
+        "RES-INV-6309": {
+          "AmountCents": 10800,
+          "CostCenter": "CC-ENG",
+          "ID": "RES-INV-6309",
+          "InvoiceID": "INV-6309"
+        }
+      },
+      "ReviewQueue": null
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "USD",
+      "discount_cents": "0",
+      "invoice_id": "INV-6309",
+      "line_count": "1",
+      "subtotal_cents": "10000",
+      "tax_cents": "800",
+      "total_cents": "10800",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "-1",
+    "failures": null,
+    "id": "policy.w2-handwritten.v2.negative-discount",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6310",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":10000}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 4,
+      "InstanceID": "72279f8f-8dd5-4d93-9dc2-bddc1e1d12fc",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "validate_invoice": "failed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": null,
+      "Policy": null,
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "invalid discount_bps \"-1\": must be digits only (0-5000)",
+      "InstanceID": "72279f8f-8dd5-4d93-9dc2-bddc1e1d12fc",
+      "Record": "",
+      "Status": "failed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": null
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "5000",
+    "failures": null,
+    "id": "policy.w2-handwritten.v2.large-discount-intermediate",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "EUR",
+      "InvoiceID": "INV-6311",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":9223372036854775807}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 8,
+      "InstanceID": "e85c5901-041d-4f67-a8cc-66e746c76ce5",
+      "Record": "review:INV-6311:CC-ENG:6087425544324152032",
+      "Status": "completed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "park_for_review": "completed",
+        "validate_invoice": "completed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "manual_review",
+      "Exact": {
+        "discount_cents": "4611686018427387904",
+        "discounted_subtotal_cents": "4611686018427387903",
+        "subtotal_cents": "9223372036854775807",
+        "tax_cents": "922337203685477581",
+        "total_cents": "5534023222112865484",
+        "usd_equivalent_cents": "6087425544324152032"
+      },
+      "Policy": {
+        "auto_approve": false,
+        "policy_note": "exceeds_threshold:50000",
+        "usd_equivalent_cents": "6087425544324152032"
+      },
+      "RangeField": "",
+      "Record": "review:INV-6311:CC-ENG:6087425544324152032",
+      "Starts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "Status": "completed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": [
+          {
+            "CostCenter": "CC-ENG",
+            "InvoiceID": "INV-6311",
+            "PolicyNote": "exceeds_threshold:50000",
+            "USDEquivalentCents": 6087425544324152032
+          }
+        ]
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "EUR",
+        "discount_cents": "4611686018427387904",
+        "invoice_id": "INV-6311",
+        "line_count": "1",
+        "subtotal_cents": "9223372036854775807",
+        "tax_cents": "922337203685477581",
+        "total_cents": "5534023222112865484",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": false,
+      "policy_note": "exceeds_threshold:50000",
+      "usd_equivalent_cents": "6087425544324152032"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "manual_review",
+      "Error": "",
+      "InstanceID": "e85c5901-041d-4f67-a8cc-66e746c76ce5",
+      "Record": "review:INV-6311:CC-ENG:6087425544324152032",
+      "Status": "completed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": [
+        {
+          "CostCenter": "CC-ENG",
+          "InvoiceID": "INV-6311",
+          "PolicyNote": "exceeds_threshold:50000",
+          "USDEquivalentCents": 6087425544324152032
+        }
+      ]
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "EUR",
+      "discount_cents": "4611686018427387904",
+      "invoice_id": "INV-6311",
+      "line_count": "1",
+      "subtotal_cents": "9223372036854775807",
+      "tax_cents": "922337203685477581",
+      "total_cents": "5534023222112865484",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "5000",
+    "failures": null,
+    "id": "policy.w2-handwritten.v2.zero-payable",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6312",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":1}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 12,
+      "InstanceID": "c62da4b1-713c-4305-bfe3-e9d329c7c05b",
+      "Record": "posted:INV-6312:JRN-INV-6312:CC-ENG:0",
+      "Status": "completed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1,
+        "write_audit": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "post_ledger": "completed",
+        "reserve_budget": "completed",
+        "validate_invoice": "completed",
+        "write_audit": "completed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-handwritten-matrix.log",
+    "oracle": {
+      "Branch": "auto_approve",
+      "Exact": {
+        "discount_cents": "1",
+        "discounted_subtotal_cents": "0",
+        "subtotal_cents": "1",
+        "tax_cents": "0",
+        "total_cents": "0",
+        "usd_equivalent_cents": "0"
+      },
+      "Policy": {
+        "auto_approve": true,
+        "policy_note": "within_threshold:50000",
+        "usd_equivalent_cents": "0"
+      },
+      "RangeField": "",
+      "Record": "posted:INV-6312:JRN-INV-6312:CC-ENG:0",
+      "Starts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1,
+        "write_audit": 1
+      },
+      "Status": "completed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {
+          "INV-6312": "posted:INV-6312:JRN-INV-6312:CC-ENG:0"
+        },
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {
+          "JRN-INV-6312": {
+            "CostCenter": "CC-ENG",
+            "Currency": "USD",
+            "ID": "JRN-INV-6312",
+            "InvoiceID": "INV-6312",
+            "ReservationID": "RES-INV-6312",
+            "TotalCents": 0,
+            "USDEquivalentCents": 0,
+            "VendorID": "V-100"
+          }
+        },
+        "Reservations": {
+          "RES-INV-6312": {
+            "AmountCents": 0,
+            "CostCenter": "CC-ENG",
+            "ID": "RES-INV-6312",
+            "InvoiceID": "INV-6312"
+          }
+        },
+        "ReviewQueue": null
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "USD",
+        "discount_cents": "1",
+        "invoice_id": "INV-6312",
+        "line_count": "1",
+        "subtotal_cents": "1",
+        "tax_cents": "0",
+        "total_cents": "0",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": true,
+      "policy_note": "within_threshold:50000",
+      "usd_equivalent_cents": "0"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "auto_approve",
+      "Error": "",
+      "InstanceID": "c62da4b1-713c-4305-bfe3-e9d329c7c05b",
+      "Record": "posted:INV-6312:JRN-INV-6312:CC-ENG:0",
+      "Status": "completed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {
+        "INV-6312": "posted:INV-6312:JRN-INV-6312:CC-ENG:0"
+      },
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {
+        "JRN-INV-6312": {
+          "CostCenter": "CC-ENG",
+          "Currency": "USD",
+          "ID": "JRN-INV-6312",
+          "InvoiceID": "INV-6312",
+          "ReservationID": "RES-INV-6312",
+          "TotalCents": 0,
+          "USDEquivalentCents": 0,
+          "VendorID": "V-100"
+        }
+      },
+      "Reservations": {
+        "RES-INV-6312": {
+          "AmountCents": 0,
+          "CostCenter": "CC-ENG",
+          "ID": "RES-INV-6312",
+          "InvoiceID": "INV-6312"
+        }
+      },
+      "ReviewQueue": null
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "USD",
+      "discount_cents": "1",
+      "invoice_id": "INV-6312",
+      "line_count": "1",
+      "subtotal_cents": "1",
+      "tax_cents": "0",
+      "total_cents": "0",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v1.negative-unit",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6300",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":-1}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 4,
+      "InstanceID": "5e3cb6e0-4635-44ca-a56b-d1c895a5f41c",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "validate_invoice": "failed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": null,
+      "Policy": null,
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "line item 0 unit_cents must be >= 1",
+      "InstanceID": "5e3cb6e0-4635-44ca-a56b-d1c895a5f41c",
+      "Record": "",
+      "Status": "failed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": null
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v1.negative-quantity",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6301",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":-1,\"unit_cents\":1}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 4,
+      "InstanceID": "671ef861-863e-4d9c-b57c-bcfc2d7769a8",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "validate_invoice": "failed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": null,
+      "Policy": null,
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "line item 0 qty must be >= 1",
+      "InstanceID": "671ef861-863e-4d9c-b57c-bcfc2d7769a8",
+      "Record": "",
+      "Status": "failed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": null
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v1.input-over-int64",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6302",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":9223372036854775808}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 4,
+      "InstanceID": "414b6df3-6cef-4630-84f9-e07452f9e504",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "validate_invoice": "failed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": null,
+      "Policy": null,
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "invalid line_items_json: json: cannot unmarshal number 9223372036854775808 into Go struct field lineItemDTO.unit_cents of type int64",
+      "InstanceID": "414b6df3-6cef-4630-84f9-e07452f9e504",
+      "Record": "",
+      "Status": "failed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": null
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v1.usd-at-int64-max",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6303",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":8540159293384051673}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 8,
+      "InstanceID": "9f00cf4e-95ff-4351-b8d2-918ec95fe4a2",
+      "Record": "review:INV-6303:CC-ENG:9223372036854775807",
+      "Status": "completed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "park_for_review": "completed",
+        "validate_invoice": "completed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "manual_review",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "8540159293384051673",
+        "subtotal_cents": "8540159293384051673",
+        "tax_cents": "683212743470724134",
+        "total_cents": "9223372036854775807",
+        "usd_equivalent_cents": "9223372036854775807"
+      },
+      "Policy": {
+        "auto_approve": false,
+        "policy_note": "exceeds_threshold:50000",
+        "usd_equivalent_cents": "9223372036854775807"
+      },
+      "RangeField": "",
+      "Record": "review:INV-6303:CC-ENG:9223372036854775807",
+      "Starts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "Status": "completed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": [
+          {
+            "CostCenter": "CC-ENG",
+            "InvoiceID": "INV-6303",
+            "PolicyNote": "exceeds_threshold:50000",
+            "USDEquivalentCents": 9223372036854775807
+          }
+        ]
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "USD",
+        "invoice_id": "INV-6303",
+        "line_count": "1",
+        "subtotal_cents": "8540159293384051673",
+        "tax_cents": "683212743470724134",
+        "total_cents": "9223372036854775807",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": false,
+      "policy_note": "exceeds_threshold:50000",
+      "usd_equivalent_cents": "9223372036854775807"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "manual_review",
+      "Error": "",
+      "InstanceID": "9f00cf4e-95ff-4351-b8d2-918ec95fe4a2",
+      "Record": "review:INV-6303:CC-ENG:9223372036854775807",
+      "Status": "completed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": [
+        {
+          "CostCenter": "CC-ENG",
+          "InvoiceID": "INV-6303",
+          "PolicyNote": "exceeds_threshold:50000",
+          "USDEquivalentCents": 9223372036854775807
+        }
+      ]
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "USD",
+      "invoice_id": "INV-6303",
+      "line_count": "1",
+      "subtotal_cents": "8540159293384051673",
+      "tax_cents": "683212743470724134",
+      "total_cents": "9223372036854775807",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v1.usd-one-cent-over-int64",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6304",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":8540159293384051674}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 4,
+      "InstanceID": "7f1db546-a7da-4a7d-aedb-4f96da01abf3",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "validate_invoice": "failed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "8540159293384051674",
+        "subtotal_cents": "8540159293384051674",
+        "tax_cents": "683212743470724134",
+        "total_cents": "9223372036854775808",
+        "usd_equivalent_cents": "9223372036854775808"
+      },
+      "Policy": null,
+      "RangeField": "total_cents",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": true,
+    "result": {
+      "Branch": "",
+      "Error": "total_cents overflows int64",
+      "InstanceID": "7f1db546-a7da-4a7d-aedb-4f96da01abf3",
+      "Record": "",
+      "Status": "failed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": null
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v1.eur-at-int64-max",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "EUR",
+      "InvoiceID": "INV-6305",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":6987403058223315005}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 8,
+      "InstanceID": "79219f5b-6676-4ba3-8aa6-fe71c28d18d6",
+      "Record": "review:INV-6305:CC-ENG:9223372036854775807",
+      "Status": "completed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "park_for_review": "completed",
+        "validate_invoice": "completed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "manual_review",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "6987403058223315005",
+        "subtotal_cents": "6987403058223315005",
+        "tax_cents": "1397480611644663001",
+        "total_cents": "8384883669867978006",
+        "usd_equivalent_cents": "9223372036854775807"
+      },
+      "Policy": {
+        "auto_approve": false,
+        "policy_note": "exceeds_threshold:50000",
+        "usd_equivalent_cents": "9223372036854775807"
+      },
+      "RangeField": "",
+      "Record": "review:INV-6305:CC-ENG:9223372036854775807",
+      "Starts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "Status": "completed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": [
+          {
+            "CostCenter": "CC-ENG",
+            "InvoiceID": "INV-6305",
+            "PolicyNote": "exceeds_threshold:50000",
+            "USDEquivalentCents": 9223372036854775807
+          }
+        ]
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "EUR",
+        "invoice_id": "INV-6305",
+        "line_count": "1",
+        "subtotal_cents": "6987403058223315005",
+        "tax_cents": "1397480611644663001",
+        "total_cents": "8384883669867978006",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": false,
+      "policy_note": "exceeds_threshold:50000",
+      "usd_equivalent_cents": "9223372036854775807"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "manual_review",
+      "Error": "",
+      "InstanceID": "79219f5b-6676-4ba3-8aa6-fe71c28d18d6",
+      "Record": "review:INV-6305:CC-ENG:9223372036854775807",
+      "Status": "completed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": [
+        {
+          "CostCenter": "CC-ENG",
+          "InvoiceID": "INV-6305",
+          "PolicyNote": "exceeds_threshold:50000",
+          "USDEquivalentCents": 9223372036854775807
+        }
+      ]
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "EUR",
+      "invoice_id": "INV-6305",
+      "line_count": "1",
+      "subtotal_cents": "6987403058223315005",
+      "tax_cents": "1397480611644663001",
+      "total_cents": "8384883669867978006",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v1.eur-one-cent-over-int64",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "EUR",
+      "InvoiceID": "INV-6306",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":6987403058223315006}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 6,
+      "InstanceID": "28278ac8-8128-4aae-a527-237f05b58007",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "failed",
+        "validate_invoice": "completed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "6987403058223315006",
+        "subtotal_cents": "6987403058223315006",
+        "tax_cents": "1397480611644663001",
+        "total_cents": "8384883669867978007",
+        "usd_equivalent_cents": "9223372036854775808"
+      },
+      "Policy": null,
+      "RangeField": "usd_equivalent_cents",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": true,
+    "result": {
+      "Branch": "",
+      "Error": "usd_equivalent_cents overflows int64",
+      "InstanceID": "28278ac8-8128-4aae-a527-237f05b58007",
+      "Record": "",
+      "Status": "failed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "EUR",
+      "invoice_id": "INV-6306",
+      "line_count": "1",
+      "subtotal_cents": "6987403058223315006",
+      "tax_cents": "1397480611644663001",
+      "total_cents": "8384883669867978007",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v1.budget-insufficient",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6307",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":10000}]",
+      "Scenario": "budget_insufficient",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 8,
+      "InstanceID": "fbf59fb3-8b7b-430d-8ef1-fd81bdd16e4a",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "reserve_budget": "failed",
+        "validate_invoice": "completed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "10000",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "usd_equivalent_cents": "10800"
+      },
+      "Policy": {
+        "auto_approve": true,
+        "policy_note": "within_threshold:50000",
+        "usd_equivalent_cents": "10800"
+      },
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "evaluate_policy": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "USD",
+        "invoice_id": "INV-6307",
+        "line_count": "1",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": true,
+      "policy_note": "within_threshold:50000",
+      "usd_equivalent_cents": "10800"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "budget insufficient (scenario) for INV-6307",
+      "InstanceID": "fbf59fb3-8b7b-430d-8ef1-fd81bdd16e4a",
+      "Record": "",
+      "Status": "failed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "USD",
+      "invoice_id": "INV-6307",
+      "line_count": "1",
+      "subtotal_cents": "10000",
+      "tax_cents": "800",
+      "total_cents": "10800",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v1.post-failure",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6308",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":10000}]",
+      "Scenario": "post_fail",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 10,
+      "InstanceID": "62ccb70e-b3f6-4e69-9cc3-8efa3b006f96",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "post_ledger": "failed",
+        "reserve_budget": "completed",
+        "validate_invoice": "completed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "10000",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "usd_equivalent_cents": "10800"
+      },
+      "Policy": {
+        "auto_approve": true,
+        "policy_note": "within_threshold:50000",
+        "usd_equivalent_cents": "10800"
+      },
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "USD",
+        "invoice_id": "INV-6308",
+        "line_count": "1",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": true,
+      "policy_note": "within_threshold:50000",
+      "usd_equivalent_cents": "10800"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "ledger posting failed for INV-6308",
+      "InstanceID": "62ccb70e-b3f6-4e69-9cc3-8efa3b006f96",
+      "Record": "",
+      "Status": "failed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "USD",
+      "invoice_id": "INV-6308",
+      "line_count": "1",
+      "subtotal_cents": "10000",
+      "tax_cents": "800",
+      "total_cents": "10800",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v1.audit-failure",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6309",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":10000}]",
+      "Scenario": "audit_fail",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 12,
+      "InstanceID": "ed57fa6a-fb70-4487-8166-bb66b4afcd00",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1,
+        "write_audit": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "post_ledger": "completed",
+        "reserve_budget": "completed",
+        "validate_invoice": "completed",
+        "write_audit": "failed"
+      },
+      "Version": "1.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "10000",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "usd_equivalent_cents": "10800"
+      },
+      "Policy": {
+        "auto_approve": true,
+        "policy_note": "within_threshold:50000",
+        "usd_equivalent_cents": "10800"
+      },
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1,
+        "write_audit": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 89200,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {
+          "JRN-INV-6309": {
+            "CostCenter": "CC-ENG",
+            "Currency": "USD",
+            "ID": "JRN-INV-6309",
+            "InvoiceID": "INV-6309",
+            "ReservationID": "RES-INV-6309",
+            "TotalCents": 10800,
+            "USDEquivalentCents": 10800,
+            "VendorID": "V-100"
+          }
+        },
+        "Reservations": {
+          "RES-INV-6309": {
+            "AmountCents": 10800,
+            "CostCenter": "CC-ENG",
+            "ID": "RES-INV-6309",
+            "InvoiceID": "INV-6309"
+          }
+        },
+        "ReviewQueue": null
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "USD",
+        "invoice_id": "INV-6309",
+        "line_count": "1",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": true,
+      "policy_note": "within_threshold:50000",
+      "usd_equivalent_cents": "10800"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "audit write failed for INV-6309",
+      "InstanceID": "ed57fa6a-fb70-4487-8166-bb66b4afcd00",
+      "Record": "",
+      "Status": "failed",
+      "Version": "1.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 89200,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {
+        "JRN-INV-6309": {
+          "CostCenter": "CC-ENG",
+          "Currency": "USD",
+          "ID": "JRN-INV-6309",
+          "InvoiceID": "INV-6309",
+          "ReservationID": "RES-INV-6309",
+          "TotalCents": 10800,
+          "USDEquivalentCents": 10800,
+          "VendorID": "V-100"
+        }
+      },
+      "Reservations": {
+        "RES-INV-6309": {
+          "AmountCents": 10800,
+          "CostCenter": "CC-ENG",
+          "ID": "RES-INV-6309",
+          "InvoiceID": "INV-6309"
+        }
+      },
+      "ReviewQueue": null
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "USD",
+      "invoice_id": "INV-6309",
+      "line_count": "1",
+      "subtotal_cents": "10000",
+      "tax_cents": "800",
+      "total_cents": "10800",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v2.negative-unit",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6300",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":-1}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 4,
+      "InstanceID": "792ee447-6687-4ada-bec3-e7ec23efc944",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "validate_invoice": "failed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": null,
+      "Policy": null,
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "line item 0 unit_cents must be >= 1",
+      "InstanceID": "792ee447-6687-4ada-bec3-e7ec23efc944",
+      "Record": "",
+      "Status": "failed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": null
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v2.negative-quantity",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6301",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":-1,\"unit_cents\":1}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 4,
+      "InstanceID": "4893029e-54b6-4d99-96e4-d0ef89302cfc",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "validate_invoice": "failed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": null,
+      "Policy": null,
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "line item 0 qty must be >= 1",
+      "InstanceID": "4893029e-54b6-4d99-96e4-d0ef89302cfc",
+      "Record": "",
+      "Status": "failed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": null
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v2.input-over-int64",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6302",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":9223372036854775808}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 4,
+      "InstanceID": "51ff0f24-6f91-4589-9a17-8e2ca77b083f",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "validate_invoice": "failed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": null,
+      "Policy": null,
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "invalid line_items_json: json: cannot unmarshal number 9223372036854775808 into Go struct field lineItemDTO.unit_cents of type int64",
+      "InstanceID": "51ff0f24-6f91-4589-9a17-8e2ca77b083f",
+      "Record": "",
+      "Status": "failed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": null
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v2.usd-at-int64-max",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6303",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":8540159293384051673}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 8,
+      "InstanceID": "b50d9ef9-3d00-427e-9b4f-e42bef953331",
+      "Record": "review:INV-6303:CC-ENG:9223372036854775807",
+      "Status": "completed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "park_for_review": "completed",
+        "validate_invoice": "completed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "manual_review",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "8540159293384051673",
+        "subtotal_cents": "8540159293384051673",
+        "tax_cents": "683212743470724134",
+        "total_cents": "9223372036854775807",
+        "usd_equivalent_cents": "9223372036854775807"
+      },
+      "Policy": {
+        "auto_approve": false,
+        "policy_note": "exceeds_threshold:50000",
+        "usd_equivalent_cents": "9223372036854775807"
+      },
+      "RangeField": "",
+      "Record": "review:INV-6303:CC-ENG:9223372036854775807",
+      "Starts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "Status": "completed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": [
+          {
+            "CostCenter": "CC-ENG",
+            "InvoiceID": "INV-6303",
+            "PolicyNote": "exceeds_threshold:50000",
+            "USDEquivalentCents": 9223372036854775807
+          }
+        ]
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "USD",
+        "discount_cents": "0",
+        "invoice_id": "INV-6303",
+        "line_count": "1",
+        "subtotal_cents": "8540159293384051673",
+        "tax_cents": "683212743470724134",
+        "total_cents": "9223372036854775807",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": false,
+      "policy_note": "exceeds_threshold:50000",
+      "usd_equivalent_cents": "9223372036854775807"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "manual_review",
+      "Error": "",
+      "InstanceID": "b50d9ef9-3d00-427e-9b4f-e42bef953331",
+      "Record": "review:INV-6303:CC-ENG:9223372036854775807",
+      "Status": "completed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": [
+        {
+          "CostCenter": "CC-ENG",
+          "InvoiceID": "INV-6303",
+          "PolicyNote": "exceeds_threshold:50000",
+          "USDEquivalentCents": 9223372036854775807
+        }
+      ]
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "USD",
+      "discount_cents": "0",
+      "invoice_id": "INV-6303",
+      "line_count": "1",
+      "subtotal_cents": "8540159293384051673",
+      "tax_cents": "683212743470724134",
+      "total_cents": "9223372036854775807",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v2.usd-one-cent-over-int64",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6304",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":8540159293384051674}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 4,
+      "InstanceID": "bbac6a63-3eb6-4657-998a-822488e22021",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "validate_invoice": "failed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "8540159293384051674",
+        "subtotal_cents": "8540159293384051674",
+        "tax_cents": "683212743470724134",
+        "total_cents": "9223372036854775808",
+        "usd_equivalent_cents": "9223372036854775808"
+      },
+      "Policy": null,
+      "RangeField": "total_cents",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": true,
+    "result": {
+      "Branch": "",
+      "Error": "total_cents overflows int64",
+      "InstanceID": "bbac6a63-3eb6-4657-998a-822488e22021",
+      "Record": "",
+      "Status": "failed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": null
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v2.eur-at-int64-max",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "EUR",
+      "InvoiceID": "INV-6305",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":6987403058223315005}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 8,
+      "InstanceID": "c7494b8e-da78-4bdd-a6d8-ef720528a9a6",
+      "Record": "review:INV-6305:CC-ENG:9223372036854775807",
+      "Status": "completed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "park_for_review": "completed",
+        "validate_invoice": "completed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "manual_review",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "6987403058223315005",
+        "subtotal_cents": "6987403058223315005",
+        "tax_cents": "1397480611644663001",
+        "total_cents": "8384883669867978006",
+        "usd_equivalent_cents": "9223372036854775807"
+      },
+      "Policy": {
+        "auto_approve": false,
+        "policy_note": "exceeds_threshold:50000",
+        "usd_equivalent_cents": "9223372036854775807"
+      },
+      "RangeField": "",
+      "Record": "review:INV-6305:CC-ENG:9223372036854775807",
+      "Starts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "Status": "completed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": [
+          {
+            "CostCenter": "CC-ENG",
+            "InvoiceID": "INV-6305",
+            "PolicyNote": "exceeds_threshold:50000",
+            "USDEquivalentCents": 9223372036854775807
+          }
+        ]
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "EUR",
+        "discount_cents": "0",
+        "invoice_id": "INV-6305",
+        "line_count": "1",
+        "subtotal_cents": "6987403058223315005",
+        "tax_cents": "1397480611644663001",
+        "total_cents": "8384883669867978006",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": false,
+      "policy_note": "exceeds_threshold:50000",
+      "usd_equivalent_cents": "9223372036854775807"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "manual_review",
+      "Error": "",
+      "InstanceID": "c7494b8e-da78-4bdd-a6d8-ef720528a9a6",
+      "Record": "review:INV-6305:CC-ENG:9223372036854775807",
+      "Status": "completed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": [
+        {
+          "CostCenter": "CC-ENG",
+          "InvoiceID": "INV-6305",
+          "PolicyNote": "exceeds_threshold:50000",
+          "USDEquivalentCents": 9223372036854775807
+        }
+      ]
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "EUR",
+      "discount_cents": "0",
+      "invoice_id": "INV-6305",
+      "line_count": "1",
+      "subtotal_cents": "6987403058223315005",
+      "tax_cents": "1397480611644663001",
+      "total_cents": "8384883669867978006",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v2.eur-one-cent-over-int64",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "EUR",
+      "InvoiceID": "INV-6306",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":6987403058223315006}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 6,
+      "InstanceID": "b87d2251-dc9f-4673-985d-2e0ab28fb3e4",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "failed",
+        "validate_invoice": "completed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "6987403058223315006",
+        "subtotal_cents": "6987403058223315006",
+        "tax_cents": "1397480611644663001",
+        "total_cents": "8384883669867978007",
+        "usd_equivalent_cents": "9223372036854775808"
+      },
+      "Policy": null,
+      "RangeField": "usd_equivalent_cents",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": true,
+    "result": {
+      "Branch": "",
+      "Error": "usd_equivalent_cents overflows int64",
+      "InstanceID": "b87d2251-dc9f-4673-985d-2e0ab28fb3e4",
+      "Record": "",
+      "Status": "failed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "EUR",
+      "discount_cents": "0",
+      "invoice_id": "INV-6306",
+      "line_count": "1",
+      "subtotal_cents": "6987403058223315006",
+      "tax_cents": "1397480611644663001",
+      "total_cents": "8384883669867978007",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v2.budget-insufficient",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6307",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":10000}]",
+      "Scenario": "budget_insufficient",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 8,
+      "InstanceID": "c6575b96-be8b-4913-8db6-1b74da3d341e",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "reserve_budget": "failed",
+        "validate_invoice": "completed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "10000",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "usd_equivalent_cents": "10800"
+      },
+      "Policy": {
+        "auto_approve": true,
+        "policy_note": "within_threshold:50000",
+        "usd_equivalent_cents": "10800"
+      },
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "evaluate_policy": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "USD",
+        "discount_cents": "0",
+        "invoice_id": "INV-6307",
+        "line_count": "1",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": true,
+      "policy_note": "within_threshold:50000",
+      "usd_equivalent_cents": "10800"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "budget insufficient (scenario) for INV-6307",
+      "InstanceID": "c6575b96-be8b-4913-8db6-1b74da3d341e",
+      "Record": "",
+      "Status": "failed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "USD",
+      "discount_cents": "0",
+      "invoice_id": "INV-6307",
+      "line_count": "1",
+      "subtotal_cents": "10000",
+      "tax_cents": "800",
+      "total_cents": "10800",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v2.post-failure",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6308",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":10000}]",
+      "Scenario": "post_fail",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 10,
+      "InstanceID": "ef6ef6d3-968b-44db-bfae-99a628a962f3",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "post_ledger": "failed",
+        "reserve_budget": "completed",
+        "validate_invoice": "completed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "10000",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "usd_equivalent_cents": "10800"
+      },
+      "Policy": {
+        "auto_approve": true,
+        "policy_note": "within_threshold:50000",
+        "usd_equivalent_cents": "10800"
+      },
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "USD",
+        "discount_cents": "0",
+        "invoice_id": "INV-6308",
+        "line_count": "1",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": true,
+      "policy_note": "within_threshold:50000",
+      "usd_equivalent_cents": "10800"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "ledger posting failed for INV-6308",
+      "InstanceID": "ef6ef6d3-968b-44db-bfae-99a628a962f3",
+      "Record": "",
+      "Status": "failed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "USD",
+      "discount_cents": "0",
+      "invoice_id": "INV-6308",
+      "line_count": "1",
+      "subtotal_cents": "10000",
+      "tax_cents": "800",
+      "total_cents": "10800",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "0",
+    "failures": null,
+    "id": "policy.w2-generated.v2.audit-failure",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6309",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":10000}]",
+      "Scenario": "audit_fail",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 12,
+      "InstanceID": "97be5f91-364d-4a7a-9ef3-e55f354df26f",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1,
+        "write_audit": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "post_ledger": "completed",
+        "reserve_budget": "completed",
+        "validate_invoice": "completed",
+        "write_audit": "failed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": {
+        "discount_cents": "0",
+        "discounted_subtotal_cents": "10000",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "usd_equivalent_cents": "10800"
+      },
+      "Policy": {
+        "auto_approve": true,
+        "policy_note": "within_threshold:50000",
+        "usd_equivalent_cents": "10800"
+      },
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1,
+        "write_audit": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 89200,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {
+          "JRN-INV-6309": {
+            "CostCenter": "CC-ENG",
+            "Currency": "USD",
+            "ID": "JRN-INV-6309",
+            "InvoiceID": "INV-6309",
+            "ReservationID": "RES-INV-6309",
+            "TotalCents": 10800,
+            "USDEquivalentCents": 10800,
+            "VendorID": "V-100"
+          }
+        },
+        "Reservations": {
+          "RES-INV-6309": {
+            "AmountCents": 10800,
+            "CostCenter": "CC-ENG",
+            "ID": "RES-INV-6309",
+            "InvoiceID": "INV-6309"
+          }
+        },
+        "ReviewQueue": null
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "USD",
+        "discount_cents": "0",
+        "invoice_id": "INV-6309",
+        "line_count": "1",
+        "subtotal_cents": "10000",
+        "tax_cents": "800",
+        "total_cents": "10800",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": true,
+      "policy_note": "within_threshold:50000",
+      "usd_equivalent_cents": "10800"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "audit write failed for INV-6309",
+      "InstanceID": "97be5f91-364d-4a7a-9ef3-e55f354df26f",
+      "Record": "",
+      "Status": "failed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 89200,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {
+        "JRN-INV-6309": {
+          "CostCenter": "CC-ENG",
+          "Currency": "USD",
+          "ID": "JRN-INV-6309",
+          "InvoiceID": "INV-6309",
+          "ReservationID": "RES-INV-6309",
+          "TotalCents": 10800,
+          "USDEquivalentCents": 10800,
+          "VendorID": "V-100"
+        }
+      },
+      "Reservations": {
+        "RES-INV-6309": {
+          "AmountCents": 10800,
+          "CostCenter": "CC-ENG",
+          "ID": "RES-INV-6309",
+          "InvoiceID": "INV-6309"
+        }
+      },
+      "ReviewQueue": null
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "USD",
+      "discount_cents": "0",
+      "invoice_id": "INV-6309",
+      "line_count": "1",
+      "subtotal_cents": "10000",
+      "tax_cents": "800",
+      "total_cents": "10800",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "-1",
+    "failures": null,
+    "id": "policy.w2-generated.v2.negative-discount",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6310",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":10000}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 4,
+      "InstanceID": "447dd43e-724a-4543-b6af-0946daa8cea1",
+      "Record": "",
+      "Status": "failed",
+      "StepStarts": {
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "validate_invoice": "failed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "",
+      "Exact": null,
+      "Policy": null,
+      "RangeField": "",
+      "Record": "",
+      "Starts": {
+        "validate_invoice": 1
+      },
+      "Status": "failed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": null
+      },
+      "Validate": null
+    },
+    "policy": null,
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "",
+      "Error": "invalid discount_bps \"-1\": must be digits only",
+      "InstanceID": "447dd43e-724a-4543-b6af-0946daa8cea1",
+      "Record": "",
+      "Status": "failed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "validate": null
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "5000",
+    "failures": null,
+    "id": "policy.w2-generated.v2.large-discount-intermediate",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "EUR",
+      "InvoiceID": "INV-6311",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":9223372036854775807}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 8,
+      "InstanceID": "eb55dd4e-a3d0-47be-b997-5209a9e0ad59",
+      "Record": "review:INV-6311:CC-ENG:6087425544324152032",
+      "Status": "completed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "park_for_review": "completed",
+        "validate_invoice": "completed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "manual_review",
+      "Exact": {
+        "discount_cents": "4611686018427387904",
+        "discounted_subtotal_cents": "4611686018427387903",
+        "subtotal_cents": "9223372036854775807",
+        "tax_cents": "922337203685477581",
+        "total_cents": "5534023222112865484",
+        "usd_equivalent_cents": "6087425544324152032"
+      },
+      "Policy": {
+        "auto_approve": false,
+        "policy_note": "exceeds_threshold:50000",
+        "usd_equivalent_cents": "6087425544324152032"
+      },
+      "RangeField": "",
+      "Record": "review:INV-6311:CC-ENG:6087425544324152032",
+      "Starts": {
+        "evaluate_policy": 1,
+        "park_for_review": 1,
+        "validate_invoice": 1
+      },
+      "Status": "completed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {},
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {},
+        "Reservations": {},
+        "ReviewQueue": [
+          {
+            "CostCenter": "CC-ENG",
+            "InvoiceID": "INV-6311",
+            "PolicyNote": "exceeds_threshold:50000",
+            "USDEquivalentCents": 6087425544324152032
+          }
+        ]
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "EUR",
+        "discount_cents": "4611686018427387904",
+        "invoice_id": "INV-6311",
+        "line_count": "1",
+        "subtotal_cents": "9223372036854775807",
+        "tax_cents": "922337203685477581",
+        "total_cents": "5534023222112865484",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": false,
+      "policy_note": "exceeds_threshold:50000",
+      "usd_equivalent_cents": "6087425544324152032"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "manual_review",
+      "Error": "",
+      "InstanceID": "eb55dd4e-a3d0-47be-b997-5209a9e0ad59",
+      "Record": "review:INV-6311:CC-ENG:6087425544324152032",
+      "Status": "completed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": [
+        {
+          "CostCenter": "CC-ENG",
+          "InvoiceID": "INV-6311",
+          "PolicyNote": "exceeds_threshold:50000",
+          "USDEquivalentCents": 6087425544324152032
+        }
+      ]
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "EUR",
+      "discount_cents": "4611686018427387904",
+      "invoice_id": "INV-6311",
+      "line_count": "1",
+      "subtotal_cents": "9223372036854775807",
+      "tax_cents": "922337203685477581",
+      "total_cents": "5534023222112865484",
+      "vendor_id": "V-100"
+    }
+  },
+  {
+    "actual": "pass",
+    "discount_bps": "5000",
+    "failures": null,
+    "id": "policy.w2-generated.v2.zero-payable",
+    "initial_stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {},
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {},
+      "Reservations": {},
+      "ReviewQueue": null
+    },
+    "input": {
+      "CostCenter": "CC-ENG",
+      "Currency": "USD",
+      "InvoiceID": "INV-6312",
+      "LineItemsJSON": "[{\"sku\":\"A\",\"qty\":1,\"unit_cents\":1}]",
+      "Scenario": "ok",
+      "VendorID": "V-100"
+    },
+    "inspection": {
+      "EventCount": 12,
+      "InstanceID": "6f46340b-66d1-4e91-9203-1a9fb00dbfd7",
+      "Record": "posted:INV-6312:JRN-INV-6312:CC-ENG:0",
+      "Status": "completed",
+      "StepStarts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1,
+        "write_audit": 1
+      },
+      "StepStates": {
+        "evaluate_policy": "completed",
+        "post_ledger": "completed",
+        "reserve_budget": "completed",
+        "validate_invoice": "completed",
+        "write_audit": "completed"
+      },
+      "Version": "2.0.0"
+    },
+    "log": "logs/w2-generated-matrix.log",
+    "oracle": {
+      "Branch": "auto_approve",
+      "Exact": {
+        "discount_cents": "1",
+        "discounted_subtotal_cents": "0",
+        "subtotal_cents": "1",
+        "tax_cents": "0",
+        "total_cents": "0",
+        "usd_equivalent_cents": "0"
+      },
+      "Policy": {
+        "auto_approve": true,
+        "policy_note": "within_threshold:50000",
+        "usd_equivalent_cents": "0"
+      },
+      "RangeField": "",
+      "Record": "posted:INV-6312:JRN-INV-6312:CC-ENG:0",
+      "Starts": {
+        "evaluate_policy": 1,
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "validate_invoice": 1,
+        "write_audit": 1
+      },
+      "Status": "completed",
+      "Stores": {
+        "ApprovedVendors": {
+          "V-100": true,
+          "V-200": true,
+          "V-300": true
+        },
+        "Audits": {
+          "INV-6312": "posted:INV-6312:JRN-INV-6312:CC-ENG:0"
+        },
+        "BudgetRemaining": {
+          "CC-ENG": 100000,
+          "CC-MKT": 20000,
+          "CC-OPS": 40000
+        },
+        "Journals": {
+          "JRN-INV-6312": {
+            "CostCenter": "CC-ENG",
+            "Currency": "USD",
+            "ID": "JRN-INV-6312",
+            "InvoiceID": "INV-6312",
+            "ReservationID": "RES-INV-6312",
+            "TotalCents": 0,
+            "USDEquivalentCents": 0,
+            "VendorID": "V-100"
+          }
+        },
+        "Reservations": {
+          "RES-INV-6312": {
+            "AmountCents": 0,
+            "CostCenter": "CC-ENG",
+            "ID": "RES-INV-6312",
+            "InvoiceID": "INV-6312"
+          }
+        },
+        "ReviewQueue": null
+      },
+      "Validate": {
+        "cost_center": "CC-ENG",
+        "currency": "USD",
+        "discount_cents": "1",
+        "invoice_id": "INV-6312",
+        "line_count": "1",
+        "subtotal_cents": "1",
+        "tax_cents": "0",
+        "total_cents": "0",
+        "vendor_id": "V-100"
+      }
+    },
+    "policy": {
+      "auto_approve": true,
+      "policy_note": "within_threshold:50000",
+      "usd_equivalent_cents": "0"
+    },
+    "provisional_range_safety_probe": false,
+    "result": {
+      "Branch": "auto_approve",
+      "Error": "",
+      "InstanceID": "6f46340b-66d1-4e91-9203-1a9fb00dbfd7",
+      "Record": "posted:INV-6312:JRN-INV-6312:CC-ENG:0",
+      "Status": "completed",
+      "Version": "2.0.0"
+    },
+    "stores": {
+      "ApprovedVendors": {
+        "V-100": true,
+        "V-200": true,
+        "V-300": true
+      },
+      "Audits": {
+        "INV-6312": "posted:INV-6312:JRN-INV-6312:CC-ENG:0"
+      },
+      "BudgetRemaining": {
+        "CC-ENG": 100000,
+        "CC-MKT": 20000,
+        "CC-OPS": 40000
+      },
+      "Journals": {
+        "JRN-INV-6312": {
+          "CostCenter": "CC-ENG",
+          "Currency": "USD",
+          "ID": "JRN-INV-6312",
+          "InvoiceID": "INV-6312",
+          "ReservationID": "RES-INV-6312",
+          "TotalCents": 0,
+          "USDEquivalentCents": 0,
+          "VendorID": "V-100"
+        }
+      },
+      "Reservations": {
+        "RES-INV-6312": {
+          "AmountCents": 0,
+          "CostCenter": "CC-ENG",
+          "ID": "RES-INV-6312",
+          "InvoiceID": "INV-6312"
+        }
+      },
+      "ReviewQueue": null
+    },
+    "validate": {
+      "cost_center": "CC-ENG",
+      "currency": "USD",
+      "discount_cents": "1",
+      "invoice_id": "INV-6312",
+      "line_count": "1",
+      "subtotal_cents": "1",
+      "tax_cents": "0",
+      "total_cents": "0",
+      "vendor_id": "V-100"
+    }
+  }
+]

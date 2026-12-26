@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "kind": "graph",
+  "id": "invoice-approval",
+  "version": "1.0.0",
+  "name": "Vendor Invoice Approval \u0026 Ledger Posting",
+  "graph": {
+    "inputs": {
+      "cost_center": "string",
+      "currency": "string",
+      "invoice_id": "string",
+      "line_items_json": "string",
+      "scenario": "string",
+      "vendor_id": "string"
+    },
+    "initial": "validate-invoice",
+    "steps": [
+      {
+        "id": "validate-invoice",
+        "name": "validate-invoice",
+        "component": "validate-invoice@1.0.0",
+        "inputs": {
+          "cost_center": "workflow.inputs.cost_center",
+          "currency": "workflow.inputs.currency",
+          "invoice_id": "workflow.inputs.invoice_id",
+          "line_items_json": "workflow.inputs.line_items_json",
+          "scenario": "workflow.inputs.scenario",
+          "vendor_id": "workflow.inputs.vendor_id"
+        }
+      },
+      {
+        "id": "evaluate-policy",
+        "name": "evaluate-policy",
+        "component": "evaluate-policy@1.0.0",
+        "inputs": {
+          "cost_center": "steps.validate-invoice.outputs.cost_center",
+          "currency": "steps.validate-invoice.outputs.currency",
+          "total_cents": "steps.validate-invoice.outputs.total_cents"
+        }
+      },
+      {
+        "id": "reserve-budget",
+        "name": "reserve-budget",
+        "component": "reserve-budget@1.0.0",
+        "inputs": {
+          "cost_center": "steps.validate-invoice.outputs.cost_center",
+          "invoice_id": "steps.validate-invoice.outputs.invoice_id",
+          "scenario": "workflow.inputs.scenario",
+          "usd_equivalent_cents": "steps.evaluate-policy.outputs.usd_equivalent_cents"
+        }
+      },
+      {
+        "id": "post-ledger",
+        "name": "post-ledger",
+        "component": "post-ledger@1.0.0",
+        "inputs": {
+          "cost_center": "steps.validate-invoice.outputs.cost_center",
+          "currency": "steps.validate-invoice.outputs.currency",
+          "invoice_id": "steps.validate-invoice.outputs.invoice_id",
+          "reservation_id": "steps.reserve-budget.outputs.reservation_id",
+          "scenario": "workflow.inputs.scenario",
+          "total_cents": "steps.validate-invoice.outputs.total_cents",
+          "usd_equivalent_cents": "steps.evaluate-policy.outputs.usd_equivalent_cents",
+          "vendor_id": "steps.validate-invoice.outputs.vendor_id"
+        }
+      },
+      {
+        "id": "write-audit",
+        "name": "write-audit",
+        "component": "write-audit@1.0.0",
+        "inputs": {
+          "cost_center": "steps.validate-invoice.outputs.cost_center",
+          "invoice_id": "steps.validate-invoice.outputs.invoice_id",
+          "journal_id": "steps.post-ledger.outputs.journal_id",
+          "scenario": "workflow.inputs.scenario",
+          "usd_equivalent_cents": "steps.evaluate-policy.outputs.usd_equivalent_cents"
+        }
+      },
+      {
+        "id": "park-for-review",
+        "name": "park-for-review",
+        "component": "park-for-review@1.0.0",
+        "inputs": {
+          "cost_center": "steps.validate-invoice.outputs.cost_center",
+          "invoice_id": "steps.validate-invoice.outputs.invoice_id",
+          "policy_note": "steps.evaluate-policy.outputs.policy_note",
+          "usd_equivalent_cents": "steps.evaluate-policy.outputs.usd_equivalent_cents"
+        }
+      }
+    ],
+    "transitions": [
+      {
+        "from": "validate-invoice",
+        "to": "evaluate-policy"
+      },
+      {
+        "from": "evaluate-policy",
+        "to": "reserve-budget",
+        "when": {
+          "output": "auto_approve",
+          "equals": true
+        }
+      },
+      {
+        "from": "evaluate-policy",
+        "to": "park-for-review",
+        "when": {
+          "output": "auto_approve",
+          "equals": false
+        }
+      },
+      {
+        "from": "reserve-budget",
+        "to": "post-ledger"
+      },
+      {
+        "from": "post-ledger",
+        "to": "write-audit"
+      }
+    ]
+  }
+}

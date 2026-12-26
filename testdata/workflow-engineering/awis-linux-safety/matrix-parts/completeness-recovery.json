@@ -1,0 +1,68 @@
+[
+  {
+    "id": "recovery.w1-handwritten.v1",
+    "expected": "pass",
+    "assertion": "Observe committed first pure step, no later start or effect, actual SIGKILL, unchanged exact event prefix, same version, one start per expected step, matching business state and independent receipts.",
+    "classification": "positive-control"
+  },
+  {
+    "id": "recovery.w1-handwritten.v2",
+    "expected": "pass",
+    "assertion": "Observe committed first pure step, no later start or effect, actual SIGKILL, unchanged exact event prefix, same version, one start per expected step, matching business state and independent receipts.",
+    "classification": "positive-control"
+  },
+  {
+    "id": "recovery.w1-generated.v1",
+    "expected": "pass",
+    "assertion": "Observe committed first pure step, no later start or effect, actual SIGKILL, unchanged exact event prefix, same version, one start per expected step, matching business state and independent receipts.",
+    "classification": "positive-control"
+  },
+  {
+    "id": "recovery.w1-generated.v2",
+    "expected": "pass",
+    "assertion": "Observe committed first pure step, no later start or effect, actual SIGKILL, unchanged exact event prefix, same version, one start per expected step, matching business state and independent receipts.",
+    "classification": "positive-control"
+  },
+  {
+    "id": "recovery.w2-handwritten.v1",
+    "expected": "pass",
+    "assertion": "Observe committed first pure step, no later start or effect, actual SIGKILL, unchanged exact event prefix, same version, one start per expected step, matching business state and independent receipts.",
+    "classification": "positive-control"
+  },
+  {
+    "id": "recovery.w2-handwritten.v2",
+    "expected": "pass",
+    "assertion": "Observe committed first pure step, no later start or effect, actual SIGKILL, unchanged exact event prefix, same version, one start per expected step, matching business state and independent receipts.",
+    "classification": "positive-control"
+  },
+  {
+    "id": "recovery.w2-generated.v1",
+    "expected": "pass",
+    "assertion": "Observe committed first pure step, no later start or effect, actual SIGKILL, unchanged exact event prefix, same version, one start per expected step, matching business state and independent receipts.",
+    "classification": "positive-control"
+  },
+  {
+    "id": "recovery.w2-generated.v2",
+    "expected": "pass",
+    "assertion": "Observe committed first pure step, no later start or effect, actual SIGKILL, unchanged exact event prefix, same version, one start per expected step, matching business state and independent receipts.",
+    "classification": "positive-control"
+  },
+  {
+    "id": "completeness.generated-smoke",
+    "expected": "pass",
+    "assertion": "The original generated smoke test accepts the empty embedded adapter.",
+    "classification": "positive-control"
+  },
+  {
+    "id": "completeness.complete",
+    "expected": "pass",
+    "assertion": "The complete adapter posts the valid invoice through the generated session with exact application state.",
+    "classification": "positive-control"
+  },
+  {
+    "id": "completeness.compile-only",
+    "expected": "fail",
+    "assertion": "The incomplete adapter compiles and starts, then fails at its first missing method with zero application mutation.",
+    "classification": "seeded-negative-control"
+  }
+]

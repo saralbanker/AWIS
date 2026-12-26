@@ -1,0 +1,22 @@
+{
+  "after_sha256": "6f0e363b430873657e3bc2f4a9985231c94c364793439fc20df8b67f042f0080",
+  "before_sha256": "6f0e363b430873657e3bc2f4a9985231c94c364793439fc20df8b67f042f0080",
+  "changed_paths": [],
+  "identical": true,
+  "original_entries": 15653,
+  "preserved_trial": {
+    "archive_files": 87,
+    "archive_members": 107,
+    "archive_sha256": "a7221ab6fcda0bf82fc0ff631f91e4f2adfa0594c130577857049d18034226a5",
+    "frozen_requirements": {
+      "specs/invoice-approval.requirements.md": "c66ad96be6b1fbc528f2da0a29e1190d62b005128be401538f78f67fd8f8989d",
+      "specs/support-triage.requirements.md": "d5e6aab7f9efb1cd0e9369066ea8bd24da22bb2d40aae5a0154b46aa4a159c2f",
+      "workspaces/w1-generated/REQUIREMENTS.md": "d5e6aab7f9efb1cd0e9369066ea8bd24da22bb2d40aae5a0154b46aa4a159c2f",
+      "workspaces/w1-handwritten/REQUIREMENTS.md": "d5e6aab7f9efb1cd0e9369066ea8bd24da22bb2d40aae5a0154b46aa4a159c2f",
+      "workspaces/w2-generated/REQUIREMENTS.md": "c66ad96be6b1fbc528f2da0a29e1190d62b005128be401538f78f67fd8f8989d",
+      "workspaces/w2-handwritten/REQUIREMENTS.md": "c66ad96be6b1fbc528f2da0a29e1190d62b005128be401538f78f67fd8f8989d"
+    },
+    "historical_inventory_entries": 94,
+    "historical_inventory_sha256": "6842d13491f23f5b090ac8fb3a10ee860fa775c03ea495620f7be33b25ad03ce"
+  }
+}
