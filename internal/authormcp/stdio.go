@@ -192,7 +192,9 @@ func (s *server) initialize(req request) {
 	var params struct {
 		Version string `json:"protocolVersion"`
 	}
-	if s.negotiated || json.Unmarshal(req.Params, &params) != nil || params.Version == "" {
+	// A tunnel can start another logical session on this ready stdio
+	// connection. Return the same capabilities without resetting the session.
+	if (s.negotiated && !s.ready) || json.Unmarshal(req.Params, &params) != nil || params.Version == "" {
 		s.rpcError(req.ID, -32602, "Invalid params")
 		return
 	}

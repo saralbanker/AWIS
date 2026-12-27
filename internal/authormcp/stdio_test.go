@@ -106,6 +106,27 @@ func TestProtocolNegotiationAndErrors(t *testing.T) {
 	}
 }
 
+func TestProtocolRepeatedInitialization(t *testing.T) {
+	p := startProbe(t)
+	p.ready()
+
+	p.send(`{"jsonrpc":"2.0","id":2,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"awis-second-session","version":"1"}}}`)
+	res := p.receive()
+	result, ok := res.Result.(map[string]any)
+	if res.Error != nil || !ok || result["protocolVersion"] != protocolVersion {
+		t.Fatalf("second initialization failed: %+v", res)
+	}
+	p.send(`{"jsonrpc":"2.0","method":"notifications/initialized"}`)
+	p.send(`{"jsonrpc":"2.0","id":3,"method":"tools/list","params":{}}`)
+	if r := p.receive(); r.Result == nil || r.Error != nil {
+		t.Fatalf("tools/list after reinitialization failed: %+v", r)
+	}
+	p.send(`{"jsonrpc":"2.0","id":4,"method":"initialize","params":{"protocolVersion":17}}`)
+	if r := p.receive(); r.Error == nil || r.Error.Code != -32602 {
+		t.Fatalf("malformed reinitialization was accepted: %+v", r)
+	}
+}
+
 func TestProtocolCancellation(t *testing.T) {
 	started := make(chan struct{})
 	released := make(chan struct{})
