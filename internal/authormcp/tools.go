@@ -3,6 +3,7 @@ package authormcp
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"io"
 	"regexp"
 
@@ -109,13 +110,17 @@ func authoringTool(name, description string, readOnly bool, fields []argument, o
 				return encodeToolResult(result, false)
 			}
 			code := authoring.ErrorCode(err)
+			var devErr developmentError
+			if errors.As(err, &devErr) {
+				code = string(devErr)
+			}
 			var evidence any
 			if code == "fixture_mismatch" {
 				evidence = result
 			}
 			// Backend diagnostics can include local paths or untrusted file
 			// content. Return the stable code and a fixed message over MCP.
-			return toolFailure(code, "The AWIS authoring operation failed.", evidence)
+			return toolFailure(code, diagnostic(code), evidence)
 		},
 	}
 }
@@ -139,5 +144,28 @@ func encodeToolResult(value any, failed bool) toolResult {
 		Content:           []textContent{{Type: "text", Text: string(data)}},
 		StructuredContent: data,
 		IsError:           failed,
+	}
+}
+
+func diagnostic(code string) string {
+	switch code {
+	case "invalid_intent", "invalid_workflow":
+		return "Check the V1 intent schema, component references, and graph connections."
+	case "invalid_requirements":
+		return "Use V1 JSON requirements with valid IDs, typed ports, and supported effects and routes."
+	case "unsupported_format":
+		return "Select fixture-intent or go-requirements."
+	case "already_exists":
+		return "Choose a fresh bundle name."
+	case "invalid_package", "evidence_mismatch":
+		return "Check the bundle and its expected digest. Regenerate in a fresh bundle if the artifacts changed."
+	case "invalid_path", "not_found":
+		return "Check the simple bundle name and the generated artifact name."
+	case "unknown_artifact":
+		return "Choose an artifact listed by validation for this specification."
+	case "invalid_fixture", "fixture_mismatch":
+		return "Check fixture input and signal declarations and the expected terminal results."
+	default:
+		return "The AWIS authoring operation failed."
 	}
 }

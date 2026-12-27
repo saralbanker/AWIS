@@ -130,6 +130,12 @@ func CreateBytes(ctx context.Context, ws *workspace.Workspace, raw []byte, out s
 	return b.info, nil
 }
 
+// Render validates a fixture intent and returns its canonical package in memory.
+func Render(raw []byte) (map[string][]byte, error) {
+	b, err := build(raw)
+	return b.files, err
+}
+
 // Validate checks the published bytes against the trusted generator. A matching
 // digest in the lock alone cannot authorize a modified workflow.
 func Validate(ctx context.Context, ws *workspace.Workspace, directory string) (PackageInfo, error) {

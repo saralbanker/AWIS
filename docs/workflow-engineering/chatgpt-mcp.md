@@ -1,0 +1,148 @@
+# Here is how to connect AWIS to ChatGPT
+
+Use OpenAI Secure MCP Tunnel to run the existing AWIS stdio server as a private
+child process. The Linux checkout can use this route from ChatGPT web. A local
+plugin requires a supported ChatGPT Desktop host. Streamable HTTP would add
+a listener that this tunnel does not require. See the official
+[custom MCP instructions](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt),
+[plugin guide](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt),
+[tunnel guide](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels),
+and [MCP stdio specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports).
+
+## Prerequisites
+
+- Linux or macOS host, Go 1.26, Git, and the official
+  [tunnel-client binary](https://github.com/openai/tunnel-client/releases/latest)
+  on PATH. The client needs outbound HTTPS to `api.openai.com:443` (or
+  `mtls.api.openai.com:443` if your organization requires control-plane mTLS).
+  Python 3 is used for the optional local verification command.
+- ChatGPT Business, Enterprise or Edu on the web. Business requires a workspace
+  owner or admin. Enterprise/Edu also allows members with the relevant RBAC
+  permission. Check **Create plugins with MCPs** in workspace settings.
+- In [Platform tunnel settings](https://platform.openai.com/settings/organization/tunnels),
+  select or create a dedicated AWIS development tunnel and associate it with the
+  intended Platform organization and ChatGPT workspace. Creating it requires
+  Tunnels Read + Manage. The operator and the restricted runtime API key require
+  Tunnels Read + Use. Use the real tunnel ID assigned in Platform.
+- Confirm the founder's plan, workspace permission, tunnel entitlement, and
+  organization association in the founder's account.
+
+## Start the server and tunnel
+
+Run in Bash on the AWIS host. Run as an ordinary OS user with an exclusive
+development workspace. Use synthetic specifications and fixtures.
+
+```bash
+cd /mnt/data/projects/AWIS/AWIS-workflow-engineering
+git switch workflow-engineering
+git pull --ff-only origin workflow-engineering
+umask 077
+AWIS_DEV_DIR="$(mktemp -d /tmp/awis-chatgpt.XXXXXXXX)"
+mkdir -p "$AWIS_DEV_DIR/workspace" "$AWIS_DEV_DIR/go-build" "$AWIS_DEV_DIR/go-mod"
+export GOCACHE="${AWIS_GO_BUILD_CACHE:-$AWIS_DEV_DIR/go-build}"
+export GOMODCACHE="${AWIS_GO_MODULE_CACHE:-$AWIS_DEV_DIR/go-mod}"
+go build -o "$AWIS_DEV_DIR/awis" ./cmd/awis
+AWIS_MCP_COMMAND="$(command -v env) -i $AWIS_DEV_DIR/awis mcp serve --stdio --development --workspace $AWIS_DEV_DIR/workspace"
+AWIS_MCP_PROFILE="${AWIS_DEV_DIR##*/}"
+```
+
+Optional local protocol check. The probe starts and stops its own server.
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 examples/authoring/mcp_development.py "$AWIS_DEV_DIR/awis"
+```
+
+Use the Platform tunnel ID and enter the restricted runtime key at the hidden
+prompt. The profile saves an environment reference to the key. The AWIS child
+starts with an empty environment. Keep one client running per stdio tunnel.
+
+```bash
+tunnel-client help quickstart
+read -r -p 'Tunnel ID from Platform: ' CONTROL_PLANE_TUNNEL_ID
+read -r -s -p 'Restricted tunnel runtime key: ' CONTROL_PLANE_API_KEY
+printf '\n'
+export CONTROL_PLANE_TUNNEL_ID CONTROL_PLANE_API_KEY
+tunnel-client init --sample sample_mcp_stdio_local --profile "$AWIS_MCP_PROFILE" \
+  --tunnel-id "$CONTROL_PLANE_TUNNEL_ID" --mcp-command "$AWIS_MCP_COMMAND" \
+  --health-listen-addr 127.0.0.1:0
+tunnel-client doctor --profile "$AWIS_MCP_PROFILE" --explain
+tunnel-client run --profile "$AWIS_MCP_PROFILE"
+```
+
+Proceed when the client reports ready. To check independently, use the
+`health_url` printed at startup and append `/readyz`. See
+[OpenAI client setup](https://github.com/openai/tunnel-client/blob/master/docs/end-user-guide.md).
+
+## Add AWIS in ChatGPT
+
+1. Open [ChatGPT Plugins](https://chatgpt.com/plugins) in the associated
+   workspace. Select **+** → **Add custom MCP server**.
+2. Name it **AWIS Development**. Under **Connection**, select **Tunnel**.
+   Select the dedicated tunnel or enter the same ID from Platform.
+3. Select **No authentication** for the AWIS server. The private child uses
+   trusted stdio. OpenAI enforces tunnel access and authenticates
+   `tunnel-client` with the restricted runtime key. The ChatGPT form does
+   not receive the runtime key.
+4. Review and accept the risk prompt, then select **Create as a plugin**.
+   Verify the eight tools listed below. Install the plugin privately and
+   start a new chat. Type `@` and select **AWIS Development**.
+5. Attach `examples/authoring/routed.intent.yaml` and
+   `examples/authoring/routed-cases.json` from this checkout. Use this prompt:
+
+> Use AWIS Development. Call discover. Validate the attached intent in memory
+> as fixture-intent. Create a fresh bundle from the same intent and validate
+> the published bundle. Inspect only workflow.yaml. Run test with the attached
+> fixture suite and the workflow SHA-256 returned by create. Report the exact
+> bundle and artifact digest and the result of each case.
+
+Accept the generation confirmation if prompted. Both cases should pass.
+The approval case should return `approved`, and the rejection case should
+return `rejected`. See [OpenAI connection steps](https://developers.openai.com/plugins/deploy/connect-chatgpt).
+
+## Tools and bounds
+
+| Tools | Operation |
+| --- | --- |
+| `discover`, `inspect` | Version, supported formats, and the trusted component catalog. |
+| `awis_validate` | In-memory validation for `fixture-intent` YAML and `go-requirements` JSON. |
+| `create`, `validate` | Publish a fixture package once and check it against the compiler. |
+| `awis_generate` | Render the existing experimental Go generator profile and publish to a fresh bundle. |
+| `awis_inspect` | Compare one artifact to the original specification and return its digest and up to 8 KiB of preview. |
+| `test` | Run declarative fixtures against the validated bundle and expected workflow digest. Return case assertions and terminal outputs. |
+
+Use the existing Go requirements examples under `examples/generation/specs`.
+The MCP test runs built-in fixture handlers with in-memory SQLite. Go package
+generation and artifact checks do not run generated code. The server caps
+frames at 512 KiB, documents and artifacts at 64 KiB, active calls at four, and
+fixture suites at 16 cases. The call deadline is 15 seconds and the fixture
+budget is 5 seconds. The workspace publisher rejects replacement and path
+escape. Normal `awis mcp serve` keeps the original authoring interface.
+
+## Stop and disconnect
+
+Press Ctrl+C in the foreground tunnel terminal. The tunnel client stops the
+AWIS child. Then clear the key from the shell.
+
+```bash
+unset CONTROL_PLANE_API_KEY CONTROL_PLANE_TUNNEL_ID
+```
+
+In ChatGPT **Plugins** → **Installed**, open **AWIS Development** and disable
+it from its menu. Disconnect its app in **Settings** → **Apps** if it is
+listed there. If the tunnel is no longer needed, revoke the dedicated runtime
+key and remove the tunnel association in Platform. Generated artifacts
+remain in `$AWIS_DEV_DIR/workspace`.
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Server does not start | Check the build output and confirm the binary and private workspace exist. Run the local probe. |
+| No tools appear | Check `doctor`, readiness, the workspace association and that only one client uses the tunnel. Reopen the plugin and review its discovered tools. |
+| Authentication fails | Check the runtime key's Tunnels Read + Use and its Platform organization. Keep server auth set to No authentication for this stdio route. |
+| Generation or qualification is refused | Use supported input and a fresh bundle. Pass the workflow digest from that bundle, and use a declarative fixture suite. |
+| Tunnel or custom MCP option is missing | Verify the workspace plan, RBAC, and tunnel entitlement with the workspace and Platform administrators. |
+
+The stdio protocol probe and ChatGPT configuration are independent checks.
+ChatGPT discovery, authentication, and tool calls require the founder's
+workspace and its live tunnel.

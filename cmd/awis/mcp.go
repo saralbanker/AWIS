@@ -15,7 +15,7 @@ import (
 )
 
 const mcpUsage = `Usage:
-  awis mcp serve --stdio --workspace <directory>
+  awis mcp serve --stdio --workspace <directory> [--development]
 
 Use a dedicated workspace directory for generated fixture bundles.
 `
@@ -36,6 +36,7 @@ func runMCP(args []string) {
 	flags.SetOutput(io.Discard)
 	stdio := flags.Bool("stdio", true, "serve over standard input and output")
 	root := flags.String("workspace", "", "dedicated workspace directory")
+	development := flags.Bool("development", false, "enable isolated workflow engineering tools")
 	err := flags.Parse(args[1:])
 	if errors.Is(err, flag.ErrHelp) {
 		fmt.Print(mcpUsage)
@@ -54,7 +55,11 @@ func runMCP(args []string) {
 		fail(1, "could not prepare MCP standard streams", "", "")
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-	serveErr := authormcp.Serve(ctx, in, out, ws)
+	serve := authormcp.Serve
+	if *development {
+		serve = authormcp.ServeDevelopment
+	}
+	serveErr := serve(ctx, in, out, ws)
 	stop()
 	restore()
 	if err := errors.Join(serveErr, ws.Close()); err != nil {

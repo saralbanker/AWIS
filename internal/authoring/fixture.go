@@ -132,7 +132,13 @@ func Test(ctx context.Context, ws *workspace.Workspace, directory, fixturesPath 
 }
 
 // TestBytes runs all cases in one isolated database with one workflow version.
-func TestBytes(ctx context.Context, ws *workspace.Workspace, directory string, raw []byte) (result TestResult, err error) {
+func TestBytes(ctx context.Context, ws *workspace.Workspace, directory string, raw []byte) (TestResult, error) {
+	return TestBoundBytes(ctx, ws, directory, raw, "")
+}
+
+// TestBoundBytes checks the expected workflow digest against the same validated
+// package snapshot that will be executed. CLI callers may omit the digest.
+func TestBoundBytes(ctx context.Context, ws *workspace.Workspace, directory string, raw []byte, expectedDigest string) (result TestResult, err error) {
 	var suite fixtureSuite
 	if err := decodeFixture(raw, &suite); err != nil {
 		return result, err
@@ -142,6 +148,9 @@ func TestBytes(ctx context.Context, ws *workspace.Workspace, directory string, r
 	b, err := load(ctx, ws, directory)
 	if err != nil {
 		return result, err
+	}
+	if expectedDigest != "" && b.info.WorkflowSHA256 != expectedDigest {
+		return result, problem("evidence_mismatch", "the expected workflow digest differs from the validated package")
 	}
 	if err := checkSuite(b, suite); err != nil {
 		return result, err
