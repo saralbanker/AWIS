@@ -10,7 +10,7 @@ import (
 	"syscall"
 	"testing"
 
-	"example.com/trial/w2-handwritten/invoice"
+	"github.com/awis/awis/fixtures/w2-handwritten/invoice"
 )
 
 func openPersistent(t *testing.T, dbPath string, stores *invoice.Stores) invoice.PersistentHost {

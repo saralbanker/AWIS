@@ -102,7 +102,8 @@ def run_freshness(runner, workspace, _module):
             "-ldflags=-buildid=awis-safety-build-drift", "-c", "-o", alternate, "./invoice"], workspace):
         return False
     subject = {
-        "source": runner.repo.joinpath(".git/HEAD").read_text().strip(),
+        "source": runner.source if hasattr(runner, "source") else
+                  runner.repo.joinpath(".git/HEAD").read_text().strip(),
         "generator": sha(runner.generator), "workflow": BASELINE_GRAPH, "render": digest(base_inventory),
         "app_provider": digest(app_revision), "build": sha(binary), "suite": sha(suite),
         "verifier_code": sha(Path(__file__)),

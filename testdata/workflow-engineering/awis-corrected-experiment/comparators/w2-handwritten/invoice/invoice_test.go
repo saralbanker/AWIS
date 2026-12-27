@@ -11,7 +11,7 @@ import (
 	"syscall"
 	"testing"
 
-	"example.com/trial/w2-handwritten/invoice"
+	"github.com/awis/awis/fixtures/w2-handwritten/invoice"
 )
 
 func mustSession(t *testing.T, stores *invoice.Stores) invoice.Session {

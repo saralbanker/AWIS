@@ -6,9 +6,11 @@ import (
 	"fmt"
 	"strings"
 
-	wfv1 "example.com/trial/w2-generated/invoice/generated_v1"
+	wfv1 "github.com/awis/awis/fixtures/w2-generated/invoice/generated_v1"
+	wfv2 "github.com/awis/awis/fixtures/w2-generated/invoice/generated_v2"
+	"github.com/awis/awis/internal/managedhost"
+	"github.com/awis/awis/internal/managedinvoicefixture"
 	"github.com/awis/awis/sdk"
-	"github.com/awis/awis/workflowhost"
 )
 
 const (
@@ -16,11 +18,6 @@ const (
 	workflowID        = "invoice-approval"
 	maxDriverTicks    = 64
 )
-
-type registeredVersion struct {
-	def      *sdk.WorkflowDefinition
-	handlers []sdk.StepHandler
-}
 
 var stepIDToLogical = map[string]string{
 	"validate-invoice": "validate_invoice",
@@ -130,45 +127,35 @@ func driveUntilDone(
 }
 
 type persistentHost struct {
-	host *workflowhost.Host
+	host *managedhost.Host
 }
 
+// OpenPersistent verifies and opens the simulated invoice profile.
 func OpenPersistent(dbPath string, stores *Stores) (PersistentHost, error) {
+	return openPersistent(context.Background(), dbPath, stores, false)
+}
+
+func openPersistent(ctx context.Context, dbPath string, stores *Stores, conflict bool) (*persistentHost, error) {
 	if stores == nil {
 		return nil, fmt.Errorf("stores is nil")
 	}
-	v1Def, v1Handlers, _, err := wfv1.Compile(&adapterV1{stores: stores})
+	v1, h1, _, err := wfv1.Compile(&adapterV1{stores: stores})
 	if err != nil {
 		return nil, err
 	}
-	versions := []registeredVersion{{def: v1Def, handlers: v1Handlers}}
-	extras, err := extraVersions(stores)
+	v2, h2, _, err := wfv2.Compile(&adapterV2{stores: stores})
 	if err != nil {
 		return nil, err
 	}
-	versions = append(versions, extras...)
-
-	var allHandlers []sdk.StepHandler
-	for _, v := range versions {
-		allHandlers = append(allHandlers, v.handlers...)
+	if conflict {
+		v1.Name += " (conflicting)"
 	}
-	h, err := workflowhost.Open(dbPath, allHandlers...)
+	h, err := managedinvoicefixture.Open(ctx, dbPath, "generated", []managedinvoicefixture.Binding{
+		{Definition: v1, Handlers: h1},
+		{Definition: v2, Handlers: h2},
+	}, true)
 	if err != nil {
 		return nil, err
-	}
-	ctx := context.Background()
-	for _, v := range versions {
-		if err := h.Register(ctx, *v.def); err != nil {
-			// Reopening an existing SQLite DB may return an error when an identical
-			// immutable definition is already registered; ignore only exact idempotent
-			// re-registration by verifying with Register? No, let Register error bubble
-			// first if unexpected — wait for tests to verify exact SQLite behavior.
-			if !strings.Contains(strings.ToLower(err.Error()), "already registered") &&
-				!strings.Contains(strings.ToLower(err.Error()), "already exists") {
-				_ = h.Close()
-				return nil, err
-			}
-		}
 	}
 	return &persistentHost{host: h}, nil
 }
@@ -251,17 +238,11 @@ func (p *persistentHost) Close() error {
 	return p.host.Close()
 }
 
+// RegisterConflictCheck asks guarded startup to verify a conflicting v1.
 func RegisterConflictCheck(dbPath string) error {
-	def, handlers, _, err := wfv1.Compile(&adapterV1{stores: NewStores()})
+	h, err := openPersistent(context.Background(), dbPath, NewStores(), true)
 	if err != nil {
 		return err
 	}
-	h, err := workflowhost.Open(dbPath, handlers...)
-	if err != nil {
-		return err
-	}
-	defer h.Close()
-	changed := *def
-	changed.Name += " (mutated)"
-	return h.Register(context.Background(), changed)
+	return h.Close()
 }

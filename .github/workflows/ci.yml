@@ -71,6 +71,14 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         run: bash examples/generation/qualify-linux.sh
 
+      - name: Linux managed host invoice qualification
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          go mod download
+          PYTHONDONTWRITEBYTECODE=1 python3 testdata/workflow-engineering/awis-corrected-experiment/run-managed.py \
+            --modules "$(go env GOMODCACHE)" --cache "$(go env GOCACHE)" \
+            --output "$(mktemp -d)/managed-host"
+
       # Individual gates are run as named steps so a failure is legible in the
       # UI without opening logs. `make verify` runs the identical set and is
       # what developers run locally.

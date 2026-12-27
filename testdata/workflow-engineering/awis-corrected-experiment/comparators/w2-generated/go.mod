@@ -1,4 +1,4 @@
-module example.com/trial/w2-generated
+module github.com/awis/awis/fixtures/w2-generated
 
 go 1.26
 

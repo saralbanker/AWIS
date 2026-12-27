@@ -4,17 +4,9 @@ import (
 	"fmt"
 	"strconv"
 
-	wfv2 "example.com/trial/w2-generated/invoice/generated_v2"
+	wfv2 "github.com/awis/awis/fixtures/w2-generated/invoice/generated_v2"
 	"github.com/awis/awis/sdk"
 )
-
-func extraVersions(stores *Stores) ([]registeredVersion, error) {
-	v2Def, v2Handlers, _, err := wfv2.Compile(&adapterV2{stores: stores})
-	if err != nil {
-		return nil, err
-	}
-	return []registeredVersion{{def: v2Def, handlers: v2Handlers}}, nil
-}
 
 func validateDiscountBPS(raw string) (int64, error) {
 	if raw == "" {

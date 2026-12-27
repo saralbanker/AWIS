@@ -18,6 +18,7 @@ trap 'rm -rf -- "$scratch"' EXIT
     sha256sum -c <<'SUMS'
 a7221ab6fcda0bf82fc0ff631f91e4f2adfa0594c130577857049d18034226a5  awis-unified-architecture/trial-preservation.tar.gz
 76d54f010385d43b59a400a12c285f1de218283ec6ddbb71f26cddbf97b470cb  awis-linux-safety-332d0a1.tar.gz
+9ce3434cfe1ceac9be1d6ce87e1745a7a5afcf691f79a3716825e352b07cde32  awis-unified-architecture/corrected-experimental-evidence.tar.gz
 SUMS
 )
 git clone --quiet --no-local --no-checkout "$repo" "$scratch/AWIS-generation"
@@ -33,7 +34,8 @@ tar -xzf "$archives/awis-linux-safety-332d0a1.tar.gz" -C "$scratch"
 )
 cp -R "$repo/docs/workflow-engineering/awis-review" "$scratch/AWIS-generation/docs/"
 cp "$archives/AWIS-generation/docs/awis-review/AWIS-founder-review.zip" "$scratch/AWIS-generation/docs/awis-review/"
-cp -R "$fixtures/awis-corrected-experiment" "$scratch/"
+tar -xzf "$archives/awis-unified-architecture/corrected-experimental-evidence.tar.gz" -C "$scratch" \
+    awis-corrected-experiment/run.py awis-corrected-experiment/comparators awis-corrected-experiment/fixtures
 export PYTHONDONTWRITEBYTECODE=1
 python3 "$scratch/awis-linux-safety/run.py" --workspace "$scratch" --modules "$modules" --output "$output/historical"
 python3 "$scratch/awis-corrected-experiment/run.py" --workspace "$scratch" --modules "$modules" --output "$output/corrected"

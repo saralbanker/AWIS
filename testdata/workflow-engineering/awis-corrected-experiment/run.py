@@ -23,6 +23,11 @@ ARMS = ("w2-handwritten", "w2-generated")
 
 
 class Experiment(Runner):
+    source = SOURCE
+
+    def recovery_source(self, template, arm, module):
+        return worker_file(template, arm, "invoice", module)
+
     def __init__(self, root, output, scratch, modules):
         super().__init__(root, output, scratch, modules)
         self.trial = scratch / "trial"
@@ -49,10 +54,12 @@ class Experiment(Runner):
         (target / "safety_invoice_test.go").write_text(suite)
         shutil.copyfile(HERE / "fixtures/invoice_policy_test.go", target / "experimental_policy_test.go")
         if arm == "w2-generated":
-            shutil.copyfile(HISTORICAL / "fixtures/completeness_test.go", target / "safety_completeness_test.go")
+            completeness = (HISTORICAL / "fixtures/completeness_test.go").read_text()
+            completeness = completeness.replace('"example.com/trial/w2-generated/', f'"{module}/')
+            (target / "safety_completeness_test.go").write_text(completeness)
         template = (HISTORICAL / "fixtures/recovery_worker.go.in").read_text()
         worker = target / "safety_recovery_test.go"
-        worker.write_text(worker_file(template, arm, "invoice", module))
+        worker.write_text(self.recovery_source(template, arm, module))
         if not self.command(arm + "-format-worker", ["gofmt", "-w", worker], path):
             return False
         binary = self.scratch / f"{arm}.test"
@@ -71,7 +78,7 @@ class Experiment(Runner):
         for version in ("1.0.0", "2.0.0"):
             self.add_result(run_case(self, arm, binary, version))
         write_json(self.output / f"{arm}-receipt.json", {
-            "source": SOURCE,
+            "source": self.source,
             "delivered_comparator": files(HERE / "comparators" / arm),
             "scratch_comparator_and_suites": files(path),
             "frozen_invoice_fixture_sha256": sha(original),

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"sync"
 
-	wfv1 "example.com/trial/w2-generated/invoice/generated_v1"
+	wfv1 "github.com/awis/awis/fixtures/w2-generated/invoice/generated_v1"
 )
 
 type generatedSession struct {

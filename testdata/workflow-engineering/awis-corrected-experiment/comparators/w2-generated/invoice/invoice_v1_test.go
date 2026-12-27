@@ -14,9 +14,7 @@ import (
 	"testing"
 	"time"
 
-	wfv1 "example.com/trial/w2-generated/invoice/generated_v1"
 	"github.com/awis/awis/sdk"
-	"github.com/awis/awis/workflowhost"
 )
 
 func mustSession(t *testing.T, stores *Stores) Session {
@@ -568,19 +566,13 @@ func TestInvoiceV1WorkerHelper(t *testing.T) {
 	}
 	ctx := t.Context()
 	stores := NewStores()
-	def, handlers, _, err := wfv1.Compile(&adapterV1{stores: stores})
+	profile, err := openPersistent(ctx, db, stores, false)
 	if err != nil {
 		t.Fatal(err)
 	}
-	h, err := workflowhost.Open(db, handlers...)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer h.Close()
-	if err := h.Register(ctx, *def); err != nil {
-		t.Fatal(err)
-	}
-	id, err := h.Submit(ctx, def.Namespace, def.ID, def.Version, map[string]any{
+	defer profile.Close()
+	h := profile.host
+	id, err := h.Submit(ctx, workflowNamespace, workflowID, "1.0.0", map[string]any{
 		"invoice_id":      "INV-3002",
 		"vendor_id":       "V-100",
 		"currency":        "USD",

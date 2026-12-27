@@ -1,4 +1,4 @@
-module example.com/trial/w2-handwritten
+module github.com/awis/awis/fixtures/w2-handwritten
 
 go 1.26
 

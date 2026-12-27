@@ -8,6 +8,8 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/awis/awis/internal/managedhost"
+	"github.com/awis/awis/internal/managedinvoicefixture"
 	"github.com/awis/awis/sdk"
 	"github.com/awis/awis/workflowhost"
 )
@@ -93,56 +95,44 @@ func (s *session) Close() error {
 }
 
 type persistentHost struct {
-	host *workflowhost.Host
+	host *managedhost.Host
 }
 
-// OpenPersistent opens a SQLite-backed AWIS host with registered workflow
-// definitions and returns a PersistentHost.
+type workflowOperations interface {
+	Tick(context.Context) error
+	Instance(context.Context, sdk.InstanceID) (sdk.WorkflowInstance, error)
+	Events(context.Context, sdk.InstanceID) ([]sdk.ExecutionEvent, error)
+}
+
+// OpenPersistent verifies and opens the simulated invoice profile.
 func OpenPersistent(dbPath string, stores *Stores) (PersistentHost, error) {
-	if strings.TrimSpace(dbPath) == "" {
-		return nil, errors.New("dbPath is required")
-	}
+	return openPersistent(context.Background(), dbPath, stores, false)
+}
+
+func openPersistent(ctx context.Context, dbPath string, stores *Stores, conflict bool) (*persistentHost, error) {
 	if stores == nil {
 		return nil, errors.New("stores is required")
 	}
 	g := &storeGuard{s: stores}
-	defV1, handlersV1, err := compileV1(g)
+	v1, h1, err := compileV1(g)
 	if err != nil {
-		return nil, fmt.Errorf("compile v1 workflow: %w", err)
+		return nil, err
 	}
-	defV2, handlersV2, err := compileV2(g)
+	v2, h2, err := compileV2(g)
 	if err != nil {
-		return nil, fmt.Errorf("compile v2 workflow: %w", err)
+		return nil, err
 	}
-	allHandlers := make([]sdk.StepHandler, 0, len(handlersV1)+len(handlersV2))
-	allHandlers = append(allHandlers, handlersV1...)
-	allHandlers = append(allHandlers, handlersV2...)
-	h, err := workflowhost.Open(dbPath, allHandlers...)
+	if conflict {
+		v1.Name += " (conflicting)"
+	}
+	h, err := managedinvoicefixture.Open(ctx, dbPath, "handwritten", []managedinvoicefixture.Binding{
+		{Definition: v1, Handlers: h1},
+		{Definition: v2, Handlers: h2},
+	}, true)
 	if err != nil {
-		return nil, fmt.Errorf("open persistent workflowhost: %w", err)
-	}
-	if err := registerIfAbsent(context.Background(), h, *defV1); err != nil {
-		_ = h.Close()
-		return nil, fmt.Errorf("register v1 workflow: %w", err)
-	}
-	if err := registerIfAbsent(context.Background(), h, *defV2); err != nil {
-		_ = h.Close()
-		return nil, fmt.Errorf("register v2 workflow: %w", err)
+		return nil, err
 	}
 	return &persistentHost{host: h}, nil
-}
-
-func registerIfAbsent(ctx context.Context, h *workflowhost.Host, def sdk.WorkflowDefinition) error {
-	err := h.Register(ctx, def)
-	if err == nil {
-		return nil
-	}
-	// On reopen of an existing database, tolerate already-registered identical
-	// version errors while surfacing any real error.
-	if strings.Contains(err.Error(), "already registered") || strings.Contains(err.Error(), "already exists") || strings.Contains(err.Error(), "UNIQUE constraint") {
-		return nil
-	}
-	return err
 }
 
 func (p *persistentHost) StartV1(ctx context.Context, in InputV1) (string, error) {
@@ -173,35 +163,13 @@ func (p *persistentHost) Close() error {
 	return p.host.Close()
 }
 
-// RegisterConflictCheck verifies that registering a changed workflow definition
-// under version "1.0.0" in dbPath fails with a non-nil error.
+// RegisterConflictCheck asks guarded startup to verify a conflicting v1.
 func RegisterConflictCheck(dbPath string) error {
-	if strings.TrimSpace(dbPath) == "" {
-		return errors.New("dbPath is required")
-	}
-	g := &storeGuard{s: NewStores()}
-	defV1, handlersV1, err := compileV1(g)
+	h, err := openPersistent(context.Background(), dbPath, NewStores(), true)
 	if err != nil {
-		return fmt.Errorf("compile v1 workflow: %w", err)
-	}
-	h, err := workflowhost.Open(dbPath, handlersV1...)
-	if err != nil {
-		return fmt.Errorf("open workflowhost for conflict check: %w", err)
-	}
-	defer func() { _ = h.Close() }()
-
-	// Ensure v1.0.0 is registered first if dbPath is fresh.
-	if err := registerIfAbsent(context.Background(), h, *defV1); err != nil {
-		return fmt.Errorf("seed v1 workflow: %w", err)
-	}
-
-	// Build a conflicting definition at the exact same ID and version "1.0.0".
-	conflict := *defV1
-	conflict.Name = defV1.Name + " (conflicting)"
-	if err := h.Register(context.Background(), conflict); err != nil {
 		return err
 	}
-	return nil
+	return h.Close()
 }
 
 func isTerminalStatus(st sdk.InstanceStatus) bool {
@@ -217,7 +185,7 @@ func isTerminalStatus(st sdk.InstanceStatus) bool {
 	}
 }
 
-func runUntilDone(ctx context.Context, h *workflowhost.Host, instanceID string) (RunResult, error) {
+func runUntilDone(ctx context.Context, h workflowOperations, instanceID string) (RunResult, error) {
 	id := sdk.InstanceID(instanceID)
 	const maxTicks = 64
 	for range maxTicks {
@@ -242,7 +210,7 @@ func runUntilDone(ctx context.Context, h *workflowhost.Host, instanceID string) 
 	return RunResult{}, fmt.Errorf("instance %q did not reach terminal state within %d ticks", instanceID, maxTicks)
 }
 
-func inspectInstance(ctx context.Context, h *workflowhost.Host, instanceID string) (InstanceInspection, error) {
+func inspectInstance(ctx context.Context, h workflowOperations, instanceID string) (InstanceInspection, error) {
 	id := sdk.InstanceID(instanceID)
 	inst, err := h.Instance(ctx, id)
 	if err != nil {
