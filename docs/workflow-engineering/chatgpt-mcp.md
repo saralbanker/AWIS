@@ -16,9 +16,11 @@ and [MCP stdio specification](https://modelcontextprotocol.io/specification/2025
   on PATH. The client needs outbound HTTPS to `api.openai.com:443` (or
   `mtls.api.openai.com:443` if your organization requires control-plane mTLS).
   Python 3 is used for the optional local verification command.
-- ChatGPT Business, Enterprise or Edu on the web. Business requires a workspace
-  owner or admin. Enterprise/Edu also allows members with the relevant RBAC
-  permission. Check **Create plugins with MCPs** in workspace settings.
+- In ChatGPT web, check that **Add custom MCP server** offers **Tunnel** on
+  the account you will use. Check whether the account can run write tools such
+  as AWIS generation. OpenAI documents full MCP support for Business and
+  Enterprise/Edu. For managed workspaces, check **Create plugins with MCPs**
+  in workspace settings.
 - In [Platform tunnel settings](https://platform.openai.com/settings/organization/tunnels),
   select or create a dedicated AWIS development tunnel and associate it with the
   intended Platform organization and ChatGPT workspace. Creating it requires
@@ -29,10 +31,13 @@ and [MCP stdio specification](https://modelcontextprotocol.io/specification/2025
 
 ## Start the server and tunnel
 
-Run in Bash on the AWIS host. Run as an ordinary OS user with an exclusive
-development workspace. Use synthetic specifications and fixtures.
+Run in Bash or zsh on the AWIS host. Run as an ordinary OS user with an exclusive
+development workspace. Use synthetic specifications and fixtures. If
+`command -v tunnel-client` returns no path, install the matching official
+release and add its directory to PATH before building.
 
 ```bash
+command -v tunnel-client
 cd /mnt/data/projects/AWIS/AWIS-workflow-engineering
 git switch workflow-engineering
 git pull --ff-only origin workflow-engineering
@@ -57,16 +62,24 @@ prompt. The profile saves an environment reference to the key. The AWIS child
 starts with an empty environment. Keep one client running per stdio tunnel.
 
 ```bash
-tunnel-client help quickstart
-read -r -p 'Tunnel ID from Platform: ' CONTROL_PLANE_TUNNEL_ID
-read -r -s -p 'Restricted tunnel runtime key: ' CONTROL_PLANE_API_KEY
-printf '\n'
-export CONTROL_PLANE_TUNNEL_ID CONTROL_PLANE_API_KEY
-tunnel-client init --sample sample_mcp_stdio_local --profile "$AWIS_MCP_PROFILE" \
-  --tunnel-id "$CONTROL_PLANE_TUNNEL_ID" --mcp-command "$AWIS_MCP_COMMAND" \
-  --health-listen-addr 127.0.0.1:0
-tunnel-client doctor --profile "$AWIS_MCP_PROFILE" --explain
-tunnel-client run --profile "$AWIS_MCP_PROFILE"
+awis_start_tunnel() {
+  local CONTROL_PLANE_TUNNEL_ID CONTROL_PLANE_API_KEY
+  command -v tunnel-client >/dev/null || return 1
+  printf 'Tunnel ID from Platform: ' >/dev/tty
+  IFS= read -r CONTROL_PLANE_TUNNEL_ID </dev/tty || return 1
+  printf 'Restricted tunnel runtime key: ' >/dev/tty
+  IFS= read -rs CONTROL_PLANE_API_KEY </dev/tty || return 1
+  printf '\n' >/dev/tty
+  test -n "$CONTROL_PLANE_TUNNEL_ID" && test -n "$CONTROL_PLANE_API_KEY" || return 1
+  export CONTROL_PLANE_TUNNEL_ID CONTROL_PLANE_API_KEY
+
+  tunnel-client init --sample sample_mcp_stdio_local --profile "$AWIS_MCP_PROFILE" \
+    --tunnel-id "$CONTROL_PLANE_TUNNEL_ID" --mcp-command "$AWIS_MCP_COMMAND" \
+    --health-listen-addr 127.0.0.1:0 &&
+  tunnel-client doctor --profile "$AWIS_MCP_PROFILE" --explain &&
+  tunnel-client run --profile "$AWIS_MCP_PROFILE"
+}
+awis_start_tunnel
 ```
 
 Proceed when the client reports ready. To check independently, use the
@@ -121,11 +134,7 @@ escape. Normal `awis mcp serve` keeps the original authoring interface.
 ## Stop and disconnect
 
 Press Ctrl+C in the foreground tunnel terminal. The tunnel client stops the
-AWIS child. Then clear the key from the shell.
-
-```bash
-unset CONTROL_PLANE_API_KEY CONTROL_PLANE_TUNNEL_ID
-```
+AWIS child. The runtime key leaves scope when the setup function returns.
 
 In ChatGPT **Plugins** → **Installed**, open **AWIS Development** and disable
 it from its menu. Disconnect its app in **Settings** → **Apps** if it is
