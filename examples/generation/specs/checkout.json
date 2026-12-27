@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "checkout",
+  "version": "1.0.0",
+  "name": "Simulated checkout",
+  "namespace": "commerce-demo",
+  "inputs": ["customer", "cart", "scenario"],
+  "steps": [
+    {"id":"validate", "effect":"pure", "inputs":{"customer":"workflow.inputs.customer","cart":"workflow.inputs.cart","scenario":"workflow.inputs.scenario"}, "outputs":{"customer":"string","cart":"string"}},
+    {"id":"price", "effect":"pure", "inputs":{"cart":"steps.validate.outputs.cart"}, "outputs":{"total":"string"}},
+    {"id":"reserve", "effect":"simulated", "inputs":{"cart":"steps.validate.outputs.cart"}, "outputs":{"reservation":"string"}},
+    {"id":"pay", "effect":"simulated", "inputs":{"reservation":"steps.reserve.outputs.reservation","total":"steps.price.outputs.total","scenario":"workflow.inputs.scenario"}, "outputs":{"payment":"string"}},
+    {"id":"persist", "effect":"simulated", "inputs":{"customer":"steps.validate.outputs.customer","reservation":"steps.reserve.outputs.reservation","payment":"steps.pay.outputs.payment","total":"steps.price.outputs.total","scenario":"workflow.inputs.scenario"}, "outputs":{"order":"string"}},
+    {"id":"receipt", "effect":"simulated", "inputs":{"order":"steps.persist.outputs.order","scenario":"workflow.inputs.scenario"}, "outputs":{"receipt":"string"}}
+  ]
+}

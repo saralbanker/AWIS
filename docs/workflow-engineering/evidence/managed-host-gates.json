@@ -1,0 +1,130 @@
+{
+  "compiled_implementation": "ac55223c5a2bc4df3c6f1ffb282b61ddae14e0e9",
+  "environment": "linux/amd64, Go 1.26.5",
+  "local_gates": {
+    "make_verify": "pass",
+    "integration_and_storage_contract": "pass",
+    "linux_generation_lifecycle": "pass",
+    "original_generator_controls_passed": 7,
+    "nine_lane_qualification": {
+      "cli-workspace.txt": 0,
+      "mcp.json": 0,
+      "authoring.jsonl": 0,
+      "engine.jsonl": 0,
+      "execution-model.jsonl": 0,
+      "execution-crash.jsonl": 0,
+      "recovery-strict.jsonl": 0,
+      "recovery-acceptance.jsonl": 0,
+      "generation.jsonl": 0
+    },
+    "docs_lint": "pass"
+  },
+  "managed_invoice_gates": {
+    "generator-build": true,
+    "managed-freshness": true,
+    "managed-matrices": true,
+    "w2-generated-functional-and-effects": true,
+    "w2-generated-generated-packages": true,
+    "w2-generated-shared-suite": true,
+    "w2-generated-workspace-suite": true,
+    "w2-handwritten-functional-and-effects": true,
+    "w2-handwritten-generated-packages": true,
+    "w2-handwritten-shared-suite": true,
+    "w2-handwritten-workspace-suite": true
+  },
+  "application_cases": {
+    "frozen_invoice": {
+      "pass": 66
+    },
+    "additional_policy": {
+      "pass": 46
+    },
+    "interruption_witnesses": {
+      "pass": 4
+    }
+  },
+  "executables_sha256": {
+    "w2-handwritten": "2112f71681e1127bd2957db062a2fa948d445ea042f639911e9a1a0ad3f53bad",
+    "w2-generated": "0d5858211cb4177a29c62f8133f9d8086d600ee59f6913cbc0efb270901e5684"
+  },
+  "qualified_subjects_sha256": "71790419333163ea819a08c79f8eed6b954dc23897588851f02758ddb096c2b6",
+  "freshness_receipt_sha256": "653a1c1bbb12d85919ad5eaaf2948ee36f3f313f08cc4f4899994f0b314bb904",
+  "recovery": [
+    {
+      "case": "recovery.w2-generated.v1",
+      "version": "1.0.0",
+      "cut": "validate_invoice",
+      "process_exit": -9,
+      "preserved_event_prefix": [
+        "WorkflowStarted",
+        "StepStarted",
+        "StepCompleted"
+      ],
+      "simulated_effect_receipts_before_cut": {},
+      "simulated_effect_receipts_after_resume": {
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "write_audit": 1
+      },
+      "raw_witness_sha256": "28ec9c295e95d0a7323213d5ef116214a48a0448c4aaf58159d7fd9860e0b668"
+    },
+    {
+      "case": "recovery.w2-generated.v2",
+      "version": "2.0.0",
+      "cut": "validate_invoice",
+      "process_exit": -9,
+      "preserved_event_prefix": [
+        "WorkflowStarted",
+        "StepStarted",
+        "StepCompleted"
+      ],
+      "simulated_effect_receipts_before_cut": {},
+      "simulated_effect_receipts_after_resume": {
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "write_audit": 1
+      },
+      "raw_witness_sha256": "ee82b11b9c9abba303f30bd324b0dd7dc4ccbf940363eb511173d61fabca2c79"
+    },
+    {
+      "case": "recovery.w2-handwritten.v1",
+      "version": "1.0.0",
+      "cut": "validate_invoice",
+      "process_exit": -9,
+      "preserved_event_prefix": [
+        "WorkflowStarted",
+        "StepStarted",
+        "StepCompleted"
+      ],
+      "simulated_effect_receipts_before_cut": {},
+      "simulated_effect_receipts_after_resume": {
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "write_audit": 1
+      },
+      "raw_witness_sha256": "849f97c8c60eb4e378ed121567f7200ce0cc7dce80470931d983c1a2d69fb520"
+    },
+    {
+      "case": "recovery.w2-handwritten.v2",
+      "version": "2.0.0",
+      "cut": "validate_invoice",
+      "process_exit": -9,
+      "preserved_event_prefix": [
+        "WorkflowStarted",
+        "StepStarted",
+        "StepCompleted"
+      ],
+      "simulated_effect_receipts_before_cut": {},
+      "simulated_effect_receipts_after_resume": {
+        "post_ledger": 1,
+        "reserve_budget": 1,
+        "write_audit": 1
+      },
+      "raw_witness_sha256": "7dec93ef249289d800f64fdc70662b52dfe6f7e21949073879388469e600a2fe"
+    }
+  ],
+  "raw_evidence": {
+    "workspace_path": "awis-managed-host-evidence-ac55223.tar.gz",
+    "sha256": "f7d6309c5c692b76906e2fbef42e23958e679a90a7b975e4bc436ae0b3fd1136"
+  }
+}

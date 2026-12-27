@@ -1,0 +1,84 @@
+{
+  "profile": "experimental-go-fixture-v1",
+  "workflow_sha256": "1908bba336a9a9341ce18ab240ed4cc4f57f7e61e345b983eec80f44f0cf94ab",
+  "file_sha256": {
+    "README.md": "54c36fe3472522e8622c67b3eb97fa2af62155c778cb61adb7eb8b0ea578c676",
+    "bindings_gen.go": "dbccea8c8ea6ef081425c25414f07ab5203894330f64690497d4ec96883ba251",
+    "compile_gen_test.go": "057dc1dbedf5ebb94f8775b326f45e6e9ab1d742440101630d1da388c6f013f4",
+    "contracts_gen.go": "fb1a93b3c61485e5334266d2093a80b71a72ba3e4793fe6c413765e7ff9fc89c",
+    "host_gen.go": "fb7bb5e239bc97c9d15fdc15559299f99acba627f737ed423ff376aea57e704e",
+    "workflow.intent.yaml": "aca20a12718d5f1446a99e21ed419d22951de235a6d32088b63e492c4dc59cba"
+  },
+  "steps": [
+    {
+      "id": "validate",
+      "effect": "pure",
+      "inputs": {
+        "cart": "workflow.inputs.cart",
+        "customer": "workflow.inputs.customer",
+        "scenario": "workflow.inputs.scenario"
+      },
+      "outputs": {
+        "cart": "string",
+        "customer": "string"
+      }
+    },
+    {
+      "id": "price",
+      "effect": "pure",
+      "inputs": {
+        "cart": "steps.validate.outputs.cart"
+      },
+      "outputs": {
+        "total": "string"
+      }
+    },
+    {
+      "id": "reserve",
+      "effect": "simulated",
+      "inputs": {
+        "cart": "steps.validate.outputs.cart"
+      },
+      "outputs": {
+        "reservation": "string"
+      }
+    },
+    {
+      "id": "pay",
+      "effect": "simulated",
+      "inputs": {
+        "reservation": "steps.reserve.outputs.reservation",
+        "scenario": "workflow.inputs.scenario",
+        "total": "steps.price.outputs.total"
+      },
+      "outputs": {
+        "payment": "string"
+      }
+    },
+    {
+      "id": "persist",
+      "effect": "simulated",
+      "inputs": {
+        "customer": "steps.validate.outputs.customer",
+        "payment": "steps.pay.outputs.payment",
+        "reservation": "steps.reserve.outputs.reservation",
+        "scenario": "workflow.inputs.scenario",
+        "total": "steps.price.outputs.total"
+      },
+      "outputs": {
+        "order": "string"
+      }
+    },
+    {
+      "id": "receipt",
+      "effect": "simulated",
+      "inputs": {
+        "order": "steps.persist.outputs.order",
+        "scenario": "workflow.inputs.scenario"
+      },
+      "outputs": {
+        "receipt": "string"
+      }
+    }
+  ]
+}

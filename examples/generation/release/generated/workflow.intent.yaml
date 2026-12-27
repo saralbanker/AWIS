@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "graph",
+  "id": "dataset-release",
+  "version": "1.0.0",
+  "name": "Dataset release screening",
+  "graph": {
+    "inputs": {
+      "classification": "string",
+      "dataset": "string"
+    },
+    "initial": "screen",
+    "steps": [
+      {
+        "id": "screen",
+        "name": "screen",
+        "component": "screen@1.0.0",
+        "inputs": {
+          "classification": "workflow.inputs.classification",
+          "dataset": "workflow.inputs.dataset"
+        }
+      },
+      {
+        "id": "manifest",
+        "name": "manifest",
+        "component": "manifest@1.0.0",
+        "inputs": {
+          "dataset": "steps.screen.outputs.dataset"
+        }
+      },
+      {
+        "id": "hold",
+        "name": "hold",
+        "component": "hold@1.0.0",
+        "inputs": {
+          "dataset": "steps.screen.outputs.dataset"
+        }
+      }
+    ],
+    "transitions": [
+      {
+        "from": "screen",
+        "to": "manifest",
+        "when": {
+          "output": "publishable",
+          "equals": true
+        }
+      },
+      {
+        "from": "screen",
+        "to": "hold",
+        "when": {
+          "output": "publishable",
+          "equals": false
+        }
+      }
+    ]
+  }
+}

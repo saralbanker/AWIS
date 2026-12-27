@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "sensor-calibration",
+  "version": "2.0.0",
+  "name": "Sensor calibration verification",
+  "namespace": "maintenance-demo",
+  "inputs": ["sensor", "reading", "reference"],
+  "steps": [
+    {"id":"normalize", "effect":"pure", "inputs":{"sensor":"workflow.inputs.sensor","reading":"workflow.inputs.reading"}, "outputs":{"sensor":"string","millivolts":"string","reference":"string"}},
+    {"id":"measure", "effect":"pure", "inputs":{"millivolts":"steps.normalize.outputs.millivolts","reference":"workflow.inputs.reference"}, "outputs":{"delta":"string","in_range":"boolean"}},
+    {"id":"certify", "effect":"pure", "inputs":{"sensor":"steps.normalize.outputs.sensor","delta":"steps.measure.outputs.delta"}, "outputs":{"record":"string"}},
+    {"id":"quarantine", "effect":"pure", "inputs":{"sensor":"steps.normalize.outputs.sensor","delta":"steps.measure.outputs.delta"}, "outputs":{"record":"string"}}
+  ],
+  "routes": [
+    {"from":"normalize","to":"measure"},
+    {"from":"measure","to":"certify","when":{"output":"in_range","equals":true}},
+    {"from":"measure","to":"quarantine","when":{"output":"in_range","equals":false}}
+  ]
+}

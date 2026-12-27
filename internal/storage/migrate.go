@@ -12,14 +12,16 @@ import (
 //go:embed migrations/*.sql
 var migrationsFS embed.FS
 
+const schemaVersionDDL = `CREATE TABLE IF NOT EXISTS schema_version (
+		version    INTEGER PRIMARY KEY,
+		applied_at TEXT NOT NULL
+	)`
+
 // ensureSchemaVersionTable creates the migration-tracking table if it does not
 // exist. The table is created outside of a migration file so the runner itself
 // is always available.
 func ensureSchemaVersionTable(db *sql.DB) error {
-	_, err := db.Exec(`CREATE TABLE IF NOT EXISTS schema_version (
-		version    INTEGER PRIMARY KEY,
-		applied_at TEXT NOT NULL
-	)`)
+	_, err := db.Exec(schemaVersionDDL)
 	return err
 }
 

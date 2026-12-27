@@ -1,0 +1,180 @@
+// Package workflowgen renders experimental Go source packages for AWIS.
+package workflowgen
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"embed"
+	"encoding/json"
+	"fmt"
+	"go/format"
+	"maps"
+	"slices"
+	"strconv"
+	"text/template"
+
+	"github.com/awis/awis/internal/authoring/workspace"
+	"github.com/awis/awis/sdk"
+	"github.com/awis/awis/workflowhost"
+)
+
+//go:embed templates/*
+var templates embed.FS
+
+var sources = template.Must(template.New("").Funcs(template.FuncMap{
+	"name": goName, "quote": strconv.Quote,
+	"goType": func(kind string) string {
+		if kind == "boolean" {
+			return "bool"
+		}
+		return "string"
+	},
+}).ParseFS(templates, "templates/*"))
+
+const timeout = "2s"
+
+// Generate reads requirements and publishes a fresh package inside an existing
+// workspace. For regeneration use a new destination and review the differences.
+func Generate(ctx context.Context, root, requirements, destination string) error {
+	ws, err := workspace.Open(root)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = ws.Close() }()
+
+	raw, err := ws.Read(requirements)
+	if err != nil {
+		return fmt.Errorf("read requirements: %w", err)
+	}
+	files, err := Render(raw)
+	if err != nil {
+		return err
+	}
+	return ws.Publish(ctx, destination, files)
+}
+
+// Render validates requirements against the existing host compiler and returns
+// independent source artifacts. It has no filesystem or provider dependencies.
+func Render(raw []byte) (map[string][]byte, error) {
+	s, err := parse(raw)
+	if err != nil {
+		return nil, err
+	}
+	intent, hash, err := compile(s)
+	if err != nil {
+		return nil, fmt.Errorf("compile %q: %w", s.ID, err)
+	}
+	files := map[string][]byte{"workflow.intent.yaml": intent}
+	data := struct {
+		spec
+		Timeout string
+	}{s, timeout}
+	for _, name := range []string{"contracts_gen.go", "bindings_gen.go", "host_gen.go", "compile_gen_test.go", "README.md"} {
+		var buf bytes.Buffer
+		if err := sources.ExecuteTemplate(&buf, name+".tmpl", data); err != nil {
+			return nil, err
+		}
+		content := buf.Bytes()
+		if name != "README.md" {
+			content, err = format.Source(content)
+			if err != nil {
+				return nil, fmt.Errorf("format %s: %w", name, err)
+			}
+		}
+		files[name] = content
+	}
+	manifest := struct {
+		Profile        string            `json:"profile"`
+		WorkflowSHA256 string            `json:"workflow_sha256"`
+		FileSHA256     map[string]string `json:"file_sha256"`
+		Steps          []step            `json:"steps"`
+	}{"experimental-go-fixture-v1", hash, nil, s.Steps}
+	manifest.FileSHA256 = make(map[string]string, len(files))
+	for name, content := range files {
+		if len(content) > workspace.MaxFileBytes {
+			return nil, fmt.Errorf("%s: %w", name, workspace.ErrTooLarge)
+		}
+		manifest.FileSHA256[name] = fmt.Sprintf("%x", sha256.Sum256(content))
+	}
+	qualification, err := document(manifest)
+	if err != nil {
+		return nil, err
+	}
+	if len(qualification) > workspace.MaxFileBytes {
+		return nil, fmt.Errorf("qualification.json: %w", workspace.ErrTooLarge)
+	}
+	files["qualification.json"] = qualification
+	return files, nil
+}
+
+type intentNode struct {
+	ID        string            `json:"id"`
+	Name      string            `json:"name"`
+	Component string            `json:"component"`
+	Inputs    map[string]string `json:"inputs,omitempty"`
+}
+
+type intentGraph struct {
+	Inputs      map[string]string `json:"inputs,omitempty"`
+	Initial     string            `json:"initial"`
+	Steps       []intentNode      `json:"steps"`
+	Transitions []route           `json:"transitions,omitempty"`
+}
+
+func compile(s spec) ([]byte, string, error) {
+	graph := intentGraph{Inputs: stringPorts(s.Inputs), Initial: s.Steps[0].ID, Transitions: s.Routes}
+	catalog := make(map[string]workflowhost.Binding, len(s.Steps))
+	for _, step := range s.Steps {
+		ref := step.ID + "@" + s.Version
+		handler := handlerID(s.ID + "/" + ref)
+		graph.Steps = append(graph.Steps, intentNode{step.ID, step.ID, string(ref), step.Inputs})
+		catalog[ref] = workflowhost.Binding{
+			Contract: workflowhost.Component{
+				ID: step.ID, Version: s.Version, Kind: "native", Handler: string(handler),
+				Inputs: stringPorts(slices.Collect(maps.Keys(step.Inputs))), Outputs: step.Outputs,
+				Timeout: timeout, MaxAttempts: 1,
+			},
+			Handler: handler,
+		}
+	}
+	// JSON is a subset of YAML. Stable JSON map ordering keeps this authoring
+	// document independent of YAML library formatting.
+	intent, err := document(struct {
+		SchemaVersion int         `json:"schema_version"`
+		Kind          string      `json:"kind"`
+		ID            string      `json:"id"`
+		Version       string      `json:"version"`
+		Name          string      `json:"name"`
+		Graph         intentGraph `json:"graph"`
+	}{1, "graph", s.ID, s.Version, s.Name, graph})
+	if err != nil {
+		return nil, "", err
+	}
+	_, _, info, err := workflowhost.Compile(intent, s.Namespace, catalog)
+	return intent, info.WorkflowSHA256, err
+}
+
+func stringPorts(keys []string) map[string]string {
+	m := make(map[string]string, len(keys))
+	for _, key := range keys {
+		m[key] = "string"
+	}
+	return m
+}
+
+func document(value any) ([]byte, error) {
+	data, err := json.MarshalIndent(value, "", "  ")
+	if err != nil {
+		return nil, err
+	}
+	return append(data, '\n'), nil
+}
+
+// The compiler checks handler identities without executing the handlers.
+type handlerID string
+
+func (h handlerID) ID() string { return string(h) }
+func (h handlerID) Execute(sdk.StepContext) (sdk.StepResult, error) {
+	return sdk.StepResult{}, fmt.Errorf("generation only validates bindings")
+}

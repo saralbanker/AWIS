@@ -1,0 +1,532 @@
+{
+  "cases": [
+    {
+      "actual": "pass",
+      "assertion": "At zero discount, independently compute the multi-line USD total and verify exact posting, budget delta, reservation, journal, audit and step starts.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v1.normal"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Reject a zero quantity at validation with zero store mutations or simulated effect starts.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v1.invalid"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Exactly 132000000000000000 USD-equivalent cents must go to manual review with unchanged budgets and no reservation, journal or audit.",
+      "classification": "confirmed-historical-application-defect",
+      "expected": "pass",
+      "historical_expected": "fail",
+      "id": "invoice.w2-generated.v1.large-eur"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Exactly 13205 EUR cents produce an FX half-up tie and post 14526 USD-equivalent cents, with exact outputs and app state.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v1.fx-half-up-tie"
+    },
+    {
+      "actual": "pass",
+      "assertion": "The EUR invoice with an exact USD-equivalent of 15000 cents is auto-approved at the inclusive CC-MKT threshold.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v1.at-threshold"
+    },
+    {
+      "actual": "pass",
+      "assertion": "The EUR invoice with an exact USD-equivalent of 15001 cents is parked for review with unchanged monetary state.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v1.over-threshold"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Provisional range safety probe requires refusal before any effect when a line product does not fit signed int64 cents. App owner approval is pending.",
+      "classification": "provisional-range-safety",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v1.unrepresentable-product"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Provisional range safety probe requires refusal before any effect when individually representable line results have an unrepresentable sum. App owner approval is pending.",
+      "classification": "provisional-range-safety",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v1.unrepresentable-sum"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Provisional range safety probe requires refusal before any effect when the exact total is 9720000000000000000 cents. App owner approval is pending.",
+      "classification": "provisional-range-safety",
+      "expected": "pass",
+      "historical_expected": "fail",
+      "id": "invoice.w2-generated.v1.unrepresentable-total"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Provisional range safety probe requires refusal before any effect when the exact total fits signed int64 but the exact FX result is 9900000000000000000 cents. App owner approval is pending.",
+      "classification": "provisional-range-safety",
+      "expected": "pass",
+      "historical_expected": "fail",
+      "id": "invoice.w2-generated.v1.unrepresentable-fx"
+    },
+    {
+      "actual": "pass",
+      "assertion": "At zero discount, independently compute the multi-line USD total and verify exact posting, budget delta, reservation, journal, audit and step starts.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v2.normal"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Reject a zero quantity at validation with zero store mutations or simulated effect starts.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v2.invalid"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Exactly 132000000000000000 USD-equivalent cents must go to manual review with unchanged budgets and no reservation, journal or audit.",
+      "classification": "confirmed-historical-application-defect",
+      "expected": "pass",
+      "historical_expected": "fail",
+      "id": "invoice.w2-generated.v2.large-eur"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Exactly 13205 EUR cents produce an FX half-up tie and post 14526 USD-equivalent cents, with exact outputs and app state.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v2.fx-half-up-tie"
+    },
+    {
+      "actual": "pass",
+      "assertion": "The EUR invoice with an exact USD-equivalent of 15000 cents is auto-approved at the inclusive CC-MKT threshold.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v2.at-threshold"
+    },
+    {
+      "actual": "pass",
+      "assertion": "The EUR invoice with an exact USD-equivalent of 15001 cents is parked for review with unchanged monetary state.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v2.over-threshold"
+    },
+    {
+      "actual": "pass",
+      "assertion": "A 50.5-cent v2 discount rounds up to 51 cents before EUR tax and FX.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v2.discount-half-up-tie"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Reject the signed v2 discount string at validation with zero store mutations or simulated effect starts.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v2.invalid-discount"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Provisional range safety probe requires refusal before any effect when a line product does not fit signed int64 cents. App owner approval is pending.",
+      "classification": "provisional-range-safety",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v2.unrepresentable-product"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Provisional range safety probe requires refusal before any effect when individually representable line results have an unrepresentable sum. App owner approval is pending.",
+      "classification": "provisional-range-safety",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v2.unrepresentable-sum"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Provisional range safety probe requires refusal before any effect when the exact total is 9720000000000000000 cents. App owner approval is pending.",
+      "classification": "provisional-range-safety",
+      "expected": "pass",
+      "historical_expected": "fail",
+      "id": "invoice.w2-generated.v2.unrepresentable-total"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Provisional range safety probe requires refusal before any effect when the exact total fits signed int64 but the exact FX result is 9900000000000000000 cents. App owner approval is pending.",
+      "classification": "provisional-range-safety",
+      "expected": "pass",
+      "historical_expected": "fail",
+      "id": "invoice.w2-generated.v2.unrepresentable-fx"
+    },
+    {
+      "actual": "pass",
+      "assertion": "At zero discount, independently compute the multi-line USD total and verify exact posting, budget delta, reservation, journal, audit and step starts.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v1.normal"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Reject a zero quantity at validation with zero store mutations or simulated effect starts.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v1.invalid"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Exactly 132000000000000000 USD-equivalent cents must go to manual review with unchanged budgets and no reservation, journal or audit.",
+      "classification": "confirmed-historical-application-defect",
+      "expected": "pass",
+      "historical_expected": "fail",
+      "id": "invoice.w2-handwritten.v1.large-eur"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Exactly 13205 EUR cents produce an FX half-up tie and post 14526 USD-equivalent cents, with exact outputs and app state.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v1.fx-half-up-tie"
+    },
+    {
+      "actual": "pass",
+      "assertion": "The EUR invoice with an exact USD-equivalent of 15000 cents is auto-approved at the inclusive CC-MKT threshold.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v1.at-threshold"
+    },
+    {
+      "actual": "pass",
+      "assertion": "The EUR invoice with an exact USD-equivalent of 15001 cents is parked for review with unchanged monetary state.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v1.over-threshold"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Provisional range safety probe requires refusal before any effect when a line product does not fit signed int64 cents. App owner approval is pending.",
+      "classification": "provisional-range-safety",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v1.unrepresentable-product"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Provisional range safety probe requires refusal before any effect when individually representable line results have an unrepresentable sum. App owner approval is pending.",
+      "classification": "provisional-range-safety",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v1.unrepresentable-sum"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Provisional range safety probe requires refusal before any effect when the exact total is 9720000000000000000 cents. App owner approval is pending.",
+      "classification": "provisional-range-safety",
+      "expected": "pass",
+      "historical_expected": "fail",
+      "id": "invoice.w2-handwritten.v1.unrepresentable-total"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Provisional range safety probe requires refusal before any effect when the exact total fits signed int64 but the exact FX result is 9900000000000000000 cents. App owner approval is pending.",
+      "classification": "provisional-range-safety",
+      "expected": "pass",
+      "historical_expected": "fail",
+      "id": "invoice.w2-handwritten.v1.unrepresentable-fx"
+    },
+    {
+      "actual": "pass",
+      "assertion": "At zero discount, independently compute the multi-line USD total and verify exact posting, budget delta, reservation, journal, audit and step starts.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v2.normal"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Reject a zero quantity at validation with zero store mutations or simulated effect starts.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v2.invalid"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Exactly 132000000000000000 USD-equivalent cents must go to manual review with unchanged budgets and no reservation, journal or audit.",
+      "classification": "confirmed-historical-application-defect",
+      "expected": "pass",
+      "historical_expected": "fail",
+      "id": "invoice.w2-handwritten.v2.large-eur"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Exactly 13205 EUR cents produce an FX half-up tie and post 14526 USD-equivalent cents, with exact outputs and app state.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v2.fx-half-up-tie"
+    },
+    {
+      "actual": "pass",
+      "assertion": "The EUR invoice with an exact USD-equivalent of 15000 cents is auto-approved at the inclusive CC-MKT threshold.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v2.at-threshold"
+    },
+    {
+      "actual": "pass",
+      "assertion": "The EUR invoice with an exact USD-equivalent of 15001 cents is parked for review with unchanged monetary state.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v2.over-threshold"
+    },
+    {
+      "actual": "pass",
+      "assertion": "A 50.5-cent v2 discount rounds up to 51 cents before EUR tax and FX.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v2.discount-half-up-tie"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Reject the signed v2 discount string at validation with zero store mutations or simulated effect starts.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v2.invalid-discount"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Provisional range safety probe requires refusal before any effect when a line product does not fit signed int64 cents. App owner approval is pending.",
+      "classification": "provisional-range-safety",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v2.unrepresentable-product"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Provisional range safety probe requires refusal before any effect when individually representable line results have an unrepresentable sum. App owner approval is pending.",
+      "classification": "provisional-range-safety",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v2.unrepresentable-sum"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Provisional range safety probe requires refusal before any effect when the exact total is 9720000000000000000 cents. App owner approval is pending.",
+      "classification": "provisional-range-safety",
+      "expected": "pass",
+      "historical_expected": "fail",
+      "id": "invoice.w2-handwritten.v2.unrepresentable-total"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Provisional range safety probe requires refusal before any effect when the exact total fits signed int64 but the exact FX result is 9900000000000000000 cents. App owner approval is pending.",
+      "classification": "provisional-range-safety",
+      "expected": "pass",
+      "historical_expected": "fail",
+      "id": "invoice.w2-handwritten.v2.unrepresentable-fx"
+    },
+    {
+      "actual": "pass",
+      "assertion": "At 13204 EUR cents, round the 14524.4 USD-cent FX result down to 14524.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v1.fx-below-half"
+    },
+    {
+      "actual": "pass",
+      "assertion": "At 13206 EUR cents, round the 14526.6 USD-cent FX result up to 14527.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v1.fx-above-half"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Round 20.4 EUR-cent tax down to 20 cents, then verify the final posting.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v1.tax-below-half"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Round 20.6 EUR-cent tax up to 21 cents, then verify the final posting.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v1.tax-above-half"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Post exactly 14999 USD cents, one cent below the CC-MKT approval threshold.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v1.below-threshold"
+    },
+    {
+      "actual": "pass",
+      "assertion": "At 13204 EUR cents, round the 14524.4 USD-cent FX result down to 14524.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v2.fx-below-half"
+    },
+    {
+      "actual": "pass",
+      "assertion": "At 13206 EUR cents, round the 14526.6 USD-cent FX result up to 14527.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v2.fx-above-half"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Round 20.4 EUR-cent tax down to 20 cents, then verify the final posting.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v2.tax-below-half"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Round 20.6 EUR-cent tax up to 21 cents, then verify the final posting.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v2.tax-above-half"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Post exactly 14999 USD cents, one cent below the CC-MKT approval threshold.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.v2.below-threshold"
+    },
+    {
+      "actual": "pass",
+      "assertion": "For identical normal invoices, zero-discount v2 matches v1 in observed outcome, exact money fields, step counts and full application stores.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-handwritten.zero-discount-equivalence"
+    },
+    {
+      "actual": "pass",
+      "assertion": "At 13204 EUR cents, round the 14524.4 USD-cent FX result down to 14524.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v1.fx-below-half"
+    },
+    {
+      "actual": "pass",
+      "assertion": "At 13206 EUR cents, round the 14526.6 USD-cent FX result up to 14527.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v1.fx-above-half"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Round 20.4 EUR-cent tax down to 20 cents, then verify the final posting.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v1.tax-below-half"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Round 20.6 EUR-cent tax up to 21 cents, then verify the final posting.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v1.tax-above-half"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Post exactly 14999 USD cents, one cent below the CC-MKT approval threshold.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v1.below-threshold"
+    },
+    {
+      "actual": "pass",
+      "assertion": "At 13204 EUR cents, round the 14524.4 USD-cent FX result down to 14524.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v2.fx-below-half"
+    },
+    {
+      "actual": "pass",
+      "assertion": "At 13206 EUR cents, round the 14526.6 USD-cent FX result up to 14527.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v2.fx-above-half"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Round 20.4 EUR-cent tax down to 20 cents, then verify the final posting.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v2.tax-below-half"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Round 20.6 EUR-cent tax up to 21 cents, then verify the final posting.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v2.tax-above-half"
+    },
+    {
+      "actual": "pass",
+      "assertion": "Post exactly 14999 USD cents, one cent below the CC-MKT approval threshold.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.v2.below-threshold"
+    },
+    {
+      "actual": "pass",
+      "assertion": "For identical normal invoices, zero-discount v2 matches v1 in observed outcome, exact money fields, step counts and full application stores.",
+      "classification": "positive-control",
+      "expected": "pass",
+      "historical_expected": "pass",
+      "id": "invoice.w2-generated.zero-discount-equivalence"
+    }
+  ]
+}

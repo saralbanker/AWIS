@@ -1,0 +1,109 @@
+{
+  "profile": "experimental-go-fixture-v1",
+  "workflow_sha256": "fb4ffa53177e8d366638b4f74f10b3af39e32abe69f7d6126f5fd60dc6f3acd8",
+  "file_sha256": {
+    "README.md": "c385a51d98a1256557b9f8dceb7df0d57428ba3293f89013f82ec0f9aceb1feb",
+    "bindings_gen.go": "daf2293e1849f40d1456cd9eb9cfb81c23c9d052cc5c1d0d7532385b926c96e0",
+    "compile_gen_test.go": "49f9e89397f3a622f754ec04b92848e0d5f6111099f6fdb6421c5ba16b031a5a",
+    "contracts_gen.go": "ebb2619af9e94d002ca262186822760c7b07a8227c92398983810c007a480ea3",
+    "host_gen.go": "d04ca568e8ab3a6d001c689feb60febf4e4d96bdfaa1dc09c4f870c36ede7631",
+    "workflow.intent.yaml": "3ec952634a2d4b623ca66455e4c3364eddacd8e79543ef16839225385dcbc19b"
+  },
+  "steps": [
+    {
+      "id": "validate-invoice",
+      "effect": "pure",
+      "inputs": {
+        "cost_center": "workflow.inputs.cost_center",
+        "currency": "workflow.inputs.currency",
+        "discount_bps": "workflow.inputs.discount_bps",
+        "invoice_id": "workflow.inputs.invoice_id",
+        "line_items_json": "workflow.inputs.line_items_json",
+        "scenario": "workflow.inputs.scenario",
+        "vendor_id": "workflow.inputs.vendor_id"
+      },
+      "outputs": {
+        "cost_center": "string",
+        "currency": "string",
+        "discount_cents": "string",
+        "invoice_id": "string",
+        "line_count": "string",
+        "subtotal_cents": "string",
+        "tax_cents": "string",
+        "total_cents": "string",
+        "vendor_id": "string"
+      }
+    },
+    {
+      "id": "evaluate-policy",
+      "effect": "pure",
+      "inputs": {
+        "cost_center": "steps.validate-invoice.outputs.cost_center",
+        "currency": "steps.validate-invoice.outputs.currency",
+        "total_cents": "steps.validate-invoice.outputs.total_cents"
+      },
+      "outputs": {
+        "auto_approve": "boolean",
+        "policy_note": "string",
+        "usd_equivalent_cents": "string"
+      }
+    },
+    {
+      "id": "reserve-budget",
+      "effect": "simulated",
+      "inputs": {
+        "cost_center": "steps.validate-invoice.outputs.cost_center",
+        "invoice_id": "steps.validate-invoice.outputs.invoice_id",
+        "scenario": "workflow.inputs.scenario",
+        "usd_equivalent_cents": "steps.evaluate-policy.outputs.usd_equivalent_cents"
+      },
+      "outputs": {
+        "reservation_id": "string"
+      }
+    },
+    {
+      "id": "post-ledger",
+      "effect": "simulated",
+      "inputs": {
+        "cost_center": "steps.validate-invoice.outputs.cost_center",
+        "currency": "steps.validate-invoice.outputs.currency",
+        "invoice_id": "steps.validate-invoice.outputs.invoice_id",
+        "reservation_id": "steps.reserve-budget.outputs.reservation_id",
+        "scenario": "workflow.inputs.scenario",
+        "total_cents": "steps.validate-invoice.outputs.total_cents",
+        "usd_equivalent_cents": "steps.evaluate-policy.outputs.usd_equivalent_cents",
+        "vendor_id": "steps.validate-invoice.outputs.vendor_id"
+      },
+      "outputs": {
+        "journal_id": "string"
+      }
+    },
+    {
+      "id": "write-audit",
+      "effect": "simulated",
+      "inputs": {
+        "cost_center": "steps.validate-invoice.outputs.cost_center",
+        "invoice_id": "steps.validate-invoice.outputs.invoice_id",
+        "journal_id": "steps.post-ledger.outputs.journal_id",
+        "scenario": "workflow.inputs.scenario",
+        "usd_equivalent_cents": "steps.evaluate-policy.outputs.usd_equivalent_cents"
+      },
+      "outputs": {
+        "record": "string"
+      }
+    },
+    {
+      "id": "park-for-review",
+      "effect": "simulated",
+      "inputs": {
+        "cost_center": "steps.validate-invoice.outputs.cost_center",
+        "invoice_id": "steps.validate-invoice.outputs.invoice_id",
+        "policy_note": "steps.evaluate-policy.outputs.policy_note",
+        "usd_equivalent_cents": "steps.evaluate-policy.outputs.usd_equivalent_cents"
+      },
+      "outputs": {
+        "record": "string"
+      }
+    }
+  ]
+}

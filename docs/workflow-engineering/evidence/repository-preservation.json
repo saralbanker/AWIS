@@ -1,0 +1,33 @@
+{
+  "original_paths_including_shared_git_metadata": 15653,
+  "original_application_and_evidence_paths_compared": 14736,
+  "modification_or_deletion_of_original_paths": [],
+  "additions": [
+    "awis-unified-architecture/corrected-experimental-evidence.tar.gz"
+  ],
+  "exclusions": [
+    "shared mutable Git metadata under AWIS/.git",
+    "new lifecycle worktree"
+  ],
+  "original_trial_archives_unchanged": {
+    "archive_sha256": "a7221ab6fcda0bf82fc0ff631f91e4f2adfa0594c130577857049d18034226a5",
+    "historical_inventory_sha256": "6842d13491f23f5b090ac8fb3a10ee860fa775c03ea495620f7be33b25ad03ce",
+    "historical_inventory_entries": 94,
+    "archive_files": 87,
+    "archive_members": 107,
+    "frozen_requirements": {
+      "specs/support-triage.requirements.md": "d5e6aab7f9efb1cd0e9369066ea8bd24da22bb2d40aae5a0154b46aa4a159c2f",
+      "workspaces/w1-handwritten/REQUIREMENTS.md": "d5e6aab7f9efb1cd0e9369066ea8bd24da22bb2d40aae5a0154b46aa4a159c2f",
+      "workspaces/w1-generated/REQUIREMENTS.md": "d5e6aab7f9efb1cd0e9369066ea8bd24da22bb2d40aae5a0154b46aa4a159c2f",
+      "specs/invoice-approval.requirements.md": "c66ad96be6b1fbc528f2da0a29e1190d62b005128be401538f78f67fd8f8989d",
+      "workspaces/w2-handwritten/REQUIREMENTS.md": "c66ad96be6b1fbc528f2da0a29e1190d62b005128be401538f78f67fd8f8989d",
+      "workspaces/w2-generated/REQUIREMENTS.md": "c66ad96be6b1fbc528f2da0a29e1190d62b005128be401538f78f67fd8f8989d"
+    }
+  },
+  "source_refs": {
+    "integrated_main": "7a42ef803db178c8cdb0d3316f354772650aaff5",
+    "qualified_generation": "332d0a189df36819d00f9f79978c2782af332e9a",
+    "experimental_composition": "b1c8e84842e93be601cdaae3201a87c338734174",
+    "preservation_commit": "ce990147e218154dc2edb905dacafd162552a6af"
+  }
+}

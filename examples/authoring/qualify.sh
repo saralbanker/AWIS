@@ -31,4 +31,5 @@ record execution-crash.jsonl env LA_DEFERRED=1 go test -mod=readonly -count=1 -j
 record recovery-strict.jsonl env LA_DEFERRED=1 go test -mod=readonly -count=1 -json ./internal/engine -run '^TestLA_'
 record recovery-acceptance.jsonl go test -mod=readonly -count=1 -json ./internal/engine \
     -run '^Test(Cancellation(WaitingRecovery|AfterWorkflowFailure|RecoveryReservation|ProcessExit|ExternalRequest)|FailureRouteSeededMatrix)'
+record generation.jsonl env GOPROXY=off go test -mod=readonly -count=1 -json ./internal/workflowgen ./examples/generation/...
 exit "$failed"

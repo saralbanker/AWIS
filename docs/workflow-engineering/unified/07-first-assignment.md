@@ -1,0 +1,20 @@
+# G · First implementation assignment proposal
+
+**Title.** Freeze the independent Linux safety controls for workflow engineering comparisons.
+
+**Authorization sought.** One disposable harness assignment at G `332d0a189df36819d00f9f79978c2782af332e9a`, with an independent verifier reviewing expected outcomes and logs. This document authorizes no implementation.
+
+## Scope and deliverables
+
+1. Create a separate scratch comparison harness and fixed provenance receipt. Record exact pinned source, original fixture hashes, test and tool revisions, platform, command, expected outcome, actual evidence and control status. Keep existing product and trial files unedited. Archive the new harness elsewhere for review.
+2. Freeze machine-checkable cases for the reproduced unsafe behavior and matching positive controls. An exact integer oracle independent of app code computes invoice decision and all state invariants. Exercise both arms at v1 and v2 with zero discount, a normal valid posting and an invalid input that mutates nothing. The large EUR case has an exact result `132000000000000000` cents, expects manual review, no reservation/journal/audit and unchanged budgets. Have the app owner confirm any broader out-of-range rule separately.
+3. Seed separate temporary SQLite databases before reopen with identical triage v1, changed namespace, and same-identity reversed routes. Record startup result, readiness, submission, outcome and effect receipts separately. Expect unchanged positive to escalate. In the historical consumer, prove the namespace check occurs at submit and wrong stored routes can finish with the wrong branch. Add a fixture for unselected running work and prove the startup test would catch dispatch of that work. Assertions for a future checked path require rejection before exposure to execution or admission, with no extra work, events or app mutations. Setup, migration and valid earlier immutable registrations are distinct from workflow effects.
+4. Change only the effect label and show unchanged graph digest with changed render metadata; use a verifier-side check to reject a receipt tied to the old subject. Include an unchanged positive and descriptor-only, build or suite drift and skipped proof controls. This harness can check simple subject references locally. Defer a general receipt service.
+5. Demonstrate an independently observed pure-boundary process cut in a temporary workspace for v1/v2 where the frozen fixture declares support. Before recovery verify actual first-step commit and absence of later start and effect. Compare prefix bytes, exact version, starts, app state and independent simulated effect counts. Preserve failure and original test results. Record the intended cut and evidence limits.
+6. Deliver a short red/green matrix, reproducible commands, bounded logs, complete original-workspace integrity check and a list of policy gaps required before scoring. Record engineering, verifier and machine time separately.
+
+## Completion and scope boundary
+
+Run original shared suites and existing nine-lane lab at the pinned revision. Run the Linux lifecycle qualification in its supported environment or identify the exact environmental blocker. The harness itself must distinguish expected historical failures from harness errors. Require correct controls to pass and unsafe cases to fail the intended assertion. A known red baseline is control evidence. Scored productivity work begins only after both arms satisfy the corrected acceptance matrix on new experimental implementations.
+
+Use Linux, local intact SQLite, one dispatcher, temporary fixtures and simulated effects. Keep the app, runtime and historical evidence outside the assignment's edit scope. No correction of money logic, production startup helper, blueprint, CLI/MCP change, release or public surface adoption in this assignment. A separate founder decision gates corrections, host seam design and productivity implementation. If the existing access cannot support a safe package-local comparison without changing a frozen contract, report it as a dependency to resolve at review.

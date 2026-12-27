@@ -1,0 +1,86 @@
+{
+  "regenerate-w1-generated-v1": {
+    "matches": true,
+    "original": {
+      "README.md": "dae47a0493261f870bdadacf352428e464cb174626204d693ad09d7b31200253",
+      "bindings_gen.go": "e1f27c3e30b5c2a6b4b4367a453e4474b350068ccf90070065c8f0b28cf67e99",
+      "compile_gen_test.go": "6c90f7e5e7eaaa58fc0ea62b416952f042bc5f9d6a5b5614bdfe74081522889a",
+      "contracts_gen.go": "ac717cf6f666233b2dbd453160127b29d87ca60115be3c164accf53f609742f7",
+      "host_gen.go": "2263be3be69e04f1cd20c673bf274b910a0cc25b98c7181311926b4b9930372d",
+      "qualification.json": "602f75bb0d484b15a1d0771fef6923625a02a0fabbef599366d630eaf1208cc5",
+      "workflow.intent.yaml": "10279c43f649e3ddf22e0eaa7fa1dab018a1870050a6664b80bf640823efe855"
+    },
+    "regenerated": {
+      "README.md": "dae47a0493261f870bdadacf352428e464cb174626204d693ad09d7b31200253",
+      "bindings_gen.go": "e1f27c3e30b5c2a6b4b4367a453e4474b350068ccf90070065c8f0b28cf67e99",
+      "compile_gen_test.go": "6c90f7e5e7eaaa58fc0ea62b416952f042bc5f9d6a5b5614bdfe74081522889a",
+      "contracts_gen.go": "ac717cf6f666233b2dbd453160127b29d87ca60115be3c164accf53f609742f7",
+      "host_gen.go": "2263be3be69e04f1cd20c673bf274b910a0cc25b98c7181311926b4b9930372d",
+      "qualification.json": "602f75bb0d484b15a1d0771fef6923625a02a0fabbef599366d630eaf1208cc5",
+      "workflow.intent.yaml": "10279c43f649e3ddf22e0eaa7fa1dab018a1870050a6664b80bf640823efe855"
+    }
+  },
+  "regenerate-w1-generated-v2": {
+    "matches": true,
+    "original": {
+      "README.md": "d621a5e508989d8b7666cd035fc37e79aebc03234e758984924b330714ce820c",
+      "bindings_gen.go": "bdfda11dd70373f242af160b94bdfb11c41fbc94ed56f3bb0bba1530e4a6f162",
+      "compile_gen_test.go": "d8206748b59dc1a54f6a9e42fd4f53f64eb4f7da568f3f4936ad6755cbe91c24",
+      "contracts_gen.go": "4508fc40cee18396a432fda0709cfe0352dab455d91ee023a2001defd568fe1c",
+      "host_gen.go": "53010908121ba9f021011c39be1e85dc533190627cf49a65557f7f0b26e827a5",
+      "qualification.json": "1b8ade3348e082f59d202f08811cd4ad6e4affbede809b32ec05feecbbe083c8",
+      "workflow.intent.yaml": "92f77533de685b0c98cc8ff8485218147643efc2a2908220e1f97c2854120b56"
+    },
+    "regenerated": {
+      "README.md": "d621a5e508989d8b7666cd035fc37e79aebc03234e758984924b330714ce820c",
+      "bindings_gen.go": "bdfda11dd70373f242af160b94bdfb11c41fbc94ed56f3bb0bba1530e4a6f162",
+      "compile_gen_test.go": "d8206748b59dc1a54f6a9e42fd4f53f64eb4f7da568f3f4936ad6755cbe91c24",
+      "contracts_gen.go": "4508fc40cee18396a432fda0709cfe0352dab455d91ee023a2001defd568fe1c",
+      "host_gen.go": "53010908121ba9f021011c39be1e85dc533190627cf49a65557f7f0b26e827a5",
+      "qualification.json": "1b8ade3348e082f59d202f08811cd4ad6e4affbede809b32ec05feecbbe083c8",
+      "workflow.intent.yaml": "92f77533de685b0c98cc8ff8485218147643efc2a2908220e1f97c2854120b56"
+    }
+  },
+  "regenerate-w2-generated-v1": {
+    "matches": true,
+    "original": {
+      "README.md": "1666220bf78fa6675b6bba6fb10b0d2585219909a10bc492bd78fe7d3323e2be",
+      "bindings_gen.go": "523fd32d584518f00d27f12c8bb27833764b01cf3b3b1debe272dd58039f6c6f",
+      "compile_gen_test.go": "8e3d388998eba8ae50febad50b61de82cff0991bfa05451601ee8b6750237698",
+      "contracts_gen.go": "c12d64d6404d858c881098768e027fcd577503ebc1af38c695d0c19027fdbba7",
+      "host_gen.go": "2d291ed90acde8988b085ef22175c82db488f713e1de21047ecfed8fed3d5175",
+      "qualification.json": "8b5fc7d21c32d8a496a7573b01c5a3a6eb87e0cba6ddf05080336ebe7a12edb1",
+      "workflow.intent.yaml": "84294f60c7de82f67a02f63b3601a0cec5668e6041dbd280f291cd91ca06f3f5"
+    },
+    "regenerated": {
+      "README.md": "1666220bf78fa6675b6bba6fb10b0d2585219909a10bc492bd78fe7d3323e2be",
+      "bindings_gen.go": "523fd32d584518f00d27f12c8bb27833764b01cf3b3b1debe272dd58039f6c6f",
+      "compile_gen_test.go": "8e3d388998eba8ae50febad50b61de82cff0991bfa05451601ee8b6750237698",
+      "contracts_gen.go": "c12d64d6404d858c881098768e027fcd577503ebc1af38c695d0c19027fdbba7",
+      "host_gen.go": "2d291ed90acde8988b085ef22175c82db488f713e1de21047ecfed8fed3d5175",
+      "qualification.json": "8b5fc7d21c32d8a496a7573b01c5a3a6eb87e0cba6ddf05080336ebe7a12edb1",
+      "workflow.intent.yaml": "84294f60c7de82f67a02f63b3601a0cec5668e6041dbd280f291cd91ca06f3f5"
+    }
+  },
+  "regenerate-w2-generated-v2": {
+    "matches": true,
+    "original": {
+      "README.md": "c385a51d98a1256557b9f8dceb7df0d57428ba3293f89013f82ec0f9aceb1feb",
+      "bindings_gen.go": "daf2293e1849f40d1456cd9eb9cfb81c23c9d052cc5c1d0d7532385b926c96e0",
+      "compile_gen_test.go": "49f9e89397f3a622f754ec04b92848e0d5f6111099f6fdb6421c5ba16b031a5a",
+      "contracts_gen.go": "ebb2619af9e94d002ca262186822760c7b07a8227c92398983810c007a480ea3",
+      "host_gen.go": "d04ca568e8ab3a6d001c689feb60febf4e4d96bdfaa1dc09c4f870c36ede7631",
+      "qualification.json": "7387ab96f1a4903fdd56d887c7104591bc5348af85ab73ee574a279b46ce872f",
+      "workflow.intent.yaml": "3ec952634a2d4b623ca66455e4c3364eddacd8e79543ef16839225385dcbc19b"
+    },
+    "regenerated": {
+      "README.md": "c385a51d98a1256557b9f8dceb7df0d57428ba3293f89013f82ec0f9aceb1feb",
+      "bindings_gen.go": "daf2293e1849f40d1456cd9eb9cfb81c23c9d052cc5c1d0d7532385b926c96e0",
+      "compile_gen_test.go": "49f9e89397f3a622f754ec04b92848e0d5f6111099f6fdb6421c5ba16b031a5a",
+      "contracts_gen.go": "ebb2619af9e94d002ca262186822760c7b07a8227c92398983810c007a480ea3",
+      "host_gen.go": "d04ca568e8ab3a6d001c689feb60febf4e4d96bdfaa1dc09c4f870c36ede7631",
+      "qualification.json": "7387ab96f1a4903fdd56d887c7104591bc5348af85ab73ee574a279b46ce872f",
+      "workflow.intent.yaml": "3ec952634a2d4b623ca66455e4c3364eddacd8e79543ef16839225385dcbc19b"
+    }
+  }
+}

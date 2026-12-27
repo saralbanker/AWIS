@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "kind": "graph",
+  "id": "checkout",
+  "version": "1.0.0",
+  "name": "Simulated checkout",
+  "graph": {
+    "inputs": {
+      "cart": "string",
+      "customer": "string",
+      "scenario": "string"
+    },
+    "initial": "validate",
+    "steps": [
+      {
+        "id": "validate",
+        "name": "validate",
+        "component": "validate@1.0.0",
+        "inputs": {
+          "cart": "workflow.inputs.cart",
+          "customer": "workflow.inputs.customer",
+          "scenario": "workflow.inputs.scenario"
+        }
+      },
+      {
+        "id": "price",
+        "name": "price",
+        "component": "price@1.0.0",
+        "inputs": {
+          "cart": "steps.validate.outputs.cart"
+        }
+      },
+      {
+        "id": "reserve",
+        "name": "reserve",
+        "component": "reserve@1.0.0",
+        "inputs": {
+          "cart": "steps.validate.outputs.cart"
+        }
+      },
+      {
+        "id": "pay",
+        "name": "pay",
+        "component": "pay@1.0.0",
+        "inputs": {
+          "reservation": "steps.reserve.outputs.reservation",
+          "scenario": "workflow.inputs.scenario",
+          "total": "steps.price.outputs.total"
+        }
+      },
+      {
+        "id": "persist",
+        "name": "persist",
+        "component": "persist@1.0.0",
+        "inputs": {
+          "customer": "steps.validate.outputs.customer",
+          "payment": "steps.pay.outputs.payment",
+          "reservation": "steps.reserve.outputs.reservation",
+          "scenario": "workflow.inputs.scenario",
+          "total": "steps.price.outputs.total"
+        }
+      },
+      {
+        "id": "receipt",
+        "name": "receipt",
+        "component": "receipt@1.0.0",
+        "inputs": {
+          "order": "steps.persist.outputs.order",
+          "scenario": "workflow.inputs.scenario"
+        }
+      }
+    ],
+    "transitions": [
+      {
+        "from": "validate",
+        "to": "price"
+      },
+      {
+        "from": "price",
+        "to": "reserve"
+      },
+      {
+        "from": "reserve",
+        "to": "pay"
+      },
+      {
+        "from": "pay",
+        "to": "persist"
+      },
+      {
+        "from": "persist",
+        "to": "receipt"
+      }
+    ]
+  }
+}

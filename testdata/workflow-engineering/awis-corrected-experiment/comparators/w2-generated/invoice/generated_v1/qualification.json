@@ -1,0 +1,107 @@
+{
+  "profile": "experimental-go-fixture-v1",
+  "workflow_sha256": "11774dde2d4824482c7edf5fb76d346742e08e01ace06d72123eb8c98305669e",
+  "file_sha256": {
+    "README.md": "1666220bf78fa6675b6bba6fb10b0d2585219909a10bc492bd78fe7d3323e2be",
+    "bindings_gen.go": "523fd32d584518f00d27f12c8bb27833764b01cf3b3b1debe272dd58039f6c6f",
+    "compile_gen_test.go": "8e3d388998eba8ae50febad50b61de82cff0991bfa05451601ee8b6750237698",
+    "contracts_gen.go": "c12d64d6404d858c881098768e027fcd577503ebc1af38c695d0c19027fdbba7",
+    "host_gen.go": "2d291ed90acde8988b085ef22175c82db488f713e1de21047ecfed8fed3d5175",
+    "workflow.intent.yaml": "84294f60c7de82f67a02f63b3601a0cec5668e6041dbd280f291cd91ca06f3f5"
+  },
+  "steps": [
+    {
+      "id": "validate-invoice",
+      "effect": "pure",
+      "inputs": {
+        "cost_center": "workflow.inputs.cost_center",
+        "currency": "workflow.inputs.currency",
+        "invoice_id": "workflow.inputs.invoice_id",
+        "line_items_json": "workflow.inputs.line_items_json",
+        "scenario": "workflow.inputs.scenario",
+        "vendor_id": "workflow.inputs.vendor_id"
+      },
+      "outputs": {
+        "cost_center": "string",
+        "currency": "string",
+        "invoice_id": "string",
+        "line_count": "string",
+        "subtotal_cents": "string",
+        "tax_cents": "string",
+        "total_cents": "string",
+        "vendor_id": "string"
+      }
+    },
+    {
+      "id": "evaluate-policy",
+      "effect": "pure",
+      "inputs": {
+        "cost_center": "steps.validate-invoice.outputs.cost_center",
+        "currency": "steps.validate-invoice.outputs.currency",
+        "total_cents": "steps.validate-invoice.outputs.total_cents"
+      },
+      "outputs": {
+        "auto_approve": "boolean",
+        "policy_note": "string",
+        "usd_equivalent_cents": "string"
+      }
+    },
+    {
+      "id": "reserve-budget",
+      "effect": "simulated",
+      "inputs": {
+        "cost_center": "steps.validate-invoice.outputs.cost_center",
+        "invoice_id": "steps.validate-invoice.outputs.invoice_id",
+        "scenario": "workflow.inputs.scenario",
+        "usd_equivalent_cents": "steps.evaluate-policy.outputs.usd_equivalent_cents"
+      },
+      "outputs": {
+        "reservation_id": "string"
+      }
+    },
+    {
+      "id": "post-ledger",
+      "effect": "simulated",
+      "inputs": {
+        "cost_center": "steps.validate-invoice.outputs.cost_center",
+        "currency": "steps.validate-invoice.outputs.currency",
+        "invoice_id": "steps.validate-invoice.outputs.invoice_id",
+        "reservation_id": "steps.reserve-budget.outputs.reservation_id",
+        "scenario": "workflow.inputs.scenario",
+        "total_cents": "steps.validate-invoice.outputs.total_cents",
+        "usd_equivalent_cents": "steps.evaluate-policy.outputs.usd_equivalent_cents",
+        "vendor_id": "steps.validate-invoice.outputs.vendor_id"
+      },
+      "outputs": {
+        "journal_id": "string"
+      }
+    },
+    {
+      "id": "write-audit",
+      "effect": "simulated",
+      "inputs": {
+        "cost_center": "steps.validate-invoice.outputs.cost_center",
+        "invoice_id": "steps.validate-invoice.outputs.invoice_id",
+        "journal_id": "steps.post-ledger.outputs.journal_id",
+        "scenario": "workflow.inputs.scenario",
+        "usd_equivalent_cents": "steps.evaluate-policy.outputs.usd_equivalent_cents"
+      },
+      "outputs": {
+        "record": "string"
+      }
+    },
+    {
+      "id": "park-for-review",
+      "effect": "simulated",
+      "inputs": {
+        "cost_center": "steps.validate-invoice.outputs.cost_center",
+        "invoice_id": "steps.validate-invoice.outputs.invoice_id",
+        "policy_note": "steps.evaluate-policy.outputs.policy_note",
+        "usd_equivalent_cents": "steps.evaluate-policy.outputs.usd_equivalent_cents"
+      },
+      "outputs": {
+        "record": "string"
+      }
+    }
+  ]
+}

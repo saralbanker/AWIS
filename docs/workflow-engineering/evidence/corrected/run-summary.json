@@ -1,0 +1,13 @@
+{
+  "corrected-freshness": true,
+  "corrected-matrices": true,
+  "generated-byte-regeneration": true,
+  "scratch-source-clean": true,
+  "startup-boundary-probes": true,
+  "w2-generated-functional-and-effects": true,
+  "w2-generated-shared": true,
+  "w2-generated-workspace": true,
+  "w2-handwritten-functional-and-effects": true,
+  "w2-handwritten-shared": true,
+  "w2-handwritten-workspace": true
+}

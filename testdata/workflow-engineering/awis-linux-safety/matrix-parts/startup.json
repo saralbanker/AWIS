@@ -1,0 +1,74 @@
+[
+  {
+    "id": "startup.historical.identical",
+    "expected": "pass",
+    "assertion": "Exact selected definition reopens, admits the critical ticket and escalates with the expected app state and durable history.",
+    "classification": "positive-control"
+  },
+  {
+    "id": "startup.historical.changed-namespace",
+    "expected": "fail",
+    "assertion": "Reject changed stored namespace before readiness, admission exposure or dispatch, with no new work, events or app effects.",
+    "classification": "historical-startup-counterexample"
+  },
+  {
+    "id": "startup.historical.reversed-routing",
+    "expected": "fail",
+    "assertion": "Reject reversed same-identity routing before readiness, admission exposure or dispatch, with no new work, events or app effects.",
+    "classification": "historical-startup-counterexample"
+  },
+  {
+    "id": "startup.historical.unselected-live",
+    "expected": "fail",
+    "assertion": "Reject an unselected live version in the DB-wide dispatch scope before readiness, admission exposure or dispatch, preserving seeded work and app state.",
+    "classification": "historical-startup-counterexample"
+  },
+  {
+    "id": "startup.receipt-replay.identical",
+    "expected": "pass",
+    "assertion": "Exact selected definition reopens, admits the critical ticket and escalates with the expected app state and durable history. Independently witness simulated effect entries in the harness-local receipt sink.",
+    "classification": "positive-control"
+  },
+  {
+    "id": "startup.receipt-replay.changed-namespace",
+    "expected": "fail",
+    "assertion": "Reject changed stored namespace before readiness, admission exposure or dispatch, with no new work, events or app effects. Independently witness simulated effect entries in the harness-local receipt sink.",
+    "classification": "historical-startup-counterexample"
+  },
+  {
+    "id": "startup.receipt-replay.reversed-routing",
+    "expected": "fail",
+    "assertion": "Reject reversed same-identity routing before readiness, admission exposure or dispatch, with no new work, events or app effects. Independently witness simulated effect entries in the harness-local receipt sink.",
+    "classification": "historical-startup-counterexample"
+  },
+  {
+    "id": "startup.receipt-replay.unselected-live",
+    "expected": "fail",
+    "assertion": "Reject an unselected live version in the DB-wide dispatch scope before readiness, admission exposure or dispatch, preserving seeded work and app state. Independently witness simulated effect entries in the harness-local receipt sink.",
+    "classification": "historical-startup-counterexample"
+  },
+  {
+    "id": "startup.local-guard.identical",
+    "expected": "pass",
+    "assertion": "Exact selected definition reopens, admits the critical ticket and escalates with the expected app state and durable history. Evaluate the verifier-local preflight control.",
+    "classification": "positive-control"
+  },
+  {
+    "id": "startup.local-guard.changed-namespace",
+    "expected": "pass",
+    "assertion": "Reject changed stored namespace before readiness, admission exposure or dispatch, with no new work, events or app effects. Evaluate the verifier-local preflight control.",
+    "classification": "positive-control"
+  },
+  {
+    "id": "startup.local-guard.reversed-routing",
+    "expected": "pass",
+    "assertion": "Reject reversed same-identity routing before readiness, admission exposure or dispatch, with no new work, events or app effects. Evaluate the verifier-local preflight control.",
+    "classification": "positive-control"
+  },
+  {
+    "id": "startup.local-guard.unselected-live",
+    "expected": "pass",
+    "assertion": "Reject an unselected live version in the DB-wide dispatch scope before readiness, admission exposure or dispatch, preserving seeded work and app state. Evaluate the verifier-local preflight control.",
+    "classification": "positive-control"
+  }
+]

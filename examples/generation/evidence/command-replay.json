@@ -1,0 +1,146 @@
+{
+  "date_utc": "2026-12-23",
+  "scope": "One warm-cache local replay. Timings include command startup and exclude edits and fixture design.",
+  "environment": "Linux, Go 1.26.5, GOPROXY=off",
+  "commands": [
+    {
+      "task": "build CLI (one-time)",
+      "command": [
+        "go",
+        "build",
+        "-mod=readonly",
+        "-o",
+        "examples/generation/measure.wlgrw92a/awis-gen",
+        "./cmd/awis-gen"
+      ],
+      "elapsed_seconds": 0.5268,
+      "exit_code": 0
+    },
+    {
+      "task": "generate checkout",
+      "command": [
+        "examples/generation/measure.wlgrw92a/awis-gen",
+        "-spec",
+        "examples/generation/specs/checkout.json",
+        "-out",
+        "examples/generation/measure.wlgrw92a/checkout"
+      ],
+      "elapsed_seconds": 0.0203,
+      "exit_code": 0
+    },
+    {
+      "task": "compare checkout with executable fixture",
+      "command": [
+        "diff",
+        "-r",
+        "examples/generation/checkout/generated",
+        "examples/generation/measure.wlgrw92a/checkout"
+      ],
+      "elapsed_seconds": 0.0017,
+      "exit_code": 0
+    },
+    {
+      "task": "generate release",
+      "command": [
+        "examples/generation/measure.wlgrw92a/awis-gen",
+        "-spec",
+        "examples/generation/specs/release.json",
+        "-out",
+        "examples/generation/measure.wlgrw92a/release"
+      ],
+      "elapsed_seconds": 0.0149,
+      "exit_code": 0
+    },
+    {
+      "task": "compare release with executable fixture",
+      "command": [
+        "diff",
+        "-r",
+        "examples/generation/release/generated",
+        "examples/generation/measure.wlgrw92a/release"
+      ],
+      "elapsed_seconds": 0.0017,
+      "exit_code": 0
+    },
+    {
+      "task": "build both fresh generated packages",
+      "command": [
+        "go",
+        "build",
+        "-mod=readonly",
+        "./examples/generation/measure.wlgrw92a/..."
+      ],
+      "elapsed_seconds": 0.1432,
+      "exit_code": 0
+    },
+    {
+      "task": "handwritten checkout acceptance",
+      "command": [
+        "go",
+        "test",
+        "-mod=readonly",
+        "-count=1",
+        "-run",
+        "^TestCheckoutEquivalence$/^handwritten$",
+        "./examples/generation/checkout"
+      ],
+      "elapsed_seconds": 0.3999,
+      "exit_code": 0
+    },
+    {
+      "task": "generated checkout acceptance",
+      "command": [
+        "go",
+        "test",
+        "-mod=readonly",
+        "-count=1",
+        "-run",
+        "^TestCheckoutEquivalence$/^generated$",
+        "./examples/generation/checkout"
+      ],
+      "elapsed_seconds": 0.5292,
+      "exit_code": 0
+    },
+    {
+      "task": "attempt existing destination with custom file",
+      "command": [
+        "examples/generation/measure.wlgrw92a/awis-gen",
+        "-spec",
+        "examples/generation/measure.wlgrw92a/upgrade.json",
+        "-out",
+        "examples/generation/measure.wlgrw92a/checkout"
+      ],
+      "elapsed_seconds": 0.0204,
+      "exit_code": 1
+    },
+    {
+      "task": "generate version 1.1.0 beside the customized package",
+      "command": [
+        "examples/generation/measure.wlgrw92a/awis-gen",
+        "-spec",
+        "examples/generation/measure.wlgrw92a/upgrade.json",
+        "-out",
+        "examples/generation/measure.wlgrw92a/checkout-next"
+      ],
+      "elapsed_seconds": 0.018,
+      "exit_code": 0
+    },
+    {
+      "task": "compile the new version without copying custom code",
+      "command": [
+        "go",
+        "test",
+        "-mod=readonly",
+        "-count=1",
+        "./examples/generation/measure.wlgrw92a/checkout-next"
+      ],
+      "elapsed_seconds": 0.4713,
+      "exit_code": 0
+    }
+  ],
+  "customization_observations": [
+    "Existing custom.go was byte-identical after refusal and fresh publication.",
+    "New version produced different bindings and passed compilation without modifying the old package.",
+    "One metadata value was edited. Manual review and adoption time were not measured."
+  ]
+}
