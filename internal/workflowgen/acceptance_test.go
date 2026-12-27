@@ -80,6 +80,53 @@ func TestDemonstrationsMatchFreshGeneration(t *testing.T) {
 	}
 }
 
+func TestImplementationGuideTracksRequirementsChanges(t *testing.T) {
+	raw := string(read(t, filepath.Join(examples, "specs", "release.json")))
+	changed := strings.NewReplacer(
+		"Dataset release screening", "# a\\n[b](javascript:bad) | `c` <script> & !",
+		"screen", "check-data",
+		`"classification":"workflow.inputs.classification"`, `"category":"workflow.inputs.classification"`,
+		`"reason":"string"`, `"reviewed":"boolean"`,
+		`"id":"hold", "effect":"pure"`, `"id":"hold", "effect":"extension"`,
+		`"equals":true`, `"equals":false`,
+		`"equals":false`, `"equals":true`,
+	).Replace(raw)
+	files, err := workflowgen.Render([]byte(changed))
+	if err != nil {
+		t.Fatal(err)
+	}
+	guide := string(files["README.md"])
+	for _, fragment := range []string{
+		"# \\# a \\[b\\]\\(javascript\\:bad\\) \\| \\`c\\` \\<script\\> \\& \\!",
+		"[`Adapter` in contracts_gen.go](contracts_gen.go)",
+		"| `check-data` | `Adapter.CheckData`, `CheckDataInput`, `CheckDataOutput` | `Category` ← `workflow.inputs.classification`",
+		"| `manifest` | `Adapter.Manifest`, `ManifestInput`, `ManifestOutput` | `Dataset` ← `steps.check-data.outputs.dataset` | `pure` |",
+		"| `hold` | `Adapter.Hold`, `HoldInput`, `HoldOutput` | `Dataset` ← `steps.check-data.outputs.dataset` | `extension` |",
+		"Starts at `check-data`. Successful terminal steps: `manifest`, `hold`.",
+		"`check-data` → `manifest` on success when `steps.check-data.outputs.publishable == false`",
+		"`check-data` → `hold` on success when `steps.check-data.outputs.publishable == true`",
+	} {
+		if !strings.Contains(guide, fragment) {
+			t.Errorf("guide missing %q", fragment)
+		}
+	}
+	if strings.Contains(guide, "Adapter.Screen") || strings.Contains(guide, "<script>") {
+		t.Error("guide contains a stale method or active HTML")
+	}
+	contracts := string(files["contracts_gen.go"])
+	for _, fragment := range []string{
+		"CheckData(sdk.StepContext, CheckDataInput) (CheckDataOutput, error)",
+		"Manifest(sdk.StepContext, ManifestInput) (ManifestOutput, error)",
+		"Hold(sdk.StepContext, HoldInput) (HoldOutput, error)",
+		"Category string",
+		"Reviewed bool",
+	} {
+		if !strings.Contains(contracts, fragment) {
+			t.Errorf("contracts missing %q", fragment)
+		}
+	}
+}
+
 func TestRejectUnsupportedRequirements(t *testing.T) {
 	raw := string(read(t, filepath.Join(examples, "specs", "release.json")))
 	for _, tc := range []struct{ name, previous, next, diagnostic string }{
@@ -101,6 +148,14 @@ func TestRejectUnsupportedRequirements(t *testing.T) {
 			files, err := workflowgen.Render([]byte(bad))
 			if err == nil || !strings.Contains(err.Error(), tc.diagnostic) || files != nil {
 				t.Fatalf("unexpected diagnostic: %v, produced %d files", err, len(files))
+			}
+			root := t.TempDir()
+			write(t, filepath.Join(root, "bad.json"), []byte(bad))
+			if err := workflowgen.Generate(t.Context(), root, "bad.json", "package"); err == nil {
+				t.Fatal("published invalid requirements")
+			}
+			if entries, err := os.ReadDir(root); err != nil || len(entries) != 1 {
+				t.Fatalf("invalid requirements left output or staging files: %v, %v", entries, err)
 			}
 		})
 	}

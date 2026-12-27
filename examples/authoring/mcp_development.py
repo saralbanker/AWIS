@@ -104,6 +104,16 @@ def verify(client, root):
         assert (root / "checkout" / name).read_bytes() == (root / "checkout-repeat" / name).read_bytes()
     contract = call("awis_inspect", bundle="checkout", artifact="contracts_gen.go", **go_spec)
     assert "type Adapter interface" in contract["preview"]
+    guide = call("awis_inspect", bundle="checkout", artifact="README.md", **go_spec)
+    assert guide["sha256"] == planned_go["README.md"] and not guide["truncated"]
+    assert guide["preview"] == (root / "checkout" / "README.md").read_text()
+    assert "`Adapter.Reserve`, `ReserveInput`, `ReserveOutput`" in guide["preview"]
+    assert "`reserve` → `pay` on success" in guide["preview"]
+    changed_effect = requirements.replace('"effect":"simulated"', '"effect":"extension"', 1)
+    call("awis_inspect", "evidence_mismatch", bundle="checkout", artifact="README.md",
+         **(go_spec | {"specification": changed_effect}))
+    call("awis_generate", "invalid_requirements", bundle="invalid-go", specification="{}")
+    assert not (root / "invalid-go").exists()
     call("awis_generate", "already_exists", bundle="checkout", specification=requirements)
     return evidence
 

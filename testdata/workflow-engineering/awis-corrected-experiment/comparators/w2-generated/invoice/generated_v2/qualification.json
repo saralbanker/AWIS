@@ -2,7 +2,7 @@
   "profile": "experimental-go-fixture-v1",
   "workflow_sha256": "fb4ffa53177e8d366638b4f74f10b3af39e32abe69f7d6126f5fd60dc6f3acd8",
   "file_sha256": {
-    "README.md": "c385a51d98a1256557b9f8dceb7df0d57428ba3293f89013f82ec0f9aceb1feb",
+    "README.md": "30fe1cf00dbd7e52ee383c13bae0d1ee57b04e15088c1ac7582422f7fb9ec3f1",
     "bindings_gen.go": "daf2293e1849f40d1456cd9eb9cfb81c23c9d052cc5c1d0d7532385b926c96e0",
     "compile_gen_test.go": "49f9e89397f3a622f754ec04b92848e0d5f6111099f6fdb6421c5ba16b031a5a",
     "contracts_gen.go": "ebb2619af9e94d002ca262186822760c7b07a8227c92398983810c007a480ea3",

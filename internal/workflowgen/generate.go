@@ -12,7 +12,9 @@ import (
 	"maps"
 	"slices"
 	"strconv"
+	"strings"
 	"text/template"
+	"unicode"
 
 	"github.com/awis/awis/internal/authoring/workspace"
 	"github.com/awis/awis/sdk"
@@ -23,7 +25,7 @@ import (
 var templates embed.FS
 
 var sources = template.Must(template.New("").Funcs(template.FuncMap{
-	"name": goName, "quote": strconv.Quote,
+	"name": goName, "quote": strconv.Quote, "heading": markdownHeading,
 	"goType": func(kind string) string {
 		if kind == "boolean" {
 			return "bool"
@@ -32,7 +34,10 @@ var sources = template.Must(template.New("").Funcs(template.FuncMap{
 	},
 }).ParseFS(templates, "templates/*"))
 
-const timeout = "2s"
+const (
+	timeout = "2s"
+	profile = "experimental-go-fixture-v1"
+)
 
 // Generate reads requirements and publishes a fresh package inside an existing
 // workspace. For regeneration use a new destination and review the differences.
@@ -61,15 +66,17 @@ func Render(raw []byte) (map[string][]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	intent, hash, err := compile(s)
+	intent, definition, hash, err := compile(s)
 	if err != nil {
 		return nil, fmt.Errorf("compile %q: %w", s.ID, err)
 	}
 	files := map[string][]byte{"workflow.intent.yaml": intent}
 	data := struct {
 		spec
-		Timeout string
-	}{s, timeout}
+		Timeout    string
+		Profile    string
+		Definition *sdk.WorkflowDefinition
+	}{s, timeout, profile, definition}
 	for _, name := range []string{"contracts_gen.go", "bindings_gen.go", "host_gen.go", "compile_gen_test.go", "README.md"} {
 		var buf bytes.Buffer
 		if err := sources.ExecuteTemplate(&buf, name+".tmpl", data); err != nil {
@@ -89,7 +96,7 @@ func Render(raw []byte) (map[string][]byte, error) {
 		WorkflowSHA256 string            `json:"workflow_sha256"`
 		FileSHA256     map[string]string `json:"file_sha256"`
 		Steps          []step            `json:"steps"`
-	}{"experimental-go-fixture-v1", hash, nil, s.Steps}
+	}{profile, hash, nil, s.Steps}
 	manifest.FileSHA256 = make(map[string]string, len(files))
 	for name, content := range files {
 		if len(content) > workspace.MaxFileBytes {
@@ -122,7 +129,7 @@ type intentGraph struct {
 	Transitions []route           `json:"transitions,omitempty"`
 }
 
-func compile(s spec) ([]byte, string, error) {
+func compile(s spec) ([]byte, *sdk.WorkflowDefinition, string, error) {
 	graph := intentGraph{Inputs: stringPorts(s.Inputs), Initial: s.Steps[0].ID, Transitions: s.Routes}
 	catalog := make(map[string]workflowhost.Binding, len(s.Steps))
 	for _, step := range s.Steps {
@@ -149,10 +156,22 @@ func compile(s spec) ([]byte, string, error) {
 		Graph         intentGraph `json:"graph"`
 	}{1, "graph", s.ID, s.Version, s.Name, graph})
 	if err != nil {
-		return nil, "", err
+		return nil, nil, "", err
 	}
-	_, _, info, err := workflowhost.Compile(intent, s.Namespace, catalog)
-	return intent, info.WorkflowSHA256, err
+	definition, _, info, err := workflowhost.Compile(intent, s.Namespace, catalog)
+	return intent, definition, info.WorkflowSHA256, err
+}
+
+// markdownHeading keeps the display name on one line as literal Markdown text.
+func markdownHeading(name string) string {
+	var b strings.Builder
+	for _, r := range strings.Join(strings.Fields(name), " ") {
+		if r <= unicode.MaxASCII && (unicode.IsPunct(r) || unicode.IsSymbol(r)) {
+			b.WriteByte('\\')
+		}
+		b.WriteRune(r)
+	}
+	return b.String()
 }
 
 func stringPorts(keys []string) map[string]string {
