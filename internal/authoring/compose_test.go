@@ -109,3 +109,10 @@ func example(t *testing.T, name string) []byte {
 	}
 	return raw
 }
+
+func TestFixtureCannotOptIntoApplicationProfile(t *testing.T) {
+	raw := strings.Replace(string(example(t, "routed.intent.yaml")), "schema_version: 1", "schema_version: 2", 1)
+	if _, err := Render([]byte(raw)); ErrorCode(err) != "invalid_intent" {
+		t.Fatalf("application intent exposed to fixture renderer: %v", err)
+	}
+}

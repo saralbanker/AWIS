@@ -29,9 +29,10 @@ type nodeConfig struct {
 }
 
 type linkSpec struct {
-	From string         `yaml:"from"`
-	To   string         `yaml:"to"`
-	When *conditionSpec `yaml:"when,omitempty"`
+	From    string         `yaml:"from"`
+	To      string         `yaml:"to"`
+	OnError *bool          `yaml:"on_error,omitempty"`
+	When    *conditionSpec `yaml:"when,omitempty"`
 }
 
 type conditionSpec struct {
@@ -41,7 +42,9 @@ type conditionSpec struct {
 
 type resolvedGraph struct {
 	components map[string]componentBinding
-	parent     map[string]string
+	incoming   map[string][]linkSpec
+	failures   map[string]string
+	ancestors  map[string]map[string]bool
 	outgoing   map[string][]linkSpec
 }
 
@@ -55,14 +58,14 @@ func compile(in intent, resolve func(string) (componentBinding, error)) (bundle,
 	default:
 		return bundle{}, workflowSource{}, problem("invalid_intent", "use kind review with optional wait_timeout, or kind graph with a graph")
 	}
-	resolved, err := resolveGraph(spec, resolve)
+	resolved, err := resolveGraph(spec, resolve, in.SchemaVersion == 2)
 	if err != nil {
 		return bundle{}, workflowSource{}, err
 	}
 	return assemble(in, spec, resolved)
 }
 
-func resolveGraph(spec graphSpec, resolve func(string) (componentBinding, error)) (resolvedGraph, error) {
+func resolveGraph(spec graphSpec, resolve func(string) (componentBinding, error), extended bool) (resolvedGraph, error) {
 	var g resolvedGraph
 	if len(spec.Steps) == 0 || len(spec.Steps) > maxGraphSteps || len(spec.Inputs) > maxGraphSteps {
 		return g, problem("invalid_graph", "graph requires 1–%d steps and at most %d inputs", maxGraphSteps, maxGraphSteps)
@@ -90,56 +93,7 @@ func resolveGraph(spec graphSpec, resolve func(string) (componentBinding, error)
 		}
 		g.components[node.ID] = b
 	}
-	return g, g.resolveTransitions(spec)
-}
-
-func (g *resolvedGraph) resolveTransitions(spec graphSpec) error {
-	if len(spec.Transitions) != len(spec.Steps)-1 {
-		return problem("invalid_graph", "fixture graph requires one incoming transition per non-initial step")
-	}
-	if _, ok := g.components[spec.Initial]; !ok {
-		return problem("invalid_graph", "initial step is missing")
-	}
-	g.parent = make(map[string]string, len(spec.Transitions))
-	g.outgoing = make(map[string][]linkSpec, len(spec.Transitions))
-	for _, link := range spec.Transitions {
-		_, hasFrom := g.components[link.From]
-		_, hasTo := g.components[link.To]
-		if !hasFrom || !hasTo || link.To == spec.Initial || g.parent[link.To] != "" {
-			return problem("invalid_graph", "a transition has an unknown endpoint or would introduce a join")
-		}
-		g.parent[link.To] = link.From
-		g.outgoing[link.From] = append(g.outgoing[link.From], link)
-	}
-
-	for _, node := range spec.Steps {
-		if err := g.checkRoutes(node.ID); err != nil {
-			return err
-		}
-		current := node.ID
-		for i := 0; i < len(spec.Steps) && current != spec.Initial; i++ {
-			current = g.parent[current]
-		}
-		if current != spec.Initial {
-			return problem("invalid_graph", "step %s is unreachable or cyclic", node.ID)
-		}
-	}
-	return nil
-}
-
-func (g resolvedGraph) checkRoutes(id string) error {
-	links := g.outgoing[id]
-	if len(links) == 0 || (len(links) == 1 && links[0].When == nil) {
-		return nil
-	}
-	if len(links) == 2 && links[0].When != nil && links[1].When != nil {
-		a, b := links[0].When, links[1].When
-		if a.Output == b.Output && g.components[id].component.Outputs[a.Output] == "boolean" &&
-			a.Equals != nil && b.Equals != nil && *a.Equals != *b.Equals {
-			return nil
-		}
-	}
-	return problem("invalid_graph", "step %s requires one unconditional route or both outcomes of one boolean output", id)
+	return g, g.resolveTransitions(spec, extended)
 }
 
 func (g resolvedGraph) sourceType(spec graphSpec, step, source string) string {
@@ -148,10 +102,8 @@ func (g resolvedGraph) sourceType(spec graphSpec, step, source string) string {
 		return spec.Inputs[parts[2]]
 	}
 	if len(parts) == 4 && parts[0] == "steps" && parts[2] == "outputs" {
-		for parent := g.parent[step]; parent != ""; parent = g.parent[parent] {
-			if parent == parts[1] {
-				return g.components[parent].component.Outputs[parts[3]]
-			}
+		if g.ancestors[step][parts[1]] {
+			return g.components[parts[1]].component.Outputs[parts[3]]
 		}
 	}
 	return ""
@@ -182,7 +134,7 @@ func assemble(in intent, spec graphSpec, g resolvedGraph) (bundle, workflowSourc
 	}
 
 	for _, link := range spec.Transitions {
-		edge := edgeSource{From: link.From, To: link.To}
+		edge := edgeSource{From: link.From, To: link.To, OnError: link.OnError != nil}
 		if link.When != nil {
 			edge.Condition = fmt.Sprintf("steps.%s.outputs.%s == %t", link.From, link.When.Output, *link.When.Equals)
 		}
@@ -222,6 +174,9 @@ func compileStep(spec graphSpec, g resolvedGraph, node nodeSpec, component Compo
 			return step, problem("invalid_graph", "only signal steps accept wait_timeout")
 		}
 		step.Timeout = component.Timeout
+		if component.MaxAttempts > 1 {
+			step.Retry = &retrySource{Attempts: component.MaxAttempts, Backoff: "immediate", RetryableErrors: []string{"handler_error"}}
+		}
 	}
 	return step, nil
 }

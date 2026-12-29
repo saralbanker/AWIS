@@ -172,10 +172,10 @@ func load(ctx context.Context, ws *workspace.Workspace, directory string) (bundl
 }
 
 func build(raw []byte) (bundle, error) {
-	return buildWithCatalog(raw, namespace, resolveComponent)
+	return buildWithCatalog(raw, namespace, func(ref string, _ int) (componentBinding, error) { return resolveComponent(ref) })
 }
 
-func buildWithCatalog(raw []byte, ns string, resolve func(string) (componentBinding, error)) (bundle, error) {
+func buildWithCatalog(raw []byte, ns string, resolve func(string, int) (componentBinding, error)) (bundle, error) {
 	if len(raw) > maxDocument {
 		return bundle{}, problem("input_too_large", "intent exceeds %d bytes", maxDocument)
 	}
@@ -189,11 +189,17 @@ func buildWithCatalog(raw []byte, ns string, resolve func(string) (componentBind
 	if err := dec.Decode(&extra); err != io.EOF {
 		return bundle{}, problem("invalid_intent", "intent must contain one YAML document")
 	}
-	if in.SchemaVersion != 1 || !identifier.MatchString(in.ID) || len(in.Version) > 32 || len(in.Name) == 0 || len(in.Name) > 100 {
-		return bundle{}, problem("invalid_intent", "provide schema_version 1, a valid id, a semantic version and a name of up to 100 bytes")
+	// Version 2 is reserved for application graphs. Never expose host
+	// bindings, retries or parallelism to the bounded fixture interpreter.
+	extended := in.SchemaVersion == 2 && ns != namespace && in.Kind == "graph"
+	if in.SchemaVersion != 1 && !extended {
+		return bundle{}, problem("invalid_intent", "unsupported intent schema for the selected authoring profile")
+	}
+	if !identifier.MatchString(in.ID) || len(in.Version) > 32 || len(in.Name) == 0 || len(in.Name) > 100 {
+		return bundle{}, problem("invalid_intent", "provide a valid id, a semantic version and a name of up to 100 bytes")
 	}
 
-	b, source, err := compile(in, resolve)
+	b, source, err := compile(in, func(ref string) (componentBinding, error) { return resolve(ref, in.SchemaVersion) })
 	if err != nil {
 		return bundle{}, err
 	}
@@ -257,13 +263,21 @@ type stepSource struct {
 	Inputs  map[string]string            `yaml:"inputs,omitempty"`
 	Outputs map[string]map[string]string `yaml:"outputs,omitempty"`
 	Timeout string                       `yaml:"timeout,omitempty"`
+	Retry   *retrySource                 `yaml:"retry,omitempty"`
 	Wait    map[string]string            `yaml:"wait_signal,omitempty"`
+}
+
+type retrySource struct {
+	Attempts        int      `yaml:"attempts"`
+	Backoff         string   `yaml:"backoff"`
+	RetryableErrors []string `yaml:"retryable_errors"`
 }
 
 type edgeSource struct {
 	From      string `yaml:"from"`
 	To        string `yaml:"to"`
 	Condition string `yaml:"condition,omitempty"`
+	OnError   bool   `yaml:"on_error,omitempty"`
 }
 
 func workflowHeader(in intent) workflowSource {
