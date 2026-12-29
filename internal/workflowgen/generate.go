@@ -4,7 +4,6 @@ package workflowgen
 import (
 	"bytes"
 	"context"
-	"crypto/sha256"
 	"embed"
 	"encoding/json"
 	"fmt"
@@ -26,13 +25,15 @@ var templates embed.FS
 
 var sources = template.Must(template.New("").Funcs(template.FuncMap{
 	"name": goName, "quote": strconv.Quote, "heading": markdownHeading,
-	"goType": func(kind string) string {
-		if kind == "boolean" {
-			return "bool"
-		}
-		return "string"
-	},
+	"goType": goType,
 }).ParseFS(templates, "templates/*"))
+
+func goType(kind string) string {
+	if kind == "boolean" {
+		return "bool"
+	}
+	return "string"
+}
 
 const (
 	timeout = "2s"
@@ -62,14 +63,34 @@ func Generate(ctx context.Context, root, requirements, destination string) error
 // Render validates requirements against the existing host compiler and returns
 // independent source artifacts. It has no filesystem or provider dependencies.
 func Render(raw []byte) (map[string][]byte, error) {
-	s, err := parse(raw)
+	pkg, err := Build(raw)
 	if err != nil {
 		return nil, err
+	}
+	return pkg.Files, nil
+}
+
+// Build runs the same compiler and renderer for every engineering operation.
+func Build(raw []byte) (*Package, error) {
+	s, err := parse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("%w: %w", ErrRequirements, err)
 	}
 	intent, definition, hash, err := compile(s)
 	if err != nil {
 		return nil, fmt.Errorf("compile %q: %w", s.ID, err)
 	}
+	files, err := render(s, intent, definition, hash)
+	if err != nil {
+		return nil, err
+	}
+	return &Package{Files: files, spec: s, definition: definition, Identity: Identity{
+		Profile: profile, Namespace: s.Namespace, ID: s.ID, Version: s.Version,
+		RequirementsSHA256: digest(raw), WorkflowSHA256: hash,
+	}}, nil
+}
+
+func render(s spec, intent []byte, definition *sdk.WorkflowDefinition, hash string) (map[string][]byte, error) {
 	files := map[string][]byte{"workflow.intent.yaml": intent}
 	data := struct {
 		spec
@@ -84,6 +105,7 @@ func Render(raw []byte) (map[string][]byte, error) {
 		}
 		content := buf.Bytes()
 		if name != "README.md" {
+			var err error
 			content, err = format.Source(content)
 			if err != nil {
 				return nil, fmt.Errorf("format %s: %w", name, err)
@@ -102,7 +124,7 @@ func Render(raw []byte) (map[string][]byte, error) {
 		if len(content) > workspace.MaxFileBytes {
 			return nil, fmt.Errorf("%s: %w", name, workspace.ErrTooLarge)
 		}
-		manifest.FileSHA256[name] = fmt.Sprintf("%x", sha256.Sum256(content))
+		manifest.FileSHA256[name] = digest(content)
 	}
 	qualification, err := document(manifest)
 	if err != nil {

@@ -190,3 +190,22 @@ func writeFile(dirFD int, name string, data []byte) error {
 	}
 	return errors.Join(err, file.Close())
 }
+
+// Names reads at most limit directory entries. Callers can ask for one more
+// than the expected count to reject extras without enumerating a large tree.
+func (w *Workspace) Names(name string, limit int) ([]string, error) {
+	if !validPath(name) || limit < 1 {
+		return nil, ErrInvalidPath
+	}
+	dir, err := w.openDirectory(name)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = dir.Close() }()
+	names, err := dir.Readdirnames(limit)
+	if errors.Is(err, io.EOF) {
+		err = nil
+	}
+	slices.Sort(names)
+	return names, err
+}

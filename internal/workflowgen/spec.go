@@ -17,6 +17,7 @@ import (
 const maxItems = 16
 
 var (
+	keyPattern  = regexp.MustCompile(`^[a-z0-9_-]+$`)
 	idPattern   = regexp.MustCompile(`^[a-z][a-z0-9-]{0,47}$`)
 	portPattern = regexp.MustCompile(`^[a-z][a-z0-9_]{0,47}$`)
 )
@@ -95,7 +96,7 @@ func scanValue(dec *json.Decoder, depth int) bool {
 		for dec.More() {
 			key, err := dec.Token()
 			name, ok := key.(string)
-			if err != nil || !ok || name != strings.ToLower(name) || seen[name] || !scanValue(dec, depth+1) {
+			if err != nil || !ok || !keyPattern.MatchString(name) || seen[name] || !scanValue(dec, depth+1) {
 				return false
 			}
 			seen[name] = true
@@ -132,7 +133,7 @@ func (s spec) validate() error {
 		switch step.Effect {
 		case "pure", "simulated", "extension":
 		default:
-			return fmt.Errorf("step %q requires effect pure, simulated, or extension", step.ID)
+			return fmt.Errorf("step %q requires effect pure, simulated, or extension, got %q", step.ID, step.Effect)
 		}
 		if err := validateNames(slices.Sorted(maps.Keys(step.Inputs)), portPattern); err != nil {
 			return fmt.Errorf("step %q inputs: %w", step.ID, err)
@@ -142,7 +143,7 @@ func (s spec) validate() error {
 		}
 		for _, name := range slices.Sorted(maps.Keys(step.Outputs)) {
 			if kind := step.Outputs[name]; kind != "string" && kind != "boolean" {
-				return fmt.Errorf("step %q output %q requires string or boolean", step.ID, name)
+				return fmt.Errorf("step %q output %q requires string or boolean, got %q", step.ID, name, kind)
 			}
 		}
 	}
@@ -156,7 +157,7 @@ func validateNames(names []string, pattern *regexp.Regexp) error {
 	seen := make(map[string]bool)
 	for _, name := range names {
 		if !pattern.MatchString(name) || seen[goName(name)] {
-			return fmt.Errorf("invalid, duplicate, or conflicting Go name %q", name)
+			return fmt.Errorf("invalid, duplicate, or conflicting Go name %q; use %s and distinct exported Go names", name, pattern)
 		}
 		seen[goName(name)] = true
 	}

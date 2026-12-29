@@ -15,3 +15,6 @@ func (*Workspace) Read(string) ([]byte, error) {
 func (*Workspace) Publish(context.Context, string, map[string][]byte) error {
 	return ErrUnsupported
 }
+func (*Workspace) Names(string, int) ([]string, error) {
+	return nil, ErrUnsupported
+}

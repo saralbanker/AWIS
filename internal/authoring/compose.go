@@ -206,7 +206,7 @@ func compileStep(spec graphSpec, g resolvedGraph, node nodeSpec, component Compo
 		// V1 renders templates as strings. A boolean output can supply a
 		// transition condition, but must not be passed as a typed input.
 		if component.Inputs[port] != "string" || g.sourceType(spec, node.ID, source) != "string" {
-			return step, problem("invalid_mapping", "step %s input %s requires a matching workflow input or ancestor string output", node.ID, port)
+			return step, problem("invalid_mapping", "step %s input %s requires a matching workflow input or ancestor string output, got %q", node.ID, port, source)
 		}
 		step.Inputs[port] = "{{" + source + "}}"
 	}
