@@ -1,0 +1,11 @@
+{
+  "base_sha256": "e64c9900f484e60d17fa1226894b5d06e96e247c967258147999d5abcfffb3d0",
+  "version": "2.0.0",
+  "inputs": ["reference", "grams", "express", "member"],
+  "input_types": {"express":"boolean","member":"boolean"},
+  "replace_steps": [
+    {"id":"quote", "effect":"pure",
+      "inputs":{"reference":"workflow.inputs.reference","cents":"steps.rate.outputs.cents","member":"workflow.inputs.member"},
+      "outputs":{"record":"string"}}
+  ]
+}

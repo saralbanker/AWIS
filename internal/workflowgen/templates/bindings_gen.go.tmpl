@@ -20,18 +20,23 @@ func Compile(adapter Adapter) (*sdk.WorkflowDefinition, []sdk.StepHandler, workf
 		return nil, nil, workflowhost.PackageInfo{}, fmt.Errorf("workflow requires an application adapter")
 	}
 	return workflowhost.Compile(intent, {{quote .Namespace}}, map[string]workflowhost.Binding{
-	{{range .Steps}}{{$type := name .ID}}
+	{{range .Steps}}{{$step := .}}{{$type := name .ID}}
 		{{quote (printf "%s@%s" .ID $.Version)}}: {
 			Contract: workflowhost.Component{
-				ID: {{quote .ID}}, Version: {{quote $.Version}}, Kind: "native",
-				Handler: {{quote (printf "%s/%s@%s" $.ID .ID $.Version)}}, Timeout: {{quote $.Timeout}}, MaxAttempts: 1,
+				{{- if .WaitTimeout}}
+				ID: {{quote .ID}}, Version: {{quote $.Version}}, Kind: "signal", Effect: "none", MaxAttempts: 1,
+				{{- else}}
+				ID: {{quote .ID}}, Version: {{quote $.Version}}, Kind: "native",{{if eq $.SchemaVersion 2}} Effect: {{quote .Effect}},{{end}}
+				Handler: {{quote (printf "%s/%s@%s" $.ID .ID $.Version)}}, Timeout: {{quote .NativeTimeout}}, MaxAttempts: {{.Attempts}},
 				Inputs: map[string]string{
-				{{range $port, $source := .Inputs}}	{{quote $port}}: "string",
+				{{range $port, $source := .Inputs}}	{{quote $port}}: {{quote ($step.InputType $port)}},
 				{{end}}},
+				{{- end}}
 				Outputs: map[string]string{
 				{{range $port, $kind := .Outputs}}	{{quote $port}}: {{quote $kind}},
 				{{end}}},
 			},
+			{{- if not .WaitTimeout}}
 			Handler: nativeHandler{
 				id: {{quote (printf "%s/%s@%s" $.ID .ID $.Version)}},
 				run: func(sc sdk.StepContext) (sdk.StepResult, error) {
@@ -42,7 +47,14 @@ func Compile(adapter Adapter) (*sdk.WorkflowDefinition, []sdk.StepHandler, workf
 						if !ok {
 							return sdk.StepResult{}, fmt.Errorf("step %s requires string input %s", sc.StepID, {{quote $port}})
 						}
+						{{- if eq ($step.InputType $port) "boolean"}}
+						if value != "true" && value != "false" {
+							return sdk.StepResult{}, fmt.Errorf("step %s requires canonical boolean text for %s", sc.StepID, {{quote $port}})
+						}
+						input.{{name $port}} = value == "true"
+						{{- else}}
 						input.{{name $port}} = value
+						{{- end}}
 					}
 					{{end}}
 					{{if .Outputs}}output{{else}}_{{end}}, err := adapter.{{$type}}(sc, input)
@@ -54,6 +66,7 @@ func Compile(adapter Adapter) (*sdk.WorkflowDefinition, []sdk.StepHandler, workf
 					{{end}}}}, nil
 				},
 			},
+			{{- end}}
 		},
 	{{end}}
 	})

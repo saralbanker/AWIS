@@ -76,3 +76,14 @@ execution. Release, deployment, main and the running integration stay untouched.
 
 Next implement opt-in generation over the shared compiler, then execute
 application controls, integrate qualification and MCP, and run final gates.
+
+- Phase 4 checkpoint `85e5063`. Phase 5 compiler `18a9242` passed focused
+  race tests (p5-compiler.log). Application-only schema 2 compiles to frozen
+  V1. Reject unmatched, conditional or effectful joins and reads of failed
+  outputs. An initially misclassified earlier join ran correctly and is
+  now a positive case. Fixture profiles remain separate.
+- Phase 5 generation · p5-gen-green.log and lint passed including golden v1
+  bytes, schema controls, quote v1/v2 and dispatch definition checks. Separate
+  module parcel-probe used GOWORK=off, copied go.sum and offline resolution
+  after an empty checksum setup failed. No business acceptance inferred.
+  Next implement providers against examples/parcel/specs/requirements.md.

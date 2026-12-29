@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "id": "parcel-quote",
+  "version": "2.0.0",
+  "name": "Parcel quote",
+  "namespace": "parcel-demo",
+  "inputs": [
+    "reference",
+    "grams",
+    "express",
+    "member"
+  ],
+  "input_types": {
+    "express": "boolean",
+    "member": "boolean"
+  },
+  "steps": [
+    {
+      "id": "rate",
+      "effect": "pure",
+      "inputs": {
+        "express": "workflow.inputs.express",
+        "grams": "workflow.inputs.grams"
+      },
+      "outputs": {
+        "cents": "string"
+      }
+    },
+    {
+      "id": "quote",
+      "effect": "pure",
+      "inputs": {
+        "cents": "steps.rate.outputs.cents",
+        "member": "workflow.inputs.member",
+        "reference": "workflow.inputs.reference"
+      },
+      "outputs": {
+        "record": "string"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "rate",
+      "to": "quote"
+    }
+  ]
+}

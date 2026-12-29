@@ -41,6 +41,7 @@ type conditionSpec struct {
 }
 
 type resolvedGraph struct {
+	extended   bool
 	components map[string]componentBinding
 	incoming   map[string][]linkSpec
 	failures   map[string]string
@@ -66,13 +67,14 @@ func compile(in intent, resolve func(string) (componentBinding, error)) (bundle,
 }
 
 func resolveGraph(spec graphSpec, resolve func(string) (componentBinding, error), extended bool) (resolvedGraph, error) {
-	var g resolvedGraph
+	g := resolvedGraph{extended: extended}
 	if len(spec.Steps) == 0 || len(spec.Steps) > maxGraphSteps || len(spec.Inputs) > maxGraphSteps {
 		return g, problem("invalid_graph", "graph requires 1–%d steps and at most %d inputs", maxGraphSteps, maxGraphSteps)
 	}
 	for _, key := range slices.Sorted(maps.Keys(spec.Inputs)) {
-		if !fieldName.MatchString(key) || spec.Inputs[key] != "string" {
-			return g, problem("invalid_mapping", "workflow inputs require portable names and string type")
+		supported := spec.Inputs[key] == "string" || extended && spec.Inputs[key] == "boolean"
+		if !fieldName.MatchString(key) || !supported {
+			return g, problem("invalid_mapping", "input %q requires a portable field name and a string type (boolean also allowed in schema 2)", key)
 		}
 	}
 	g.components = make(map[string]componentBinding, len(spec.Steps))
@@ -155,10 +157,12 @@ func compileStep(spec graphSpec, g resolvedGraph, node nodeSpec, component Compo
 	step.Inputs = make(map[string]string, len(node.Inputs))
 	for _, port := range slices.Sorted(maps.Keys(component.Inputs)) {
 		source := node.Inputs[port]
-		// V1 renders templates as strings. A boolean output can supply a
-		// transition condition, but must not be passed as a typed input.
-		if component.Inputs[port] != "string" || g.sourceType(spec, node.ID, source) != "string" {
-			return step, problem("invalid_mapping", "step %s input %s requires a matching workflow input or ancestor string output, got %q", node.ID, port, source)
+		// The frozen template evaluator produces text. Schema 2 allows the
+		// application binding to decode canonical boolean text at its boundary.
+		kind := component.Inputs[port]
+		supported := kind == "string" || (g.extended && kind == "boolean")
+		if !supported || !fieldName.MatchString(port) || g.sourceType(spec, node.ID, source) != kind {
+			return step, problem("invalid_mapping", "step %s input %s requires a matching workflow input or ancestor %s output, got %q", node.ID, port, kind, source)
 		}
 		step.Inputs[port] = "{{" + source + "}}"
 	}
@@ -166,7 +170,7 @@ func compileStep(spec graphSpec, g resolvedGraph, node nodeSpec, component Compo
 	if component.Kind == "signal" {
 		wait, err := normalizeTimeout(node.Config.WaitTimeout)
 		if err != nil {
-			return step, err
+			return step, fmt.Errorf("step %s wait_timeout %q: %w", node.ID, node.Config.WaitTimeout, err)
 		}
 		step.Wait = map[string]string{"signal_name": node.ID, "timeout": wait.String(), "timeout_action": "fail"}
 	} else {

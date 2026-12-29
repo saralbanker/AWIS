@@ -26,27 +26,33 @@ var (
 )
 
 type spec struct {
-	SchemaVersion int      `json:"schema_version"`
-	ID            string   `json:"id"`
-	Version       string   `json:"version"`
-	Name          string   `json:"name"`
-	Namespace     string   `json:"namespace"`
-	Inputs        []string `json:"inputs"`
-	Steps         []step   `json:"steps"`
-	Routes        []route  `json:"routes,omitempty"`
+	SchemaVersion int               `json:"schema_version"`
+	ID            string            `json:"id"`
+	Version       string            `json:"version"`
+	Name          string            `json:"name"`
+	Namespace     string            `json:"namespace"`
+	Inputs        []string          `json:"inputs"`
+	InputTypes    map[string]string `json:"input_types,omitempty"`
+	Steps         []step            `json:"steps"`
+	Routes        []route           `json:"routes,omitempty"`
 }
 
 type step struct {
-	ID      string            `json:"id"`
-	Effect  string            `json:"effect"`
-	Inputs  map[string]string `json:"inputs,omitempty"`
-	Outputs map[string]string `json:"outputs,omitempty"`
+	ID          string  `json:"id"`
+	Effect      string  `json:"effect,omitempty"`
+	Timeout     *string `json:"timeout,omitempty"`
+	MaxAttempts *int    `json:"max_attempts,omitempty"`
+	WaitTimeout *string `json:"wait_timeout,omitempty"`
+	inputKinds  map[string]string
+	Inputs      map[string]string `json:"inputs,omitempty"`
+	Outputs     map[string]string `json:"outputs,omitempty"`
 }
 
 type route struct {
-	From string     `json:"from"`
-	To   string     `json:"to"`
-	When *condition `json:"when,omitempty"`
+	From    string     `json:"from"`
+	To      string     `json:"to"`
+	OnError *bool      `json:"on_error,omitempty"`
+	When    *condition `json:"when,omitempty"`
 }
 
 type condition struct {
@@ -67,6 +73,7 @@ func parse(raw []byte) (spec, error) {
 			s.Routes = append(s.Routes, route{From: s.Steps[i-1].ID, To: s.Steps[i].ID})
 		}
 	}
+	s.resolveInputTypes()
 	return s, nil
 }
 
@@ -125,15 +132,24 @@ func scanValue(dec *json.Decoder, depth int) bool {
 }
 
 func (s spec) validate() error {
-	if s.SchemaVersion != 1 || !idPattern.MatchString(s.Namespace) || !idPattern.MatchString(s.ID) ||
+	if (s.SchemaVersion != 1 && s.SchemaVersion != 2) || !idPattern.MatchString(s.Namespace) || !idPattern.MatchString(s.ID) ||
 		len(s.Steps) == 0 || len(s.Steps) > maxItems {
-		return fmt.Errorf("provide schema_version 1, portable workflow and namespace IDs, and 1–16 steps")
+		return fmt.Errorf("provide schema_version 1 or 2, workflow and namespace IDs matching %s, and 1–16 steps", idPattern)
 	}
 	if !validVersion(s.Version) {
 		return fmt.Errorf("version must be a complete semantic version of at most 32 bytes, got %q", s.Version)
 	}
 	if err := validateNames(s.Inputs, portPattern); err != nil {
 		return fmt.Errorf("workflow inputs: %w", err)
+	}
+	if s.SchemaVersion == 1 && s.InputTypes != nil {
+		return fmt.Errorf("input_types requires schema_version 2")
+	}
+	for _, k := range slices.Sorted(maps.Keys(s.InputTypes)) {
+		kind := s.InputTypes[k]
+		if !slices.Contains(s.Inputs, k) || (kind != "string" && kind != "boolean") {
+			return fmt.Errorf("input_types requires an existing string or boolean workflow input, got %q of type %q", k, kind)
+		}
 	}
 	ids := make([]string, 0, len(s.Steps))
 	for _, step := range s.Steps {
@@ -142,10 +158,18 @@ func (s spec) validate() error {
 	if err := validateNames(ids, idPattern); err != nil {
 		return fmt.Errorf("steps: %w", err)
 	}
+	if len(s.NativeSteps()) == 0 {
+		return fmt.Errorf("provide at least one native application step")
+	}
 	for _, step := range s.Steps {
-		switch step.Effect {
-		case "pure", "simulated", "extension":
-		default:
+		if s.SchemaVersion == 1 && (step.Timeout != nil || step.MaxAttempts != nil || step.WaitTimeout != nil) {
+			return fmt.Errorf("step %q timeout, max_attempts and wait_timeout require schema_version 2", step.ID)
+		}
+		if step.WaitTimeout != nil {
+			if *step.WaitTimeout == "" || step.Effect != "" || step.Inputs != nil || step.Timeout != nil || step.MaxAttempts != nil || len(step.Outputs) == 0 {
+				return fmt.Errorf("signal step %q requires wait_timeout and payload outputs only; omit native inputs, effect, timeout and max_attempts", step.ID)
+			}
+		} else if step.Effect != "pure" && step.Effect != "simulated" && step.Effect != "extension" {
 			return fmt.Errorf("step %q requires effect pure, simulated, or extension, got %q", step.ID, step.Effect)
 		}
 		if err := validateNames(slices.Sorted(maps.Keys(step.Inputs)), portPattern); err != nil {
@@ -161,6 +185,73 @@ func (s spec) validate() error {
 		}
 	}
 	return nil
+}
+
+func (s spec) Profile() string {
+	if s.SchemaVersion == 2 {
+		return "experimental-go-application-v2"
+	}
+	return profile
+}
+
+func (s spec) NativeSteps() []step {
+	var native []step
+	for _, st := range s.Steps {
+		if st.WaitTimeout == nil {
+			native = append(native, st)
+		}
+	}
+	return native
+}
+
+func (s spec) WorkflowType(port string) string {
+	if s.InputTypes[port] == "boolean" {
+		return "boolean"
+	}
+	return "string"
+}
+
+func (st step) InputType(port string) string { return st.inputKinds[port] }
+
+func (st step) Attempts() int {
+	if st.MaxAttempts != nil {
+		return *st.MaxAttempts
+	}
+	return 1
+}
+
+func (st step) NativeTimeout() string {
+	if st.Timeout != nil {
+		return *st.Timeout
+	}
+	return timeout
+}
+
+// Infer declarations only. The shared compiler checks each selector's
+// existence, type and availability on the selected path.
+func (s spec) resolveInputTypes() {
+	types := map[string]string{}
+	if s.SchemaVersion == 2 {
+		for _, k := range s.Inputs {
+			types["workflow.inputs."+k] = s.WorkflowType(k)
+		}
+		for _, st := range s.Steps {
+			for name, kind := range st.Outputs {
+				types["steps."+st.ID+".outputs."+name] = kind
+			}
+		}
+	}
+	for i, st := range s.Steps {
+		kinds := map[string]string{}
+		for k, src := range st.Inputs {
+			kind := types[src]
+			if kind == "" {
+				kind = "string"
+			}
+			kinds[k] = kind
+		}
+		s.Steps[i].inputKinds = kinds
+	}
 }
 
 func validVersion(version string) bool {

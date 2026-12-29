@@ -17,12 +17,13 @@ var (
 // A change carries full replacements for selected parts of one exact base.
 // Adding, removing or reordering steps uses a complete new specification.
 type change struct {
-	BaseSHA256   string   `json:"base_sha256"`
-	Version      string   `json:"version"`
-	Name         *string  `json:"name,omitempty"`
-	Inputs       []string `json:"inputs,omitempty"`
-	ReplaceSteps []step   `json:"replace_steps,omitempty"`
-	Routes       []route  `json:"routes,omitempty"`
+	InputTypes   map[string]string `json:"input_types,omitempty"`
+	BaseSHA256   string            `json:"base_sha256"`
+	Version      string            `json:"version"`
+	Name         *string           `json:"name,omitempty"`
+	Inputs       []string          `json:"inputs,omitempty"`
+	ReplaceSteps []step            `json:"replace_steps,omitempty"`
+	Routes       []route           `json:"routes,omitempty"`
 }
 
 // Evolve materializes a self-contained new specification. Always re-enter
@@ -45,6 +46,9 @@ func (p *Package) Evolve(raw []byte) ([]byte, *Package, error) {
 	}
 	if c.Inputs != nil {
 		s.Inputs = c.Inputs
+	}
+	if c.InputTypes != nil {
+		s.InputTypes = c.InputTypes
 	}
 	if s.Inputs == nil {
 		s.Inputs = []string{}
@@ -109,7 +113,7 @@ func (p *Package) Compare(next *Package, dir string) (Impact, error) {
 	if a.Name != b.Name {
 		r.Changed = append(r.Changed, "name")
 	}
-	if !slices.Equal(a.Inputs, b.Inputs) {
+	if !slices.Equal(a.Inputs, b.Inputs) || !maps.Equal(a.InputTypes, b.InputTypes) {
 		r.Changed = append(r.Changed, "workflow_inputs")
 	}
 	if !slices.EqualFunc(a.Steps, b.Steps, func(a, b step) bool { return a.ID == b.ID }) {
@@ -153,6 +157,12 @@ func stepChanges(old, next *step) []string {
 		return []string{"removed"}
 	}
 	var fields []string
+	if !reflect.DeepEqual(old.WaitTimeout, next.WaitTimeout) || old.NativeTimeout() != next.NativeTimeout() || old.Attempts() != next.Attempts() {
+		fields = append(fields, "execution_policy")
+	}
+	if !maps.Equal(old.inputKinds, next.inputKinds) {
+		fields = append(fields, "input_types")
+	}
 	if old.Effect != next.Effect {
 		fields = append(fields, "effect")
 	}

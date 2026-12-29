@@ -8,8 +8,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"go/format"
-	"maps"
-	"slices"
 	"strconv"
 	"strings"
 	"text/template"
@@ -85,7 +83,7 @@ func Build(raw []byte) (*Package, error) {
 		return nil, err
 	}
 	return &Package{Files: files, spec: s, definition: definition, Identity: Identity{
-		Profile: profile, Namespace: s.Namespace, ID: s.ID, Version: s.Version,
+		Profile: s.Profile(), Namespace: s.Namespace, ID: s.ID, Version: s.Version,
 		RequirementsSHA256: digest(raw), WorkflowSHA256: hash,
 	}}, nil
 }
@@ -94,10 +92,9 @@ func render(s spec, intent []byte, definition *sdk.WorkflowDefinition, hash stri
 	files := map[string][]byte{"workflow.intent.yaml": intent}
 	data := struct {
 		spec
-		Timeout    string
-		Profile    string
 		Definition *sdk.WorkflowDefinition
-	}{s, timeout, profile, definition}
+		Hash       string
+	}{s, definition, hash}
 	for _, name := range []string{"contracts_gen.go", "bindings_gen.go", "host_gen.go", "compile_gen_test.go", "README.md"} {
 		var buf bytes.Buffer
 		if err := sources.ExecuteTemplate(&buf, name+".tmpl", data); err != nil {
@@ -118,7 +115,7 @@ func render(s spec, intent []byte, definition *sdk.WorkflowDefinition, hash stri
 		WorkflowSHA256 string            `json:"workflow_sha256"`
 		FileSHA256     map[string]string `json:"file_sha256"`
 		Steps          []step            `json:"steps"`
-	}{profile, hash, nil, s.Steps}
+	}{s.Profile(), hash, nil, s.Steps}
 	manifest.FileSHA256 = make(map[string]string, len(files))
 	for name, content := range files {
 		if len(content) > workspace.MaxFileBytes {
@@ -142,6 +139,7 @@ type intentNode struct {
 	Name      string            `json:"name"`
 	Component string            `json:"component"`
 	Inputs    map[string]string `json:"inputs,omitempty"`
+	Config    map[string]string `json:"config,omitempty"`
 }
 
 type intentGraph struct {
@@ -152,20 +150,27 @@ type intentGraph struct {
 }
 
 func compile(s spec) ([]byte, *sdk.WorkflowDefinition, string, error) {
-	graph := intentGraph{Inputs: stringPorts(s.Inputs), Initial: s.Steps[0].ID, Transitions: s.Routes}
+	graph := intentGraph{Inputs: map[string]string{}, Initial: s.Steps[0].ID, Transitions: s.Routes}
+	for _, port := range s.Inputs {
+		graph.Inputs[port] = s.WorkflowType(port)
+	}
 	catalog := make(map[string]workflowhost.Binding, len(s.Steps))
 	for _, step := range s.Steps {
 		ref := step.ID + "@" + s.Version
-		handler := handlerID(s.ID + "/" + ref)
-		graph.Steps = append(graph.Steps, intentNode{step.ID, step.ID, string(ref), step.Inputs})
-		catalog[ref] = workflowhost.Binding{
-			Contract: workflowhost.Component{
-				ID: step.ID, Version: s.Version, Kind: "native", Handler: string(handler),
-				Inputs: stringPorts(slices.Collect(maps.Keys(step.Inputs))), Outputs: step.Outputs,
-				Timeout: timeout, MaxAttempts: 1,
-			},
-			Handler: handler,
+		node := intentNode{ID: step.ID, Name: step.ID, Component: ref, Inputs: step.Inputs}
+		contract := workflowhost.Component{ID: step.ID, Version: s.Version, Outputs: step.Outputs, MaxAttempts: step.Attempts()}
+		var handler sdk.StepHandler
+		if step.WaitTimeout != nil {
+			contract.Kind, contract.Effect = "signal", "none"
+			node.Config = map[string]string{"wait_timeout": *step.WaitTimeout}
+		} else {
+			contract.Kind, contract.Effect = "native", step.Effect
+			contract.Handler = s.ID + "/" + ref
+			contract.Inputs, contract.Timeout = step.inputKinds, step.NativeTimeout()
+			handler = handlerID(contract.Handler)
 		}
+		graph.Steps = append(graph.Steps, node)
+		catalog[ref] = workflowhost.Binding{Contract: contract, Handler: handler}
 	}
 	// JSON is a subset of YAML. Stable JSON map ordering keeps this authoring
 	// document independent of YAML library formatting.
@@ -176,7 +181,7 @@ func compile(s spec) ([]byte, *sdk.WorkflowDefinition, string, error) {
 		Version       string      `json:"version"`
 		Name          string      `json:"name"`
 		Graph         intentGraph `json:"graph"`
-	}{1, "graph", s.ID, s.Version, s.Name, graph})
+	}{s.SchemaVersion, "graph", s.ID, s.Version, s.Name, graph})
 	if err != nil {
 		return nil, nil, "", err
 	}
@@ -194,14 +199,6 @@ func markdownHeading(name string) string {
 		b.WriteRune(r)
 	}
 	return b.String()
-}
-
-func stringPorts(keys []string) map[string]string {
-	m := make(map[string]string, len(keys))
-	for _, key := range keys {
-		m[key] = "string"
-	}
-	return m
 }
 
 func document(value any) ([]byte, error) {

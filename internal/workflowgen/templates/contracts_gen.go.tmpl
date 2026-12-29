@@ -6,20 +6,22 @@ import "github.com/awis/awis/sdk"
 
 // Inputs contains the workflow inputs carried by AWIS.
 type Inputs struct {
-{{range .Inputs}}	{{name .}} string `json:{{quote .}}`
+{{range .Inputs}}	{{name .}} {{goType ($.WorkflowType .)}} `json:{{quote .}}`
 {{end}}}
 
-{{range .Steps}}{{$type := name .ID}}
+{{range .Steps}}{{$step := .}}{{$type := name .ID}}{{if not .WaitTimeout}}
 type {{$type}}Input struct {
-{{range $port, $source := .Inputs}}	{{name $port}} string
+{{range $port, $source := .Inputs}}	{{name $port}} {{goType ($step.InputType $port)}}
 {{end}}}
 
-type {{$type}}Output struct {
+{{else}}
+// {{$type}}Output is the payload for Signal{{$type}}.
+{{end}}type {{$type}}Output struct {
 {{range $port, $kind := .Outputs}}	{{name $port}} {{goType $kind}}
 {{end}}}
 {{end}}
 // Adapter supplies application operations. The generator provides native
 // bindings and data flow. Implement this interface in an application-owned file.
 type Adapter interface {
-{{range .Steps}}	{{name .ID}}(sdk.StepContext, {{name .ID}}Input) ({{name .ID}}Output, error)
+{{range .NativeSteps}}	{{name .ID}}(sdk.StepContext, {{name .ID}}Input) ({{name .ID}}Output, error)
 {{end}}}

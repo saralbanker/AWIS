@@ -12,19 +12,36 @@ required methods and types. Input sources use selectors from
 | Step / operation | Adapter method and types | Input field ← source | Declared effect |
 | --- | --- | --- | --- |
 {{range .Steps}}{{$type := name .ID -}}
+{{if .WaitTimeout -}}
+| `{{.ID}}` | `Session.Signal{{$type}}`, `{{$type}}Output` | Application supplies payload | Wait up to `{{.WaitTimeout}}` |
+{{else -}}
 | `{{.ID}}` | `Adapter.{{$type}}`, `{{$type}}Input`, `{{$type}}Output` | {{$sep := ""}}{{range $port, $source := .Inputs}}{{$sep}}`{{name $port}}` ← `{{$source}}`{{$sep = ", "}}{{else}}None{{end}} | `{{.Effect}}` |
-{{end}}
+{{end}}{{end}}
 The application supplies business rules, output values, and error handling.
 Effects describe the required adapter behavior. AWIS trusts native adapters.
 The application owns any external effects, durable deduplication, and
-reconciliation needed for its use case. The generated profile configures one
-attempt per step and supplies an in-memory session for fixtures.
+reconciliation needed for its use case.{{if eq .SchemaVersion 1}} The generated profile configures one
+attempt per step and supplies an in-memory session for fixtures.{{else}} Use one worker. All parallel arms
+must be concurrency-safe and pure. A sibling may execute without its result
+being settled if another branch fails. A native deadline does not kill the
+underlying goroutine. A wait timeout fails the instance. Authorize signal
+senders in the application before calling a typed signal method.
+
+| Native step | Deadline | Maximum attempts |
+| --- | --- | --- |
+{{range .NativeSteps -}}
+| `{{.ID}}` | `{{.NativeTimeout}}` | {{.Attempts}} |
+{{end}}
+Only returned Go errors (`handler_error`) qualify for immediate retries when
+the limit exceeds one. Failure routes handle terminal step errors, including
+timeouts. A successful error target can complete the instance. Inspect its
+terminal output and events to distinguish a handled failure.{{end}}
 
 ## Routing
 
 Starts at `{{.Definition.InitialStep}}`. Successful terminal steps: {{range $i, $id := .Definition.FinalSteps}}{{if $i}}, {{end}}`{{$id}}`{{end}}.
 {{range .Definition.Transitions}}
-- `{{.From}}` → `{{.To}}` on success{{if .Condition}} when `{{.Condition}}`{{end}}.
+- `{{.From}}` → `{{.To}}` on {{if .OnError}}terminal failure{{else}}success{{end}}{{if .Condition}} when `{{.Condition}}`{{end}}.
 {{- end}}
 
 ## Verify
@@ -39,6 +56,12 @@ Starts at `{{.Definition.InitialStep}}`. Successful terminal steps: {{range $i, 
   pass the adapter to `Open`, call `Submit` with a request key and `Inputs`,
   drive `Tick` from one worker, and check `Instance` or `Events`. Close the
   session when done. Use `Compile` for direct Go host integration.
+{{if eq .SchemaVersion 2 -}}
+- For an in-memory session, `Drive(ctx, id)` returns on wait or terminal
+  status. Inspect the status even when the Go error is nil. Call it again
+  after a signal, a `Cancel(ctx, id, reason)` request or a wait deadline.
+  Every tick can advance other instances. Cancellation does not undo effects.
+{{end -}}
 - [qualification.json](qualification.json) records generation fingerprints.
   Use application test results as evidence of application behavior.
 

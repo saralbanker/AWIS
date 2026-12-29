@@ -1,0 +1,36 @@
+{
+  "profile": "experimental-go-application-v2",
+  "workflow_sha256": "276ed9cdf5e4cca47dc60971ebd8be0de59f201b25c01c4242857e0ba88e2154",
+  "file_sha256": {
+    "README.md": "9b5d865912d85a579294b83db4879ba0174421327626eed696a91d430e23bc45",
+    "bindings_gen.go": "152c47f50f7efc68b37d3bbb1be371e60a9ac525faed6ebf228dea12e0467a99",
+    "compile_gen_test.go": "cafc164b51e5cf3766e8bdb6da8f0f7429f3a0bb79c0af5c9037baa12b7e9454",
+    "contracts_gen.go": "5fb8f44b7de9a3c21c878bcb55e18732b38ea45328ccad9439ecc9680fd1845d",
+    "host_gen.go": "b6f7b746347e574e4a5fe3c1736f0c3e967248a5e1baca18853da6ffed37f5dd",
+    "workflow.intent.yaml": "e61dd41adb4e0376e5844b85afb16512e2604d17a0a7f4825c65526d4e2dc58e"
+  },
+  "steps": [
+    {
+      "id": "rate",
+      "effect": "pure",
+      "inputs": {
+        "express": "workflow.inputs.express",
+        "grams": "workflow.inputs.grams"
+      },
+      "outputs": {
+        "cents": "string"
+      }
+    },
+    {
+      "id": "quote",
+      "effect": "pure",
+      "inputs": {
+        "cents": "steps.rate.outputs.cents",
+        "reference": "workflow.inputs.reference"
+      },
+      "outputs": {
+        "record": "string"
+      }
+    }
+  ]
+}

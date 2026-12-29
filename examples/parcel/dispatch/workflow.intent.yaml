@@ -1,0 +1,180 @@
+{
+  "schema_version": 2,
+  "kind": "graph",
+  "id": "parcel-dispatch",
+  "version": "1.0.0",
+  "name": "Parcel dispatch",
+  "graph": {
+    "inputs": {
+      "express": "boolean",
+      "grams": "string",
+      "reference": "string"
+    },
+    "initial": "lookup",
+    "steps": [
+      {
+        "id": "lookup",
+        "name": "lookup",
+        "component": "lookup@1.0.0",
+        "inputs": {
+          "reference": "workflow.inputs.reference"
+        }
+      },
+      {
+        "id": "rate",
+        "name": "rate",
+        "component": "rate@1.0.0",
+        "inputs": {
+          "express": "workflow.inputs.express",
+          "grams": "workflow.inputs.grams"
+        }
+      },
+      {
+        "id": "screen",
+        "name": "screen",
+        "component": "screen@1.0.0",
+        "inputs": {
+          "zone": "steps.lookup.outputs.zone"
+        }
+      },
+      {
+        "id": "combine",
+        "name": "combine",
+        "component": "combine@1.0.0",
+        "inputs": {
+          "cents": "steps.rate.outputs.cents",
+          "permitted": "steps.screen.outputs.permitted",
+          "remote": "steps.screen.outputs.remote"
+        }
+      },
+      {
+        "id": "decide",
+        "name": "decide",
+        "component": "decide@1.0.0",
+        "inputs": {
+          "total": "steps.combine.outputs.total"
+        }
+      },
+      {
+        "id": "review",
+        "name": "review",
+        "component": "review@1.0.0",
+        "config": {
+          "wait_timeout": "1s"
+        }
+      },
+      {
+        "id": "release",
+        "name": "release",
+        "component": "release@1.0.0",
+        "inputs": {
+          "approved": "steps.review.outputs.approved",
+          "reference": "workflow.inputs.reference",
+          "reviewer": "steps.review.outputs.reviewer",
+          "total": "steps.combine.outputs.total"
+        }
+      },
+      {
+        "id": "decline",
+        "name": "decline",
+        "component": "decline@1.0.0",
+        "inputs": {
+          "reviewer": "steps.review.outputs.reviewer"
+        }
+      },
+      {
+        "id": "automatic",
+        "name": "automatic",
+        "component": "automatic@1.0.0",
+        "inputs": {
+          "reference": "workflow.inputs.reference",
+          "total": "steps.combine.outputs.total"
+        }
+      },
+      {
+        "id": "blocked",
+        "name": "blocked",
+        "component": "blocked@1.0.0"
+      },
+      {
+        "id": "unavailable",
+        "name": "unavailable",
+        "component": "unavailable@1.0.0",
+        "inputs": {
+          "reference": "workflow.inputs.reference"
+        }
+      }
+    ],
+    "transitions": [
+      {
+        "from": "lookup",
+        "to": "rate"
+      },
+      {
+        "from": "lookup",
+        "to": "screen"
+      },
+      {
+        "from": "lookup",
+        "to": "unavailable",
+        "on_error": true
+      },
+      {
+        "from": "rate",
+        "to": "combine"
+      },
+      {
+        "from": "screen",
+        "to": "combine"
+      },
+      {
+        "from": "combine",
+        "to": "decide",
+        "when": {
+          "output": "allowed",
+          "equals": true
+        }
+      },
+      {
+        "from": "combine",
+        "to": "blocked",
+        "when": {
+          "output": "allowed",
+          "equals": false
+        }
+      },
+      {
+        "from": "decide",
+        "to": "review",
+        "when": {
+          "output": "review",
+          "equals": true
+        }
+      },
+      {
+        "from": "decide",
+        "to": "automatic",
+        "when": {
+          "output": "review",
+          "equals": false
+        }
+      },
+      {
+        "from": "review",
+        "to": "release",
+        "when": {
+          "output": "approved",
+          "equals": true
+        }
+      },
+      {
+        "from": "review",
+        "to": "decline",
+        "when": {
+          "output": "approved",
+          "equals": false
+        }
+      }
+    ]
+  }
+}

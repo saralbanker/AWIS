@@ -133,8 +133,10 @@ type Field struct {
 }
 
 type Operation struct {
+	Signal      string           `json:"signal,omitempty"`
+	Retry       *sdk.RetryPolicy `json:"retry,omitempty"`
 	ID          string           `json:"id"`
-	Handler     string           `json:"handler"`
+	Handler     string           `json:"handler,omitempty"`
 	Effect      string           `json:"effect"`
 	Method      string           `json:"method"`
 	Inputs      map[string]Field `json:"inputs,omitempty"`
@@ -144,6 +146,7 @@ type Operation struct {
 }
 
 type Inspection struct {
+	InputTypes map[string]string `json:"input_types,omitempty"`
 	Report
 	Initial     string           `json:"initial"`
 	Finals      []string         `json:"finals"`
@@ -158,11 +161,14 @@ type Inspection struct {
 func (p *Package) Inspect(id string) (Inspection, error) {
 	d := p.definition
 	view := Inspection{Report: p.Report(""), Initial: d.InitialStep, Finals: d.FinalSteps,
-		Inputs: p.spec.Inputs, Contracts: "contracts_gen.go#Adapter", Obligations: []string{
+		Inputs: p.spec.Inputs, InputTypes: p.spec.InputTypes, Contracts: "contracts_gen.go#Adapter", Obligations: []string{
 			"Select and implement providers. Confirm units, policy and argument order.",
 			"Propagate failures and own effects, deduplication and reconciliation.",
 			"Build and exercise independent positive and negative application cases.",
 		}}
+	if p.spec.SchemaVersion == 2 {
+		view.Obligations = append(view.Obligations, "Keep parallel operations pure and concurrency-safe. Native work may outlive a deadline. Inspect terminal outputs for handled failures.")
+	}
 	for i, s := range p.spec.Steps {
 		if id != "" && s.ID != id {
 			continue
@@ -171,8 +177,20 @@ func (p *Package) Inspect(id string) (Inspection, error) {
 		op := Operation{ID: s.ID, Handler: string(node.Handler), Effect: s.Effect, Timeout: string(node.Timeout),
 			MaxAttempts: 1, Method: fmt.Sprintf("%[1]s(sdk.StepContext, %[1]sInput) (%[1]sOutput, error)", goName(s.ID)),
 			Inputs: map[string]Field{}, Outputs: map[string]Field{}}
+		if node.Retry != nil {
+			op.MaxAttempts = node.Retry.Attempts
+			op.Retry = node.Retry
+		}
+		if node.WaitSignal != nil {
+			op.Handler = ""
+			op.Signal = node.WaitSignal.SignalName
+			op.Method = fmt.Sprintf("Session.Signal%[1]s(context.Context, sdk.InstanceID, %[1]sOutput) error", goName(s.ID))
+			op.Effect = "wait"
+			op.Timeout = string(node.WaitSignal.Timeout)
+			view.Obligations = append(view.Obligations, "Authorize "+s.ID+" signal senders. Intake is not delivery. Timeout fails the instance.")
+		}
 		for port, source := range s.Inputs {
-			op.Inputs[port] = Field{goName(port), "string", source}
+			op.Inputs[port] = Field{goName(port), goType(s.InputType(port)), source}
 		}
 		for port, kind := range s.Outputs {
 			op.Outputs[port] = Field{Name: goName(port), Type: goType(kind)}

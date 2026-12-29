@@ -7,12 +7,17 @@ import "testing"
 type compileOnlyAdapter struct{ Adapter }
 
 func TestGeneratedDefinitionCompiles(t *testing.T) {
-	def, handlers, _, err := Compile(compileOnlyAdapter{})
+	def, handlers, {{if eq .SchemaVersion 2}}info{{else}}_{{end}}, err := Compile(compileOnlyAdapter{})
 	if err != nil {
 		t.Fatal(err)
 	}
+	{{- if eq .SchemaVersion 2}}
+	if info.WorkflowSHA256 != {{quote .Hash}} {
+		t.Fatalf("compiled workflow fingerprint %s differs from generation",info.WorkflowSHA256)
+	}
+	{{- end}}
 	if def.ID != {{quote .ID}} || def.Namespace != {{quote .Namespace}} ||
-		string(def.Version) != {{quote .Version}} || len(handlers) != {{len .Steps}} {
+		string(def.Version) != {{quote .Version}} || len(handlers) != {{len .NativeSteps}} {
 		t.Fatalf("unexpected definition identity or handler count: %s/%s@%s, %d handlers",
 			def.Namespace, def.ID, def.Version, len(handlers))
 	}

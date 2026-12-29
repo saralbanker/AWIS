@@ -1,0 +1,15 @@
+{
+  "schema_version": 2,
+  "id": "parcel-quote",
+  "namespace": "parcel-demo",
+  "name": "Parcel quote",
+  "version": "1.0.0",
+  "inputs": ["reference", "grams", "express"],
+  "input_types": {"express":"boolean"},
+  "steps": [
+    {"id":"rate", "effect":"pure",
+      "inputs":{"grams":"workflow.inputs.grams","express":"workflow.inputs.express"}, "outputs":{"cents":"string"}},
+    {"id":"quote", "effect":"pure",
+      "inputs":{"reference":"workflow.inputs.reference","cents":"steps.rate.outputs.cents"}, "outputs":{"record":"string"}}
+  ]
+}

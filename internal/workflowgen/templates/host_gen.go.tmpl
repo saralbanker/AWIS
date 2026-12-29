@@ -80,3 +80,44 @@ func (s *Session) Events(ctx context.Context, id sdk.InstanceID) ([]sdk.Executio
 }
 
 func (s *Session) Close() error { return s.host.Close() }
+{{if eq .SchemaVersion 2}}
+// Drive advances the single worker until this instance waits or terminates.
+// A waiting instance gets one more tick to process queued signals, timeout
+// or cancellation. Every tick can also advance other admitted instances.
+// Inspect Status even when err is nil. A workflow failure is a terminal result.
+func (s *Session) Drive(ctx context.Context, id sdk.InstanceID) (sdk.WorkflowInstance,error) {
+	state,err:=s.Instance(ctx,id)
+	if err!=nil || terminal(state.Status) {return state,err}
+	// The acyclic profile allows at most 16 steps with 5 immediate attempts.
+	for range 96 {
+		if err:=ctx.Err();err!=nil {return state,err}
+		if err:=s.Tick(ctx);err!=nil {return state,err}
+		state,err=s.Instance(ctx,id)
+		if err!=nil || terminal(state.Status) || state.Status==sdk.InstanceStatusWaiting {return state,err}
+	}
+	return state,errors.New("workflow drive limit reached; inspect instance and events")
+}
+
+func terminal(status sdk.InstanceStatus) bool {
+	switch status {
+	case sdk.InstanceStatusCompleted,sdk.InstanceStatusFailed,sdk.InstanceStatusCancelled,sdk.InstanceStatusCompensated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Cancel requests forward cancellation. Continue ticking until the instance
+// is terminal. This does not undo effects or terminate a native goroutine.
+func (s *Session) Cancel(ctx context.Context, id sdk.InstanceID, reason string) error {
+	return s.host.Cancel(ctx, id, reason, false)
+}
+{{range .Steps}}{{if .WaitTimeout}}{{$type := name .ID}}
+// Signal{{$type}} submits the typed payload. The application authorizes the
+// caller and request. Intake does not guarantee delivery or acceptance.
+func (s *Session) Signal{{$type}}(ctx context.Context, id sdk.InstanceID, payload {{$type}}Output) error {
+	return s.host.Signal(ctx, id, {{quote .ID}}, map[string]any{
+	{{range $port, $kind := .Outputs}}	{{quote $port}}: payload.{{name $port}},
+	{{end}}})
+}
+{{end}}{{end}}{{end}}

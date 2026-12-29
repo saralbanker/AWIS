@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "kind": "graph",
+  "id": "parcel-quote",
+  "version": "1.0.0",
+  "name": "Parcel quote",
+  "graph": {
+    "inputs": {
+      "express": "boolean",
+      "grams": "string",
+      "reference": "string"
+    },
+    "initial": "rate",
+    "steps": [
+      {
+        "id": "rate",
+        "name": "rate",
+        "component": "rate@1.0.0",
+        "inputs": {
+          "express": "workflow.inputs.express",
+          "grams": "workflow.inputs.grams"
+        }
+      },
+      {
+        "id": "quote",
+        "name": "quote",
+        "component": "quote@1.0.0",
+        "inputs": {
+          "cents": "steps.rate.outputs.cents",
+          "reference": "workflow.inputs.reference"
+        }
+      }
+    ],
+    "transitions": [
+      {
+        "from": "rate",
+        "to": "quote"
+      }
+    ]
+  }
+}
