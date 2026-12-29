@@ -99,3 +99,11 @@ application controls, integrate qualification and MCP, and run final gates.
   race-tested packages, 142 tests/subtests, no skips). Real timeouts do not
   terminate native code. Business operations are synthetic.
   Next qualify a named application test locally and preserve fresh evidence.
+- Parcel checkpoint `4518e2f`. Phase 7 · explicit local qualify runs an
+  exact named test, verifies generated handler coverage, records binaries
+  and raw output, and rebuilds to check freshness. The first separate
+  checkout/release builds identified test-only consumers. Their reported
+  scope now distinguishes fixture acceptance from an application build.
+  Clean external module replay (journey1.log) passed three acceptance runs,
+  seven adverse controls and a restored-provider rerun. No remote execution.
+  Next add bounded per-connection MCP references and isolated checks.

@@ -30,6 +30,8 @@ const usage = `Usage: awis-gen [command] -spec FILE [-workspace DIR] [options]
   inspect  [-step ID]     Show typed obligations and graph connections
   generate -out DIR       Publish seven files in a fresh directory
   verify   -out DIR       Check the exact inventory against a fresh render
+  qualify  -out DIR -app DIR -test TestName
+                          Verify, build and run one trusted Go acceptance test
   diff     -base FILE     Compare a full new specification to an old one
   evolve   -change FILE -out DIR
                           Apply a guarded change to -spec, publish a fresh
@@ -37,7 +39,7 @@ const usage = `Usage: awis-gen [command] -spec FILE [-workspace DIR] [options]
 
 Commands return JSON. Omitting the command keeps legacy generation and
 prints only the destination. Paths are relative to the trusted workspace.
-These operations never build or execute application code.
+Only qualify executes code. Use it only in a trusted local Go module.
 
   awis-gen inspect -spec examples/generation/specs/release.json -step screen
   awis-gen generate -spec examples/generation/specs/release.json -out release
@@ -45,7 +47,7 @@ These operations never build or execute application code.
 `
 
 type options struct {
-	command, root, spec, out, step, base, change string
+	command, root, spec, out, step, base, change, app, test string
 }
 
 func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
@@ -66,6 +68,8 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 	f.StringVar(&o.step, "step", "", "exact step ID")
 	f.StringVar(&o.base, "base", "", "prior requirements JSON")
 	f.StringVar(&o.change, "change", "", "guarded requirements change JSON")
+	f.StringVar(&o.app, "app", "", "trusted Go application package")
+	f.StringVar(&o.test, "test", "", "one named Go acceptance test")
 	if err := f.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
 			return 0
@@ -74,7 +78,10 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 	}
 	valid := o.spec != "" && f.NArg() == 0 && (o.step == "" || o.command == "inspect")
 	valid = valid && (o.base == "" || o.command == "diff") && (o.change == "" || o.command == "evolve")
+	valid = valid && (o.app == "" && o.test == "" || o.command == "qualify")
 	switch o.command {
+	case "qualify":
+		valid = valid && o.app != "" && o.test != "" && o.out != ""
 	case "evolve":
 		valid = valid && o.out != "" && o.change != ""
 	case "diff":
@@ -94,6 +101,9 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 	result, err := o.execute(ctx)
 	if err != nil {
 		code := workflowgen.ErrorCode(err)
+		if errors.Is(err, errQualification) {
+			code = "qualification_failed"
+		}
 		_, _ = fmt.Fprintf(stderr, "awis-gen: [%s] %s: %v\n", code, o.spec, err)
 		return 1
 	}
@@ -124,6 +134,8 @@ func (o options) execute(ctx context.Context) (any, error) {
 		return nil, err
 	}
 	switch o.command {
+	case "qualify":
+		return o.qualify(ctx, ws, pkg, raw)
 	case "diff":
 		base, err := ws.Read(o.base)
 		if err != nil {
