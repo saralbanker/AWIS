@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "id": "editorial-story",
+  "namespace": "editorial",
+  "name": "Editorial story",
+  "version": "1.0.0",
+  "inputs": ["slug", "license", "credit", "sponsored"],
+  "input_types": {"sponsored": "boolean"},
+  "steps": [
+    {"id": "validate", "effect": "pure",
+      "inputs": {"slug": "workflow.inputs.slug", "license": "workflow.inputs.license", "credit": "workflow.inputs.credit"},
+      "outputs": {"slug": "string", "license": "string", "credit": "string"}},
+    {"id": "rights", "effect": "pure",
+      "inputs": {"license": "steps.validate.outputs.license", "credit": "steps.validate.outputs.credit"},
+      "outputs": {"eligible": "boolean"}},
+    {"id": "hold", "effect": "pure",
+      "inputs": {"slug": "steps.validate.outputs.slug"}, "outputs": {"text": "string"}},
+    {"id": "sponsorship", "effect": "pure",
+      "inputs": {"sponsored": "workflow.inputs.sponsored"}, "outputs": {"review": "boolean"}},
+    {"id": "direct", "effect": "pure",
+      "inputs": {"slug": "steps.validate.outputs.slug", "credit": "steps.validate.outputs.credit"},
+      "outputs": {"text": "string"}},
+    {"id": "review", "wait_timeout": "30s", "outputs": {"approved": "boolean"}},
+    {"id": "publish", "effect": "pure",
+      "inputs": {"slug": "steps.validate.outputs.slug", "credit": "steps.validate.outputs.credit"},
+      "outputs": {"text": "string"}},
+    {"id": "decline", "effect": "pure",
+      "inputs": {"slug": "steps.validate.outputs.slug"}, "outputs": {"text": "string"}}
+  ],
+  "routes": [
+    {"from": "validate", "to": "rights"},
+    {"from": "rights", "to": "hold", "when": {"output": "eligible", "equals": false}},
+    {"from": "rights", "to": "sponsorship", "when": {"output": "eligible", "equals": true}},
+    {"from": "sponsorship", "to": "direct", "when": {"output": "review", "equals": false}},
+    {"from": "sponsorship", "to": "review", "when": {"output": "review", "equals": true}},
+    {"from": "review", "to": "publish", "when": {"output": "approved", "equals": true}},
+    {"from": "review", "to": "decline", "when": {"output": "approved", "equals": false}}
+  ]
+}

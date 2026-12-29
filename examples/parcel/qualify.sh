@@ -80,6 +80,34 @@ GO
 reject skipped 'unaccepted test outcome skip' qualify specs/quote.json quote TestSkipped
 reject no-execution 'did not execute a generated handler' qualify specs/quote.json quote TestCompileOnly
 mv controls_test.go ../controls_test.go
+# Both tests first drive the correct workflow, then alter only this
+# disposable consumer. An accepted pre-change run is stale after either edit.
+cat > drift_test.go <<'GO'
+package parcel_test
+import (
+    "os"
+    "testing"
+)
+func TestProviderDrift(t *testing.T) {
+    TestIndependentParcelQuotes(t)
+    f, err := os.OpenFile("drift.go", os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
+    if err != nil { t.Fatal(err) }
+    if _, err := f.WriteString("package parcel\nfunc init() { println(\"changed provider build\") }\n"); err != nil { t.Fatal(err) }
+    if err := f.Close(); err != nil { t.Fatal(err) }
+}
+func TestRequirementsDrift(t *testing.T) {
+    TestIndependentParcelQuotes(t)
+    f, err := os.OpenFile("drift.json", os.O_WRONLY|os.O_APPEND, 0600)
+    if err != nil { t.Fatal(err) }
+    if _, err := f.WriteString("\n"); err != nil { t.Fatal(err) }
+    if err := f.Close(); err != nil { t.Fatal(err) }
+}
+GO
+reject provider-drift 'application test binary changed' qualify specs/quote.json quote TestProviderDrift
+mv drift.go ../drift.go
+cp specs/quote.json drift.json
+reject requirements-drift 'requirements changed during qualification' qualify drift.json quote TestRequirementsDrift
+mv drift.json drift_test.go ../
 # Same Go signatures and same workflow bytes. Only the tariff is wrong.
 mv providers.go ../accepted.go
 sed 's/300 + 75/300 + 74/' ../accepted.go > providers.go
