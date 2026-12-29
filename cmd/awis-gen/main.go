@@ -30,6 +30,10 @@ const usage = `Usage: awis-gen [command] -spec FILE [-workspace DIR] [options]
   inspect  [-step ID]     Show typed obligations and graph connections
   generate -out DIR       Publish seven files in a fresh directory
   verify   -out DIR       Check the exact inventory against a fresh render
+  diff     -base FILE     Compare a full new specification to an old one
+  evolve   -change FILE -out DIR
+                          Apply a guarded change to -spec, publish a fresh
+                          requirements.json and generated/ directory
 
 Commands return JSON. Omitting the command keeps legacy generation and
 prints only the destination. Paths are relative to the trusted workspace.
@@ -41,7 +45,7 @@ These operations never build or execute application code.
 `
 
 type options struct {
-	command, root, spec, out, step string
+	command, root, spec, out, step, base, change string
 }
 
 func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
@@ -60,6 +64,8 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 	f.StringVar(&o.spec, "spec", "", "requirements JSON")
 	f.StringVar(&o.out, "out", "", "generated directory")
 	f.StringVar(&o.step, "step", "", "exact step ID")
+	f.StringVar(&o.base, "base", "", "prior requirements JSON")
+	f.StringVar(&o.change, "change", "", "guarded requirements change JSON")
 	if err := f.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
 			return 0
@@ -67,7 +73,12 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 		return 2
 	}
 	valid := o.spec != "" && f.NArg() == 0 && (o.step == "" || o.command == "inspect")
+	valid = valid && (o.base == "" || o.command == "diff") && (o.change == "" || o.command == "evolve")
 	switch o.command {
+	case "evolve":
+		valid = valid && o.out != "" && o.change != ""
+	case "diff":
+		valid = valid && o.out == "" && o.base != ""
 	case "", "generate", "verify":
 		valid = valid && o.out != ""
 	case "inspect", "validate":
@@ -113,6 +124,33 @@ func (o options) execute(ctx context.Context) (any, error) {
 		return nil, err
 	}
 	switch o.command {
+	case "diff":
+		base, err := ws.Read(o.base)
+		if err != nil {
+			return nil, fmt.Errorf("read base %q: %w", o.base, err)
+		}
+		previous, err := workflowgen.Build(base)
+		if err != nil {
+			return nil, fmt.Errorf("compile base %q: %w", o.base, err)
+		}
+		return previous.Compare(pkg, "")
+	case "evolve":
+		change, err := ws.Read(o.change)
+		if err != nil {
+			return nil, fmt.Errorf("read change %q: %w", o.change, err)
+		}
+		requirements, next, err := pkg.Evolve(change)
+		if err != nil {
+			return nil, fmt.Errorf("apply %q: %w", o.change, err)
+		}
+		result, err := pkg.Compare(next, o.out+"/generated")
+		if err != nil {
+			return nil, err
+		}
+		if err := ws.PublishRevision(ctx, o.out, requirements, next.Files); err != nil {
+			return nil, fmt.Errorf("publish revision %q in a fresh directory: %w", o.out, err)
+		}
+		return result, nil
 	case "validate":
 		return pkg.Report(""), nil
 	case "inspect":

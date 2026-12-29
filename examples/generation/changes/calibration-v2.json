@@ -1,0 +1,23 @@
+{
+  "base_sha256": "f8103fde07f26733da814b5c84f5f87e2ae6b4b16498ceaf353d73d888af1895",
+  "version": "2.0.0",
+  "inputs": [
+    "sensor",
+    "reading",
+    "reference"
+  ],
+  "replace_steps": [
+    {
+      "id": "measure",
+      "effect": "pure",
+      "inputs": {
+        "millivolts": "steps.normalize.outputs.millivolts",
+        "reference": "workflow.inputs.reference"
+      },
+      "outputs": {
+        "delta": "string",
+        "in_range": "boolean"
+      }
+    }
+  ]
+}

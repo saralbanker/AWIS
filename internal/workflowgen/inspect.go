@@ -23,6 +23,12 @@ var (
 // ErrorCode preserves compiler and workspace codes for local diagnostics.
 func ErrorCode(err error) string {
 	switch {
+	case errors.Is(err, ErrBase):
+		return "stale_base"
+	case errors.Is(err, ErrVersion):
+		return "version_conflict"
+	case errors.Is(err, ErrChange):
+		return "invalid_change"
 	case errors.Is(err, ErrStep):
 		return "unknown_step"
 	case errors.Is(err, ErrInventory):

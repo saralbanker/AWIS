@@ -17,9 +17,12 @@ import (
 const maxItems = 16
 
 var (
-	keyPattern  = regexp.MustCompile(`^[a-z0-9_-]+$`)
-	idPattern   = regexp.MustCompile(`^[a-z][a-z0-9-]{0,47}$`)
-	portPattern = regexp.MustCompile(`^[a-z][a-z0-9_]{0,47}$`)
+	// The V1 DSL checks a version prefix. The generator also uses versions
+	// in handler IDs, component references and Markdown, so match a full SemVer.
+	versionPattern = regexp.MustCompile(`^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$`)
+	keyPattern     = regexp.MustCompile(`^[a-z0-9_-]+$`)
+	idPattern      = regexp.MustCompile(`^[a-z][a-z0-9-]{0,47}$`)
+	portPattern    = regexp.MustCompile(`^[a-z][a-z0-9_]{0,47}$`)
 )
 
 type spec struct {
@@ -53,23 +56,8 @@ type condition struct {
 
 func parse(raw []byte) (spec, error) {
 	var s spec
-	if len(raw) > workspace.MaxFileBytes {
-		return s, workspace.ErrTooLarge
-	}
-	// Reject duplicate object keys, case aliases, nulls, and deep nesting
-	// before decoding into Go types. These can otherwise hide requirements.
-	tokens := json.NewDecoder(bytes.NewReader(raw))
-	tokens.UseNumber()
-	if !utf8.Valid(raw) || !scanValue(tokens, 0) {
-		return s, fmt.Errorf("requirements must be one bounded JSON object with unique lowercase keys and no nulls")
-	}
-	if _, err := tokens.Token(); err != io.EOF {
-		return s, fmt.Errorf("requirements contain trailing data")
-	}
-	dec := json.NewDecoder(bytes.NewReader(raw))
-	dec.DisallowUnknownFields()
-	if err := dec.Decode(&s); err != nil {
-		return s, fmt.Errorf("decode requirements: %w", err)
+	if err := decodeStrict(raw, &s); err != nil {
+		return s, err
 	}
 	if err := s.validate(); err != nil {
 		return s, err
@@ -80,6 +68,28 @@ func parse(raw []byte) (spec, error) {
 		}
 	}
 	return s, nil
+}
+
+func decodeStrict(raw []byte, dst any) error {
+	if len(raw) > workspace.MaxFileBytes {
+		return workspace.ErrTooLarge
+	}
+	// Reject duplicate object keys, case aliases, nulls, and deep nesting
+	// before decoding into Go types. These can otherwise hide requirements.
+	tokens := json.NewDecoder(bytes.NewReader(raw))
+	tokens.UseNumber()
+	if !utf8.Valid(raw) || !scanValue(tokens, 0) {
+		return fmt.Errorf("requirements must be one bounded JSON object with unique lowercase keys and no nulls")
+	}
+	if _, err := tokens.Token(); err != io.EOF {
+		return fmt.Errorf("requirements contain trailing data")
+	}
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(dst); err != nil {
+		return fmt.Errorf("decode requirements: %w", err)
+	}
+	return nil
 }
 
 func scanValue(dec *json.Decoder, depth int) bool {
@@ -119,6 +129,9 @@ func (s spec) validate() error {
 		len(s.Steps) == 0 || len(s.Steps) > maxItems {
 		return fmt.Errorf("provide schema_version 1, portable workflow and namespace IDs, and 1–16 steps")
 	}
+	if !validVersion(s.Version) {
+		return fmt.Errorf("version must be a complete semantic version of at most 32 bytes, got %q", s.Version)
+	}
 	if err := validateNames(s.Inputs, portPattern); err != nil {
 		return fmt.Errorf("workflow inputs: %w", err)
 	}
@@ -148,6 +161,22 @@ func (s spec) validate() error {
 		}
 	}
 	return nil
+}
+
+func validVersion(version string) bool {
+	if len(version) > 32 {
+		return false
+	}
+	m := versionPattern.FindStringSubmatch(version)
+	if m == nil {
+		return false
+	}
+	for part := range strings.SplitSeq(m[4], ".") {
+		if len(part) > 1 && part[0] == '0' && strings.Trim(part, "0123456789") == "" {
+			return false
+		}
+	}
+	return true
 }
 
 func validateNames(names []string, pattern *regexp.Regexp) error {

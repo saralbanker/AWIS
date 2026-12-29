@@ -52,6 +52,27 @@ execution. Release, deployment, main and the running integration stay untouched.
 
 ## Checkpoints and next action
 
-Phase 0 complete. Next implement compiler-derived inspection, exact inventory
-verification and diagnostics in awis-gen, then evolution, new structures,
-application acceptance, MCP integration and final regression.
+- Phase 0 · `a8679ea` recorded baseline. No branch or worktree reused.
+- Phases 1–3 · `eed2218` added validate, inspect, generate and verify. Twelve
+  focused packages passed (p1-focus.log), plus exact invoice v1/v2 inventories.
+  A disposable known-answer comparison (compare.py, screen-3/summary.json)
+  removed ReserveBudget and AssignOncall. Both smoke checks still passed.
+  Builds caught both gaps. Swapping string arguments, changing invoice basis
+  point units or changing VIP minutes all compiled. Independent application
+  tests rejected all four, then passed restored code. First two scratch runs
+  excluded for a missing oracle helper and incorrect directory mode. Rerun
+  used the preserved independent suites, pinned test binary and umask 077.
+  Go source reuse won over adding a mapping system. No blind cost claim.
+- Phase 4 · guarded change and diff. Race tests passed for CLI, compiler,
+  generator, workspace, MCP and workflowhost (p4-focus.log). Fresh invoice,
+  triage and calibration revisions matched complete v2 JSON values and all
+  seven files each (evolution.py, ev1). The guard pins input bytes, and the
+  workflow digest alone cannot approve a provider. Complete SemVer checking
+  rejects malformed version suffixes formerly accepted by the DSL prefix check.
+- Runtime investigation · runtime-check/{replay.sh,probe.log,focus.log} records
+  41 focused checks and eight direct host probes. A fallback can activate the
+  ordinary successor as well. Sibling work can have run without settlement.
+  Avoid fallback and allow only concurrency-safe pure siblings.
+
+Next implement opt-in generation over the shared compiler, then execute
+application controls, integrate qualification and MCP, and run final gates.

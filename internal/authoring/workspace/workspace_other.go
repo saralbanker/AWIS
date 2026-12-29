@@ -18,3 +18,6 @@ func (*Workspace) Publish(context.Context, string, map[string][]byte) error {
 func (*Workspace) Names(string, int) ([]string, error) {
 	return nil, ErrUnsupported
 }
+func (*Workspace) PublishRevision(context.Context, string, []byte, map[string][]byte) error {
+	return ErrUnsupported
+}

@@ -110,6 +110,22 @@ func (w *Workspace) Read(name string) ([]byte, error) {
 // Publish stages all files in a private sibling directory and publishes with a
 // single no-replace rename. The destination's parent must already exist.
 func (w *Workspace) Publish(ctx context.Context, name string, files map[string][]byte) error {
+	return w.publish(ctx, name, files, nil)
+}
+
+// PublishRevision atomically installs requirements.json alongside the complete
+// generated/ package. Both names are fixed, never taken from the document.
+func (w *Workspace) PublishRevision(ctx context.Context, name string, requirements []byte, files map[string][]byte) error {
+	if len(requirements) == 0 {
+		return ErrInvalidPath
+	}
+	if len(requirements) > MaxFileBytes {
+		return ErrTooLarge
+	}
+	return w.publish(ctx, name, files, requirements)
+}
+
+func (w *Workspace) publish(ctx context.Context, name string, files map[string][]byte, requirements []byte) error {
 	if !validPath(name) || len(files) == 0 {
 		return ErrInvalidPath
 	}
@@ -146,19 +162,46 @@ func (w *Workspace) Publish(ctx context.Context, name string, files map[string][
 	}
 	defer func() { _ = unix.Close(stageFD) }()
 	published := false
+	filesFD := stageFD
 	defer func() {
 		if !published {
-			for _, filename := range names {
-				_ = unix.Unlinkat(stageFD, filename, 0)
+			if filesFD >= 0 {
+				for _, filename := range names {
+					_ = unix.Unlinkat(filesFD, filename, 0)
+				}
+			}
+			if requirements != nil {
+				_ = unix.Unlinkat(stageFD, "requirements.json", 0)
+				_ = unix.Unlinkat(stageFD, "generated", unix.AT_REMOVEDIR)
 			}
 			_ = unix.Unlinkat(dirFD, staging, unix.AT_REMOVEDIR)
 		}
+		if filesFD >= 0 && filesFD != stageFD {
+			_ = unix.Close(filesFD)
+		}
 	}()
+	if requirements != nil {
+		if err := writeFile(stageFD, "requirements.json", requirements); err != nil {
+			return err
+		}
+		if err := unix.Mkdirat(stageFD, "generated", 0o700); err != nil {
+			return err
+		}
+		filesFD, err = unix.Openat(stageFD, "generated", directoryFlags, 0)
+		if err != nil {
+			return err
+		}
+	}
 	for _, filename := range names {
 		if err := ctx.Err(); err != nil {
 			return err
 		}
-		if err := writeFile(stageFD, filename, files[filename]); err != nil {
+		if err := writeFile(filesFD, filename, files[filename]); err != nil {
+			return err
+		}
+	}
+	if filesFD != stageFD {
+		if err := unix.Fsync(filesFD); err != nil {
 			return err
 		}
 	}

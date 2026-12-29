@@ -140,3 +140,37 @@ func TestActionableFailure(t *testing.T) {
 		}
 	}
 }
+
+func TestEvolvePublishesBothOrNeither(t *testing.T) {
+	root := t.TempDir()
+	for target, origin := range map[string]string{"base.json": "specs/calibration.json", "new.json": "specs/calibration-v2.json", "delta.json": "changes/calibration-v2.json"} {
+		b, err := os.ReadFile("../../examples/generation/" + origin)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err = os.WriteFile(filepath.Join(root, target), b, 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	args := []string{"evolve", "-workspace", root, "-spec", "base.json", "-change", "delta.json", "-out", "revision"}
+	if got := invoke(t, 0, args...); !strings.Contains(got, "revision/generated") {
+		t.Fatal(got)
+	}
+	if got := invoke(t, 1, args...); !strings.Contains(got, "already_exists") {
+		t.Fatal(got)
+	}
+	invoke(t, 0, "verify", "-workspace", root, "-spec", "new.json", "-out", "revision/generated")
+	invoke(t, 0, "verify", "-workspace", root, "-spec", "revision/requirements.json", "-out", "revision/generated")
+	if got := invoke(t, 0, "diff", "-workspace", root, "-spec", "new.json", "-base", "base.json"); !strings.Contains(got, "selectors") {
+		t.Fatal(got)
+	}
+	args[4] = "new.json"
+	args[8] = "stale"
+	if got := invoke(t, 1, args...); !strings.Contains(got, "stale_base") {
+		t.Fatal(got)
+	}
+	entries, err := os.ReadDir(root)
+	if err != nil || len(entries) != 4 {
+		t.Fatalf("publication debris: %v %v", entries, err)
+	}
+}
