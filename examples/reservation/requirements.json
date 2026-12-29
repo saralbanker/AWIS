@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "namespace": "reservation-demo",
+  "id": "workshop-reservation",
+  "version": "1.0.0",
+  "name": "Workshop reservation",
+  "inputs": ["guest", "voucher"],
+  "steps": [
+    {"id":"hold-seat", "effect":"simulated", "compensate":true,
+     "inputs":{"guest":"workflow.inputs.guest"}, "outputs":{"seat":"string","held":"boolean"}},
+    {"id":"lock-voucher", "effect":"simulated", "compensate":true,
+     "inputs":{"seat":"steps.hold-seat.outputs.seat","voucher":"workflow.inputs.voucher"},
+     "outputs":{"receipt":"string"}},
+    {"id":"consent", "wait_timeout":"10s", "outputs":{"approved":"boolean"}},
+    {"id":"confirm", "effect":"pure",
+     "inputs":{"receipt":"steps.lock-voucher.outputs.receipt","approved":"steps.consent.outputs.approved"},
+     "outputs":{"ticket":"string"}}
+  ],
+  "routes": [
+    {"from":"hold-seat","to":"lock-voucher"},
+    {"from":"lock-voucher","to":"consent"},
+    {"from":"consent","to":"confirm"}
+  ]
+}

@@ -200,3 +200,54 @@ graph:
 		t.Error("accepted mutable fork")
 	}
 }
+
+// An undo has no argument mapping. Its complete input contract has to
+// accept exactly what the successful forward step persisted.
+func TestUndoContract(t *testing.T) {
+	const raw = `schema_version: 2
+kind: graph
+id: booking
+version: 1.0.0
+name: Booking
+graph:
+  inputs: {reference: string}
+  initial: hold
+  steps:
+    - {id: hold, name: Hold, component: record@1.0.0, inputs: {value: workflow.inputs.reference}, config: {undo_component: release@1.0.0}}
+    - {id: confirm, name: Confirm, component: fetch@1.0.0, inputs: {ref: steps.hold.outputs.result}}
+  transitions:
+    - {from: hold, to: confirm}
+`
+	undo := binding("release", "1.0.0", map[string]string{"result": "string"}, nil, nil)
+	undo.Contract.Effect = "simulated"
+	undo.Contract.Timeout = "30s"
+	catalog := approvalCatalog()
+	catalog["release@1.0.0"] = undo
+	def, handlers, info, err := workflowhost.Compile([]byte(raw), "booking-app", catalog)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(handlers) != 3 || len(info.Components) != 3 || def.Compensation == nil || len(def.Compensation.Steps) != 1 || def.Compensation.Steps[0].UndoHandler != "release@1.0.0" || def.Compensation.Steps[0].StepID != "hold" {
+		t.Fatalf("incomplete plan %v %+v", def.Compensation, info)
+	}
+	for _, bad := range []string{"", "release@2.0.0", "record@1.0.0", "fetch@1.0.0"} {
+		if _, _, _, err := workflowhost.Compile([]byte(strings.Replace(raw, "release@1.0.0", `"`+bad+`"`, 1)), "booking-app", catalog); err == nil {
+			t.Fatalf("accepted undo reference %q", bad)
+		}
+	}
+	for _, edit := range []func(*workflowhost.Component){
+		func(c *workflowhost.Component) { c.Inputs = map[string]string{"result": "boolean"} },
+		func(c *workflowhost.Component) { c.Inputs = map[string]string{"other": "string"} },
+		func(c *workflowhost.Component) { c.Outputs = map[string]string{"result": "string"} },
+		func(c *workflowhost.Component) { c.Timeout = "3s" },
+		func(c *workflowhost.Component) { c.MaxAttempts = 2 },
+		func(c *workflowhost.Component) { c.Effect = "extension" },
+	} {
+		wrong := undo
+		edit(&wrong.Contract)
+		catalog["release@1.0.0"] = wrong
+		if _, _, _, err := workflowhost.Compile([]byte(raw), "booking-app", catalog); err == nil {
+			t.Errorf("accepted undo contract %+v", wrong.Contract)
+		}
+	}
+}

@@ -37,6 +37,23 @@ the limit exceeds one. Failure routes handle terminal step errors, including
 timeouts. A successful error target can complete the instance. Inspect its
 terminal output and events to distinguish a handled failure.{{end}}
 
+{{if .UndoSteps -}}
+## Simulated compensation
+
+On workflow failure or a `CancelAndCompensate` request the engine considers
+completed operations in reverse plan order. Implement these methods in the
+application. Each takes the recorded output of its own forward operation.
+
+{{range .UndoSteps -}}
+- `Adapter.Undo{{name .ID}}(sdk.StepContext, {{name .ID}}Output) error` for `{{.ID}}`.
+{{end}}
+One undo attempt uses the native 30s default. An undo error stops the plan.
+Inspect the original failure and `compensated` or `compensation_failed` state.
+An operation that failed before recording completion is ineligible. The
+application owns partial, late or uncertain effects and reconciliation.
+A handled business refusal is not a workflow failure.
+
+{{end -}}
 ## Routing
 
 Starts at `{{.Definition.InitialStep}}`. Successful terminal steps: {{range $i, $id := .Definition.FinalSteps}}{{if $i}}, {{end}}`{{$id}}`{{end}}.
@@ -60,7 +77,7 @@ Starts at `{{.Definition.InitialStep}}`. Successful terminal steps: {{range $i, 
 - For an in-memory session, `Drive(ctx, id)` returns on wait or terminal
   status. Inspect the status even when the Go error is nil. Call it again
   after a signal, a `Cancel(ctx, id, reason)` request or a wait deadline.
-  Every tick can advance other instances. Cancellation does not undo effects.
+  Every tick can advance other instances. {{if .UndoSteps}}Plain `Cancel` never requests undo.{{else}}Cancellation does not undo effects.{{end}}
 - On completion, call `ReadResult(instance)`. Check the single non-nil result
   field{{range .Finals}} `{{name .ID}}`{{end}}. The instance also exposes
   `DefinitionID`, `DefinitionVersion`, `CurrentSteps` and `Variables`.

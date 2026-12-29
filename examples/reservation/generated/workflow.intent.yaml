@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "kind": "graph",
+  "id": "workshop-reservation",
+  "version": "1.0.0",
+  "name": "Workshop reservation",
+  "graph": {
+    "inputs": {
+      "guest": "string",
+      "voucher": "string"
+    },
+    "initial": "hold-seat",
+    "steps": [
+      {
+        "id": "hold-seat",
+        "name": "hold-seat",
+        "component": "hold-seat@1.0.0",
+        "inputs": {
+          "guest": "workflow.inputs.guest"
+        },
+        "config": {
+          "undo_component": "undo-hold-seat@1.0.0"
+        }
+      },
+      {
+        "id": "lock-voucher",
+        "name": "lock-voucher",
+        "component": "lock-voucher@1.0.0",
+        "inputs": {
+          "seat": "steps.hold-seat.outputs.seat",
+          "voucher": "workflow.inputs.voucher"
+        },
+        "config": {
+          "undo_component": "undo-lock-voucher@1.0.0"
+        }
+      },
+      {
+        "id": "consent",
+        "name": "consent",
+        "component": "consent@1.0.0",
+        "config": {
+          "wait_timeout": "10s"
+        }
+      },
+      {
+        "id": "confirm",
+        "name": "confirm",
+        "component": "confirm@1.0.0",
+        "inputs": {
+          "approved": "steps.consent.outputs.approved",
+          "receipt": "steps.lock-voucher.outputs.receipt"
+        }
+      }
+    ],
+    "transitions": [
+      {
+        "from": "hold-seat",
+        "to": "lock-voucher"
+      },
+      {
+        "from": "lock-voucher",
+        "to": "consent"
+      },
+      {
+        "from": "consent",
+        "to": "confirm"
+      }
+    ]
+  }
+}

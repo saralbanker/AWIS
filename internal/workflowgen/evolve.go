@@ -163,6 +163,9 @@ func stepChanges(old, next *step) []string {
 	if !maps.Equal(old.inputKinds, next.inputKinds) {
 		fields = append(fields, "input_types")
 	}
+	if !reflect.DeepEqual(old.Compensate, next.Compensate) {
+		fields = append(fields, "compensation")
+	}
 	if old.Effect != next.Effect {
 		fields = append(fields, "effect")
 	}

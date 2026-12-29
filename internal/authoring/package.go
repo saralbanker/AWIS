@@ -253,6 +253,16 @@ type workflowSource struct {
 	Steps         []stepSource        `yaml:"steps"`
 	Transitions   []edgeSource        `yaml:"transitions"`
 	Finals        []string            `yaml:"final_steps"`
+	Compensation  *compensationSource `yaml:"compensation,omitempty"`
+}
+
+type compensationSource struct {
+	Steps []undoSource `yaml:"steps"`
+}
+
+type undoSource struct {
+	StepID  string `yaml:"step_id"`
+	Handler string `yaml:"undo_handler"`
 }
 
 type stepSource struct {

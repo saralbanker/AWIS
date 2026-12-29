@@ -176,6 +176,16 @@ func compile(s spec) ([]byte, *sdk.WorkflowDefinition, string, error) {
 			contract.Inputs, contract.Timeout = step.inputKinds, step.NativeTimeout()
 			handler = handlerID(contract.Handler)
 		}
+		if step.Compensate != nil {
+			undoRef := step.UndoID() + "@" + s.Version
+			undoID := s.ID + "/" + undoRef
+			node.Config = map[string]string{"undo_component": undoRef}
+			catalog[undoRef] = workflowhost.Binding{
+				Contract: workflowhost.Component{ID: step.UndoID(), Version: s.Version, Kind: "native", Effect: "simulated",
+					Handler: undoID, Timeout: "30s", MaxAttempts: 1, Inputs: step.Outputs},
+				Handler: handlerID(undoID),
+			}
+		}
 		graph.Steps = append(graph.Steps, node)
 		catalog[ref] = workflowhost.Binding{Contract: contract, Handler: handler}
 	}

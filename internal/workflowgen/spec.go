@@ -43,6 +43,7 @@ type step struct {
 	Timeout     *string `json:"timeout,omitempty"`
 	MaxAttempts *int    `json:"max_attempts,omitempty"`
 	WaitTimeout *string `json:"wait_timeout,omitempty"`
+	Compensate  *bool   `json:"compensate,omitempty"`
 	inputKinds  map[string]string
 	Inputs      map[string]string `json:"inputs,omitempty"`
 	Outputs     map[string]string `json:"outputs,omitempty"`
@@ -155,6 +156,23 @@ func (s spec) validate() error {
 	for _, step := range s.Steps {
 		ids = append(ids, step.ID)
 	}
+	for _, st := range s.Steps {
+		if st.Compensate == nil {
+			continue
+		}
+		if s.SchemaVersion != 2 || !*st.Compensate || st.WaitTimeout != nil {
+			return fmt.Errorf("step %q requires schema_version 2 and compensate: true on a native operation", st.ID)
+		}
+		// Undo methods and handler identities must not shadow forward ones.
+		for _, id := range ids {
+			if goName(id) == goName(st.UndoID()) {
+				return fmt.Errorf("step %q conflicts with generated undo method %q", id, goName(st.UndoID()))
+			}
+		}
+		if !idPattern.MatchString(st.UndoID()) {
+			return fmt.Errorf("step %q is too long for its undo component; use at most 43 bytes", st.ID)
+		}
+	}
 	if err := validateNames(ids, idPattern); err != nil {
 		return fmt.Errorf("steps: %w", err)
 	}
@@ -203,6 +221,19 @@ func (s spec) NativeSteps() []step {
 	}
 	return native
 }
+
+func (s spec) UndoSteps() []step {
+	var undos []step
+	for _, st := range s.Steps {
+		if st.Compensate != nil {
+			undos = append(undos, st)
+		}
+	}
+	return undos
+}
+
+func (s spec) HandlerCount() int { return len(s.NativeSteps()) + len(s.UndoSteps()) }
+func (st step) UndoID() string   { return "undo-" + st.ID }
 
 func (s spec) WorkflowType(port string) string {
 	if s.InputTypes[port] == "boolean" {

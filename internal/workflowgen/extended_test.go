@@ -18,6 +18,7 @@ const parcel = "../../examples/parcel"
 func TestApplicationGeneration(t *testing.T) {
 	for _, fixture := range []struct{ spec, dir string }{
 		{"specs/quote.json", "quote"},
+		{"../reservation/requirements.json", "../reservation/generated"},
 		{"specs/dispatch.json", "dispatch"},
 		{"member/requirements.json", "member/generated"},
 	} {
@@ -119,5 +120,44 @@ func TestLegacyProfileStillClosed(t *testing.T) {
 		if _, err := workflowgen.Build([]byte(strings.Replace(raw, `"id":"screen"`, `"id":"screen",`+unsupported, 1))); err == nil {
 			t.Errorf("v1 accepted %s", unsupported)
 		}
+	}
+}
+
+func TestCompensationBoundary(t *testing.T) {
+	raw := string(read(t, "../../examples/reservation/requirements.json"))
+	pkg, err := workflowgen.Build([]byte(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	view, err := pkg.Inspect("hold-seat")
+	if err != nil || view.Operations[0].UndoHandler != "workshop-reservation/undo-hold-seat@1.0.0" ||
+		view.Operations[0].UndoMethod != "UndoHoldSeat(sdk.StepContext, HoldSeatOutput) error" {
+		t.Fatalf("missing compensation contract %+v %v", view, err)
+	}
+	without := strings.ReplaceAll(strings.Replace(raw, "1.0.0", "2.0.0", 1), `, "compensate":true`, "")
+	next, err := workflowgen.Build([]byte(without))
+	if err != nil {
+		t.Fatal(err)
+	}
+	diff, err := pkg.Compare(next, "")
+	if err != nil || len(diff.Operations) != 2 || !slices.Equal(diff.Operations[0].Changed, []string{"compensation"}) {
+		t.Fatalf("diff %+v %v", diff, err)
+	}
+	for _, tc := range []struct{ from, to, want string }{
+		{`"schema_version": 2`, `"schema_version": 1`, "schema_version 2"},
+		{`"compensate":true`, `"compensate":false`, "compensate: true"},
+		{`"effect":"simulated"`, `"effect":"pure"`, "simulated native"},
+		{`"effect":"simulated"`, `"effect":"extension"`, "simulated native"},
+		{`"wait_timeout":"10s"`, `"wait_timeout":"10s","compensate":true`, "native operation"},
+		{`"id":"confirm"`, `"id":"undo-hold-seat"`, "undo method"},
+	} {
+		_, err = workflowgen.Build([]byte(strings.Replace(raw, tc.from, tc.to, 1)))
+		if err == nil || !strings.Contains(err.Error(), tc.want) {
+			t.Errorf("replacement %s: got %v, want %s", tc.to, err, tc.want)
+		}
+	}
+	dispatch := string(read(t, filepath.Join(parcel, "specs/dispatch.json")))
+	if _, err = workflowgen.Build([]byte(strings.Replace(dispatch, `"effect":"simulated"`, `"effect":"simulated", "compensate":true`, 1))); err == nil || !strings.Contains(err.Error(), "single success chain") {
+		t.Errorf("compensated fork: %v", err)
 	}
 }

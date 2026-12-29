@@ -17,7 +17,7 @@ func TestGeneratedDefinitionCompiles(t *testing.T) {
 	}
 	{{- end}}
 	if def.ID != {{quote .ID}} || def.Namespace != {{quote .Namespace}} ||
-		string(def.Version) != {{quote .Version}} || len(handlers) != {{len .NativeSteps}} {
+		string(def.Version) != {{quote .Version}} || len(handlers) != {{.HandlerCount}} {
 		t.Fatalf("unexpected definition identity or handler count: %s/%s@%s, %d handlers",
 			def.Namespace, def.ID, def.Version, len(handlers))
 	}

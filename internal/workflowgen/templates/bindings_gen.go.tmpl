@@ -68,6 +68,29 @@ func Compile(adapter Adapter) (*sdk.WorkflowDefinition, []sdk.StepHandler, workf
 			},
 			{{- end}}
 		},
+	{{end}}{{range .UndoSteps}}{{$type:= name .ID}}{{$id:=printf "%s/%s@%s" $.ID .UndoID $.Version}}
+		{{quote (printf "%s@%s" .UndoID $.Version)}}: {
+			Contract: workflowhost.Component{
+				ID: {{quote .UndoID}}, Version: {{quote $.Version}}, Kind:"native", Effect:"simulated",
+				Handler: {{quote $id}}, Timeout:"30s", MaxAttempts:1,
+				Inputs:map[string]string{
+				{{range $port,$kind:=.Outputs}} {{quote $port}}:{{quote $kind}},
+				{{end}}},
+			},
+			Handler: nativeHandler{
+				id:{{quote $id}},
+				run:func(sc sdk.StepContext)(sdk.StepResult,error){
+					var recorded {{$type}}Output
+					var ok bool
+					{{range $port,$kind:=.Outputs}}
+					if recorded.{{name $port}},ok=sc.Inputs[{{quote $port}}].({{goType $kind}});!ok {
+						return sdk.StepResult{}, fmt.Errorf("undo %s requires recorded {{goType $kind}} output %s",sc.StepID,{{quote $port}})
+					}
+					{{end}}
+					return sdk.StepResult{},adapter.Undo{{$type}}(sc,recorded)
+				},
+			},
+		},
 	{{end}}
 	})
 }

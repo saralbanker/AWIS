@@ -130,7 +130,7 @@ func (s *Session) Drive(ctx context.Context, id sdk.InstanceID) (sdk.WorkflowIns
 
 func terminal(status sdk.InstanceStatus) bool {
 	switch status {
-	case sdk.InstanceStatusCompleted,sdk.InstanceStatusFailed,sdk.InstanceStatusCancelled,sdk.InstanceStatusCompensated:
+	case sdk.InstanceStatusCompleted,sdk.InstanceStatusFailed,sdk.InstanceStatusCancelled,sdk.InstanceStatusCompensated{{if .UndoSteps}}, sdk.InstanceStatus("compensation_failed"){{end}}:
 		return true
 	default:
 		return false
@@ -142,7 +142,13 @@ func terminal(status sdk.InstanceStatus) bool {
 func (s *Session) Cancel(ctx context.Context, id sdk.InstanceID, reason string) error {
 	return s.host.Cancel(ctx, id, reason, false)
 }
-{{range .Steps}}{{if .WaitTimeout}}{{$type := name .ID}}
+{{if .UndoSteps}}
+// CancelAndCompensate requests cancellation with undo for eligible work.
+// Inspect the resulting status and events after driving the worker.
+func (s *Session) CancelAndCompensate(ctx context.Context, id sdk.InstanceID, reason string) error {
+	return s.host.Cancel(ctx,id,reason,true)
+}
+{{end}}{{range .Steps}}{{if .WaitTimeout}}{{$type := name .ID}}
 // Signal{{$type}} submits the typed payload. The application authorizes the
 // caller and request. Intake does not guarantee delivery or acceptance.
 func (s *Session) Signal{{$type}}(ctx context.Context, id sdk.InstanceID, payload {{$type}}Output) error {

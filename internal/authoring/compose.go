@@ -25,7 +25,8 @@ type nodeSpec struct {
 }
 
 type nodeConfig struct {
-	WaitTimeout string `yaml:"wait_timeout,omitempty"`
+	WaitTimeout   string  `yaml:"wait_timeout,omitempty"`
+	UndoComponent *string `yaml:"undo_component,omitempty"`
 }
 
 type linkSpec struct {
@@ -43,6 +44,7 @@ type conditionSpec struct {
 type resolvedGraph struct {
 	extended   bool
 	components map[string]componentBinding
+	undos      map[string]componentBinding
 	incoming   map[string][]linkSpec
 	failures   map[string]string
 	ancestors  map[string]map[string]bool
@@ -95,7 +97,10 @@ func resolveGraph(spec graphSpec, resolve func(string) (componentBinding, error)
 		}
 		g.components[node.ID] = b
 	}
-	return g, g.resolveTransitions(spec, extended)
+	if err := g.resolveTransitions(spec, extended); err != nil {
+		return g, err
+	}
+	return g, g.resolveUndos(spec, resolve)
 }
 
 func (g resolvedGraph) sourceType(spec graphSpec, step, source string) string {
@@ -131,6 +136,14 @@ func assemble(in intent, spec graphSpec, g resolvedGraph) (bundle, workflowSourc
 		} else if !bindings[step.Handler] {
 			b.handlers = append(b.handlers, binding.handler)
 			bindings[step.Handler] = true
+		}
+		if undo, ok := g.undos[node.ID]; ok {
+			if workflow.Compensation == nil {
+				workflow.Compensation = &compensationSource{}
+			}
+			workflow.Compensation.Steps = append(workflow.Compensation.Steps, undoSource{StepID: node.ID, Handler: undo.component.Handler})
+			b.handlers = append(b.handlers, undo.handler)
+			refs[*node.Config.UndoComponent] = true
 		}
 		refs[node.Component] = true
 	}

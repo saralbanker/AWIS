@@ -1,0 +1,56 @@
+{
+  "profile": "experimental-go-application-v2",
+  "workflow_sha256": "c7ee708176e218cbe8f48634be6477000b9d15e2fa242deb27f100ab99687117",
+  "file_sha256": {
+    "README.md": "d611e4824138429e5ddf07abd3a776f7ddee427c991259faef3a107663d09e0a",
+    "bindings_gen.go": "c8063a7a7bfe6781aa1d48c31fbf43dbe857869a0df8c50ab9397796eaba9fde",
+    "compile_gen_test.go": "4fcdc849a85f7c84567f94e9026cd3ac36056ef9416488f2495a8db23491a1c0",
+    "contracts_gen.go": "f45e512a303f32f864ddcd01857b1ea9ed1a80b8fe2db909d2c7d24a5a6caed0",
+    "host_gen.go": "a634b652b300a63830f62ee39aeec4bcb45621e53d2514bfe56d0d9b1f276789",
+    "workflow.intent.yaml": "da54846a8f213a6ea0ea59c0f42456002ad5da795c4a9c22a5a519fab077feae"
+  },
+  "steps": [
+    {
+      "id": "hold-seat",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "guest": "workflow.inputs.guest"
+      },
+      "outputs": {
+        "held": "boolean",
+        "seat": "string"
+      }
+    },
+    {
+      "id": "lock-voucher",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "seat": "steps.hold-seat.outputs.seat",
+        "voucher": "workflow.inputs.voucher"
+      },
+      "outputs": {
+        "receipt": "string"
+      }
+    },
+    {
+      "id": "consent",
+      "wait_timeout": "10s",
+      "outputs": {
+        "approved": "boolean"
+      }
+    },
+    {
+      "id": "confirm",
+      "effect": "pure",
+      "inputs": {
+        "approved": "steps.consent.outputs.approved",
+        "receipt": "steps.lock-voucher.outputs.receipt"
+      },
+      "outputs": {
+        "ticket": "string"
+      }
+    }
+  ]
+}

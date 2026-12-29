@@ -133,6 +133,8 @@ type Field struct {
 }
 
 type Operation struct {
+	UndoMethod  string           `json:"undo_method,omitempty"`
+	UndoHandler string           `json:"undo_handler,omitempty"`
 	Signal      string           `json:"signal,omitempty"`
 	Retry       *sdk.RetryPolicy `json:"retry,omitempty"`
 	ID          string           `json:"id"`
@@ -177,6 +179,15 @@ func (p *Package) Inspect(id string) (Inspection, error) {
 		op := Operation{ID: s.ID, Handler: string(node.Handler), Effect: s.Effect, Timeout: string(node.Timeout),
 			MaxAttempts: 1, Method: fmt.Sprintf("%[1]s(sdk.StepContext, %[1]sInput) (%[1]sOutput, error)", goName(s.ID)),
 			Inputs: map[string]Field{}, Outputs: map[string]Field{}}
+		if s.Compensate != nil {
+			op.UndoMethod = fmt.Sprintf("Undo%[1]s(sdk.StepContext, %[1]sOutput) error", goName(s.ID))
+			for _, undo := range d.Compensation.Steps {
+				if undo.StepID == s.ID {
+					op.UndoHandler = string(undo.UndoHandler)
+				}
+			}
+			view.Obligations = append(view.Obligations, "Undo "+s.ID+" from its recorded outputs only. Compensate completed simulated work in reverse order. Reconcile failed or uncertain effects separately.")
+		}
 		if node.Retry != nil {
 			op.MaxAttempts = node.Retry.Attempts
 			op.Retry = node.Retry

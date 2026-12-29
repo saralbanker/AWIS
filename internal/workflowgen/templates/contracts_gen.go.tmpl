@@ -24,6 +24,7 @@ type {{$type}}Input struct {
 // bindings and data flow. Implement this interface in an application-owned file.
 type Adapter interface {
 {{range .NativeSteps}}	{{name .ID}}(sdk.StepContext, {{name .ID}}Input) ({{name .ID}}Output, error)
+{{end}}{{range .UndoSteps}}	Undo{{name .ID}}(sdk.StepContext, {{name .ID}}Output) error
 {{end}}}
 
 {{if eq .SchemaVersion 2}}

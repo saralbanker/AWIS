@@ -2,7 +2,7 @@
 
 ## Contract fixed at entry
 
-Start 2026-12-29 09:03:32 UTC. Review deadline 2026-12-30 09:03:30 UTC.
+Start 2026-12-29 09:03:32 UTC. Review deadline updated to 2026-12-30 14:00:44 UTC.
 Users are local Go application developers and agents acting for them. The
 acceptance target is a trusted Linux workspace, Go 1.26, approved JSON
 requirements, application-owned native operations and independent tests.
@@ -116,3 +116,12 @@ application controls, integrate qualification and MCP, and run final gates.
   rose from 5,394 to 6,138. This is wire payload only. The running service
   was never invoked. Next investigate bounded native undo and run integrated
   regressions. Do not change the frozen engine or authorize deployment.
+- MCP checkpoint `5458708` passed make verify, docs lint and hosted CI
+  run 52493133771. Phase 5/9 · added opt-in compensation on ordered,
+  simulated chains only. Exact undo contracts receive completed outputs.
+  The workshop example tested successful consent, partial and full rollback,
+  plain and compensating cancellation, failed undo and repeated admission.
+  Verified 210 tests/subtests in 13 packages under race, no skips
+  (p5-comp-race.jsonl), focused lint and a fresh TestWorkshopReservation
+  run (qualify-workshop.json). No remote effect or recovery guarantee.
+  Next exercise an unfamiliar application and finish qualification controls.
