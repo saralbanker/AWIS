@@ -1,168 +1,197 @@
-# AWIS product completion · engineering ledger
+# Product completion · engineering ledger
 
-## Contract fixed at entry
+Scope fixed at [a8679ea](https://github.com/saralbanker/AWIS/commit/a8679ea).
+The target user is a Go developer or an agent working in a trusted local
+module. The product path starts at approved JSON, executes real synthetic
+business cases, then changes and requalifies a version. AI is optional.
+See the [developer guide](README.md) for commands and exact constraints,
+and the [machine receipt](evidence/product-qualification.json) for subjects,
+exit statuses, skips, artifact hashes and test binaries.
 
-Start 2026-12-29 09:03:32 UTC. Review deadline updated to 2026-12-30 14:00:44 UTC.
-Users are local Go application developers and agents acting for them. The
-acceptance target is a trusted Linux workspace, Go 1.26, approved JSON
-requirements, application-owned native operations and independent tests.
-A developer should reach executed, inspectable business outcomes from
-requirements, then change a version and requalify without losing the old one.
+## Custody
 
-| Priority | Completion test | Entry state |
+Verified local, tracking and remote `workflow-engineering` all pointed to
+`9e415e856a603b8765366ea4c44f5fbe307fd153`. Main `299edfb` had the tree
+of ancestor `719fa35`. Created `awis-product-completion` in a new sibling
+worktree. Of 13 pre-existing trees only AWIS-generation (docs/awis-review)
+and AWIS-productivity-trial (trial) showed changes. Both were untracked
+and preserved. No merge, tag, release, deployment or live MCP work.
+
+Checked all four [preserved archive hashes](preservation.md). Historical
+inputs include the [architecture](unified/02-target-architecture.md),
+[roadmap](unified/05-roadmap.md), [corrected invoice](evidence/corrected/README.md),
+[managed qualification](qualification.md), triage trial, composition pilot
+`b1c8e84`, self-describing generation report, deterministic-application-binding.md
+and Dec 28 Astra consultation, SHA-256
+`d1e17a94ea35b2edff87ac938e1d06401d0e2a188f9baffcde093c5d3cef5eb0`.
+Reused their bounded findings. No new external research or paid services.
+Raw logs and separate module/build caches are in sibling awis-product-evidence.
+Local replay used Linux amd64, Go 1.26.5, golangci-lint 2.12.2 and Python 3.14.
+
+## Contract and assessment
+
+The seven essential items in the initial ledger are **complete and verified**
+for the following subjects at `72ed599dc6b0ef68982b1829738e338bfc7db4c0`.
+The closing documentation and receipt follow the tested implementation.
+
+| Item | Baseline | Executed acceptance |
 | --- | --- | --- |
-| Essential 1 | Validate, see exact typed obligations, render to a fresh directory, verify all artifacts and diagnose a mismatch through one CLI | Generation only |
-| Essential 2 | Execute sequential and routed workflows plus meaningful extended structures, with success, failure and unsupported controls | Chains and binary decision trees, one attempt, 2s native timeout |
-| Essential 3 | Integrate real Go providers, reuse an operation in separate consumers, exercise a held-out domain and detect semantic near misses | Synthetic checkout, release, calibration and separate invoice evidence |
-| Essential 4 | Guard an exact base, identify changed contracts and selectors, reproduce full generation and execute two versions | Manual replacement and comparison |
-| Essential 5 | Distinguish render, integrity, build, application tests, host readiness, retained compatibility and recovery with fresh evidence | Separate tools and lab scripts |
-| Essential 6 | Keep bounded development MCP compatible, reduce repeated payloads and verify through isolated stdio | Original spec required per inspection |
-| Essential 7 | Reproduce the private managed Linux recovery cut, regression gates, examples, instructions and capability matrix | Historical qualifications only |
+| 1 · engineering journey | Generation and guide | Validate, inspect one step, generate, compare seven files, reject extra, stale or occupied artifacts. `TestEngineeringJourney` and seven historical generator controls. |
+| 2 · expressive execution | Schema 1 chains and binary choices | Parcel dispatch, workshop rollback, editorial permissions, direct host and compiler rejection cases. |
+| 3 · application integration | Separate example families | Two consumers and two quote versions reuse BaseRate. Independent parcel expectations, held-out editorial implementation, invoice and triage controls. |
+| 4 · evolution | Manual revision and comparison | Guarded invoice, triage and calibration changes reproduce v2 JSON values and 21 exact artifacts. Quote versions run together and refuse unknown versions. |
+| 5 · qualification | Disjoint smoke checks and labs | Exact inventory, contract and consumer builds, setup control and named application tests. Separate managed, retained compatibility and recovery evidence. |
+| 6 · bounded development MCP | Repeated inline Go specs | Existing eight tools, private references, exact step and paged artifact inspection. Original and extended clients used isolated processes. |
+| 7 · reproducibility | Historical suites | Full Linux workflow replay, repository gates and executed guide. See receipt for any exclusions. |
 
-High value candidates are typed waits, native deadline and retry controls,
-parallel all-parent joins, cancellation and explicit failure handling. Require
-evidence before each extension. Preserve EC-01–14, existing generated behavior,
-AI independence, strict input, deterministic bytes and no replacement.
-Exclude production import or migration, exactly-once remote effects, arbitrary
-cycles, general distributed execution, new language targets and remote app
-execution. Release, deployment, main and the running integration stay untouched.
+## Capability matrix
 
-## Entry and custody
+EC describes existing runtime behavior within the [property register](../08-engine-hardening/execution-properties.md).
+Fixture authoring uses built-in intents. Application authoring uses trusted
+Go catalogs. Generation lists requirements schemas. Both compile to V1
+execution definitions. Schema 2 is an opt-in development profile. Each row
+covers the named applications and controls only.
 
-- Verified local, tracking and GitHub workflow-engineering at
-  `9e415e856a603b8765366ea4c44f5fbe307fd153`. Main `299edfb` has the
-  same tree as ancestor `719fa35`. New branch `awis-product-completion`
-  in sibling AWIS-product-completion. Of 13 pre-existing worktrees only
-  AWIS-generation (docs/awis-review) and AWIS-productivity-trial (trial)
-  showed changes, both untracked and preserved.
-- Linux amd64, Go 1.26.5, golangci-lint 2.12.2, 16 CPUs. Private raw evidence
-  and separate caches in sibling awis-product-evidence. Source its env file
-  for the local replay, or use normal downloaded modules. No paid services.
-- Checked all four [preservation](preservation.md) archive hashes. Historical
-  inputs include [EC](../08-engine-hardening/execution-properties.md),
-  [generation](../../examples/generation/README.md), [managed](qualification.md),
-  [corrected](evidence/corrected/README.md), [roadmap](unified/05-roadmap.md),
-  [MCP](chatgpt-mcp.md), the trial and composition pilot on `b1c8e84`.
-  Reviewed the sibling self-describing report, deterministic-application-binding.md
-  and the Dec 28 Astra consultation (SHA-256
-  `d1e17a94ea35b2edff87ac938e1d06401d0e2a188f9baffcde093c5d3cef5eb0`).
-  Retain ordinary Go. Defer explicit mapping configuration and catalogs.
-- Verified modules and 11 uncached focused package tests at base
-  (baseline-focused.log). No founder decision required for the bounded scope.
+| Capability | EC | Authoring | Generation | Integration, evidence and limit |
+| --- | --- | --- | --- | --- |
+| Sequence | Ordered activation | Fixture and application | Both | Checkout and parcel quote. Up to 16 steps. |
+| Conditional decisions | True routes, EC-05 | Fixture and application | Both | Both values of one local boolean per choice. Multiple choices in editorial. No alternative merges. |
+| Typed transfer | Rendered text inputs, recorded values | Fixture and application v1 use string selectors. Application v2 adds boolean | Schema 1 string selectors. Schema 2 typed bool decoding | Dispatch combines booleans and cents. Generated readout checks version, shape and exactly one completed branch. |
+| Multiple inputs and outputs | Named fields | Fixture catalog or application contracts | Both | Multiple ports per step, one source per input, ≤16 of each. Checkout, dispatch and editorial. Application validates units. |
+| Independent parallel work | Concurrent gather, ordered settlement | Application v2 | Schema 2 | Pure, concurrency-safe linear arms. `TestConcurrentJoinAndTypedResults`. A sibling may run without settlement. |
+| Fork and join | All-parent gate | Application v2 | Schema 2 | 2–4 arms with a single common join. `TestStructuredFork` and separate four-arm execution. No nested forks or cycles. |
+| Wait and signal | Inbox delivery or timeout, EC-08 | Fixture and application v2 | Schema 2 | Typed payload, 1s–1m wait. Dispatch covers early, missing and cancelled signals. Application controls authority. |
+| Retry | Policy, budget and due time, EC-06 | Application v2 restricted | Schema 2 | 1–5 total attempts, immediate retry only for pure returned errors. Dispatch tests retry, panic and deadline. |
+| Timeouts | Settlement without native termination | Fixture waits, application native deadlines and v2 waits | Schema 1 2s native. Schema 2 configurable | 10ms–1m native. `TestRetryLimitsAndFailureRouting` and managed drain test. |
+| Cancellation | Stop and drain, EC-14 | Host operation | Schema 2 session methods | Plain and compensating requests. Drive again. Wait and reservation tests. No forced native termination. |
+| Compensation | Reverse plan, EC-11 | Application v2 | Schema 2 | Workshop simulated receipts only, ordered chain. Seven cases including partial rollback and failed undo. One undo attempt. |
+| Failure routing | Error targets and fallback, EC-07 | Application v2 error edge | Schema 2 | One dedicated native terminal for a pure origin. Unavailable outcome can complete. General fallback excluded. |
+| Version coexistence | Exact submit and resume, EC-13 | Exact component and workflow references | Both, distinct Go packages | `TestQuoteVersionsShareHost`, retained invoice v1/v2. Keep compatible bindings and globally distinct IDs. |
+| Persistence | Local SQLite | Caller opens host | Neither session persists | File-backed Go host tested by calibration. Private Linux managed assembly checks approved retained subjects. |
+| Recovery | Scoped replay, claims and reservations, EC-01–14 | Host lifecycle | No generator recovery promise | Strict engine lane and four invoice kill/reopen witnesses at a committed pure step. No arbitrary database migration. |
+| Reuse | Resolves exact handlers | Fixture catalog and application bindings | Per-version adapter contracts | One ordinary Go tariff shared across consumers. Application selects meaning. No automatic provider approval. |
+| Evolution | Retained definitions remain exact | Compile each version | Both via guarded edit or full diff | Selector, type, execution, undo and route deltas. Keep both definitions. Revalidate changed business policy. |
+| Application integration | Trusted native runner | Exact application contracts | Both generate Go interface, bindings and session | `qualify` exercises a named test with setup control. No guarantee for arbitrary providers or external effects. |
+| CLI | Existing runtime operations | `awis author` uses fixtures | `awis-gen` covers both | Application-owned executable drives real adapters. Parcel CLI, standalone editorial module and fixture demo. |
+| MCP | No direct application authority | Built-in fixtures only for execution | Both render and inspect | Isolated stdio verification. No shell, source browser, application tests or application provider execution. |
 
-## Checkpoints and next action
+The [EC definitions](../08-engine-hardening/execution-correctness.md) and
+implementation, SDK, storage, managed host and dependency files have no
+changes from the base. The reruns exercise applicable schedules. Historical
+qualification retains its own scope, particularly where external effects
+can remain uncertain.
 
-- Phase 0 · `a8679ea` recorded baseline. No branch or worktree reused.
-- Phases 1–3 · `eed2218` added validate, inspect, generate and verify. Twelve
-  focused packages passed (p1-focus.log), plus exact invoice v1/v2 inventories.
-  A disposable known-answer comparison (compare.py, screen-3/summary.json)
-  removed ReserveBudget and AssignOncall. Both smoke checks still passed.
-  Builds caught both gaps. Swapping string arguments, changing invoice basis
-  point units or changing VIP minutes all compiled. Independent application
-  tests rejected all four, then passed restored code. First two scratch runs
-  excluded for a missing oracle helper and incorrect directory mode. Rerun
-  used the preserved independent suites, pinned test binary and umask 077.
-  Go source reuse won over adding a mapping system. No blind cost claim.
-- Phase 4 · guarded change and diff. Race tests passed for CLI, compiler,
-  generator, workspace, MCP and workflowhost (p4-focus.log). Fresh invoice,
-  triage and calibration revisions matched complete v2 JSON values and all
-  seven files each (evolution.py, ev1). The guard pins input bytes, and the
-  workflow digest alone cannot approve a provider. Complete SemVer checking
-  rejects malformed version suffixes formerly accepted by the DSL prefix check.
-- Runtime investigation · runtime-check/{replay.sh,probe.log,focus.log} records
-  41 focused checks and eight direct host probes. A fallback can activate the
-  ordinary successor as well. Sibling work can have run without settlement.
-  Avoid fallback and allow only concurrency-safe pure siblings.
+## Decisions and checkpoints
 
-Next implement opt-in generation over the shared compiler, then execute
-application controls, integrate qualification and MCP, and run final gates.
+All changes are separate from the frozen execution path. Hashes below
+identify the introduction of a feature. The receipt covers the integrated
+revision, including subsequent corrections.
 
-- Phase 4 checkpoint `85e5063`. Phase 5 compiler `18a9242` passed focused
-  race tests (p5-compiler.log). Application-only schema 2 compiles to frozen
-  V1. Reject unmatched, conditional or effectful joins and reads of failed
-  outputs. An initially misclassified earlier join ran correctly and is
-  now a positive case. Fixture profiles remain separate.
-- Phase 5 generation · p5-gen-green.log and lint passed including golden v1
-  bytes, schema controls, quote v1/v2 and dispatch definition checks. Separate
-  module parcel-probe used GOWORK=off, copied go.sum and offline resolution
-  after an empty checksum setup failed. No business acceptance inferred.
-  Next implement providers against examples/parcel/specs/requirements.md.
-- Generation checkpoint `2a001de`. Phases 3/6/9 · built providers from the
-  frozen parcel brief. A fresh verifier working from the brief and generated
-  contracts wrote independent_test.go outside Git before seeing providers.
-  Principal integrated it, added checked cleanup, simplified a declaration
-  for lint and ran it. The reviewer needed the projection's field path, so v2
-  now emits ReadResult with identity, status, exactly-one-branch and type
-  checks. Initial 89 cases expanded to 91. All 63 quote and 28 dispatch cases
-  passed plus overlap, timeout, panic, retry, early signals, cancellation,
-  simultaneous versions and CLI controls (parcel-execution3.jsonl, seven
-  race-tested packages, 142 tests/subtests, no skips). Real timeouts do not
-  terminate native code. Business operations are synthetic.
-  Next qualify a named application test locally and preserve fresh evidence.
-- Parcel checkpoint `4518e2f`. Phase 7 · explicit local qualify runs an
-  exact named test, verifies generated handler coverage, records binaries
-  and raw output, and rebuilds to check freshness. The first separate
-  checkout/release builds identified test-only consumers. Their reported
-  scope now distinguishes fixture acceptance from an application build.
-  Clean external module replay (journey1.log) passed three acceptance runs,
-  seven adverse controls and a restored-provider rerun. No remote execution.
-  Next add bounded per-connection MCP references and isolated checks.
-- Local qualification checkpoint `340ce28`. Phase 8 · eight development
-  tools preserved. Bounded Go reference reuse, exact step inspection and
-  paged verified artifacts passed race and isolated stdio checks
-  (p8-mcp.log, p8-stdio.json) plus the unchanged client (mcp-compat.json).
-  Invoice comparison in payload1/summary.json used four real tool calls
-  per binary. Requests fell from 4,534 to 1,327 o200k tokens, responses
-  rose from 5,394 to 6,138. This is wire payload only. The running service
-  was never invoked. Next investigate bounded native undo and run integrated
-  regressions. Do not change the frozen engine or authorize deployment.
-- MCP checkpoint `5458708` passed make verify, docs lint and hosted CI
-  run 52493133771. Phase 5/9 · added opt-in compensation on ordered,
-  simulated chains only. Exact undo contracts receive completed outputs.
-  The workshop example tested successful consent, partial and full rollback,
-  plain and compensating cancellation, failed undo and repeated admission.
-  Verified 210 tests/subtests in 13 packages under race, no skips
-  (p5-comp-race.jsonl), focused lint and a fresh TestWorkshopReservation
-  run (qualify-workshop.json). No remote effect or recovery guarantee.
-  Next exercise an unfamiliar application and finish qualification controls.
-- Compensation checkpoint `fca3401`. Five fresh generated boundary cases
-  passed under race including a four-arm join, initial and final waits and
-  80 attempts (boundaries.py). A fresh agent implemented a held-out editorial
-  application using only public surfaces. Its 28 cases and a separate sealed
-  28-case check passed (held-out, publisher-control). Root onboarding lacked
-  v2 syntax. Guarded changes incorrectly erased two empty declarations before
-  validation. Reproduced both in strict-red.log, validated before marshaling
-  and added JSON paths. Rejected ambiguous MCP tool writes. Focused race,
-  lint and isolated stdio passed (strict-race.log, mcp-strict.json).
-  Next test provider drift during qualification and integrate the examples.
-- Strict validation checkpoint `b2df724`. New disposable controls rejected
-  an application changed during a passing test and a requirements-only
-  edit with identical generated bytes. Restored consumer passed all three
-  qualifications plus nine rejections (journey-drift.log). Integrated the
-  held-out source and seven historical controls into one Linux replay.
-  Next run scripts/qualify-workflows.sh, then finish diagnostics and the
-  user guide. Existing historical scripts and evidence are unchanged.
-- Aggregate replay checkpoint `d72474a` passed 19 stages including the
-  11 managed results and four named invoice crash recoveries (product-first.log,
-  awis-workflows.dP00ZByJ). Strict recovery passed 226 tests/subtests.
-  Separate default lanes skipped six opt-in SQLite experiments and four
-  subprocess helpers (lane-first.json). Added event failure projections
-  including handled errors and precise input, step and route changes.
-  Focused race and lint passed (impact.log, failure-race.log).
-  Next finish the public developer path and audit the candidate.
-- Failure and impact checkpoint `8c537af`. Independent execution exposed
-  acceptance errors from package setup, duplicate test roots and test-only
-  linkage, plus Go name false negatives (accept-review). Verified the
-  no-test control and corrected all eight targeted cases with the new
-  binary (qualification-recheck.log). Ordinary setup now runs twice.
-  Focused race and lint passed. The separate parcel module passed eleven
-  adverse controls, three acceptances and restoration (controlled-journey.log).
-  This checks trusted process coverage. Conditional setup can still mislead.
-- Coverage checkpoint `fd441cc`. Ran all root and guide Bash blocks except
-  the separate full replay in one private session with network resolution
-  disabled (guide-2.sh, guide-2.log). Confirmed editorial standalone build,
-  qualification and race tests, P1 pricing, approval, cancellation, failed
-  weight, unknown destination, coexisting versions and isolated stdio.
-  Hosted Linux succeeded at `8c537af`. The macOS cancellation at `fca3401`
-  was a documented runner acquisition failure (run 52536541562).
-  Next run the clean integrated candidate and consolidate this ledger.
+| Phase and commits | Problem, choice and evidence | Trade-off and reversibility |
+| --- | --- | --- |
+| 0–3 · `a8679ea`, `eed2218` | Reuse compiler facts in `awis-gen` for validation, obligation selection and exact inventory verification. Removing two methods passed compile smoke and failed application builds. | No source index or planning service. Existing generation invocation stays available. Provider discovery uses the developer's Go tooling. |
+| 4 · `85e5063`, `8c537af` | Guard the exact base and validate a self-contained revision. Show positional route, step and propagated type changes even with unchanged selectors. Three families reproduced. | Keep full JSON as the source. Edits replace whole sections. Use a full spec for structural changes. No merge or database migration. |
+| 5 · `18a9242`, `2a001de`, `fca3401` | Opt in via schema 2 and compile to V1. Direct probes observed a running sibling without settlement and ordinary work alongside fallback. Restrict arms, joins, error routing and simulated undo. | Users can continue generating schema 1. New structures require application testing. Unsupported profiles fail at authoring instead of changing EC. |
+| 3, 6, 9 · `4518e2f`, `d72474a` | Keep domain behavior in Go. Shared tariff, two exact v2 adapter method substitutions, held-out publisher and rollback tests. | Retain small typed wrappers. Defer binding manifests and a universal catalog. Reconsider only with repeatable integration effort and semantic review evidence. |
+| 7 · `340ce28`, `fd441cc` | A named test needs fresh execution evidence. Separate compile, build, dependency, setup, coverage, and test status. Independent review reproduced setup-only coverage, duplicate test roots, test-only linkage and valid name rejection. All eight controls passed after correction. | Optional local tool, trusted single-module builds. Test setup runs twice. Conditional setup can still mislead. Host and retained-version checks stay separate. |
+| 8 · `5458708`, `b2df724` | Retain eight tools, cache eight submitted Go documents per private process and page exact compiler artifacts. Reject duplicate arguments. Two guarded edits had lost invalid empty fields to JSON omission, now caught before serialization. | Inline compatibility retained. References expire. No app, credential or shell authority. Malformed version suffixes and ambiguous JSON are rejected. |
+| 9–10 · `d72474a`, `8c537af`, `72ed599` | One Linux replay and a runnable guide address fresh-user discovery. Failure views expose sequence, attempts, error codes and messages while keeping the full trace optional. | Per-event projections preserve raw logs. Provider messages can contain private data. The first replay preceded the qualification corrections and was repeated. |
+
+## Evidence and effort
+
+- Verified local gates at the receipt subject with `go mod verify`, `bash scripts/docs-lint.sh`,
+  `bash scripts/qualify-workflows.sh SCRATCH`, `GOFLAGS=-count=1 make verify`,
+  `make contract`, `make integration` and `make pytest`. All exited zero.
+  The 19-stage workflow run took 221 seconds and repository verification 189
+  seconds on the prepared host. Python suites passed 8, 16 and 17 tests.
+  Additional Go JSON runs passed 1,742 root tests/subtests and 1,740
+  under race, nine OIP tests in each mode and 40 integration tests/subtests.
+  Both root runs skipped five subprocess helpers, one live provider test
+  and six opt-in SQLite experiments. Race also skipped two 100K-record
+  tests which passed normally. Counts overlap. See the receipt for names.
+- Managed Linux replay checked 66 invoice cases and 46 policy cases.
+  A compile-only adapter opened and then failed execution as expected.
+  Seven stale or missing evidence controls failed and the unchanged control
+  passed. Both comparators at each of two versions preserved the complete
+  three-event prefix after SIGKILL, then completed with 12 events and one
+  of each expected simulated effect. Scope is the pure validation cut only.
+- Parcel expectations were authored separately from providers, then executed
+  by the principal. All 63 quote and 28 dispatch cases passed. A fresh
+  module rebuilt all three packages from requirements, rejected 11 adverse
+  controls and passed on restoration. Invoice and triage independent tests
+  caught both same-type argument swaps, wrong basis-point units and changed
+  VIP minutes, all of which built. First two scratch comparisons were
+  excluded for a missing oracle helper and a directory mode error.
+- A fresh agent took a plain editorial brief through an eight-step graph
+  and 28 accepted cases. Route audit observed 15 validation failures, six
+  holds, three direct publications and four waits, split evenly after the
+  decision. The principal's separate suite added 27 outcomes and one
+  cancelled-client check, defined before inspecting the implementation.
+  The agent used seven generator invocations including two help requests,
+  seven Go invocations, two gofmt calls and no failed build/test attempts.
+  Its first command to verification took 111 seconds with populated caches.
+  It consulted the parcel example to find schema 2 syntax. The guide now includes
+  that grammar and the standalone consumer. One walkthrough provides no
+  controlled productivity or human-review estimate.
+- Measured handwritten Go files, including comments and blanks, were 101
+  lines for editorial processing, 131 for the three parcel adapters and
+  shared operations, 150 for the parcel command, and 71 for reservation.
+  Configuration is ordinary go.mod/go.sum plus requirements or a guarded
+  revision. No additional module, mapping service or runtime dependency.
+
+### Payload measurements
+
+Verified with tiktoken 0.13.0, `o200k_base`, using ordinary encoding of the
+actual UTF-8 bytes. Token counts are proxies. Comparisons used synthetic
+known-answer tasks. No claim of automatic context retrieval, billed savings
+or universally faster completion follows.
+
+| Subject | Original | Candidate |
+| --- | --- | --- |
+| Invoice, four isolated stdio calls, full JSON-RPC request / response tokens | 4,534 / 5,394 | 1,315 / 6,142 with per-process reference |
+| Invoice, narrower two-call generation and step inspection | Different scope | 1,196 / 1,987 |
+| Fresh invoice publication, median of 16 alternating trials per binary | 16.87 ms | 17.435 ms including process startup |
+| Invoice guide + contracts / full inspection / one step | 1,704 | 1,599 / 461 |
+| Triage guide + contracts / full inspection / one step | 1,690 | 1,591 / 535 |
+| Invoice, triage, calibration v2 full input | 974 / 1,015 / 292 | Edits 200 / 248 / 107 if exact base is local |
+
+The four calls were validate, generate and two file inspections, excluding
+initialization. Response metadata increased. Combined payload fell from
+9,928 to 7,457 tokens in the recorded run. References are random. If the
+base must travel too, add 947 / 978 / 290 tokens respectively. All three
+combined transfers then exceed the full v2 input. The historical Astra
+comparisons and nine reused methods remain historical evidence.
+
+## Readiness and remaining decisions
+
+**Ready for founder release-candidate review on Linux.** The next decision
+is whether to adopt this opt-in Go profile and its compatibility boundary.
+The [hosted candidate checks](https://github.com/saralbanker/AWIS/actions/runs/52540480758)
+passed on Ubuntu and for documentation. macOS execution is outside this
+Linux assessment. A cross-build verified arm64 compilation of three
+executables and eight test binaries. Previous macOS jobs on `fca3401`
+and `8c537af` were cancelled before runner acquisition. GitHub reported
+hosted capacity constraints. No macOS execution credit was inferred.
+
+- **Essential gaps** — none outstanding for the Linux profile at the tested
+  subject. Founder review precedes any compatibility commitment or merge.
+- **High value** — reproduce on a second host, reassess manual integration
+  effort on a new consumer, and retain generated and provider evidence for
+  each approved application revision.
+- **Deferred by engineering decision** — branching compensation,
+  alternative joins, broader retries, rich values and general operation
+  mapping. Require a recurring use case and an explicit execution contract.
+- **Outside the supported product scope** — other application languages,
+  production migration, service operations, distributed dispatch, exactly-once
+  external effects, live MCP changes and public distribution. No public
+  release, tag or deployment was performed.
+
+Start 2026-12-29 09:03:32 UTC. The review deadline moved to Dec 30
+14:00:44 UTC. Timing includes an observed gap from 09:46 to 14:00 UTC.
+The principal session used GPT-6 Codex. Four bounded agents investigated
+runtime behavior, authored parcel
+expectations, executed the editorial walkthrough and independently examined
+qualification. Only the expectation author left execution to the principal.
+No hosted model usage statement was available. Input, cached and uncached
+input, output, reasoning tokens, total processed tokens, exact reasoning
+configuration, human review effort and actual charges are unknown.

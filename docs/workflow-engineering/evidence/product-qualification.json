@@ -1,0 +1,664 @@
+{
+  "qualification": "AWIS Linux development candidate",
+  "subject": "72ed599dc6b0ef68982b1829738e338bfc7db4c0",
+  "source_tree": "3d343c0aa339fd3fb18dccf3dfc6ba9b4ca7c0cc",
+  "base": "9e415e856a603b8765366ea4c44f5fbe307fd153",
+  "unchanged_from_base": [
+    "internal/core",
+    "internal/engine",
+    "internal/storage",
+    "internal/managedhost",
+    "internal/runner",
+    "sdk",
+    "docs/08-engine-hardening",
+    "go.mod",
+    "go.sum"
+  ],
+  "versions": [
+    "go version go1.26.5 linux/amd64",
+    "golangci-lint has version 2.12.2 built with go1.26.2 from c0d3ddc9 on 2026-05-06T11:07:58Z",
+    "Python 3.14.10",
+    "pytest 9.0.3"
+  ],
+  "workflows": {
+    "command": "bash scripts/qualify-workflows.sh SCRATCH",
+    "status": "passed",
+    "binary_sha256": {
+      "awis-gen": "b25959e9690984f7fdb7202d8bfa093b3050d98b9aab5f640008a1c81205ab34",
+      "awis": "508b757fc8fa7b57d5b41817a797ba8c378c88226a62f7c4406346f6d8eb3f14"
+    },
+    "seconds_by_stage": {
+      "build-generator": 2,
+      "build-cli": 0,
+      "packages": 15,
+      "stdio": 1,
+      "reservation": 2,
+      "parcel": 30,
+      "editorial-inspect": 0,
+      "editorial-generate": 0,
+      "editorial-init": 0,
+      "editorial-module": 0,
+      "editorial-tidy": 0,
+      "editorial-race": 9,
+      "editorial-accept": 2,
+      "editorial-routes": 0,
+      "editorial-independent": 2,
+      "controls": 0,
+      "generation": 9,
+      "authoring": 58,
+      "managed": 91
+    }
+  },
+  "test_events": {
+    "unit": "Go tests and subtests, overlapping selections, do not sum",
+    "by_log": {
+      "packages.stdout": {
+        "passed": 251,
+        "failed": [],
+        "skipped": {
+          "TestOwnerProbe": "acceptance_linux_test.go:346: subprocess owner probe"
+        }
+      },
+      "editorial-race.stdout": {
+        "passed": 31,
+        "failed": [],
+        "skipped": {}
+      },
+      "authoring.jsonl": {
+        "passed": 309,
+        "failed": [],
+        "skipped": {}
+      },
+      "engine.jsonl": {
+        "passed": 304,
+        "failed": [],
+        "skipped": {
+          "TestCancellationDeleteWaitExitWorker": "cancellation_recovery_test.go:28: subprocess helper",
+          "TestCompensationExitWorker": "compensation_exit_test.go:63: subprocess helper",
+          "TestLABusyE1FreshFileRace": "la_busy_experiment_test.go:642: LA-P3-BUSY experiment: set LA_BUSY_EXPERIMENT=1 to run",
+          "TestLABusyE2HolderWriteTx": "la_busy_experiment_test.go:745: LA-P3-BUSY experiment: set LA_BUSY_EXPERIMENT=1 to run",
+          "TestLABusyE2bPragmaStatementTiming": "la_busy_experiment_test.go:806: LA-P3-BUSY experiment: set LA_BUSY_EXPERIMENT=1 to run",
+          "TestLABusyE3CheckpointContention": "la_busy_experiment_test.go:898: LA-P3-BUSY experiment: set LA_BUSY_EXPERIMENT=1 to run",
+          "TestLABusyE4FreshWALSwitch": "la_busy_experiment_test.go:957: LA-P3-BUSY experiment: set LA_BUSY_EXPERIMENT=1 to run",
+          "TestLABusyE5CLI": "la_busy_experiment_test.go:1106: LA-P3-BUSY experiment: set LA_BUSY_EXPERIMENT=1 to run"
+        }
+      },
+      "execution-crash.jsonl": {
+        "passed": 18,
+        "failed": [],
+        "skipped": {}
+      },
+      "execution-model.jsonl": {
+        "passed": 34,
+        "failed": [],
+        "skipped": {}
+      },
+      "generation.jsonl": {
+        "passed": 65,
+        "failed": [],
+        "skipped": {
+          "TestCalibrationWorker": "acceptance_test.go:155: subprocess entry point"
+        }
+      },
+      "recovery-acceptance.jsonl": {
+        "passed": 108,
+        "failed": [],
+        "skipped": {}
+      },
+      "recovery-strict.jsonl": {
+        "passed": 226,
+        "failed": [],
+        "skipped": {}
+      },
+      "application.jsonl": {
+        "passed": 110,
+        "failed": [],
+        "skipped": {}
+      }
+    }
+  },
+  "adverse_controls": {
+    "historical_generator": 7,
+    "parcel_expected_rejections": [
+      "occupied",
+      "stale-base",
+      "extra",
+      "absent",
+      "skipped",
+      "no-execution",
+      "duplicate",
+      "warmup",
+      "provider-drift",
+      "requirements-drift",
+      "wrong-rate"
+    ],
+    "restored": "declared_test_passed",
+    "independent_review": "Eight cases rechecked including ambiguous setup, duplicate roots and fixture-only linkage."
+  },
+  "go_qualification": {
+    "scope": "Trusted local module. Control and named test binaries match. No host, retained compatibility, or recovery inference.",
+    "subjects": {
+      "parcel-demo/parcel-dispatch@1.0.0": {
+        "profile": "experimental-go-application-v2",
+        "requirements_sha256": "0c79b859884998669de8201fe360be1a7cac3c3342f88ce52441c49dd8957f15",
+        "workflow_sha256": "b8cd52bc638b99693c3633214fc52089c230a3421ea1342454e531b4ac74f3ad",
+        "artifact_sha256": {
+          "README.md": "46fce0c83d8412832a2bbcd98a2a2635154649d11fc06aa15a4a50354f66c844",
+          "bindings_gen.go": "bcb70dc410aeeb4bd2cc896cc1a2cceba74bb86efab1162f8a3b33bf5dd91f51",
+          "compile_gen_test.go": "74b2d03ffcc365be6fe16f798ee82b5489aa941f41007950a528a7b046a92635",
+          "contracts_gen.go": "918f800369bd3fb07ebfc7d67813a74a0341d4873b737103be23c024febaf50e",
+          "host_gen.go": "850cc2ba627dd06b4298b1f61880a7cab7d0dc0638594c009fc677be2388ef55",
+          "qualification.json": "1f8e91da734d426523a937137e29a0c34443a95f6d385ebd29e4ac09cfd2b10c",
+          "workflow.intent.yaml": "c907c906715f3031689127395762d5bfc88d90418219efd16bf79c92662fafb0"
+        },
+        "contract_test_sha256": "91817a776248ed229c83ef86d35b306c2c26de9cf4becab4785e19a9d81eaa12",
+        "acceptance": [
+          {
+            "test": "TestIndependentParcelDispatch",
+            "count": 29,
+            "setup_control_passed": true,
+            "generated_handler_executed": true,
+            "normal_build_dependency": true,
+            "scope": "declared_test_passed",
+            "application_test_sha256": "294d46564c31afdf7642c59838a5b2652273f67ed4dd3b55b5709a401069b7ad"
+          }
+        ]
+      },
+      "parcel-demo/parcel-quote@2.0.0": {
+        "profile": "experimental-go-application-v2",
+        "requirements_sha256": "25446657e086f4beac9839eba5a1eed9e98f6ab48d198e1fa2b3eeabc35d217c",
+        "workflow_sha256": "18e8f9a63047eb1eeb16068b0d8964d3a9e3799a3c8de664c5c25cdf1616452c",
+        "artifact_sha256": {
+          "README.md": "89ac2a67766554d05e0a34664612dbd698e6ea5efa7ac6957744c66b3dd856c3",
+          "bindings_gen.go": "a2921382ad77ae83873b7a2c0db61b21251f4ea8c167900affc3d112043e8359",
+          "compile_gen_test.go": "988ef6fe50818d2fbb67922497a4ec014efb36d97e4aac639dcf89e334a7d1d9",
+          "contracts_gen.go": "cfe5686bff61f83b9013630e5eb7df16551897263e8c29c3da2c1128ba59c0bf",
+          "host_gen.go": "17b3f84bd7ab7d2e239130250f2748da67e718f89160b20d5c0e496a853e63a8",
+          "qualification.json": "6248209b4be9d4abbc4f2543641abc94f13ff4a55b0dcbe58916aa2d8300f69c",
+          "workflow.intent.yaml": "a888e65194f002b45fa0e91a2a0d73e65c3bdbc6a8453e34d7ac47084d76a864"
+        },
+        "contract_test_sha256": "cc8aa1a522509ce986f3d2a8a04983277e2495e8b76861f0f80375e19a1f28bc",
+        "acceptance": [
+          {
+            "test": "TestIndependentParcelQuotes",
+            "count": 64,
+            "setup_control_passed": true,
+            "generated_handler_executed": true,
+            "normal_build_dependency": true,
+            "scope": "declared_test_passed",
+            "application_test_sha256": "d0a45e57b8a6a3d0a8503ffbcb54c783b2aadedd31c7dc75df5daa22c4b52dcd"
+          }
+        ]
+      },
+      "parcel-demo/parcel-quote@1.0.0": {
+        "profile": "experimental-go-application-v2",
+        "requirements_sha256": "e64c9900f484e60d17fa1226894b5d06e96e247c967258147999d5abcfffb3d0",
+        "workflow_sha256": "276ed9cdf5e4cca47dc60971ebd8be0de59f201b25c01c4242857e0ba88e2154",
+        "artifact_sha256": {
+          "README.md": "78ffe4feac386c6582953c0051f8926b140aaf2fa7c258e44efdc30c022fa0f2",
+          "bindings_gen.go": "152c47f50f7efc68b37d3bbb1be371e60a9ac525faed6ebf228dea12e0467a99",
+          "compile_gen_test.go": "cafc164b51e5cf3766e8bdb6da8f0f7429f3a0bb79c0af5c9037baa12b7e9454",
+          "contracts_gen.go": "b2afca2e2e2c2918eb3404a95ab0b2fdd12772c8361d249bc0bc1f289d00a438",
+          "host_gen.go": "be2d01bebf6b5a609d48c87646444513bf12068ba4842975ebe60db23885fb19",
+          "qualification.json": "fec2f09927a8f9f416af43c601fadc6ba7e406705dee7f7331ff623a2a59003f",
+          "workflow.intent.yaml": "e61dd41adb4e0376e5844b85afb16512e2604d17a0a7f4825c65526d4e2dc58e"
+        },
+        "contract_test_sha256": "cc00de6c67fdf0c59a80f1fd4ced0c02ff61b01910eb9cf718d6dde0741a8bb0",
+        "acceptance": [
+          {
+            "test": "TestIndependentParcelQuotes",
+            "count": 64,
+            "setup_control_passed": true,
+            "generated_handler_executed": true,
+            "normal_build_dependency": true,
+            "scope": "declared_test_passed",
+            "application_test_sha256": "f99f18ced563de19bf306ca41cd989d01e370e04509fa4583dc8c8ea5caf1682"
+          }
+        ]
+      },
+      "reservation-demo/workshop-reservation@1.0.0": {
+        "profile": "experimental-go-application-v2",
+        "requirements_sha256": "808c0702a522c0fab5462d82ee13e3aa42bfa83a930e07842ecea47ddeae0d36",
+        "workflow_sha256": "c7ee708176e218cbe8f48634be6477000b9d15e2fa242deb27f100ab99687117",
+        "artifact_sha256": {
+          "README.md": "d611e4824138429e5ddf07abd3a776f7ddee427c991259faef3a107663d09e0a",
+          "bindings_gen.go": "c8063a7a7bfe6781aa1d48c31fbf43dbe857869a0df8c50ab9397796eaba9fde",
+          "compile_gen_test.go": "4fcdc849a85f7c84567f94e9026cd3ac36056ef9416488f2495a8db23491a1c0",
+          "contracts_gen.go": "f45e512a303f32f864ddcd01857b1ea9ed1a80b8fe2db909d2c7d24a5a6caed0",
+          "host_gen.go": "a634b652b300a63830f62ee39aeec4bcb45621e53d2514bfe56d0d9b1f276789",
+          "qualification.json": "0b416c967262d49dbc3324845b96dd47b1b0cb80187dc22c91820d4776642edd",
+          "workflow.intent.yaml": "da54846a8f213a6ea0ea59c0f42456002ad5da795c4a9c22a5a519fab077feae"
+        },
+        "contract_test_sha256": "d302a9182c11b34d56e1aed6a8855c38a4643e010ae2d2f3c576c198d81ecfc0",
+        "acceptance": [
+          {
+            "test": "TestWorkshopReservation",
+            "count": 8,
+            "setup_control_passed": true,
+            "generated_handler_executed": true,
+            "normal_build_dependency": true,
+            "scope": "declared_test_passed",
+            "application_test_sha256": "ba8474345488a4c66c57d8dfe01305f2e209d28005b9e8ea1ae5702c61ed1664"
+          }
+        ]
+      },
+      "editorial/editorial-story@1.0.0": {
+        "profile": "experimental-go-application-v2",
+        "requirements_sha256": "7ff7e13d3dec1fe770e30856d10c5c4efc8b81c5ec9ad8b04dca07ed53c3325b",
+        "workflow_sha256": "ac26fa1af0c977874ab23b64cf3694bddbcf74baa082ff0b6e195499cfb12e3d",
+        "artifact_sha256": {
+          "README.md": "d2341ec76f20f7c3b49456310e92c5279effbd69729edcda64a3b308d8d10337",
+          "bindings_gen.go": "53c9194607ab418923d2eef61f6efc894168b4f3cf2a2163c35bb472f58618b0",
+          "compile_gen_test.go": "de93c55a1990fc5a426396838d618d80ece28158e46dd653aeded58a6a777d2c",
+          "contracts_gen.go": "1cdaaba1b9b5c3e630b546822bf4b2abe68ed88adbb780c9b584cca13fae35d3",
+          "host_gen.go": "6eab7aa651660de9db3421d7d8dd790d2846cdea476573ff7bc53a7a3e5abd67",
+          "qualification.json": "63f39b8794b7fdf1fdbc51a75a980db6fa856344fa53d91f2444b668769f19b3",
+          "workflow.intent.yaml": "0df4ff30945a7e712d9253030ec79c8e1580442b5ff251e2360d4894d822ff15"
+        },
+        "contract_test_sha256": "e1c60a263714a9d9db153fc6c8985dcc2b171c3aa0fa57cbe0dec6b1d3e3b5d6",
+        "acceptance": [
+          {
+            "test": "TestEditorialAcceptance",
+            "count": 29,
+            "setup_control_passed": true,
+            "generated_handler_executed": true,
+            "normal_build_dependency": true,
+            "scope": "declared_test_passed",
+            "application_test_sha256": "6153e1b2e0992b25e51e6ba6924a827c46e4a505183265a42115266b16d61f55"
+          },
+          {
+            "test": "TestEditorialHeldOut",
+            "count": 1,
+            "setup_control_passed": true,
+            "generated_handler_executed": true,
+            "normal_build_dependency": true,
+            "scope": "declared_test_passed",
+            "application_test_sha256": "6153e1b2e0992b25e51e6ba6924a827c46e4a505183265a42115266b16d61f55"
+          }
+        ]
+      },
+      "commerce-demo/checkout@1.0.0": {
+        "profile": "experimental-go-fixture-v1",
+        "requirements_sha256": "169495899acb9a87d5baba66c39140a6d8c62f1cd11c5dc6becfe49f59b07ba5",
+        "workflow_sha256": "1908bba336a9a9341ce18ab240ed4cc4f57f7e61e345b983eec80f44f0cf94ab",
+        "artifact_sha256": {
+          "README.md": "25a3bc7579bef84a09741bc74482310d6af4831a261c68159c1cd4b477354862",
+          "bindings_gen.go": "dbccea8c8ea6ef081425c25414f07ab5203894330f64690497d4ec96883ba251",
+          "compile_gen_test.go": "057dc1dbedf5ebb94f8775b326f45e6e9ab1d742440101630d1da388c6f013f4",
+          "contracts_gen.go": "fb1a93b3c61485e5334266d2093a80b71a72ba3e4793fe6c413765e7ff9fc89c",
+          "host_gen.go": "fb7bb5e239bc97c9d15fdc15559299f99acba627f737ed423ff376aea57e704e",
+          "qualification.json": "eeaa80390148feff255172be3717129a53e2a1c250cbf62d4dba3e448f830177",
+          "workflow.intent.yaml": "aca20a12718d5f1446a99e21ed419d22951de235a6d32088b63e492c4dc59cba"
+        },
+        "contract_test_sha256": "c963257589e513b74d36358c4250dc1888dc05574786ad246a949d8400a63ce4",
+        "acceptance": [
+          {
+            "test": "TestCheckoutEquivalence",
+            "count": 19,
+            "setup_control_passed": true,
+            "generated_handler_executed": true,
+            "normal_build_dependency": false,
+            "scope": "fixture_test_passed",
+            "application_test_sha256": "e24b6bb9c4941d9d507d98c88a8b4425a497552ee781cec51e893b21d86a7aae"
+          }
+        ]
+      },
+      "research-demo/dataset-release@1.0.0": {
+        "profile": "experimental-go-fixture-v1",
+        "requirements_sha256": "4152cf156a22b44e7df49cfd86530886090f42e493374917cf5e7fc206dcdcb7",
+        "workflow_sha256": "aba8fdfe61ede63976382e3a42d75a517fa9f3bcdfc0026f3b507a7a4a7e8bbd",
+        "artifact_sha256": {
+          "README.md": "5cd38a54eb7d141bb00731eccded88c59a65c8242deb42950f9a50890b56e22c",
+          "bindings_gen.go": "6fdf0064842812c2fcc1b9519793af4d5e56bf8271dbf71250bbc1751d0ebd91",
+          "compile_gen_test.go": "461ea509d1b57b177c01279816ea203f95db84fc11d81d07c8457d5e870e33e5",
+          "contracts_gen.go": "b6a539cf124ebf94569e47555f537f4b2f1f2e1081fa850a42e4a57a7011bacd",
+          "host_gen.go": "8ba0142642ba9ab3388d49b8049ea50e9d350193eb9f670987597cda2a0a52d0",
+          "qualification.json": "a5e0bf8ab36d12334bdc5f94a6588b83cf92490e5b8d42d717b0177fe0531f87",
+          "workflow.intent.yaml": "be9aa4e4ce817a0b245685d5b930510b7b82c928a9fec7c55dc0955b7092fd19"
+        },
+        "contract_test_sha256": "0c780f4569146c1891362364563b787c27b48afb580173cab46e2f1484fb940e",
+        "acceptance": [
+          {
+            "test": "TestReleaseScreening",
+            "count": 4,
+            "setup_control_passed": true,
+            "generated_handler_executed": true,
+            "normal_build_dependency": false,
+            "scope": "fixture_test_passed",
+            "application_test_sha256": "af061275f769480ca90829728957a73e31d19ab362dbfc9f65ad601f76046a4f"
+          }
+        ]
+      }
+    }
+  },
+  "managed_linux": {
+    "summary": {
+      "generator-build": true,
+      "managed-freshness": true,
+      "managed-matrices": true,
+      "w2-generated-functional-and-effects": true,
+      "w2-generated-generated-packages": true,
+      "w2-generated-shared-suite": true,
+      "w2-generated-workspace-suite": true,
+      "w2-handwritten-functional-and-effects": true,
+      "w2-handwritten-generated-packages": true,
+      "w2-handwritten-shared-suite": true,
+      "w2-handwritten-workspace-suite": true
+    },
+    "subjects_sha256": "fec552c77e25bc6ac05fa6badc86d7b943de3d4284fb2d83348e32f1ef2e07dc",
+    "invoice_cases": 66,
+    "policy_cases": 46,
+    "expected_negative": "completeness.compile-only",
+    "freshness": {
+      "application-provider": [
+        "app_provider"
+      ],
+      "build": [
+        "build"
+      ],
+      "effects": [
+        "fixture_spec",
+        "render"
+      ],
+      "missing": [
+        "missing-receipt"
+      ],
+      "missing-proof": [
+        "missing-proof"
+      ],
+      "skipped": [
+        "no-successful-execution"
+      ],
+      "suite": [
+        "suite"
+      ],
+      "unchanged": []
+    },
+    "sigkill_reopen": {
+      "recovery.w2-generated.v1": {
+        "sha256": "8bb720ed962368254d8649c5fe8b475a32021f4cbd2a396e49ac65c23b05f591",
+        "pure_step": "validate_invoice",
+        "version": "1.0.0",
+        "status": "completed",
+        "preserved_prefix": 3,
+        "after_events": 12,
+        "simulated_effect_counts": {
+          "post_ledger": 1,
+          "reserve_budget": 1,
+          "write_audit": 1
+        }
+      },
+      "recovery.w2-generated.v2": {
+        "sha256": "68e1fc23db5298f804519bac9dd236d4074385b3e2d97b0a25d9cd069e1cab96",
+        "pure_step": "validate_invoice",
+        "version": "2.0.0",
+        "status": "completed",
+        "preserved_prefix": 3,
+        "after_events": 12,
+        "simulated_effect_counts": {
+          "post_ledger": 1,
+          "reserve_budget": 1,
+          "write_audit": 1
+        }
+      },
+      "recovery.w2-handwritten.v1": {
+        "sha256": "bb1e52283362cf78e2e3eb4952d0d8b981174a8ff2657cededb31b67a9f7e9b3",
+        "pure_step": "validate_invoice",
+        "version": "1.0.0",
+        "status": "completed",
+        "preserved_prefix": 3,
+        "after_events": 12,
+        "simulated_effect_counts": {
+          "post_ledger": 1,
+          "reserve_budget": 1,
+          "write_audit": 1
+        }
+      },
+      "recovery.w2-handwritten.v2": {
+        "sha256": "75fec8ecf2323da535456071391f18e56241913e46baf321c62da7714a5dea1e",
+        "pure_step": "validate_invoice",
+        "version": "2.0.0",
+        "status": "completed",
+        "preserved_prefix": 3,
+        "after_events": 12,
+        "simulated_effect_counts": {
+          "post_ledger": 1,
+          "reserve_budget": 1,
+          "write_audit": 1
+        }
+      }
+    }
+  },
+  "evolution": {
+    "families": [
+      "invoice",
+      "triage",
+      "calibration"
+    ],
+    "requirements": "equal JSON values, different formatting",
+    "artifacts": "all 7 files byte-equal per family"
+  },
+  "measurement": {
+    "tokenizer": "0.13.0 o200k_base",
+    "units": [
+      "UTF-8 bytes",
+      "proxy tokens"
+    ],
+    "scope": "Isolated local JSON-RPC calls including framing, excluding initialization. Selected has a different response scope. No inference of model usage, price or productivity.",
+    "baseline": {
+      "calls": 4,
+      "seconds": 0.0384,
+      "wire_request": [
+        17849,
+        4534
+      ],
+      "wire_response": [
+        19158,
+        5394
+      ],
+      "arguments": [
+        17475,
+        4420
+      ],
+      "structured": [
+        9210,
+        2536
+      ]
+    },
+    "reference": {
+      "calls": 4,
+      "seconds": 0.0361,
+      "wire_request": [
+        5036,
+        1315
+      ],
+      "wire_response": [
+        21666,
+        6142
+      ],
+      "arguments": [
+        4662,
+        1201
+      ],
+      "structured": [
+        10394,
+        2908
+      ]
+    },
+    "selected": {
+      "calls": 2,
+      "seconds": 0.0237,
+      "wire_request": [
+        4656,
+        1196
+      ],
+      "wire_response": [
+        6878,
+        1987
+      ],
+      "arguments": [
+        4469,
+        1139
+      ],
+      "structured": [
+        3184,
+        952
+      ]
+    },
+    "median_ms_16": {
+      "base": 16.87,
+      "candidate": 17.435
+    }
+  },
+  "gates": [
+    {
+      "command": "go mod verify",
+      "exit": 0,
+      "wall_seconds": 1,
+      "sha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd"
+    },
+    {
+      "command": "bash scripts/docs-lint.sh",
+      "exit": 0,
+      "wall_seconds": 0,
+      "sha256": "bce460ecf06afc6ece5bc5c474e70c30371bdbd088049bcb2d53b863c20908ae"
+    },
+    {
+      "command": "bash scripts/qualify-workflows.sh SCRATCH",
+      "exit": 0,
+      "wall_seconds": 221,
+      "sha256": "eb3abb5a4dc0da264ce3644bc73fca138dbede2d1d35f80732e43e9081962cb3"
+    },
+    {
+      "command": "env GOFLAGS=-count=1 make verify",
+      "exit": 0,
+      "wall_seconds": 189,
+      "sha256": "b84e13b5871ffe951078ba4f065f99b7bc58e3dc00b548d5fd453d03770058a3"
+    },
+    {
+      "command": "make contract",
+      "exit": 0,
+      "wall_seconds": 0,
+      "sha256": "cb92ffdc9124970667890d6ffca6726b1746f830d55644e2c63e7ff9f6435e52"
+    },
+    {
+      "command": "make integration",
+      "exit": 0,
+      "wall_seconds": 9,
+      "sha256": "258a4545cb45af171652c9a3b9b28a292fae255dbc2a95cf46c311b09a04e0ec"
+    },
+    {
+      "command": "env PYTEST_ADDOPTS=-ra\\ -p\\ no:cacheprovider make pytest",
+      "exit": 0,
+      "wall_seconds": 3,
+      "sha256": "22a9dfb5a663580a6455dc24bb2ccbd8fb9c54f95394d23cb6fc91f0b5526321"
+    }
+  ],
+  "raw_logs_root": "gates1",
+  "python_passed": {
+    "awis-step": 8,
+    "awis-plugin": 16,
+    "git-context-plugin": 17
+  },
+  "additional_json_replays": {
+    "root": {
+      "counts": {
+        "package_skip": 8,
+        "pass": 1742,
+        "skip": 12,
+        "package_pass": 42
+      },
+      "skips": {
+        "TestCalibrationWorker": "acceptance_test.go:155: subprocess entry point",
+        "TestLiveSmoke": "live_test.go:29: ANTHROPIC_LIVE not set; skipping live smoke test",
+        "TestCancellationDeleteWaitExitWorker": "cancellation_recovery_test.go:28: subprocess helper",
+        "TestCompensationExitWorker": "compensation_exit_test.go:63: subprocess helper",
+        "TestOwnerProbe": "acceptance_linux_test.go:346: subprocess owner probe",
+        "TestExecutionCutWorker": "execution_crash_test.go:129: subprocess helper",
+        "TestLABusyE1FreshFileRace": "la_busy_experiment_test.go:642: LA-P3-BUSY experiment: set LA_BUSY_EXPERIMENT=1 to run",
+        "TestLABusyE2HolderWriteTx": "la_busy_experiment_test.go:745: LA-P3-BUSY experiment: set LA_BUSY_EXPERIMENT=1 to run",
+        "TestLABusyE2bPragmaStatementTiming": "la_busy_experiment_test.go:806: LA-P3-BUSY experiment: set LA_BUSY_EXPERIMENT=1 to run",
+        "TestLABusyE3CheckpointContention": "la_busy_experiment_test.go:898: LA-P3-BUSY experiment: set LA_BUSY_EXPERIMENT=1 to run",
+        "TestLABusyE4FreshWALSwitch": "la_busy_experiment_test.go:957: LA-P3-BUSY experiment: set LA_BUSY_EXPERIMENT=1 to run",
+        "TestLABusyE5CLI": "la_busy_experiment_test.go:1106: LA-P3-BUSY experiment: set LA_BUSY_EXPERIMENT=1 to run"
+      },
+      "sha256": "0b3e753c9b110afb9aff564160af38b5653c002cdb4d2bdd1d930b601b0eab33",
+      "command": "go test -json -count=1 ./..."
+    },
+    "root-race": {
+      "counts": {
+        "package_skip": 8,
+        "pass": 1740,
+        "skip": 14,
+        "package_pass": 42
+      },
+      "skips": {
+        "TestCalibrationWorker": "acceptance_test.go:155: subprocess entry point",
+        "TestLiveSmoke": "live_test.go:29: ANTHROPIC_LIVE not set; skipping live smoke test",
+        "TestCancellationDeleteWaitExitWorker": "cancellation_recovery_test.go:28: subprocess helper",
+        "TestCompensationExitWorker": "compensation_exit_test.go:63: subprocess helper",
+        "TestOwnerProbe": "acceptance_linux_test.go:346: subprocess owner probe",
+        "TestAppend100K": "crash_test.go:202: -race: 100K test skipped under race detector (too slow)",
+        "TestExecutionCutWorker": "execution_crash_test.go:129: subprocess helper",
+        "TestLABusyE1FreshFileRace": "la_busy_experiment_test.go:642: LA-P3-BUSY experiment: set LA_BUSY_EXPERIMENT=1 to run",
+        "TestLABusyE2HolderWriteTx": "la_busy_experiment_test.go:745: LA-P3-BUSY experiment: set LA_BUSY_EXPERIMENT=1 to run",
+        "TestLABusyE2bPragmaStatementTiming": "la_busy_experiment_test.go:806: LA-P3-BUSY experiment: set LA_BUSY_EXPERIMENT=1 to run",
+        "TestLABusyE3CheckpointContention": "la_busy_experiment_test.go:898: LA-P3-BUSY experiment: set LA_BUSY_EXPERIMENT=1 to run",
+        "TestLABusyE4FreshWALSwitch": "la_busy_experiment_test.go:957: LA-P3-BUSY experiment: set LA_BUSY_EXPERIMENT=1 to run",
+        "TestLABusyE5CLI": "la_busy_experiment_test.go:1106: LA-P3-BUSY experiment: set LA_BUSY_EXPERIMENT=1 to run",
+        "TestRebuild100K": "rebuild_test.go:787: -race: 100K rebuild test skipped under race detector (too slow)"
+      },
+      "sha256": "0cc2cba7696240eae06f15f78f3e16139444ecb6d758c5ace49b5b45cd9debd0",
+      "command": "go test -json -race -count=1 ./..."
+    },
+    "integration": {
+      "counts": {
+        "pass": 40,
+        "package_pass": 1
+      },
+      "skips": {},
+      "sha256": "b9c64c7af3fadae220515f8fb2fdcba7cfe21ad207d040bc307ba648e6a64b6c",
+      "command": "go test -tags integration -json -count=1 -timeout 15m ./test/integration/..."
+    },
+    "oip": {
+      "counts": {
+        "package_skip": 3,
+        "pass": 9,
+        "package_pass": 1
+      },
+      "skips": {},
+      "sha256": "c9e786c84a96b2b43cee512dc56856ba33b7cf6e3375e94a39a6c6ca6440e2c0",
+      "command": "go test -json -count=1 ./..."
+    },
+    "oip-race": {
+      "counts": {
+        "package_skip": 3,
+        "pass": 9,
+        "package_pass": 1
+      },
+      "skips": {},
+      "sha256": "d4bb2a7c0399670409e65d28720e4c14d78ccd5e4d44d8fec029032d27528d72",
+      "command": "go test -json -race -count=1 ./..."
+    },
+    "note": "Fresh run separate from make verify. Overlapping rows are reported separately. package_skip counts packages with no tests."
+  },
+  "cross_build": {
+    "target": "darwin/arm64 CGO_ENABLED=0",
+    "executables": 3,
+    "test_binaries": 8,
+    "execution": "not performed by cross-build"
+  },
+  "ci": {
+    "candidate_linux": "success",
+    "candidate_docs": "success",
+    "run": 52540480758,
+    "url": "https://github.com/saralbanker/AWIS/actions/runs/52540480758",
+    "macos": "See completion ledger and GitHub run for hosted result. Cross-build alone provides no execution evidence."
+  },
+  "conditions": [
+    "Historical EC-01 through EC-14 definitions and scope preserved.",
+    "Trusted Go applications, quiescent local filesystem and prepared dependencies.",
+    "Synthetic providers and explicitly selected application tests.",
+    "Managed Linux startup and crash recovery are separate private invoice qualifications. No external-effect guarantee."
+  ]
+}

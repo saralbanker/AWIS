@@ -111,6 +111,23 @@ binary decisions with one 2s attempt. Full version syntax is now enforced
 even if a historical prefix check accepted a malformed suffix. Workflow
 versions such as `2.0.0` are independent of the requirements schema.
 
+### Diagnose an unsupported graph
+
+Move an effect into a parallel arm in a disposable copy. Expect
+`invalid_graph` identifying fork `lookup` and step `screen`. An unselected
+sibling result can be discarded after failure. Keep actual mutations in a
+subsequent sequential step and validate the original pure graph again.
+
+```bash
+sed 's/"id":"screen", "effect":"pure"/"id":"screen", "effect":"simulated"/' \
+  examples/parcel/specs/dispatch.json > "$work/effectful-arm.json"
+if awis-gen validate -workspace "$work" -spec effectful-arm.json; then
+  echo 'Unexpected acceptance' >&2
+  exit 1
+fi
+awis-gen validate -spec examples/parcel/specs/dispatch.json
+```
+
 ## Execute, inspect and recover
 
 Use the generated `Open` with a real adapter. `Submit` requires a request
