@@ -150,3 +150,11 @@ application controls, integrate qualification and MCP, and run final gates.
   including handled errors and precise input, step and route changes.
   Focused race and lint passed (impact.log, failure-race.log).
   Next finish the public developer path and audit the candidate.
+- Failure and impact checkpoint `8c537af`. Independent execution exposed
+  acceptance errors from package setup, duplicate test roots and test-only
+  linkage, plus Go name false negatives (accept-review). Verified the
+  no-test control and corrected all eight targeted cases with the new
+  binary (qualification-recheck.log). Ordinary setup now runs twice.
+  Focused race and lint passed. The separate parcel module passed eleven
+  adverse controls, three acceptances and restoration (controlled-journey.log).
+  This checks trusted process coverage. Conditional setup can still mislead.

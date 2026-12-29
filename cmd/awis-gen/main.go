@@ -39,7 +39,8 @@ const usage = `Usage: awis-gen [command] -spec FILE [-workspace DIR] [options]
 
 Commands return JSON. Omitting the command keeps legacy generation and
 prints only the destination. Paths are relative to the trusted workspace.
-Only qualify executes code. Use it only in a trusted local Go module.
+Only qualify runs Go tools and tests. Use a trusted, prepared local module.
+It runs application setup twice (empty control, then the unique named test).
 
   awis-gen inspect -spec examples/generation/specs/release.json -step screen
   awis-gen generate -spec examples/generation/specs/release.json -out release

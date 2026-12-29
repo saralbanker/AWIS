@@ -79,6 +79,34 @@ func TestCompileOnly(t *testing.T) {
 GO
 reject skipped 'unaccepted test outcome skip' qualify specs/quote.json quote TestSkipped
 reject no-execution 'did not execute a generated handler' qualify specs/quote.json quote TestCompileOnly
+# A successful generated call in package initialization cannot qualify
+# a test whose body only compiles. Internal and external names can collide.
+cat > duplicate_test.go <<'GO'
+package parcel
+import "testing"
+func TestCompileOnly(t *testing.T) {}
+GO
+reject duplicate 'more than one test named' qualify specs/quote.json quote TestCompileOnly
+mv duplicate_test.go ../
+cat > setup_test.go <<'GO'
+package parcel_test
+import (
+    "context"
+    "example.test/parcel"
+    quote "example.test/parcel/quote"
+)
+func init() {
+    ctx := context.Background()
+    s, err := quote.Open(ctx, parcel.Quote{})
+    if err != nil { panic(err) }
+    id, err := s.Submit(ctx, "warmup", quote.Inputs{Reference:"P1", Grams:"1"})
+    if err != nil { panic(err) }
+    if _, err := s.Drive(ctx, id); err != nil { panic(err) }
+    if err := s.Close(); err != nil { panic(err) }
+}
+GO
+reject warmup 'setup executed a generated handler' qualify specs/quote.json quote TestCompileOnly
+mv setup_test.go ../
 mv controls_test.go ../controls_test.go
 # Both tests first drive the correct workflow, then alter only this
 # disposable consumer. An accepted pre-change run is stale after either edit.

@@ -8,13 +8,17 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"go/token"
 	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"time"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/awis/awis/internal/authoring/workspace"
 	"github.com/awis/awis/internal/workflowgen"
@@ -24,7 +28,6 @@ import (
 // MCP transports can execute workspace code. Treat the module, dependencies,
 // environment, tests and Go toolchain as trusted.
 var (
-	testName         = regexp.MustCompile(`^Test[A-Z0-9_][A-Za-z0-9_]{0,126}$`)
 	packagePath      = regexp.MustCompile(`^[A-Za-z0-9_][A-Za-z0-9._-]*(/[A-Za-z0-9_][A-Za-z0-9._-]*)*$`)
 	errQualification = errors.New("qualification failed")
 )
@@ -33,15 +36,17 @@ const smokeTest = "TestGeneratedDefinitionCompiles"
 
 type qualification struct {
 	workflowgen.Report
-	App             string            `json:"application"`
-	Test            string            `json:"test"`
-	Evidence        string            `json:"evidence_directory"`
-	Go              string            `json:"toolchain,omitempty"`
-	Contract        string            `json:"contract_test"`
-	HandlerExecuted bool              `json:"handler_executed"`
-	TestsPassed     int               `json:"tests_and_subtests_passed"`
-	BinarySHA256    map[string]string `json:"binary_sha256"`
-	Failure         string            `json:"failure,omitempty"`
+	App                string            `json:"application"`
+	Test               string            `json:"test"`
+	Evidence           string            `json:"evidence_directory"`
+	Go                 string            `json:"toolchain,omitempty"`
+	Contract           string            `json:"contract_test"`
+	WorkflowDependency bool              `json:"workflow_in_application_build"`
+	SetupChecked       bool              `json:"setup_control_passed"`
+	HandlerExecuted    bool              `json:"handler_executed"`
+	TestsPassed        int               `json:"tests_and_subtests_passed"`
+	BinarySHA256       map[string]string `json:"binary_sha256"`
+	Failure            string            `json:"failure,omitempty"`
 }
 
 func goPackage(path string) string {
@@ -51,8 +56,15 @@ func goPackage(path string) string {
 	return "./" + path
 }
 
+// Match Go's test discovery while keeping -run a single anchored identifier.
+func validTestName(name string) bool {
+	suffix, ok := strings.CutPrefix(name, "Test")
+	first, _ := utf8.DecodeRuneInString(suffix)
+	return ok && len(name) <= 128 && token.IsIdentifier(name) && !unicode.IsLower(first) && name != smokeTest
+}
+
 func (o options) qualify(ctx context.Context, ws *workspace.Workspace, p *workflowgen.Package, raw []byte) (any, error) {
-	if !testName.MatchString(o.test) || o.test == smokeTest {
+	if !validTestName(o.test) {
 		return nil, fmt.Errorf("%w: -test requires one exact top-level application TestName, distinct from the generated smoke check", errQualification)
 	}
 	if o.app == o.out || (o.app != "." && !packagePath.MatchString(o.app)) || !packagePath.MatchString(o.out) || strings.Contains(o.out, "...") || strings.Contains(o.app, "...") {
@@ -98,7 +110,7 @@ func (o options) qualify(ctx context.Context, ws *workspace.Workspace, p *workfl
 		if q.Status.Application == "running" {
 			q.Status.Application = "failed"
 		}
-	} else if q.Status.Build == "not_applicable_test_only" {
+	} else if !q.WorkflowDependency {
 		q.Status.Application = "fixture_test_passed"
 	} else {
 		q.Status.Application = "declared_test_passed"
@@ -169,14 +181,19 @@ func (q *qualification) run(ctx context.Context, o options) error {
 	}
 	q.Contract = "passed"
 	q.Status.Build = "failed"
-	if err = command("consumer", "list", "-mod=readonly", "-f", "{{if or .GoFiles .CgoFiles}}application{{else}}test_only{{end}}", app); err != nil {
+	if err = command("consumer", "list", "-mod=readonly", "-json=GoFiles,CgoFiles,Deps", app); err != nil {
 		return err
 	}
-	kind, err := os.ReadFile(q.path("consumer"))
+	info, err := os.ReadFile(q.path("consumer"))
 	if err != nil {
 		return err
 	}
-	if strings.TrimSpace(string(kind)) == "test_only" {
+	var consumer struct{ GoFiles, CgoFiles, Deps []string }
+	if err = json.Unmarshal(info, &consumer); err != nil {
+		return err
+	}
+	q.WorkflowDependency = slices.Contains(consumer.Deps, pkg)
+	if len(consumer.GoFiles)+len(consumer.CgoFiles) == 0 {
 		q.Status.Build = "not_applicable_test_only"
 	} else {
 		if err = command("build", "build", "-mod=readonly", "-trimpath", "-o", os.DevNull, app); err != nil {
@@ -185,39 +202,67 @@ func (q *qualification) run(ctx context.Context, o options) error {
 		q.Status.Build = "passed"
 	}
 	q.Status.Application = "running"
+	return q.runConsumer(command, app, o.test, pkg)
+}
+
+// Run the same test binary without selecting a test. Activity from init
+// or TestMain would otherwise qualify an unrelated test. This assumes a
+// trusted suite with deterministic setup. There is no per-test coverage
+// guarantee for conditional hooks or background goroutines.
+type goCommand func(string, ...string) error
+
+func (q *qualification) runConsumer(command goCommand, app, test, pkg string) error {
 	flags := []string{"test", "-mod=readonly", "-trimpath", "-covermode=atomic", "-coverpkg=" + pkg}
-	if err = command("application.jsonl", append(flags, "-count=1", "-json", "-timeout=2m", "-o", q.path("application.test"), "-coverprofile="+q.path("cover.out"), "-run", "^"+o.test+"$", app)...); err != nil {
-		return err
-	}
-	q.TestsPassed, err = q.checkLog("application.jsonl", o.test)
-	if err != nil {
-		return err
-	}
-	q.BinarySHA256["application.test"], err = fileDigest(q.path("application.test"))
-	if err != nil {
-		return err
-	}
-	if err = command("functions", "tool", "cover", "-func="+q.path("cover.out")); err != nil {
-		return err
-	}
-	coverage, err := os.ReadFile(q.path("functions"))
-	if err != nil {
-		return err
-	}
-	// The generated Execute is one statement. A compile-only consumer
-	// cannot cover it. Coverage alone does not establish business semantics.
-	for line := range strings.SplitSeq(string(coverage), "\n") {
-		fields := strings.Fields(line)
-		if len(fields) == 3 && strings.HasPrefix(fields[0], pkg+"/bindings_gen.go:") && fields[1] == "Execute" && fields[2] == "100.0%" {
-			q.HandlerExecuted = true
+	for _, pass := range []struct{ label, selected, profile, functions string }{
+		{"control", "", "control.out", "control-functions"},
+		{"application", test, "cover.out", "functions"},
+	} {
+		log, binary := pass.label+".jsonl", pass.label+".test"
+		if err := command(log, append(flags, "-count=1", "-json", "-timeout=2m", "-o", q.path(binary), "-coverprofile="+q.path(pass.profile), "-run", "^"+pass.selected+"$", app)...); err != nil {
+			return err
 		}
+		n, err := q.checkLog(log, pass.selected)
+		if err != nil {
+			return err
+		}
+		sum, err := fileDigest(q.path(binary))
+		if err != nil {
+			return err
+		}
+		q.BinarySHA256[binary] = sum
+		if err = command(pass.functions, "tool", "cover", "-func="+q.path(pass.profile)); err != nil {
+			return err
+		}
+		coverage, err := os.ReadFile(q.path(pass.functions))
+		if err != nil {
+			return err
+		}
+		hit, err := handlerCoverage(string(coverage), pkg)
+		if err != nil {
+			return err
+		}
+		if pass.label == "control" {
+			if hit {
+				return fmt.Errorf("setup executed a generated handler from %s with no test selected; keep workflow execution inside %s", pkg, test)
+			}
+			q.SetupChecked = true
+			continue
+		}
+		if sum != q.BinarySHA256["control.test"] {
+			return errors.New("application test binary changed between setup control and selected test")
+		}
+		if !hit {
+			return fmt.Errorf("%s did not execute a generated handler from %s; select an application test that drives this workflow", test, pkg)
+		}
+		q.TestsPassed = n
+		q.HandlerExecuted = true
 	}
-	if !q.HandlerExecuted {
-		return fmt.Errorf("%s did not execute a generated handler from %s; select an application test that drives this workflow", o.test, pkg)
+	if err := os.Remove(q.path("control.test")); err != nil {
+		return err
 	}
-	// Rebuild without running again. This catches changes to providers and
-	// tests during the run, in addition to the final requirements/inventory check.
-	if err = command("rebuild", append(flags, "-c", "-o", q.path("after.test"), app)...); err != nil {
+	// Compare the build after the selected test even if its workspace
+	// changes would still satisfy the same generated Go signatures.
+	if err := command("rebuild", append(flags, "-c", "-o", q.path("after.test"), app)...); err != nil {
 		return err
 	}
 	after, err := fileDigest(q.path("after.test"))
@@ -228,6 +273,23 @@ func (q *qualification) run(ctx context.Context, o options) error {
 		return errors.New("application test binary changed during qualification; check source and build inputs")
 	}
 	return os.Remove(q.path("after.test"))
+}
+
+// The generated Execute method is a single statement. Require the record
+// for the exact selected package, in both the control and named test.
+func handlerCoverage(coverage, pkg string) (bool, error) {
+	for line := range strings.SplitSeq(coverage, "\n") {
+		fields := strings.Fields(line)
+		if len(fields) == 3 && strings.HasPrefix(fields[0], pkg+"/bindings_gen.go:") && fields[1] == "Execute" {
+			switch fields[2] {
+			case "100.0%":
+				return true, nil
+			case "0.0%":
+				return false, nil
+			}
+		}
+	}
+	return false, fmt.Errorf("missing generated handler coverage for %s; check that this consumer imports the selected package", pkg)
 }
 
 func (q *qualification) path(name string) string { return filepath.Join(q.Evidence, name) }
@@ -254,6 +316,9 @@ func (q *qualification) checkLog(label, name string) (int, error) {
 	return checkTestEvents(f, name)
 }
 
+// An empty name denotes the package setup control. Normal tests need
+// exactly one matching root. Internal and external Go test packages can
+// both declare the same name and go test will happily run both.
 func checkTestEvents(r io.Reader, name string) (int, error) {
 	dec := json.NewDecoder(r)
 	var started, passed, pkgPassed bool
@@ -267,25 +332,34 @@ func checkTestEvents(r io.Reader, name string) (int, error) {
 		if err != nil {
 			return 0, err
 		}
+		if e.Test != "" && (name == "" || e.Test != name && !strings.HasPrefix(e.Test, name+"/")) {
+			return 0, fmt.Errorf("unexpected test %q while selecting %q", e.Test, name)
+		}
 		switch e.Action {
 		case "run":
 			if e.Test == name {
+				if started {
+					return 0, fmt.Errorf("more than one test named %q; use a unique top-level name", name)
+				}
 				started = true
 			}
 		case "pass":
 			if e.Test == "" {
 				pkgPassed = true
-			} else {
-				count++
+				continue
 			}
-			if e.Test == name && started {
+			if !started || passed {
+				return 0, fmt.Errorf("unexpected test result for %q", e.Test)
+			}
+			count++
+			if e.Test == name {
 				passed = true
 			}
 		case "fail", "skip":
 			return 0, fmt.Errorf("unaccepted test outcome %s for %q; run the complete named test", e.Action, e.Test)
 		}
 	}
-	if !passed || !pkgPassed {
+	if !pkgPassed || name != "" && !passed {
 		return 0, fmt.Errorf("missing execution of %q; use an exact top-level Go test name", name)
 	}
 	return count, nil
