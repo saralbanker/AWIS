@@ -158,3 +158,11 @@ application controls, integrate qualification and MCP, and run final gates.
   Focused race and lint passed. The separate parcel module passed eleven
   adverse controls, three acceptances and restoration (controlled-journey.log).
   This checks trusted process coverage. Conditional setup can still mislead.
+- Coverage checkpoint `fd441cc`. Ran all root and guide Bash blocks except
+  the separate full replay in one private session with network resolution
+  disabled (guide-2.sh, guide-2.log). Confirmed editorial standalone build,
+  qualification and race tests, P1 pricing, approval, cancellation, failed
+  weight, unknown destination, coexisting versions and isolated stdio.
+  Hosted Linux succeeded at `8c537af`. The macOS cancellation at `fca3401`
+  was a documented runner acquisition failure (run 52536541562).
+  Next run the clean integrated candidate and consolidate this ledger.

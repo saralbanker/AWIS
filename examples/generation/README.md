@@ -1,4 +1,7 @@
-# Generate and run Go workflows
+# Go workflow generation with schema 1
+
+For schema 2, typed signals, parallel work and application qualification,
+start with the [Go workflow guide](../../docs/workflow-engineering/README.md).
 
 Use Go 1.26 on Linux or macOS. Run these commands from the AWIS repository
 root. Go module dependencies must be available in the module cache or through
@@ -68,7 +71,7 @@ The workspace root and its filesystem must be trusted by the caller.
 | Same key and changed input in one session | The session rejects the request before submission. |
 | Process restarts, submission acknowledgment is lost, or an effect has an ambiguous outcome | The caller needs a durable request ledger and reconciliation policy. |
 
-The fixture rollback paths run in the application adapter. The generator
+The fixture rollback paths run in the application adapter. Schema 1
 supplies no automatic compensation graph. Its session uses ephemeral SQLite,
 an in-memory key map, and one worker. Key retention is the session lifetime.
 The application must scope keys to authenticated callers before admitting

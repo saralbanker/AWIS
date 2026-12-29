@@ -32,6 +32,10 @@ PYTHONDONTWRITEBYTECODE=1 python3 testdata/workflow-engineering/awis-corrected-e
 
 ## Boundaries and follow-up
 
-This experiment is private. Production activation, public API stabilization, real external effects, automatic in-flight migration, destructive retirement, multi-dispatcher execution and arbitrary existing database import require separate work. The generation profile retains its limits for joins, loops, live waits, generic retries and compensation, external effects, durable application admission and application/database transaction coupling. The Execution Core retains EC-01 through EC-14 within their existing scope.
+This experiment is private. Production activation, public API stabilization, real external effects, automatic in-flight migration, destructive retirement, multi-dispatcher execution and arbitrary existing database import require separate work. The Execution Core retains EC-01 through EC-14 within their existing scope.
 
-The smallest Engineering Planning Interface assignment is a read-only report for one existing generation fixture. Derive it from the existing compiler result. Show remaining application obligations, their owners and missing evidence, with distinct statuses for render, build, host readiness and qualification. Compare it against the same fixture with current diagnostics. A compile-only adapter and a stale execution receipt are sufficient initial negative controls. Begin only after founder review.
+The [Go engineering tools](README.md) now expose read-only inspection,
+artifact verification and local acceptance checks. Schema 2 extends
+application generation independently of this managed profile. A successful
+local qualification does not confer managed readiness or permission to
+admit retained work.

@@ -1,5 +1,7 @@
 # AWIS CLI Reference
 
+For the separate `awis-gen` developer tool see [Go workflows](workflow-engineering/README.md#command-reference-and-troubleshooting). For `awis author` see [fixture authoring](../examples/authoring/README.md).
+
 **Normative contract:** `docs/CLI_CONTRACT.md` (TDS-07)
 This document is a navigational reference for the shipped commands (M14 +
 M17-C1/C2/C3). All output formats, JSON schemas, exit codes, and error

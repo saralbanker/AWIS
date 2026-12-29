@@ -1,4 +1,13 @@
-# Here is how to connect AWIS to ChatGPT
+# Development MCP integration
+
+For an isolated check on the product branch, run the
+[local stdio probe](README.md#profiles-architecture-and-replay).
+The [eight tools](#tools-and-bounds) include Go validation, fresh publication
+and bounded inspection. Use a separate binary and private workspace.
+The operator instructions below describe the existing development tunnel.
+No live service or tunnel change is part of candidate qualification.
+
+## Existing tunnel setup
 
 Use OpenAI Secure MCP Tunnel to run the existing AWIS stdio server as a private
 child process. The Linux checkout can use this route from ChatGPT web. A local
@@ -123,7 +132,7 @@ return `rejected`. See [OpenAI connection steps](https://developers.openai.com/p
 | `awis_inspect` | Compare an artifact with a fresh render and return up to 8 KiB. Select a Go operation with `step:<id>` to check its bundle and see exact obligations. |
 | `test` | Run declarative fixtures against the validated bundle and expected workflow digest. Return case assertions and terminal outputs. |
 
-Use the existing Go requirements examples under `examples/generation/specs`.
+Use `examples/generation/specs` for schema 1 or `examples/parcel/specs/dispatch.json` for schema 2.
 The MCP test runs built-in fixture handlers with in-memory SQLite. Go package
 generation and artifact checks do not run generated code. The server caps
 frames at 512 KiB, documents and artifacts at 64 KiB, active calls at four, and

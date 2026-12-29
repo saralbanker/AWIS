@@ -1,8 +1,15 @@
 # AWIS
 
-**AWIS** is a locally-hosted, AI-optional workflow execution runtime. It is the shared engineering foundation for building independent software products without rebuilding step execution, state persistence, failure recovery, and AI integration in every one of them.
+AWIS is a local workflow compiler and execution runtime for Go applications.
+Describe a workflow in JSON, generate typed Go bindings, implement the business
+operations and check the result with your own acceptance tests. Execution,
+validation and generation work without AI.
 
-AWIS is infrastructure, not an end-user product. Applications are built **on** AWIS; they define workflows and business logic, and AWIS runs them, records what happened, and recovers from failure.
+**Start with the [Go workflow guide](docs/workflow-engineering/README.md).**
+It builds a standalone consumer from an editorial brief, runs a routed parcel
+workflow and changes its pricing policy without retiring the old version.
+See the [completion ledger and capability matrix](docs/workflow-engineering/completion.md)
+for the tested scope, exclusions and review status.
 
 **OIP** (Organizational Intelligence Platform) is the first application built on AWIS, living at `apps/oip` as a separate Go module. It validates the platform boundary: OIP consumes only the public SDK (`github.com/awis/awis/sdk`) and cannot reach into the runtime internals. Go's `internal/` visibility rule makes crossing that boundary a compile error, which gives AWIS and OIP a decoupling guarantee enforced by the compiler, not by convention.
 
@@ -82,16 +89,18 @@ The runtime owns execution; applications own business logic. That boundary is st
 
 ## Quick start
 
+From this checkout with Go 1.26, inspect the review step and execute the
+example with its synthetic providers. The completed label is `P2:1025:Ada`.
+
 ```bash
-# Build
-go build ./...
-
-# Run tests
-go test ./...
-
-# Full verification (build, vet, lint, test, race)
-make verify
+go run ./cmd/awis-gen inspect -spec examples/parcel/specs/dispatch.json -step review
+go run ./examples/parcel/cmd/parcel -ref P2 -grams 3501 -decision approve -reviewer Ada
 ```
+
+For development run `make verify`. For the separate Linux consumer and
+recovery replay see the [qualification instructions](docs/workflow-engineering/README.md#profiles-architecture-and-replay).
+Generated sessions are ephemeral. Persistent startup and recovery have
+[separate limits](docs/workflow-engineering/managed-host.md).
 
 ---
 
