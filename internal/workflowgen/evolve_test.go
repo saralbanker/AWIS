@@ -105,3 +105,34 @@ func TestImpactIncludesEffectsAndRoutes(t *testing.T) {
 		}
 	}
 }
+
+// Evolve must validate declarations before JSON omitempty can discard them.
+func TestGuardedEditsPreserveInvalidDeclarations(t *testing.T) {
+	for _, tc := range []struct{ path, fields, want string }{
+		{filepath.Join(examples, "specs/release.json"), `"input_types":{}`, "input_types requires"},
+		{filepath.Join(parcel, "specs/dispatch.json"), `"replace_steps":[{"id":"review","inputs":{},"wait_timeout":"5s","outputs":{"approved":"boolean","reviewer":"string"}}]`, "omit native inputs"},
+	} {
+		p, err := workflowgen.Build(read(t, tc.path))
+		if err != nil {
+			t.Fatal(err)
+		}
+		raw := fmt.Appendf(nil, `{"base_sha256":%q,"version":"2.0.0",%s}`, p.RequirementsSHA256, tc.fields)
+		if doc, next, err := p.Evolve(raw); doc != nil || next != nil || err == nil || !strings.Contains(err.Error(), tc.want) {
+			t.Errorf("expected %q without artifacts, got %v", tc.want, err)
+		}
+	}
+}
+
+func TestStrictJSONDiagnostics(t *testing.T) {
+	for _, tc := range []struct{ doc, location string }{
+		{`{"steps":[{},{"id":"x","\u0069d":"y"}]}`, "$.steps[1].id"},
+		{`{"routes":[{"when":{"Equals":false}}]}`, "$.routes[0].when"},
+		{`{"input_types":{"cold":null}}`, "$.input_types.cold"},
+		{`{"steps":[{"timeout":null}]}`, "$.steps[0].timeout"},
+		{`{"name":"\uD800"}`, "$.name"},
+	} {
+		if _, err := workflowgen.Build([]byte(tc.doc)); err == nil || !strings.Contains(err.Error(), tc.location) {
+			t.Errorf("wanted %s, got %v", tc.location, err)
+		}
+	}
+}

@@ -202,3 +202,25 @@ func TestProtocolUnresponsiveReader(t *testing.T) {
 		t.Fatal("client's unread output blocked shutdown")
 	}
 }
+
+func TestRejectAmbiguousPublication(t *testing.T) {
+	p := startProbe(t, authoringTool("write", "test", false, []argument{{"bundle", "test", 64}}, func(context.Context, map[string]string) (any, error) {
+		t.Error("ambiguous write invoked")
+		return nil, nil
+	}))
+	p.ready()
+	p.send(`{"jsonrpc":"2.0","id":2,"method":"ping","METHOD":"tools/call","params":{"name":"write","arguments":{"bundle":"other"}}}`)
+	if r := p.receive(); r.Error == nil || r.Error.Code != -32600 {
+		t.Fatalf("duplicate method: %+v", r)
+	}
+	p.send(`{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"read","name":"write","arguments":{"bundle":"other"}}}`)
+	if r := p.receive(); r.Error == nil || r.Error.Code != -32602 {
+		t.Fatalf("duplicate name: %+v", r)
+	}
+	p.send(`{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"write","arguments":{"bundle":"one","bu\u006edle":"other"}}}`)
+	r := p.receive()
+	fields, ok := r.Result.(map[string]any)
+	if !ok || fields["isError"] != true {
+		t.Fatalf("duplicate destination: %+v", r)
+	}
+}

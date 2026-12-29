@@ -9,6 +9,7 @@ import (
 	"errors"
 	"io"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 	"unicode/utf8"
@@ -144,7 +145,7 @@ func (s *server) handle(frame []byte) {
 		return
 	}
 	var req request
-	if err := json.Unmarshal(frame, &req); err != nil || req.JSONRPC != "2.0" || req.Method == "" {
+	if !uniqueFields(frame) || json.Unmarshal(frame, &req) != nil || req.JSONRPC != "2.0" || req.Method == "" {
 		s.rpcError(nil, -32600, "Invalid Request")
 		return
 	}
@@ -245,12 +246,40 @@ func requestKey(id json.RawMessage) (string, bool) {
 	return "", false
 }
 
+// encoding/json accepts duplicate keys and case aliases on structs. Check
+// each RPC envelope, tool params object and flat argument map before using
+// it to select a tool, input specification or publication destination.
+// The enclosing frame is already size-bounded and syntactically valid.
+func uniqueFields(raw []byte) bool {
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	tok, err := dec.Token()
+	if err != nil || tok != json.Delim('{') {
+		return false
+	}
+	seen := map[string]bool{}
+	var value json.RawMessage
+	for dec.More() {
+		k, err := dec.Token()
+		key, ok := k.(string)
+		if err != nil || !ok {
+			return false
+		}
+		key = strings.ToLower(key)
+		if seen[key] || dec.Decode(&value) != nil {
+			return false
+		}
+		seen[key] = true
+	}
+	_, err = dec.Token()
+	return err == nil && dec.Decode(&value) == io.EOF
+}
+
 func decodeObject(raw json.RawMessage, into any) error {
 	raw = bytes.TrimSpace(raw)
 	if len(raw) == 0 {
 		raw = []byte("{}")
 	}
-	if raw[0] != '{' {
+	if !uniqueFields(raw) {
 		return errInvalidParams
 	}
 	decoder := json.NewDecoder(bytes.NewReader(raw))

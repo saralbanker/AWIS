@@ -125,3 +125,13 @@ application controls, integrate qualification and MCP, and run final gates.
   (p5-comp-race.jsonl), focused lint and a fresh TestWorkshopReservation
   run (qualify-workshop.json). No remote effect or recovery guarantee.
   Next exercise an unfamiliar application and finish qualification controls.
+- Compensation checkpoint `fca3401`. Five fresh generated boundary cases
+  passed under race including a four-arm join, initial and final waits and
+  80 attempts (boundaries.py). A fresh agent implemented a held-out editorial
+  application using only public surfaces. Its 28 cases and a separate sealed
+  28-case check passed (held-out, publisher-control). Root onboarding lacked
+  v2 syntax. Guarded changes incorrectly erased two empty declarations before
+  validation. Reproduced both in strict-red.log, validated before marshaling
+  and added JSON paths. Rejected ambiguous MCP tool writes. Focused race,
+  lint and isolated stdio passed (strict-race.log, mcp-strict.json).
+  Next test provider drift during qualification and integrate the examples.

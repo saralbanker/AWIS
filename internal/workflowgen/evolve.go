@@ -72,6 +72,10 @@ func (p *Package) Evolve(raw []byte) ([]byte, *Package, error) {
 		s.Steps[i] = replacement
 		delete(index, replacement.ID)
 	}
+	// Validate explicit empty declarations before omitempty erases them.
+	if err := s.validate(); err != nil {
+		return nil, nil, fmt.Errorf("proposed requirements: %w: %w", ErrRequirements, err)
+	}
 	requirements, err := document(s)
 	if err != nil {
 		return nil, nil, err

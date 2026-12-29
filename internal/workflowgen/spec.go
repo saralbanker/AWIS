@@ -86,8 +86,11 @@ func decodeStrict(raw []byte, dst any) error {
 	// before decoding into Go types. These can otherwise hide requirements.
 	tokens := json.NewDecoder(bytes.NewReader(raw))
 	tokens.UseNumber()
-	if !utf8.Valid(raw) || !scanValue(tokens, 0) {
-		return fmt.Errorf("requirements must be one bounded JSON object with unique lowercase keys and no nulls")
+	if !utf8.Valid(raw) {
+		return fmt.Errorf("requirements must be UTF-8 JSON")
+	}
+	if err := scanValue(tokens, "$", 0); err != nil {
+		return err
 	}
 	if _, err := tokens.Token(); err != io.EOF {
 		return fmt.Errorf("requirements contain trailing data")
@@ -100,13 +103,16 @@ func decodeStrict(raw []byte, dst any) error {
 	return nil
 }
 
-func scanValue(dec *json.Decoder, depth int) bool {
+func scanValue(dec *json.Decoder, path string, depth int) error {
 	if depth > 12 {
-		return false
+		return fmt.Errorf("%s: nesting limit is 12", path)
 	}
 	value, err := dec.Token()
-	if err != nil || (depth == 0 && value != json.Delim('{')) {
-		return false
+	if err != nil {
+		return fmt.Errorf("%s: expected a JSON value near byte %d: %w", path, dec.InputOffset(), err)
+	}
+	if depth == 0 && value != json.Delim('{') {
+		return fmt.Errorf("requirements must be one JSON object")
 	}
 	switch value {
 	case json.Delim('{'):
@@ -114,22 +120,38 @@ func scanValue(dec *json.Decoder, depth int) bool {
 		for dec.More() {
 			key, err := dec.Token()
 			name, ok := key.(string)
-			if err != nil || !ok || !keyPattern.MatchString(name) || seen[name] || !scanValue(dec, depth+1) {
-				return false
+			if err != nil || !ok || len(name) > 128 || !keyPattern.MatchString(name) {
+				return fmt.Errorf("%s: expected lowercase object keys near byte %d", path, dec.InputOffset())
+			}
+			here := path + "." + name
+			if seen[name] {
+				return fmt.Errorf("%s: duplicate field, use unique keys", here)
 			}
 			seen[name] = true
-		}
-	case json.Delim('['):
-		for dec.More() {
-			if !scanValue(dec, depth+1) {
-				return false
+			if err := scanValue(dec, here, depth+1); err != nil {
+				return err
 			}
 		}
+	case json.Delim('['):
+		for i := 0; dec.More(); i++ {
+			if err := scanValue(dec, fmt.Sprintf("%s[%d]", path, i), depth+1); err != nil {
+				return err
+			}
+		}
+	case nil:
+		return fmt.Errorf("%s: requirements allow no nulls, omit optional fields", path)
 	default:
-		return value != nil
+		// encoding/json replaces lone UTF-16 surrogates with U+FFFD. Do not
+		// silently accept text with such a replacement as an exact requirement.
+		if s, ok := value.(string); ok && strings.ContainsRune(s, utf8.RuneError) {
+			return fmt.Errorf("%s: provide valid Unicode text without replacement characters", path)
+		}
+		return nil
 	}
-	_, err = dec.Token()
-	return err == nil
+	if _, err := dec.Token(); err != nil {
+		return fmt.Errorf("%s: expected end of JSON collection near byte %d: %w", path, dec.InputOffset(), err)
+	}
+	return nil
 }
 
 func (s spec) validate() error {
