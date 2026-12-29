@@ -68,6 +68,7 @@ type Status struct {
 	Application  string `json:"application_acceptance"`
 	Host         string `json:"host_readiness"`
 	Retained     string `json:"retained_compatibility"`
+	Recovery     string `json:"recovery"`
 }
 
 type Report struct {
@@ -82,7 +83,7 @@ func digest(b []byte) string { return fmt.Sprintf("%x", sha256.Sum256(b)) }
 func (p *Package) Report(dir string) Report {
 	r := Report{Identity: p.Identity, Directory: dir, Status: Status{
 		Requirements: "valid", Graph: "valid", Render: "passed", Integrity: "unchecked",
-		Build: "not_run", Application: "not_run", Host: "unchecked", Retained: "unchecked",
+		Build: "not_run", Application: "not_run", Host: "unchecked", Retained: "unchecked", Recovery: "unchecked",
 	}}
 	if dir != "" {
 		r.Artifacts = make(map[string]string, len(p.Files))

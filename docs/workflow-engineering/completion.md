@@ -142,3 +142,11 @@ application controls, integrate qualification and MCP, and run final gates.
   held-out source and seven historical controls into one Linux replay.
   Next run scripts/qualify-workflows.sh, then finish diagnostics and the
   user guide. Existing historical scripts and evidence are unchanged.
+- Aggregate replay checkpoint `d72474a` passed 19 stages including the
+  11 managed results and four named invoice crash recoveries (product-first.log,
+  awis-workflows.dP00ZByJ). Strict recovery passed 226 tests/subtests.
+  Separate default lanes skipped six opt-in SQLite experiments and four
+  subprocess helpers (lane-first.json). Added event failure projections
+  including handled errors and precise input, step and route changes.
+  Focused race and lint passed (impact.log, failure-race.log).
+  Next finish the public developer path and audit the candidate.

@@ -30,13 +30,36 @@ func TestReceipt(t *testing.T) {
 		if err != nil || string(b) != tc.result {
 			t.Errorf("expected %s, got %s / %v", tc.result, b, err)
 		}
-		if (len(r.Events) > 0) != (tc.trace || tc.status == sdk.InstanceStatusFailed) {
+		if (len(r.Events) > 0) != tc.trace {
 			t.Error("unexpected trace scope")
 		}
 	}
 	for _, r := range []request{{workflow: "dispatch", version: "2.0.0"}, {workflow: "quote", version: "1.0.0", member: true}, {workflow: "dispatch", version: "1.0.0", decision: "accepted"}} {
 		if _, err := r.execute(t.Context()); err == nil || strings.TrimSpace(err.Error()) == "" {
 			t.Errorf("accepted %+v", r)
+		}
+	}
+}
+
+func TestFailureReceipt(t *testing.T) {
+	for _, tc := range []struct {
+		ref, grams, step string
+		status           sdk.InstanceStatus
+		firstRetry       bool
+	}{
+		{"P1", "0", "rate", sdk.InstanceStatusFailed, false},
+		{"unknown", "1", "lookup", sdk.InstanceStatusCompleted, true},
+	} {
+		r, err := (request{workflow: "dispatch", version: "1.0.0", ref: tc.ref, grams: tc.grams}).execute(t.Context())
+		if err != nil || r.Status != tc.status || len(r.Events) != 0 || len(r.Failures) != 2 {
+			t.Fatalf("failure receipt %+v %v", r, err)
+		}
+		first, last := r.Failures[0], r.Failures[1]
+		if first.Event != sdk.EventTypeStepFailed || first.Attempt != 1 || first.Retrying != tc.firstRetry || first.StepID != tc.step || first.Code != "handler_error" || first.Message == "" || last.Retrying || last.Sequence <= first.Sequence || last.StepID != tc.step {
+			t.Fatalf("failure projection %+v", r.Failures)
+		}
+		if tc.firstRetry && (last.Event != sdk.EventTypeStepFailed || last.Attempt != 2) || !tc.firstRetry && last.Event != sdk.EventTypeWorkflowFailed {
+			t.Fatalf("unexpected final failure %+v", last)
 		}
 	}
 }

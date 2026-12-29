@@ -8,6 +8,7 @@ import (
 	"github.com/awis/awis/examples/reservation"
 	workflow "github.com/awis/awis/examples/reservation/generated"
 	"github.com/awis/awis/sdk"
+	"github.com/awis/awis/workflowhost"
 )
 
 type observedAccount struct {
@@ -126,6 +127,12 @@ func TestWorkshopReservation(t *testing.T) {
 			events, err := s.Events(ctx, id)
 			if err != nil {
 				t.Fatal(err)
+			}
+			if tc.status == manual {
+				failures, err := workflowhost.Failures(events)
+				if err != nil || len(failures) != 3 || failures[0].StepID != "confirm" || failures[2].StepID != "lock-voucher" || failures[2].Event != sdk.EventTypeWorkflowCompensationFailed || failures[2].Message != "failed voucher release" {
+					t.Fatalf("failure details %+v %v", failures, err)
+				}
 			}
 			if tc.status == undone || tc.status == manual {
 				n := len(events)

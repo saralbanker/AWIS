@@ -16,6 +16,7 @@ import (
 	member "github.com/awis/awis/examples/parcel/member/generated"
 	quote "github.com/awis/awis/examples/parcel/quote"
 	"github.com/awis/awis/sdk"
+	"github.com/awis/awis/workflowhost"
 )
 
 type request struct {
@@ -24,12 +25,13 @@ type request struct {
 }
 
 type receipt struct {
-	Workflow string               `json:"workflow"`
-	Version  sdk.SemVer           `json:"version"`
-	Instance sdk.InstanceID       `json:"instance"`
-	Status   sdk.InstanceStatus   `json:"status"`
-	Result   any                  `json:"result,omitempty"`
-	Events   []sdk.ExecutionEvent `json:"events,omitempty"`
+	Workflow string                 `json:"workflow"`
+	Version  sdk.SemVer             `json:"version"`
+	Instance sdk.InstanceID         `json:"instance"`
+	Status   sdk.InstanceStatus     `json:"status"`
+	Result   any                    `json:"result,omitempty"`
+	Failures []workflowhost.Failure `json:"failures,omitempty"`
+	Events   []sdk.ExecutionEvent   `json:"events,omitempty"`
 }
 
 func main() {
@@ -136,8 +138,13 @@ func run[T, R any](ctx context.Context, s session[T], input T, read func(sdk.Wor
 			return out, err
 		}
 	}
-	if trace || state.Status == sdk.InstanceStatusFailed {
-		out.Events, err = s.Events(ctx, id)
+	events, err := s.Events(ctx, id)
+	if err != nil {
+		return out, err
+	}
+	out.Failures, err = workflowhost.Failures(events)
+	if trace {
+		out.Events = events
 	}
 	return out, err
 }

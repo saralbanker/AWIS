@@ -136,3 +136,31 @@ func TestStrictJSONDiagnostics(t *testing.T) {
 		}
 	}
 }
+
+// A changed source declaration propagates through an unchanged selector.
+// The review surface must expose both types without guessing from syntax.
+func TestInspectRevisionTypesAndTopology(t *testing.T) {
+	raw := string(read(t, filepath.Join(parcel, "specs/quote.json")))
+	base, err := workflowgen.Build([]byte(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	edited := strings.NewReplacer("1.0.0", "2.0.0", `"express":"boolean"`, `"express":"string"`, `"id":"quote"`, `"id":"report"`).Replace(raw)
+	next, err := workflowgen.Build([]byte(edited))
+	if err != nil {
+		t.Fatal(err)
+	}
+	impact, err := base.Compare(next, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(impact.Inputs) != 1 || impact.Inputs[0].Index != 2 || impact.Inputs[0].Before.Type != "boolean" || impact.Inputs[0].After.Type != "string" ||
+		len(impact.Routes) != 1 || impact.Routes[0].Before.To != "quote" || impact.Routes[0].After.To != "report" ||
+		len(impact.Steps) != 1 || *impact.Steps[0].After != "report" {
+		t.Fatalf("missing review context %+v", impact)
+	}
+	if len(impact.Operations) != 3 || impact.Operations[0].BeforeTypes["express"] != "boolean" || impact.Operations[0].AfterTypes["express"] != "string" ||
+		!slices.Equal(impact.Operations[0].Changed, []string{"input_types"}) || impact.Operations[1].After != nil || impact.Operations[2].Before != nil {
+		t.Fatalf("missed contract impact %+v", impact.Operations)
+	}
+}

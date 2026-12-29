@@ -87,20 +87,71 @@ func (p *Package) Evolve(raw []byte) ([]byte, *Package, error) {
 	return requirements, next, nil
 }
 
+// Positions are zero based in the validated schedule. A route moved to
+// another position is a change even when the set of endpoints is unchanged.
+type PositionChange[T any] struct {
+	Index  int `json:"index"`
+	Before *T  `json:"before,omitempty"`
+	After  *T  `json:"after,omitempty"`
+}
+
+func changedPositions[T any](a, b []T) []PositionChange[T] {
+	var out []PositionChange[T]
+	for i := range max(len(a), len(b)) {
+		c := PositionChange[T]{Index: i}
+		if i < len(a) {
+			c.Before = &a[i]
+		}
+		if i < len(b) {
+			c.After = &b[i]
+		}
+		if !reflect.DeepEqual(c.Before, c.After) {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
+type InputPort struct {
+	ID   string `json:"id"`
+	Type string `json:"type"`
+}
+
+func inputPorts(s spec) []InputPort {
+	ports := make([]InputPort, 0, len(s.Inputs))
+	for _, id := range s.Inputs {
+		ports = append(ports, InputPort{id, s.WorkflowType(id)})
+	}
+	return ports
+}
+
+func stepIDs(s spec) []string {
+	ids := make([]string, 0, len(s.Steps))
+	for _, st := range s.Steps {
+		ids = append(ids, st.ID)
+	}
+	return ids
+}
+
 type Impact struct {
-	Base       Identity          `json:"base"`
-	Next       Report            `json:"next"`
-	Changed    []string          `json:"changed,omitempty"`
-	Operations []OperationChange `json:"operation_changes,omitempty"`
-	Unchanged  []string          `json:"unchanged_steps,omitempty"`
-	Review     string            `json:"review"`
+	Inputs     []PositionChange[InputPort] `json:"input_changes,omitempty"`
+	Steps      []PositionChange[string]    `json:"step_order_changes,omitempty"`
+	Routes     []PositionChange[route]     `json:"route_changes,omitempty"`
+	Base       Identity                    `json:"base"`
+	Next       Report                      `json:"next"`
+	Changed    []string                    `json:"changed,omitempty"`
+	Operations []OperationChange           `json:"operation_changes,omitempty"`
+	Unchanged  []string                    `json:"unchanged_steps,omitempty"`
+	Review     string                      `json:"review"`
 }
 
 type OperationChange struct {
-	ID      string   `json:"id"`
-	Changed []string `json:"changed"`
-	Before  *step    `json:"before,omitempty"`
-	After   *step    `json:"after,omitempty"`
+	BeforeTypes map[string]string `json:"input_types_before,omitempty"`
+	AfterTypes  map[string]string `json:"input_types_after,omitempty"`
+	ID          string            `json:"id"`
+	Changed     []string          `json:"changed"`
+	Before      *step             `json:"before,omitempty"`
+	After       *step             `json:"after,omitempty"`
 }
 
 // Compare checks versions and reports declared changes independently of the
@@ -119,11 +170,12 @@ func (p *Package) Compare(next *Package, dir string) (Impact, error) {
 	}
 	if !slices.Equal(a.Inputs, b.Inputs) || !maps.Equal(a.InputTypes, b.InputTypes) {
 		r.Changed = append(r.Changed, "workflow_inputs")
+		r.Inputs = changedPositions(inputPorts(a), inputPorts(b))
 	}
-	if !slices.EqualFunc(a.Steps, b.Steps, func(a, b step) bool { return a.ID == b.ID }) {
+	if r.Steps = changedPositions(stepIDs(a), stepIDs(b)); len(r.Steps) > 0 {
 		r.Changed = append(r.Changed, "step_sequence")
 	}
-	if !reflect.DeepEqual(a.Routes, b.Routes) {
+	if r.Routes = changedPositions(a.Routes, b.Routes); len(r.Routes) > 0 {
 		r.Changed = append(r.Changed, "routes")
 	}
 	if p.WorkflowSHA256 != next.WorkflowSHA256 {
@@ -147,7 +199,16 @@ func (p *Package) Compare(next *Package, dir string) (Impact, error) {
 		if len(changes) == 0 {
 			r.Unchanged = append(r.Unchanged, id)
 		} else {
-			r.Operations = append(r.Operations, OperationChange{id, changes, prev, cur})
+			op := OperationChange{ID: id, Changed: changes, Before: prev, After: cur}
+			if slices.Contains(changes, "input_types") || prev == nil || cur == nil {
+				if prev != nil {
+					op.BeforeTypes = prev.inputKinds
+				}
+				if cur != nil {
+					op.AfterTypes = cur.inputKinds
+				}
+			}
+			r.Operations = append(r.Operations, op)
 		}
 	}
 	return r, nil
