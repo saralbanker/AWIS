@@ -115,6 +115,39 @@ def verify(client, root):
     call("awis_generate", "invalid_requirements", bundle="invalid-go", specification="{}")
     assert not (root / "invalid-go").exists()
     call("awis_generate", "already_exists", bundle="checkout", specification=requirements)
+    # A single inline Go submission supports later bounded retrieval.
+    parcel = (examples.parent / "parcel/specs/dispatch.json").read_text()
+    checked = call("awis_validate", format="go-requirements", specification=parcel)
+    ref = checked["specification_ref"]
+    assert checked["workflow"]["requirements_sha256"] == hashlib.sha256(parcel.encode()).hexdigest()
+    assert checked["status"]["application_acceptance"] == "not_run"
+    assert checked["status"]["host_readiness"] == "unchecked"
+    created = call("awis_generate", bundle="parcel", specification=ref)
+    assert created["specification_ref"] == ref
+    short = {"bundle": "parcel", "specification": ref, "format": "go-requirements"}
+    review = call("awis_inspect", artifact="step:review", **short)
+    assert review["status"]["integrity"] == "verified"
+    assert review["operations"][0]["signal"] == "review"
+    assert len(review["operations"]) == 1
+    call("awis_inspect", "invalid_arguments", artifact="step:review", command="go test", **short)
+    call("awis_inspect", "unknown_artifact", artifact="providers.go", **short)
+    call("awis_inspect", "reference_unavailable", artifact="README.md",
+         **(short | {"specification": "ref:madeup"}))
+    # Obtain all bytes of the largest artifact without widening a preview.
+    artifact, content = "bindings_gen.go", b""
+    while True:
+        page = call("awis_inspect", artifact=artifact, **short)
+        assert page["offset"] == len(content)
+        block = page["preview"].encode()
+        assert 0 < len(block) <= 8192
+        content += block
+        if not page["truncated"]:
+            break
+        artifact = page["next_artifact"]
+    assert len(content) > 8192 and content == (root / "parcel/bindings_gen.go").read_bytes()
+    assert hashlib.sha256(content).hexdigest() == created["artifact_sha256"]["parcel/bindings_gen.go"]
+    (root / "parcel/contracts_gen.go").write_text("changed")
+    call("awis_inspect", "evidence_mismatch", artifact="step:lookup", **short)
     return evidence
 
 

@@ -119,8 +119,8 @@ return `rejected`. See [OpenAI connection steps](https://developers.openai.com/p
 | `discover`, `inspect` | Version, supported formats, and the trusted component catalog. |
 | `awis_validate` | In-memory validation for `fixture-intent` YAML and `go-requirements` JSON. |
 | `create`, `validate` | Publish a fixture package once and check it against the compiler. |
-| `awis_generate` | Render the existing experimental Go generator profile and publish to a fresh bundle. |
-| `awis_inspect` | Compare one artifact to the original specification and return its digest and up to 8 KiB of preview. |
+| `awis_generate` | Validate Go requirements v1 or v2 and publish to a fresh bundle. Returns workflow identity, stage status, a specification reference and the file inventory. |
+| `awis_inspect` | Compare an artifact with a fresh render and return up to 8 KiB. Select a Go operation with `step:<id>` to check its bundle and see exact obligations. |
 | `test` | Run declarative fixtures against the validated bundle and expected workflow digest. Return case assertions and terminal outputs. |
 
 Use the existing Go requirements examples under `examples/generation/specs`.
@@ -130,6 +130,36 @@ frames at 512 KiB, documents and artifacts at 64 KiB, active calls at four, and
 fixture suites at 16 cases. The call deadline is 15 seconds and the fixture
 budget is 5 seconds. The workspace publisher rejects replacement and path
 escape. Normal `awis mcp serve` keeps the original authoring interface.
+
+### Reusing requirements on one private connection
+
+For a new Go package call `awis_generate` with a fresh `bundle` name and
+`specification` containing the JSON text. It includes validation. For review
+before publication, call `awis_validate` with `format="go-requirements"`
+and that text. Pass the resulting `specification_ref` as the next generation
+or inspection call's `specification` string. The original JSON still works.
+
+For example, after generating `examples/parcel/specs/dispatch.json` under
+`parcel`, use these `awis_inspect` arguments, substituting the actual reference.
+
+```json
+{"format":"go-requirements","bundle":"parcel","specification":"<specification_ref>","artifact":"step:review"}
+```
+
+A step view verifies all seven files against a fresh render. A file preview
+verifies only that file. Use an exact basename such as `bindings_gen.go`.
+While `truncated` is true, pass `next_artifact` unchanged as `artifact`.
+Concatenate the UTF-8 previews in byte-offset order and compare the full
+digest. Any change requires fresh verification.
+
+The server keeps at most eight distinct validated Go documents, in memory,
+in insertion order per stdio process. A reference selects only those bytes.
+It cannot select a filesystem path, approve a provider or start an application.
+After eviction or reconnection, send the original requirements again. Never
+share the process across trust boundaries. Use synthetic, nonsecret inputs.
+The trusted local `awis-gen qualify` command has no MCP counterpart. Use a
+separate local binary and workspace when testing this branch. No change to a
+running service is required.
 
 ## Stop and disconnect
 

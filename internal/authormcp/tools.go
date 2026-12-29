@@ -152,7 +152,13 @@ func diagnostic(code string) string {
 	case "invalid_intent", "invalid_workflow":
 		return "Check the V1 intent schema, component references, and graph connections."
 	case "invalid_requirements":
-		return "Use V1 JSON requirements with valid IDs, typed ports, and supported effects and routes."
+		return "Use schema 1 or 2 Go requirements with valid IDs, ports, effects and routes. For details run awis-gen validate locally."
+	case "reference_unavailable":
+		return "Resend inline Go requirements. References expire on eviction or reconnection."
+	case "unknown_step":
+		return "Use step:<exact step id> from these Go requirements."
+	case "invalid_offset":
+		return "Use the exact next_artifact value from the previous preview."
 	case "unsupported_format":
 		return "Select fixture-intent or go-requirements."
 	case "already_exists":

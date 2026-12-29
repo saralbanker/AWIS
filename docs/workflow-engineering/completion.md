@@ -107,3 +107,12 @@ application controls, integrate qualification and MCP, and run final gates.
   Clean external module replay (journey1.log) passed three acceptance runs,
   seven adverse controls and a restored-provider rerun. No remote execution.
   Next add bounded per-connection MCP references and isolated checks.
+- Local qualification checkpoint `340ce28`. Phase 8 · eight development
+  tools preserved. Bounded Go reference reuse, exact step inspection and
+  paged verified artifacts passed race and isolated stdio checks
+  (p8-mcp.log, p8-stdio.json) plus the unchanged client (mcp-compat.json).
+  Invoice comparison in payload1/summary.json used four real tool calls
+  per binary. Requests fell from 4,534 to 1,327 o200k tokens, responses
+  rose from 5,394 to 6,138. This is wire payload only. The running service
+  was never invoked. Next investigate bounded native undo and run integrated
+  regressions. Do not change the frozen engine or authorize deployment.
