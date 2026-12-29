@@ -82,6 +82,10 @@ Starts at `lookup`. Successful terminal steps: `release`, `decline`, `automatic`
   status. Inspect the status even when the Go error is nil. Call it again
   after a signal, a `Cancel(ctx, id, reason)` request or a wait deadline.
   Every tick can advance other instances. Cancellation does not undo effects.
+- On completion, call `ReadResult(instance)`. Check the single non-nil result
+  field `Release` `Decline` `Automatic` `Blocked` `Unavailable`. The instance also exposes
+  `DefinitionID`, `DefinitionVersion`, `CurrentSteps` and `Variables`.
+  Use `Events` for failures and the order of recorded attempts.
 - [qualification.json](qualification.json) records generation fingerprints.
   Use application test results as evidence of application behavior.
 

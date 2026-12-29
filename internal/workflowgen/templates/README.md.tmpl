@@ -61,6 +61,10 @@ Starts at `{{.Definition.InitialStep}}`. Successful terminal steps: {{range $i, 
   status. Inspect the status even when the Go error is nil. Call it again
   after a signal, a `Cancel(ctx, id, reason)` request or a wait deadline.
   Every tick can advance other instances. Cancellation does not undo effects.
+- On completion, call `ReadResult(instance)`. Check the single non-nil result
+  field{{range .Finals}} `{{name .ID}}`{{end}}. The instance also exposes
+  `DefinitionID`, `DefinitionVersion`, `CurrentSteps` and `Variables`.
+  Use `Events` for failures and the order of recorded attempts.
 {{end -}}
 - [qualification.json](qualification.json) records generation fingerprints.
   Use application test results as evidence of application behavior.

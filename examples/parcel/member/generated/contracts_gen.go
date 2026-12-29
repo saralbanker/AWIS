@@ -18,7 +18,7 @@ type RateInput struct {
 }
 
 type RateOutput struct {
-	Cents string
+	Cents string `json:"cents"`
 }
 
 type QuoteInput struct {
@@ -28,7 +28,7 @@ type QuoteInput struct {
 }
 
 type QuoteOutput struct {
-	Record string
+	Record string `json:"record"`
 }
 
 // Adapter supplies application operations. The generator provides native
@@ -36,4 +36,10 @@ type QuoteOutput struct {
 type Adapter interface {
 	Rate(sdk.StepContext, RateInput) (RateOutput, error)
 	Quote(sdk.StepContext, QuoteInput) (QuoteOutput, error)
+}
+
+// Result holds exactly one completed terminal branch, including handled
+// failures. ReadResult checks version and shape, not business correctness.
+type Result struct {
+	Quote *QuoteOutput `json:"quote,omitempty"`
 }

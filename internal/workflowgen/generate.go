@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"go/format"
+	"slices"
 	"strconv"
 	"strings"
 	"text/template"
@@ -93,8 +94,14 @@ func render(s spec, intent []byte, definition *sdk.WorkflowDefinition, hash stri
 	data := struct {
 		spec
 		Definition *sdk.WorkflowDefinition
+		Finals     []step
 		Hash       string
-	}{s, definition, hash}
+	}{spec: s, Definition: definition, Hash: hash}
+	for _, st := range s.Steps {
+		if slices.Contains(definition.FinalSteps, st.ID) {
+			data.Finals = append(data.Finals, st)
+		}
+	}
 	for _, name := range []string{"contracts_gen.go", "bindings_gen.go", "host_gen.go", "compile_gen_test.go", "README.md"} {
 		var buf bytes.Buffer
 		if err := sources.ExecuteTemplate(&buf, name+".tmpl", data); err != nil {

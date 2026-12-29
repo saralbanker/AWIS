@@ -4,7 +4,8 @@ package workflow
 
 import (
 	"context"
-	"errors"
+	"errors"{{if eq .SchemaVersion 2}}
+	"fmt"{{end}}
 	"sync"
 
 	"github.com/awis/awis/sdk"
@@ -81,6 +82,35 @@ func (s *Session) Events(ctx context.Context, id sdk.InstanceID) ([]sdk.Executio
 
 func (s *Session) Close() error { return s.host.Close() }
 {{if eq .SchemaVersion 2}}
+// ReadResult decodes the terminal fields of this exact completed workflow.
+// For waiting, cancelled or failed instances, inspect the instance and events.
+func ReadResult(state sdk.WorkflowInstance) (Result,error) {
+	if state.Namespace!={{quote .Namespace}} || state.DefinitionID!={{quote .ID}} || string(state.DefinitionVersion)!={{quote .Version}} {
+		return Result{},fmt.Errorf("expected {{.Namespace}}/{{.ID}}@{{.Version}}, got %s/%s@%s",state.Namespace,state.DefinitionID,state.DefinitionVersion)
+	}
+	if state.Status!=sdk.InstanceStatusCompleted {
+		return Result{},fmt.Errorf("expected completed instance, got %s",state.Status)
+	}
+	var result Result
+	completed:=0
+	{{range .Finals}}{{$type:=name .ID}}
+	if raw,exists:=state.Variables[{{quote .ID}}];exists {
+		completed++
+		fields,ok:=raw.(map[string]any)
+		if !ok || len(fields)!={{len .Outputs}} {return Result{},errors.New("invalid terminal output shape for {{.ID}}")}
+		out:=&{{$type}}Output{}
+		{{range $port,$kind:=.Outputs}}
+		if out.{{name $port}},ok=fields[{{quote $port}}].({{goType $kind}});!ok {
+			return Result{},errors.New("expected {{goType $kind}} for {{$type}}Output.{{name $port}}")
+		}
+		{{end}}
+		result.{{$type}}=out
+	}
+	{{end}}
+	if completed!=1 {return Result{},fmt.Errorf("expected one terminal output, got %d",completed)}
+	return result,nil
+}
+
 // Drive advances the single worker until this instance waits or terminates.
 // A waiting instance gets one more tick to process queued signals, timeout
 // or cancellation. Every tick can also advance other admitted instances.

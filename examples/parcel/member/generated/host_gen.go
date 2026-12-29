@@ -5,6 +5,7 @@ package workflow
 import (
 	"context"
 	"errors"
+	"fmt"
 	"sync"
 
 	"github.com/awis/awis/sdk"
@@ -83,6 +84,39 @@ func (s *Session) Events(ctx context.Context, id sdk.InstanceID) ([]sdk.Executio
 }
 
 func (s *Session) Close() error { return s.host.Close() }
+
+// ReadResult decodes the terminal fields of this exact completed workflow.
+// For waiting, cancelled or failed instances, inspect the instance and events.
+func ReadResult(state sdk.WorkflowInstance) (Result, error) {
+	if state.Namespace != "parcel-demo" || state.DefinitionID != "parcel-quote" || string(state.DefinitionVersion) != "2.0.0" {
+		return Result{}, fmt.Errorf("expected parcel-demo/parcel-quote@2.0.0, got %s/%s@%s", state.Namespace, state.DefinitionID, state.DefinitionVersion)
+	}
+	if state.Status != sdk.InstanceStatusCompleted {
+		return Result{}, fmt.Errorf("expected completed instance, got %s", state.Status)
+	}
+	var result Result
+	completed := 0
+
+	if raw, exists := state.Variables["quote"]; exists {
+		completed++
+		fields, ok := raw.(map[string]any)
+		if !ok || len(fields) != 1 {
+			return Result{}, errors.New("invalid terminal output shape for quote")
+		}
+		out := &QuoteOutput{}
+
+		if out.Record, ok = fields["record"].(string); !ok {
+			return Result{}, errors.New("expected string for QuoteOutput.Record")
+		}
+
+		result.Quote = out
+	}
+
+	if completed != 1 {
+		return Result{}, fmt.Errorf("expected one terminal output, got %d", completed)
+	}
+	return result, nil
+}
 
 // Drive advances the single worker until this instance waits or terminates.
 // A waiting instance gets one more tick to process queued signals, timeout

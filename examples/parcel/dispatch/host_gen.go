@@ -5,6 +5,7 @@ package workflow
 import (
 	"context"
 	"errors"
+	"fmt"
 	"sync"
 
 	"github.com/awis/awis/sdk"
@@ -82,6 +83,99 @@ func (s *Session) Events(ctx context.Context, id sdk.InstanceID) ([]sdk.Executio
 }
 
 func (s *Session) Close() error { return s.host.Close() }
+
+// ReadResult decodes the terminal fields of this exact completed workflow.
+// For waiting, cancelled or failed instances, inspect the instance and events.
+func ReadResult(state sdk.WorkflowInstance) (Result, error) {
+	if state.Namespace != "parcel-demo" || state.DefinitionID != "parcel-dispatch" || string(state.DefinitionVersion) != "1.0.0" {
+		return Result{}, fmt.Errorf("expected parcel-demo/parcel-dispatch@1.0.0, got %s/%s@%s", state.Namespace, state.DefinitionID, state.DefinitionVersion)
+	}
+	if state.Status != sdk.InstanceStatusCompleted {
+		return Result{}, fmt.Errorf("expected completed instance, got %s", state.Status)
+	}
+	var result Result
+	completed := 0
+
+	if raw, exists := state.Variables["release"]; exists {
+		completed++
+		fields, ok := raw.(map[string]any)
+		if !ok || len(fields) != 1 {
+			return Result{}, errors.New("invalid terminal output shape for release")
+		}
+		out := &ReleaseOutput{}
+
+		if out.Label, ok = fields["label"].(string); !ok {
+			return Result{}, errors.New("expected string for ReleaseOutput.Label")
+		}
+
+		result.Release = out
+	}
+
+	if raw, exists := state.Variables["decline"]; exists {
+		completed++
+		fields, ok := raw.(map[string]any)
+		if !ok || len(fields) != 1 {
+			return Result{}, errors.New("invalid terminal output shape for decline")
+		}
+		out := &DeclineOutput{}
+
+		if out.Reason, ok = fields["reason"].(string); !ok {
+			return Result{}, errors.New("expected string for DeclineOutput.Reason")
+		}
+
+		result.Decline = out
+	}
+
+	if raw, exists := state.Variables["automatic"]; exists {
+		completed++
+		fields, ok := raw.(map[string]any)
+		if !ok || len(fields) != 1 {
+			return Result{}, errors.New("invalid terminal output shape for automatic")
+		}
+		out := &AutomaticOutput{}
+
+		if out.Label, ok = fields["label"].(string); !ok {
+			return Result{}, errors.New("expected string for AutomaticOutput.Label")
+		}
+
+		result.Automatic = out
+	}
+
+	if raw, exists := state.Variables["blocked"]; exists {
+		completed++
+		fields, ok := raw.(map[string]any)
+		if !ok || len(fields) != 1 {
+			return Result{}, errors.New("invalid terminal output shape for blocked")
+		}
+		out := &BlockedOutput{}
+
+		if out.Reason, ok = fields["reason"].(string); !ok {
+			return Result{}, errors.New("expected string for BlockedOutput.Reason")
+		}
+
+		result.Blocked = out
+	}
+
+	if raw, exists := state.Variables["unavailable"]; exists {
+		completed++
+		fields, ok := raw.(map[string]any)
+		if !ok || len(fields) != 1 {
+			return Result{}, errors.New("invalid terminal output shape for unavailable")
+		}
+		out := &UnavailableOutput{}
+
+		if out.Reason, ok = fields["reason"].(string); !ok {
+			return Result{}, errors.New("expected string for UnavailableOutput.Reason")
+		}
+
+		result.Unavailable = out
+	}
+
+	if completed != 1 {
+		return Result{}, fmt.Errorf("expected one terminal output, got %d", completed)
+	}
+	return result, nil
+}
 
 // Drive advances the single worker until this instance waits or terminates.
 // A waiting instance gets one more tick to process queued signals, timeout

@@ -17,7 +17,7 @@ type {{$type}}Input struct {
 {{else}}
 // {{$type}}Output is the payload for Signal{{$type}}.
 {{end}}type {{$type}}Output struct {
-{{range $port, $kind := .Outputs}}	{{name $port}} {{goType $kind}}
+{{range $port, $kind := .Outputs}}	{{name $port}} {{goType $kind}}{{if eq $.SchemaVersion 2}} `json:{{quote $port}}`{{end}}
 {{end}}}
 {{end}}
 // Adapter supplies application operations. The generator provides native
@@ -25,3 +25,12 @@ type {{$type}}Input struct {
 type Adapter interface {
 {{range .NativeSteps}}	{{name .ID}}(sdk.StepContext, {{name .ID}}Input) ({{name .ID}}Output, error)
 {{end}}}
+
+{{if eq .SchemaVersion 2}}
+// Result holds exactly one completed terminal branch, including handled
+// failures. ReadResult checks version and shape, not business correctness.
+type Result struct {
+	{{range .Finals}}{{name .ID}} *{{name .ID}}Output `json:{{quote (printf "%s,omitempty" .ID)}}`
+	{{end}}
+}
+{{end}}

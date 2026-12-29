@@ -2,11 +2,11 @@
   "profile": "experimental-go-application-v2",
   "workflow_sha256": "18e8f9a63047eb1eeb16068b0d8964d3a9e3799a3c8de664c5c25cdf1616452c",
   "file_sha256": {
-    "README.md": "a6cd0f33c92f4c6f6bdf771012f44050f49135d5101efd4c66cfe472e9290d51",
+    "README.md": "89ac2a67766554d05e0a34664612dbd698e6ea5efa7ac6957744c66b3dd856c3",
     "bindings_gen.go": "a2921382ad77ae83873b7a2c0db61b21251f4ea8c167900affc3d112043e8359",
     "compile_gen_test.go": "988ef6fe50818d2fbb67922497a4ec014efb36d97e4aac639dcf89e334a7d1d9",
-    "contracts_gen.go": "51a2c7fbf813b98d1240b8fe1868509b080f96bd18a7fa590c33fe47c26cb14c",
-    "host_gen.go": "d5d87d6460a3eed8700aa9ab99967b1651d1d701b0dfd0fa9c2192a12d0a6b13",
+    "contracts_gen.go": "cfe5686bff61f83b9013630e5eb7df16551897263e8c29c3da2c1128ba59c0bf",
+    "host_gen.go": "17b3f84bd7ab7d2e239130250f2748da67e718f89160b20d5c0e496a853e63a8",
     "workflow.intent.yaml": "a888e65194f002b45fa0e91a2a0d73e65c3bdbc6a8453e34d7ac47084d76a864"
   },
   "steps": [

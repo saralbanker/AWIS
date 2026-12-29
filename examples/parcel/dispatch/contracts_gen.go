@@ -16,7 +16,7 @@ type LookupInput struct {
 }
 
 type LookupOutput struct {
-	Zone string
+	Zone string `json:"zone"`
 }
 
 type RateInput struct {
@@ -25,7 +25,7 @@ type RateInput struct {
 }
 
 type RateOutput struct {
-	Cents string
+	Cents string `json:"cents"`
 }
 
 type ScreenInput struct {
@@ -33,8 +33,8 @@ type ScreenInput struct {
 }
 
 type ScreenOutput struct {
-	Permitted bool
-	Remote    bool
+	Permitted bool `json:"permitted"`
+	Remote    bool `json:"remote"`
 }
 
 type CombineInput struct {
@@ -44,8 +44,8 @@ type CombineInput struct {
 }
 
 type CombineOutput struct {
-	Allowed bool
-	Total   string
+	Allowed bool   `json:"allowed"`
+	Total   string `json:"total"`
 }
 
 type DecideInput struct {
@@ -53,13 +53,13 @@ type DecideInput struct {
 }
 
 type DecideOutput struct {
-	Review bool
+	Review bool `json:"review"`
 }
 
 // ReviewOutput is the payload for SignalReview.
 type ReviewOutput struct {
-	Approved bool
-	Reviewer string
+	Approved bool   `json:"approved"`
+	Reviewer string `json:"reviewer"`
 }
 
 type ReleaseInput struct {
@@ -70,7 +70,7 @@ type ReleaseInput struct {
 }
 
 type ReleaseOutput struct {
-	Label string
+	Label string `json:"label"`
 }
 
 type DeclineInput struct {
@@ -78,7 +78,7 @@ type DeclineInput struct {
 }
 
 type DeclineOutput struct {
-	Reason string
+	Reason string `json:"reason"`
 }
 
 type AutomaticInput struct {
@@ -87,14 +87,14 @@ type AutomaticInput struct {
 }
 
 type AutomaticOutput struct {
-	Label string
+	Label string `json:"label"`
 }
 
 type BlockedInput struct {
 }
 
 type BlockedOutput struct {
-	Reason string
+	Reason string `json:"reason"`
 }
 
 type UnavailableInput struct {
@@ -102,7 +102,7 @@ type UnavailableInput struct {
 }
 
 type UnavailableOutput struct {
-	Reason string
+	Reason string `json:"reason"`
 }
 
 // Adapter supplies application operations. The generator provides native
@@ -118,4 +118,14 @@ type Adapter interface {
 	Automatic(sdk.StepContext, AutomaticInput) (AutomaticOutput, error)
 	Blocked(sdk.StepContext, BlockedInput) (BlockedOutput, error)
 	Unavailable(sdk.StepContext, UnavailableInput) (UnavailableOutput, error)
+}
+
+// Result holds exactly one completed terminal branch, including handled
+// failures. ReadResult checks version and shape, not business correctness.
+type Result struct {
+	Release     *ReleaseOutput     `json:"release,omitempty"`
+	Decline     *DeclineOutput     `json:"decline,omitempty"`
+	Automatic   *AutomaticOutput   `json:"automatic,omitempty"`
+	Blocked     *BlockedOutput     `json:"blocked,omitempty"`
+	Unavailable *UnavailableOutput `json:"unavailable,omitempty"`
 }

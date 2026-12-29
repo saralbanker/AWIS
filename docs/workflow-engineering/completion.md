@@ -87,3 +87,15 @@ application controls, integrate qualification and MCP, and run final gates.
   module parcel-probe used GOWORK=off, copied go.sum and offline resolution
   after an empty checksum setup failed. No business acceptance inferred.
   Next implement providers against examples/parcel/specs/requirements.md.
+- Generation checkpoint `2a001de`. Phases 3/6/9 · built providers from the
+  frozen parcel brief. A fresh verifier working from the brief and generated
+  contracts wrote independent_test.go outside Git before seeing providers.
+  Principal integrated it, added checked cleanup, simplified a declaration
+  for lint and ran it. The reviewer needed the projection's field path, so v2
+  now emits ReadResult with identity, status, exactly-one-branch and type
+  checks. Initial 89 cases expanded to 91. All 63 quote and 28 dispatch cases
+  passed plus overlap, timeout, panic, retry, early signals, cancellation,
+  simultaneous versions and CLI controls (parcel-execution3.jsonl, seven
+  race-tested packages, 142 tests/subtests, no skips). Real timeouts do not
+  terminate native code. Business operations are synthetic.
+  Next qualify a named application test locally and preserve fresh evidence.
