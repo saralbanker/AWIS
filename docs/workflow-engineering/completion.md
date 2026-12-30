@@ -13,9 +13,10 @@ exit statuses, skips, artifact hashes and test binaries.
 Verified local, tracking and remote `workflow-engineering` all pointed to
 `9e415e856a603b8765366ea4c44f5fbe307fd153`. Main `299edfb` had the tree
 of ancestor `719fa35`. Created `awis-product-completion` in a new sibling
-worktree. Of 13 pre-existing trees only AWIS-generation (docs/awis-review)
-and AWIS-productivity-trial (trial) showed changes. Both were untracked
-and preserved. No merge, tag, release, deployment or live MCP work.
+worktree. The saved list of 13 worktrees includes that new tree.
+Of the 12 original trees, only AWIS-generation (docs/awis-review) and
+AWIS-productivity-trial (trial) had changes. Both sets of untracked
+files were preserved. No merge, tag, release, deployment or live MCP work.
 
 Checked all four [preserved archive hashes](preservation.md). Historical
 inputs include the [architecture](unified/02-target-architecture.md),
@@ -32,7 +33,13 @@ Local replay used Linux amd64, Go 1.26.5, golangci-lint 2.12.2 and Python 3.14.
 
 The seven essential items in the initial ledger are **complete and verified**
 for the following subjects at `72ed599dc6b0ef68982b1829738e338bfc7db4c0`.
-The closing documentation and receipt follow the tested implementation.
+The subsequent documentation and receipt at
+`4592d662083910e48ff67bce5b3ab5ddd037254f` left all non-documentation
+files unchanged. Restoring the incremental Git bundle over the base and
+running all seven gates again on Linux reproduced all 49 file hashes for
+seven generated workflow versions, the same test classifications and four
+successful recovery cuts. The 19-stage run took 214 seconds. The guide
+commands also ran in fresh scratch space.
 
 | Item | Baseline | Executed acceptance |
 | --- | --- | --- |
@@ -166,12 +173,13 @@ comparisons and nine reused methods remain historical evidence.
 
 **Ready for founder release-candidate review on Linux.** The next decision
 is whether to adopt this opt-in Go profile and its compatibility boundary.
-The [hosted candidate checks](https://github.com/saralbanker/AWIS/actions/runs/52540480758)
-passed on Ubuntu and for documentation. macOS execution is outside this
-Linux assessment. A cross-build verified arm64 compilation of three
-executables and eight test binaries. Previous macOS jobs on `fca3401`
-and `8c537af` were cancelled before runner acquisition. GitHub reported
-hosted capacity constraints. No macOS execution credit was inferred.
+The [CI run on 4592d66](https://github.com/saralbanker/AWIS/actions/runs/52542718314)
+passed on Ubuntu, macOS and documentation lint. Only Linux ran the managed
+invoice and generation lifecycle jobs. Earlier macOS jobs on `fca3401`,
+`8c537af` and [`72ed599`](https://github.com/saralbanker/AWIS/actions/runs/52540480758)
+were cancelled before runner acquisition. GitHub reported capacity
+constraints. Ubuntu and documentation passed for each. The separate arm64
+cross-build of three executables and eight test binaries covers compilation.
 
 - **Essential gaps** — none outstanding for the Linux profile at the tested
   subject. Founder review precedes any compatibility commitment or merge.
@@ -186,12 +194,12 @@ hosted capacity constraints. No macOS execution credit was inferred.
   external effects, live MCP changes and public distribution. No public
   release, tag or deployment was performed.
 
-Start 2026-12-29 09:03:32 UTC. The review deadline moved to Dec 30
-14:00:44 UTC. Timing includes an observed gap from 09:46 to 14:00 UTC.
+Work began on 2026-12-29 at 09:03 UTC and resumed on Dec 30 at 09:46 UTC.
+Elapsed time includes session gaps on Dec 29 from 09:46 to 14:00 and from
+14:41 to the Dec 30 resumption. Some checks finished during the latter gap.
 The principal session used GPT-6 Codex. Four bounded agents investigated
-runtime behavior, authored parcel
-expectations, executed the editorial walkthrough and independently examined
-qualification. Only the expectation author left execution to the principal.
-No hosted model usage statement was available. Input, cached and uncached
+runtime behavior, authored parcel expectations, executed the editorial
+walkthrough and independently examined qualification. The principal ran
+the separately authored parcel cases. Input, cached and uncached
 input, output, reasoning tokens, total processed tokens, exact reasoning
-configuration, human review effort and actual charges are unknown.
+configuration, human review effort and actual charges are unavailable.
