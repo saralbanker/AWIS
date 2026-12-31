@@ -5,6 +5,7 @@ import http.client
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import os
+import re
 from pathlib import Path
 import socket
 import subprocess
@@ -58,12 +59,22 @@ def tunnel():
     (RUNTIME / "health.sock").unlink(missing_ok=True)
     key = Path(os.environ["CREDENTIALS_DIRECTORY"]) / "runtime-key"
     client = (CONFIG / "client").read_text().strip()
+    # The client validates secret references while loading the profile, before
+    # applying command-line overrides. Resolve the legacy reference without
+    # placing the credential value in either the profile or the environment.
+    profile = RUNTIME / "profile.yaml"
+    source = (CONFIG / "profile.yaml").read_text()
+    profile.write_text(re.sub(
+        r'(?m)^(\s*api_key:\s*["\']?)env:CONTROL_PLANE_API_KEY(?=["\' \t\r\n]|$)',
+        lambda match: match[1] + f"file:{key}",
+        source,
+    ))
     command = (
         f"/usr/bin/env -i {RELEASE}/awis mcp serve --stdio --development "
         f"--workspace {DATA}/remote-bundles --qualification-dir {DATA}/remote-jobs"
     )
     args = [
-        client, "run", "--profile-file", str(CONFIG / "profile.yaml"),
+        client, "run", "--profile-file", str(profile),
         "--control-plane.api-key", f"file:{key}",
         "--mcp.command", command, "--mcp.stdio-failure-policy=exit",
         "--health.unix-socket", str(RUNTIME / "health.sock"),
