@@ -1,0 +1,457 @@
+{
+  "phase": "Phase 4 - Signal Waiting and Long-Lived Workflows",
+  "results": [
+    {
+      "experiment_id": "P4-WAIT-IMPACT-0",
+      "passed": true,
+      "expected": "30/30 active workflows complete cleanly without being blocked by waiting instances",
+      "observed": "30/30 completed; idle tick p50=0.203ms p95=0.302ms; active e2e p50=4.032ms p95=10.556ms",
+      "metrics": {
+        "active_e2e_ms": {
+          "count": 30,
+          "min": 3.738,
+          "p50": 4.032,
+          "p95": 10.556,
+          "p99": 11.871,
+          "max": 11.871,
+          "mean": 4.59,
+          "stddev": 1.828,
+          "cv": 0.398,
+          "p95_sufficient_samples": true,
+          "p99_sufficient_samples": false
+        },
+        "db_bytes_parked": 4096,
+        "idle_tick_ms": {
+          "count": 30,
+          "min": 0.189,
+          "p50": 0.203,
+          "p95": 0.302,
+          "p99": 0.422,
+          "max": 0.422,
+          "mean": 0.217,
+          "stddev": 0.046,
+          "cv": 0.213,
+          "p95_sufficient_samples": true,
+          "p99_sufficient_samples": false
+        },
+        "rss_delta_bytes": 7942144,
+        "waiting_instances": 0,
+        "wal_bytes_parked": 259592
+      },
+      "resource_before": {
+        "rss_bytes": 16408576,
+        "heap_alloc_bytes": 631840,
+        "heap_inuse_bytes": 1253376,
+        "num_goroutine": 2,
+        "open_fds": 14,
+        "user_cpu_ms": 3.739,
+        "sys_cpu_ms": 6.498,
+        "db_bytes": 4096,
+        "wal_bytes": 259592,
+        "shm_bytes": 32768
+      },
+      "resource_after": {
+        "rss_bytes": 24350720,
+        "heap_alloc_bytes": 1975104,
+        "heap_inuse_bytes": 2637824,
+        "num_goroutine": 2,
+        "open_fds": 14,
+        "user_cpu_ms": 123.784,
+        "sys_cpu_ms": 31.49,
+        "db_bytes": 274432,
+        "wal_bytes": 4132392,
+        "shm_bytes": 32768
+      }
+    },
+    {
+      "experiment_id": "P4-WAIT-IMPACT-1",
+      "passed": true,
+      "expected": "30/30 active workflows complete cleanly without being blocked by waiting instances",
+      "observed": "30/30 completed; idle tick p50=0.215ms p95=0.358ms; active e2e p50=4.072ms p95=9.298ms",
+      "metrics": {
+        "active_e2e_ms": {
+          "count": 30,
+          "min": 3.789,
+          "p50": 4.072,
+          "p95": 9.298,
+          "p99": 12.556,
+          "max": 12.556,
+          "mean": 4.595,
+          "stddev": 1.797,
+          "cv": 0.391,
+          "p95_sufficient_samples": true,
+          "p99_sufficient_samples": false
+        },
+        "db_bytes_parked": 4096,
+        "idle_tick_ms": {
+          "count": 30,
+          "min": 0.2,
+          "p50": 0.215,
+          "p95": 0.358,
+          "p99": 0.387,
+          "max": 0.387,
+          "mean": 0.241,
+          "stddev": 0.05,
+          "cv": 0.208,
+          "p95_sufficient_samples": true,
+          "p99_sufficient_samples": false
+        },
+        "rss_delta_bytes": 212992,
+        "waiting_instances": 1,
+        "wal_bytes_parked": 416152
+      },
+      "resource_before": {
+        "rss_bytes": 23973888,
+        "heap_alloc_bytes": 2035368,
+        "heap_inuse_bytes": 2736128,
+        "num_goroutine": 2,
+        "open_fds": 14,
+        "user_cpu_ms": 128.206,
+        "sys_cpu_ms": 33.774,
+        "db_bytes": 4096,
+        "wal_bytes": 259592,
+        "shm_bytes": 32768
+      },
+      "resource_after": {
+        "rss_bytes": 24186880,
+        "heap_alloc_bytes": 946976,
+        "heap_inuse_bytes": 2146304,
+        "num_goroutine": 2,
+        "open_fds": 14,
+        "user_cpu_ms": 251.989,
+        "sys_cpu_ms": 58.111,
+        "db_bytes": 274432,
+        "wal_bytes": 4128272,
+        "shm_bytes": 32768
+      }
+    },
+    {
+      "experiment_id": "P4-WAIT-IMPACT-100",
+      "passed": true,
+      "expected": "30/30 active workflows complete cleanly without being blocked by waiting instances",
+      "observed": "30/30 completed; idle tick p50=0.139ms p95=0.158ms; active e2e p50=4.086ms p95=11.085ms",
+      "metrics": {
+        "active_e2e_ms": {
+          "count": 30,
+          "min": 3.814,
+          "p50": 4.086,
+          "p95": 11.085,
+          "p99": 12.017,
+          "max": 12.017,
+          "mean": 4.599,
+          "stddev": 1.905,
+          "cv": 0.414,
+          "p95_sufficient_samples": true,
+          "p99_sufficient_samples": false
+        },
+        "db_bytes_parked": 413696,
+        "idle_tick_ms": {
+          "count": 30,
+          "min": 0.134,
+          "p50": 0.139,
+          "p95": 0.158,
+          "p99": 0.167,
+          "max": 0.167,
+          "mean": 0.143,
+          "stddev": 0.009,
+          "cv": 0.062,
+          "p95_sufficient_samples": true,
+          "p99_sufficient_samples": false
+        },
+        "rss_delta_bytes": 851968,
+        "waiting_instances": 100,
+        "wal_bytes_parked": 4132392
+      },
+      "resource_before": {
+        "rss_bytes": 23838720,
+        "heap_alloc_bytes": 1010536,
+        "heap_inuse_bytes": 2260992,
+        "num_goroutine": 2,
+        "open_fds": 14,
+        "user_cpu_ms": 255.043,
+        "sys_cpu_ms": 62.171,
+        "db_bytes": 4096,
+        "wal_bytes": 259592,
+        "shm_bytes": 32768
+      },
+      "resource_after": {
+        "rss_bytes": 24690688,
+        "heap_alloc_bytes": 3159272,
+        "heap_inuse_bytes": 3915776,
+        "num_goroutine": 2,
+        "open_fds": 14,
+        "user_cpu_ms": 506.96,
+        "sys_cpu_ms": 122.51,
+        "db_bytes": 512000,
+        "wal_bytes": 4132392,
+        "shm_bytes": 32768
+      }
+    },
+    {
+      "experiment_id": "P4-WAIT-IMPACT-500",
+      "passed": true,
+      "expected": "30/30 active workflows complete cleanly without being blocked by waiting instances",
+      "observed": "30/30 completed; idle tick p50=0.224ms p95=0.253ms; active e2e p50=4.534ms p95=12.235ms",
+      "metrics": {
+        "active_e2e_ms": {
+          "count": 30,
+          "min": 4.314,
+          "p50": 4.534,
+          "p95": 12.235,
+          "p99": 12.307,
+          "max": 12.307,
+          "mean": 5.387,
+          "stddev": 2.253,
+          "cv": 0.418,
+          "p95_sufficient_samples": true,
+          "p99_sufficient_samples": false
+        },
+        "db_bytes_parked": 1400832,
+        "idle_tick_ms": {
+          "count": 30,
+          "min": 0.217,
+          "p50": 0.224,
+          "p95": 0.253,
+          "p99": 0.253,
+          "max": 0.253,
+          "mean": 0.227,
+          "stddev": 0.009,
+          "cv": 0.041,
+          "p95_sufficient_samples": true,
+          "p99_sufficient_samples": false
+        },
+        "rss_delta_bytes": 3125248,
+        "waiting_instances": 500,
+        "wal_bytes_parked": 4140632
+      },
+      "resource_before": {
+        "rss_bytes": 23879680,
+        "heap_alloc_bytes": 3220360,
+        "heap_inuse_bytes": 4022272,
+        "num_goroutine": 2,
+        "open_fds": 14,
+        "user_cpu_ms": 512.018,
+        "sys_cpu_ms": 124.559,
+        "db_bytes": 4096,
+        "wal_bytes": 259592,
+        "shm_bytes": 32768
+      },
+      "resource_after": {
+        "rss_bytes": 27004928,
+        "heap_alloc_bytes": 2675688,
+        "heap_inuse_bytes": 3670016,
+        "num_goroutine": 2,
+        "open_fds": 14,
+        "user_cpu_ms": 1344.552,
+        "sys_cpu_ms": 331.497,
+        "db_bytes": 1556480,
+        "wal_bytes": 4140632,
+        "shm_bytes": 32768
+      }
+    },
+    {
+      "experiment_id": "P4-SIGNAL-BURST-100",
+      "passed": true,
+      "expected": "100 waiting instances absorb burst signals and all 100 complete cleanly",
+      "observed": "waiting=100/100 completed=100/100 intake=3.55ms settle=194.26ms ticks=2",
+      "metrics": {
+        "count": 100,
+        "intake_ms": 3.547,
+        "settle_ms": 194.264,
+        "settle_ticks": 2,
+        "throughput_ips": 514.763
+      },
+      "resource_before": {
+        "rss_bytes": 0,
+        "heap_alloc_bytes": 0,
+        "heap_inuse_bytes": 0,
+        "num_goroutine": 0,
+        "open_fds": 0,
+        "user_cpu_ms": 0,
+        "sys_cpu_ms": 0,
+        "db_bytes": 0,
+        "wal_bytes": 0,
+        "shm_bytes": 0
+      },
+      "resource_after": {
+        "rss_bytes": 25944064,
+        "heap_alloc_bytes": 1010168,
+        "heap_inuse_bytes": 2236416,
+        "num_goroutine": 2,
+        "open_fds": 14,
+        "user_cpu_ms": 1630.751,
+        "sys_cpu_ms": 407.822,
+        "db_bytes": 606208,
+        "wal_bytes": 4140632,
+        "shm_bytes": 32768
+      }
+    },
+    {
+      "experiment_id": "P4-DUPLICATE-AND-POST-TERMINAL-SIGNAL",
+      "passed": true,
+      "expected": "exactly 1 SignalReceived and 1 WorkflowCompleted despite duplicate and post-terminal signals",
+      "observed": "status=completed sig_err=(\u003cnil\u003e,\u003cnil\u003e) post_err=\u003cnil\u003e sig_received=1 wf_completed=1 after_post=1 events_after=9",
+      "resource_before": {
+        "rss_bytes": 0,
+        "heap_alloc_bytes": 0,
+        "heap_inuse_bytes": 0,
+        "num_goroutine": 0,
+        "open_fds": 0,
+        "user_cpu_ms": 0,
+        "sys_cpu_ms": 0,
+        "db_bytes": 0,
+        "wal_bytes": 0,
+        "shm_bytes": 0
+      },
+      "resource_after": {
+        "rss_bytes": 0,
+        "heap_alloc_bytes": 0,
+        "heap_inuse_bytes": 0,
+        "num_goroutine": 0,
+        "open_fds": 0,
+        "user_cpu_ms": 0,
+        "sys_cpu_ms": 0,
+        "db_bytes": 0,
+        "wal_bytes": 0,
+        "shm_bytes": 0
+      }
+    },
+    {
+      "experiment_id": "P4-CANCEL-WHILE-WAITING",
+      "passed": true,
+      "expected": "waiting instance transitions cleanly to cancelled",
+      "observed": "cancel_err=\u003cnil\u003e status=cancelled",
+      "resource_before": {
+        "rss_bytes": 0,
+        "heap_alloc_bytes": 0,
+        "heap_inuse_bytes": 0,
+        "num_goroutine": 0,
+        "open_fds": 0,
+        "user_cpu_ms": 0,
+        "sys_cpu_ms": 0,
+        "db_bytes": 0,
+        "wal_bytes": 0,
+        "shm_bytes": 0
+      },
+      "resource_after": {
+        "rss_bytes": 0,
+        "heap_alloc_bytes": 0,
+        "heap_inuse_bytes": 0,
+        "num_goroutine": 0,
+        "open_fds": 0,
+        "user_cpu_ms": 0,
+        "sys_cpu_ms": 0,
+        "db_bytes": 0,
+        "wal_bytes": 0,
+        "shm_bytes": 0
+      }
+    },
+    {
+      "experiment_id": "P4-RESTART-WAIT-AND-DELIVER",
+      "passed": true,
+      "expected": "wait state persists across close/reopen and signal resumes to completed",
+      "observed": "before=waiting reopened=waiting final=completed recovery_and_complete_ms=4.92",
+      "resource_before": {
+        "rss_bytes": 0,
+        "heap_alloc_bytes": 0,
+        "heap_inuse_bytes": 0,
+        "num_goroutine": 0,
+        "open_fds": 0,
+        "user_cpu_ms": 0,
+        "sys_cpu_ms": 0,
+        "db_bytes": 0,
+        "wal_bytes": 0,
+        "shm_bytes": 0
+      },
+      "resource_after": {
+        "rss_bytes": 0,
+        "heap_alloc_bytes": 0,
+        "heap_inuse_bytes": 0,
+        "num_goroutine": 0,
+        "open_fds": 0,
+        "user_cpu_ms": 0,
+        "sys_cpu_ms": 0,
+        "db_bytes": 0,
+        "wal_bytes": 0,
+        "shm_bytes": 0
+      }
+    },
+    {
+      "experiment_id": "P4-REAL-TIMEOUT-FAIL-CONTINUE-BOUNDARY",
+      "passed": true,
+      "expected": "fail-\u003efailed, continue-\u003ecompleted, near-timeout signal-\u003ecompleted (real elapsed time)",
+      "observed": "timeout_fail=failed timeout_continue=completed near_timeout_signal=completed",
+      "resource_before": {
+        "rss_bytes": 0,
+        "heap_alloc_bytes": 0,
+        "heap_inuse_bytes": 0,
+        "num_goroutine": 0,
+        "open_fds": 0,
+        "user_cpu_ms": 0,
+        "sys_cpu_ms": 0,
+        "db_bytes": 0,
+        "wal_bytes": 0,
+        "shm_bytes": 0
+      },
+      "resource_after": {
+        "rss_bytes": 0,
+        "heap_alloc_bytes": 0,
+        "heap_inuse_bytes": 0,
+        "num_goroutine": 0,
+        "open_fds": 0,
+        "user_cpu_ms": 0,
+        "sys_cpu_ms": 0,
+        "db_bytes": 0,
+        "wal_bytes": 0,
+        "shm_bytes": 0
+      }
+    },
+    {
+      "experiment_id": "P4-ORPHAN-SIGNALS-500-TICK-COST",
+      "passed": true,
+      "expected": "observe whether undelivered orphan/post-terminal signals stay in inbox and add per-tick scan cost",
+      "observed": "500 undelivered signals -\u003e tick p50=9.585ms p95=10.572ms max=10.800ms",
+      "metrics": {
+        "orphan_signals": 500,
+        "tick_ms": {
+          "count": 30,
+          "min": 9.071,
+          "p50": 9.585,
+          "p95": 10.572,
+          "p99": 10.8,
+          "max": 10.8,
+          "mean": 9.611,
+          "stddev": 0.437,
+          "cv": 0.045,
+          "p95_sufficient_samples": true,
+          "p99_sufficient_samples": false
+        }
+      },
+      "resource_before": {
+        "rss_bytes": 0,
+        "heap_alloc_bytes": 0,
+        "heap_inuse_bytes": 0,
+        "num_goroutine": 0,
+        "open_fds": 0,
+        "user_cpu_ms": 0,
+        "sys_cpu_ms": 0,
+        "db_bytes": 0,
+        "wal_bytes": 0,
+        "shm_bytes": 0
+      },
+      "resource_after": {
+        "rss_bytes": 0,
+        "heap_alloc_bytes": 0,
+        "heap_inuse_bytes": 0,
+        "num_goroutine": 0,
+        "open_fds": 0,
+        "user_cpu_ms": 0,
+        "sys_cpu_ms": 0,
+        "db_bytes": 0,
+        "wal_bytes": 0,
+        "shm_bytes": 0
+      }
+    }
+  ],
+  "stderr_log_bytes": 1457717
+}

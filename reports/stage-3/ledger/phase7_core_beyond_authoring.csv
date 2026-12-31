@@ -1,0 +1,17 @@
+experiment_id,category,size,final_status,passed,steps_executed,peak_parallel,ticks,wall_ms,tick_p50_ms,tick_p95_ms,event_count,db_bytes,wal_bytes,register_err,submit_err,notes
+P7-SEQ-16,sequential_beyond_authoring,16,completed,True,16,1,16,16.501,0.945,1.348,34,4096,1446152,,,
+P7-SEQ-32,sequential_beyond_authoring,32,completed,True,32,1,32,32.073,0.931,1.512,66,4096,2603872,,,
+P7-SEQ-64,sequential_beyond_authoring,64,completed,True,64,1,64,78.688,1.021,1.582,130,233472,4120032,,,
+P7-SEQ-120,sequential_beyond_authoring,120,completed,True,120,1,120,173.387,1.244,1.843,242,307200,4124152,,,
+P7-SEQ-256,sequential_beyond_authoring,256,completed,True,256,1,256,501.695,1.686,2.812,514,466944,4140632,,,
+P7-SEQ-512,sequential_beyond_authoring,512,completed,True,512,1,512,1605.367,2.856,4.524,1026,823296,4144752,,,
+P7-SEQ-1024,sequential_beyond_authoring,1024,completed,True,1024,1,1024,5461.549,4.863,8.232,2050,1495040,4161232,,,
+P7-FORK-4-ARMS,fork_beyond_authoring,4,completed,True,6,4,3,87.365,28.485,30.622,14,0,0,,,completed all 4 arms + start + join; peak simultaneous=4 (defaultMaxParallel=4)
+P7-FORK-5-ARMS,fork_beyond_authoring,5,completed,True,7,4,4,114.967,28.047,30.312,16,0,0,,,completed all 5 arms + start + join; peak simultaneous=4 (defaultMaxParallel=4)
+P7-FORK-8-ARMS,fork_beyond_authoring,8,completed,True,10,4,4,117.652,28.811,30.308,22,0,0,,,completed all 8 arms + start + join; peak simultaneous=4 (defaultMaxParallel=4)
+P7-FORK-16-ARMS,fork_beyond_authoring,16,completed,True,18,4,6,177.597,29.557,31.237,38,0,0,,,completed all 16 arms + start + join; peak simultaneous=4 (defaultMaxParallel=4)
+P7-EXPONENTIAL-RETRY,retry_beyond_authoring,4,completed,True,4,0,0,160.527,0,0,10,0,0,,,expected backoff sum 20+40+80=140ms
+P7-WAIT-24H-CONTINUE,signal_beyond_authoring,24,completed,True,0,0,0,6.626,0,0,0,0,0,,,wait_status=waiting final=completed (real 24h timeout expiry NOT waited out)
+P7-ALT-MERGE,graph_beyond_authoring,4,failed,False,2,0,0,3.155,0,0,6,0,0,,,confirms all-parent join gate: status=failed executed=2 (merge unreachable when only left runs; dead-end check catches it if stalled)
+P7-NESTED-FORK,graph_beyond_authoring,7,completed,True,7,2,0,89.99,0,0,16,0,0,,,execution core runs nested fork cleanly even though authoring rejects it
+P7-CYCLE-2,invariant_check,2,,True,0,0,0,0,0,0,0,0,0,,"engine: Submit rejected p7.cycle2@1.0.0: [cycle] a.: step ""a"" participates in a transition cycle; [cycle] b.: step ""b"" participates in a transition cycle",rejected at Submit

@@ -1,0 +1,96 @@
+phase,experiment_id,revision,classification,passed,summary,receipt
+P1,P1-B06,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,"7/7 hashes identical, qual=passed 3/3 cases, gen=18.013ms",receipts/phase1_reproduction.json
+P1,P1-B08,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,"7/7 hashes identical, qual=passed 3/3 cases, gen=17.279ms",receipts/phase1_reproduction.json
+P1,P1-I03,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,"7/7 hashes identical, qual=passed 4/4 cases, gen=17.319ms",receipts/phase1_reproduction.json
+P1,P1-I04,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,"7/7 hashes identical, qual=passed 3/3 cases, gen=14.754ms",receipts/phase1_reproduction.json
+P1,P1-I06,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,"7/7 hashes identical, qual=passed 2/2 cases, gen=20.83ms",receipts/phase1_reproduction.json
+P1,P1-I08,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,"7/7 hashes identical, qual=passed 2/2 cases, gen=19.41ms",receipts/phase1_reproduction.json
+P1,P1-A01_linear-saga,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,"7/7 hashes identical, qual=passed 4/4 cases, gen=14.232ms",receipts/phase1_reproduction.json
+P1,P1-A05_linear-5undo,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,"7/7 hashes identical, qual=passed 1/1 cases, gen=15.3ms",receipts/phase1_reproduction.json
+P2,P2-SEQ-2-WARM,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,n=100 pass=100/100 exec_p50=1.973ms exec_p95=2.841ms exec_p99=10.042ms,receipts/phase2_sequential.json
+P2,P2-SEQ-4-WARM,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,n=100 pass=100/100 exec_p50=3.714ms exec_p95=10.198ms exec_p99=12.547ms,receipts/phase2_sequential.json
+P2,P2-SEQ-8-WARM,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,n=100 pass=100/100 exec_p50=7.238ms exec_p95=14.944ms exec_p99=15.721ms,receipts/phase2_sequential.json
+P2,P2-SEQ-12-WARM,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,n=100 pass=100/100 exec_p50=11.17ms exec_p95=18.755ms exec_p99=21.269ms,receipts/phase2_sequential.json
+P2,P2-SEQ-16-WARM,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,n=100 pass=100/100 exec_p50=15.021ms exec_p95=22.588ms exec_p99=23.463ms,receipts/phase2_sequential.json
+P2,P2-SEQ-2-COLD,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,n=10 pass=10/10 exec_p50=2.436ms exec_p95=2.75ms exec_p99=2.75ms,receipts/phase2_sequential.json
+P2,P2-SEQ-4-COLD,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,n=10 pass=10/10 exec_p50=4.377ms exec_p95=4.763ms exec_p99=4.763ms,receipts/phase2_sequential.json
+P2,P2-SEQ-8-COLD,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,n=10 pass=10/10 exec_p50=8.195ms exec_p95=9.025ms exec_p99=9.025ms,receipts/phase2_sequential.json
+P2,P2-SEQ-12-COLD,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,n=10 pass=10/10 exec_p50=11.943ms exec_p95=13.081ms exec_p99=13.081ms,receipts/phase2_sequential.json
+P2,P2-SEQ-16-COLD,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,n=10 pass=10/10 exec_p50=16.049ms exec_p95=16.885ms exec_p99=16.885ms,receipts/phase2_sequential.json
+P3,P3-INTRA-W1,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,conc=1 ok=1 fail=0 peak=1 wall=157.706ms tput=6.341/s,receipts/phase3_concurrency.json
+P3,P3-INTRA-W2,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,conc=1 ok=1 fail=0 peak=2 wall=160.075ms tput=6.247/s,receipts/phase3_concurrency.json
+P3,P3-INTRA-W4,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,conc=1 ok=1 fail=0 peak=4 wall=160.236ms tput=6.241/s,receipts/phase3_concurrency.json
+P3,P3-INTRA-W8,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,conc=1 ok=1 fail=0 peak=4 wall=218.233ms tput=4.582/s,receipts/phase3_concurrency.json
+P3,P3-INTER-1,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,conc=1 ok=1 fail=0 peak=1 wall=6.589ms tput=151.768/s,receipts/phase3_concurrency.json
+P3,P3-INTER-2,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,conc=2 ok=2 fail=0 peak=1 wall=8.01ms tput=249.688/s,receipts/phase3_concurrency.json
+P3,P3-INTER-4,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,conc=4 ok=4 fail=0 peak=1 wall=14.909ms tput=268.294/s,receipts/phase3_concurrency.json
+P3,P3-INTER-8,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,conc=8 ok=8 fail=0 peak=1 wall=27.191ms tput=294.215/s,receipts/phase3_concurrency.json
+P3,P3-INTER-16,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,conc=16 ok=16 fail=0 peak=1 wall=61.402ms tput=260.578/s,receipts/phase3_concurrency.json
+P3,P3-INTER-32,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,conc=32 ok=32 fail=0 peak=1 wall=118.309ms tput=270.478/s,receipts/phase3_concurrency.json
+P3,P3-INTER-64,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,conc=64 ok=64 fail=0 peak=1 wall=251.618ms tput=254.354/s,receipts/phase3_concurrency.json
+P3,P3-INTER-128,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,conc=128 ok=128 fail=0 peak=1 wall=502.004ms tput=254.978/s,receipts/phase3_concurrency.json
+P3,P3-INTER-256,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,conc=256 ok=256 fail=0 peak=1 wall=1010.081ms tput=253.445/s,receipts/phase3_concurrency.json
+P3,P3-INTER-512,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,conc=512 ok=512 fail=0 peak=1 wall=2084.18ms tput=245.66/s,receipts/phase3_concurrency.json
+P3,P3-INTER-1024,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,conc=1024 ok=1024 fail=0 peak=1 wall=4273.286ms tput=239.628/s,receipts/phase3_concurrency.json
+P3,P3-INTER-OVERLAP-8,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,conc=8 ok=8 fail=0 peak=1 wall=344.754ms tput=23.205/s,receipts/phase3_concurrency.json
+P3,P3-HOL-BLOCKING,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,conc=6 ok=6 fail=0 peak=1 wall=540.028ms tput=0/s,receipts/phase3_concurrency.json
+P3,P3-CONCURRENT-TICK-8,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,conc=8 ok=1 fail=0 peak=1 wall=155.904ms tput=0/s,receipts/phase3_concurrency.json
+P3,P3-MULTIHOST-SEPARATE-4x16,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,conc=64 ok=64 fail=0 peak=4 wall=790.401ms tput=80.972/s,receipts/phase3_concurrency.json
+P3,P3-MULTIHOST-SHARED-DB-2,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,expected_unsupported,False,conc=20 ok=1 fail=19 peak=2 wall=197.991ms tput=5.051/s,receipts/phase3_concurrency.json
+P4,P4-WAIT-IMPACT-0,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,30/30 completed; idle tick p50=0.274ms p95=0.398ms; active e2e p50=4.134ms p95=502.424ms,receipts/phase4_signals.json
+P4,P4-WAIT-IMPACT-1,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,30/30 completed; idle tick p50=0.197ms p95=0.226ms; active e2e p50=4.188ms p95=519.806ms,receipts/phase4_signals.json
+P4,P4-WAIT-IMPACT-100,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,30/30 completed; idle tick p50=0.130ms p95=0.156ms; active e2e p50=4.066ms p95=13.756ms,receipts/phase4_signals.json
+P4,P4-WAIT-IMPACT-500,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,30/30 completed; idle tick p50=0.213ms p95=0.234ms; active e2e p50=4.377ms p95=24.400ms,receipts/phase4_signals.json
+P4,P4-SIGNAL-BURST-100,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,waiting=100/100 completed=100/100 intake=3.22ms settle=271.10ms ticks=2,receipts/phase4_signals.json
+P4,P4-DUPLICATE-AND-POST-TERMINAL-SIGNAL,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,"status=completed sig_err=(<nil>,<nil>) post_err=<nil> sig_received=1 wf_completed=1 after_post=1 events_after=9",receipts/phase4_signals.json
+P4,P4-CANCEL-WHILE-WAITING,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,cancel_err=<nil> status=cancelled,receipts/phase4_signals.json
+P4,P4-RESTART-WAIT-AND-DELIVER,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,before=waiting reopened=waiting final=completed recovery_and_complete_ms=6.56,receipts/phase4_signals.json
+P4,P4-REAL-TIMEOUT-FAIL-CONTINUE-BOUNDARY,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,timeout_fail=failed timeout_continue=completed near_timeout_signal=completed,receipts/phase4_signals.json
+P4,P4-ORPHAN-SIGNALS-500-TICK-COST,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,500 undelivered signals -> tick p50=8.986ms p95=9.815ms max=10.240ms,receipts/phase4_signals.json
+P5,P5-FAIL-s0001,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=failed calls=1 WorkflowFailed=1 WorkflowCompleted=0,receipts/phase5_failures.json
+P5,P5-FAIL-s0002,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=failed calls=2 WorkflowFailed=1 WorkflowCompleted=0,receipts/phase5_failures.json
+P5,P5-FAIL-s0004,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=failed calls=4 WorkflowFailed=1 WorkflowCompleted=0,receipts/phase5_failures.json
+P5,P5-RETRY-SUCCESS,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=completed a_attempts=[1 2 3] total_calls=4,receipts/phase5_failures.json
+P5,P5-RETRY-EXHAUSTION,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=failed calls=3 WorkflowFailed=1,receipts/phase5_failures.json
+P5,P5-NATIVE-TIMEOUT,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=failed settled_in=53.00ms handler_completed_after_wait=1,receipts/phase5_failures.json
+P5,P5-CANCEL-DURING-ACTIVE,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=cancelled calls=1 events=[WorkflowStarted StepStarted:a StepCompleted:a WorkflowCancelled],receipts/phase5_failures.json
+P5,P5-ON-ERROR-ROUTE,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=completed executed=[risky recover],receipts/phase5_failures.json
+P5,P5-COMPENSATION-REVERSE-ORDER,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=compensated undo_order=[c b a],receipts/phase5_failures.json
+P5,P5-COMPENSATION-FAILURE,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=compensation_failed undo_order=[c b],receipts/phase5_failures.json
+P5,P5-PARALLEL-BRANCH-FAILURE,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=failed join_ran=false calls=5 wf_failed=1,receipts/phase5_failures.json
+P5,P5-FAILURE-ISOLATION-MIXED-20,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,completed=10 failed=10 mismatches=0,receipts/phase5_failures.json
+P6,P6-CLEAN-RESTART-BETWEEN-OPS,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,mid=running end=completed calls=4 events=10 monotonic=true recovery=4.82ms integrity=ok,receipts/phase6_recovery.json
+P6,P6-SIGKILL-MID-STEP,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=failed worker_crash=true calls_after_restart=0 events=6 recovery=3.28ms integrity=ok,receipts/phase6_recovery.json
+P6,P6-SIGKILL-MID-WAIT,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,reopen=waiting final=completed events=9 recovery=4.22ms integrity=ok,receipts/phase6_recovery.json
+P6,P6-SIGKILL-MID-COMPENSATION-REFUSAL,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=compensation_failed recovery_stopped=true undo_replayed=0 recovery=3.27ms integrity=ok,receipts/phase6_recovery.json
+P6,P6-RESTART-AROUND-RETRY,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,mid=running end=completed calls=2 attempt2=2 recovery=6.07ms integrity=ok,receipts/phase6_recovery.json
+P6,P6-RESTART-MULTI-VERSION,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,"v1=(1.0.0,1.0.0,completed) v2=(2.0.0,2.0.0,completed) recovery=7.05ms integrity=ok",receipts/phase6_recovery.json
+P6,P6-REPEATED-RESTART-16-STEPS,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=completed restarts=16 calls=16 total=103.77ms integrity=ok,receipts/phase6_recovery.json
+P7,P7-SEQ-16,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=completed steps=16 peak=1 wall=16.501ms,receipts/phase7_core_beyond_authoring.json
+P7,P7-SEQ-32,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=completed steps=32 peak=1 wall=32.073ms,receipts/phase7_core_beyond_authoring.json
+P7,P7-SEQ-64,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=completed steps=64 peak=1 wall=78.688ms,receipts/phase7_core_beyond_authoring.json
+P7,P7-SEQ-120,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=completed steps=120 peak=1 wall=173.387ms,receipts/phase7_core_beyond_authoring.json
+P7,P7-SEQ-256,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=completed steps=256 peak=1 wall=501.695ms,receipts/phase7_core_beyond_authoring.json
+P7,P7-SEQ-512,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=completed steps=512 peak=1 wall=1605.367ms,receipts/phase7_core_beyond_authoring.json
+P7,P7-SEQ-1024,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=completed steps=1024 peak=1 wall=5461.549ms,receipts/phase7_core_beyond_authoring.json
+P7,P7-FORK-4-ARMS,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=completed steps=6 peak=4 wall=87.365ms,receipts/phase7_core_beyond_authoring.json
+P7,P7-FORK-5-ARMS,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=completed steps=7 peak=4 wall=114.967ms,receipts/phase7_core_beyond_authoring.json
+P7,P7-FORK-8-ARMS,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=completed steps=10 peak=4 wall=117.652ms,receipts/phase7_core_beyond_authoring.json
+P7,P7-FORK-16-ARMS,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=completed steps=18 peak=4 wall=177.597ms,receipts/phase7_core_beyond_authoring.json
+P7,P7-EXPONENTIAL-RETRY,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=completed steps=4 peak=0 wall=160.527ms,receipts/phase7_core_beyond_authoring.json
+P7,P7-WAIT-24H-CONTINUE,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=completed steps=0 peak=0 wall=6.626ms,receipts/phase7_core_beyond_authoring.json
+P7,P7-ALT-MERGE,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,expected_unsupported,False,status=failed steps=2 peak=0 wall=3.155ms,receipts/phase7_core_beyond_authoring.json
+P7,P7-NESTED-FORK,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,status=completed steps=7 peak=2 wall=89.99ms,receipts/phase7_core_beyond_authoring.json
+P7,P7-CYCLE-2,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,"status= steps=0 peak=0 wall=0ms  engine: Submit rejected p7.cycle2@1.0.0: [cycle] a.: step ""a"" participates in a transition cycle; [cycle] b.: step ""b"" participates in a transition cycle",receipts/phase7_core_beyond_authoring.json
+P8,P8-SUSTAINED-60S,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,supported_bounded_capability,True,completed=7980 unexpected=0 avg_tps=132.897/s db=39.86MB,receipts/phase8_sustained_60s.json
+P8,P8-SUSTAINED-180S,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,supported_bounded_capability,True,completed=16535 unexpected=0 avg_tps=91.78/s db=82.63MB,receipts/phase8_sustained_180s.json
+P9,P9-RERUN-P4-WAIT-IMPACT-0,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,30/30 completed; idle tick p50=0.203ms p95=0.302ms; active e2e p50=4.032ms p95=10.556ms,receipts/phase9_phase4_rerun.json
+P9,P9-RERUN-P4-WAIT-IMPACT-1,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,30/30 completed; idle tick p50=0.215ms p95=0.358ms; active e2e p50=4.072ms p95=9.298ms,receipts/phase9_phase4_rerun.json
+P9,P9-RERUN-P4-WAIT-IMPACT-100,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,30/30 completed; idle tick p50=0.139ms p95=0.158ms; active e2e p50=4.086ms p95=11.085ms,receipts/phase9_phase4_rerun.json
+P9,P9-RERUN-P4-WAIT-IMPACT-500,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,30/30 completed; idle tick p50=0.224ms p95=0.253ms; active e2e p50=4.534ms p95=12.235ms,receipts/phase9_phase4_rerun.json
+P9,P9-RERUN-P4-SIGNAL-BURST-100,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,waiting=100/100 completed=100/100 intake=3.55ms settle=194.26ms ticks=2,receipts/phase9_phase4_rerun.json
+P9,P9-RERUN-P4-DUPLICATE-AND-POST-TERMINAL-SIGNAL,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,"status=completed sig_err=(<nil>,<nil>) post_err=<nil> sig_received=1 wf_completed=1 after_post=1 events_after=9",receipts/phase9_phase4_rerun.json
+P9,P9-RERUN-P4-CANCEL-WHILE-WAITING,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,cancel_err=<nil> status=cancelled,receipts/phase9_phase4_rerun.json
+P9,P9-RERUN-P4-RESTART-WAIT-AND-DELIVER,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,before=waiting reopened=waiting final=completed recovery_and_complete_ms=4.92,receipts/phase9_phase4_rerun.json
+P9,P9-RERUN-P4-REAL-TIMEOUT-FAIL-CONTINUE-BOUNDARY,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,timeout_fail=failed timeout_continue=completed near_timeout_signal=completed,receipts/phase9_phase4_rerun.json
+P9,P9-RERUN-P4-ORPHAN-SIGNALS-500-TICK-COST,d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00,verified_capability,True,500 undelivered signals -> tick p50=9.585ms p95=10.572ms max=10.800ms,receipts/phase9_phase4_rerun.json

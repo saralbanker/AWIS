@@ -1,0 +1,72 @@
+{
+  "campaign": "AWIS v1.0.0 — Stage 3: Execution Capacity, Stress, Reliability and Deployment Qualification",
+  "milestone": "v1.0.0",
+  "feature_freeze_preserved": true,
+  "production_source_modified": false,
+  "started_at": "2026-12-31T19:22:27+05:30",
+  "phase0_completed_at": "2026-12-31T19:23:26+05:30",
+  "git": {
+    "repository": "https://github.com/saralbanker/AWIS",
+    "tested_checkout": "/mnt/data/projects/AWIS/AWIS/AWIS-mcp-ops",
+    "tested_revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+    "tested_branch": "ops/local-mcp-qualification",
+    "working_tree_clean": true,
+    "stage2_report_commit": "2a9423f69274f5c1c8c350fa98f61eecdbc13782",
+    "stage2_report_branch": "reports/stage-2-qualification",
+    "stage2_sha256sums_verified": "385/385 OK",
+    "parent_workspace_note": "/mnt/data/projects/AWIS contains sibling git worktrees; /mnt/data/projects/AWIS/AWIS is at loop-a-final-qualification (9b370ff); Stage 3 targets AWIS-mcp-ops (d2ccfaa)."
+  },
+  "binary": {
+    "path": "/home/virus/.local/share/awis-mcp/releases/d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00/awis",
+    "sha256": "81e9acd1c1b86a0b1b2128d0cd5fbe7e711f4e45cb2a8b6ceb31dd2335f80772",
+    "version_output": "awis version 0.1.0-dev  go go1.26.5",
+    "size_bytes": 21728817
+  },
+  "environment": {
+    "os": "Linux archlinux 7.3.11-arch1-2 #1 SMP PREEMPT_DYNAMIC Thu, 24 Dec 2026 19:23:27 +0000 x86_64 GNU/Linux",
+    "cpu_model": "AMD Ryzen 7 7730U with Radeon Graphics",
+    "cpu_cores": 8,
+    "cpu_threads": 16,
+    "cpu_max_mhz": 4547.9458,
+    "memory_total": "15Gi",
+    "memory_available_baseline": "7.3Gi",
+    "swap_total": "15Gi",
+    "swap_used_baseline": "2.8Gi",
+    "disk_root_avail": "3.4G (93% used - avoided for Stage 3)",
+    "disk_mnt_data_avail": "55G (61% used - used for Stage 3)",
+    "disk_tmp_avail": "6.8G tmpfs",
+    "go_version": "go1.26.5 linux/amd64",
+    "go_mod_toolchain": "go1.26.4",
+    "sqlite_driver": "modernc.org/sqlite v1.53.0 (pure Go, no CGO)",
+    "idle_load_avg": "1.32, 1.84, 1.53",
+    "idle_cpu_pct": "95-99% idle"
+  },
+  "storage_and_engine_defaults": {
+    "sqlite_journal_mode": "WAL",
+    "sqlite_busy_timeout_ms": 5000,
+    "sqlite_txlock": "immediate",
+    "sqlite_synchronous": "NORMAL",
+    "sqlite_foreign_keys": "ON",
+    "sqlite_max_open_conns": 1,
+    "sqlite_db_file_mode": "0600",
+    "engine_default_tick_interval": "100ms",
+    "engine_default_max_parallel_steps": 4,
+    "engine_dispatcher_model": "single-goroutine serial tick (tickMu), serial instance loop, concurrent dispatch within one instance bounded by MaxParallelSteps with wg.Wait before settle",
+    "idempotency_ttl": "24h"
+  },
+  "isolation": {
+    "campaign_root": "/mnt/data/projects/AWIS/stage3-campaign",
+    "active_mcp_tunnel_untouched": true,
+    "active_mcp_tunnel_pid": 831912,
+    "remote_bundles_untouched": true,
+    "remote_jobs_untouched": true,
+    "stage2_campaign_untouched": true
+  },
+  "resource_budgets": {
+    "max_disk_growth_gb": 5,
+    "max_rss_abort_gb": 4,
+    "per_experiment_timeout_s": 180,
+    "sustained_test_max_duration_s": 300,
+    "note": "Progressive sustained test durations capped cleanly based on host memory/swap headroom and evidence yield; see decision ledger."
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "campaign_started_at": "2026-12-31T19:22:27+05:30",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "binary_sha256": "81e9acd1c1b86a0b1b2128d0cd5fbe7e711f4e45cb2a8b6ceb31dd2335f80772",
+  "telemetry_note": "Actual LLM billed token/reasoning token telemetry is NOT exposed by this execution environment and is reported as unavailable.",
+  "phase_durations_observed": [
+    {
+      "phase": "Phase 0 \u2014 Baseline, git/worktree audit, Stage 2 checksums",
+      "approx_wall_sec": 60,
+      "notes": "Verified clean AWIS-mcp-ops worktree at d2ccfaa and 385/385 Stage 2 SHA256SUMS OK."
+    },
+    {
+      "phase": "Phase 1 \u2014 Stage 2 reproduction (8 workflows)",
+      "wall_sec": 8.799,
+      "notes": "First attempt hit missing artifact_inventory.json on A01/A05 alternatives; switched to retained stage2-campaign bundles and re-ran cleanly (8/8 identical, 22/22 qual pass)."
+    },
+    {
+      "phase": "Harness design & compilation",
+      "approx_wall_sec": 180,
+      "notes": "Built standalone Go module importing public sdk and workflowhost; resolved offline GOMODCACHE via existing linux-clean-modules.QfbXya; used makeCompPlan JSON helper since sdk does not export CompensationStep."
+    },
+    {
+      "phase": "Phase 2 \u2014 Sequential execution capacity",
+      "approx_wall_sec": 9,
+      "notes": "10 configs (5 lengths x warm 100 + cold 10 = 550 instances)."
+    },
+    {
+      "phase": "Phase 3 \u2014 Concurrency, overlap & blocking",
+      "approx_wall_sec": 11,
+      "notes": "20 experiments scaling up to 1,024 concurrent instances."
+    },
+    {
+      "phase": "Phase 4 \u2014 Signal waiting & long-lived runs",
+      "approx_wall_sec": 6,
+      "notes": "10 experiments including real elapsed-time timeout settlement and 500-orphan-signal scan test."
+    },
+    {
+      "phase": "Phase 5 \u2014 Failure, retry, timeout & compensation",
+      "approx_wall_sec": 4,
+      "notes": "Initial run showed 2 harness bugs (shared flaky handler on step b; unmapped instance input in isolation test); fixed harness and re-ran 12/12 pass."
+    },
+    {
+      "phase": "Phase 6 \u2014 Persistence, crash & SIGKILL recovery",
+      "approx_wall_sec": 5,
+      "notes": "7 experiments including 3 real subprocess SIGKILL tests."
+    },
+    {
+      "phase": "Phase 7 \u2014 Execution Core beyond authoring",
+      "approx_wall_sec": 9,
+      "notes": "16 experiments up to 1,024-step sequential chain and 16-arm fork."
+    },
+    {
+      "phase": "Phase 8 \u2014 Sustained mixed workload (60s + 180s)",
+      "wall_sec": 240.204,
+      "notes": "Extended from 60s to 180s after observing monotonic HeapAlloc growth and 53% throughput decline; confirmed linear full-table-scan degradation."
+    },
+    {
+      "phase": "Phase 9 \u2014 Anomaly investigation & rerun",
+      "approx_wall_sec": 10,
+      "notes": "Inspected SQLite query plans & payloads for P3-MULTIHOST-SHARED-DB-2, P7-ALT-MERGE, P8 DB; re-ran Phase 4 confirming 502ms/519ms spikes were transient OS/IO jitter."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "decision": "Store all Stage 3 run DBs/artifacts on /mnt/data/projects/AWIS/stage3-campaign (55 GB free) rather than / (3.4 GB free, 93% full)."
+    },
+    {
+      "id": "D2",
+      "decision": "Keep AWIS production checkout untouched; build standalone Go harness using replace directive and public sdk + workflowhost packages."
+    },
+    {
+      "id": "D3",
+      "decision": "Fix 2 Phase 5 test-harness handler bugs rather than classifying harness mistakes as AWIS defects."
+    },
+    {
+      "id": "D4",
+      "decision": "Extend Phase 8 from 60s to 180s (capped before 15m/30m) because 60s+180s already conclusively proved O(N) full-table-scan tick degradation and monotonic retained-map growth without risking excessive disk/log wear."
+    },
+    {
+      "id": "D5",
+      "decision": "Exclude .db files, compiled binaries, and 50+ MB raw stderr logs from GitHub branch reports/stage-3-qualification; preserve them locally for independent review."
+    }
+  ],
+  "totals": {
+    "total_experiments": 95,
+    "verified_or_bounded_pass": 93,
+    "expected_unsupported": 2,
+    "unexpected_failures": 0,
+    "blocked": 0
+  }
+}

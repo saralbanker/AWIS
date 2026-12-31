@@ -1,0 +1,2700 @@
+{
+  "phase": "Phase 1 - Stage 2 Reproduction",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "binary_sha256": "81e9acd1c1b86a0b1b2128d0cd5fbe7e711f4e45cb2a8b6ceb31dd2335f80772",
+  "total_wall_ms": 8798.805,
+  "workflows_tested": 8,
+  "all_hashes_identical": 8,
+  "all_qual_passed": 8,
+  "results": [
+    {
+      "experiment_id": "P1-B06",
+      "workflow": "B06",
+      "bundle": "stage3-p1-b06-stock-audit",
+      "spec_sha256": "b30dc9e1e863b8ccdeb72dfe44276c87ef3bbcbe6d95eb01c90bf14dc3c20c2e",
+      "validate_error": false,
+      "validate_ms": 5.978,
+      "generate_error": false,
+      "generate_ms": 18.013,
+      "gen_file_count": 7,
+      "s2_file_count": 7,
+      "hash_matches": 7,
+      "hash_diffs": [],
+      "all_s2_files_identical": true,
+      "bundle_files": {
+        "README.md": "2e0d13f9cdf8db8c0391f2b5d9db4c85fb671b987b922a0be0ccfe10b15b55c1",
+        "bindings_gen.go": "c8bebb6533100f8d29acbb621777b5e67c68b2a78635b895603b858faa2f0136",
+        "compile_gen_test.go": "01c6610bc59dc68df4526347b7ba883476f1589da12e34db5672e18be2304f1d",
+        "contracts_gen.go": "b6eb7a5fa94d1d759ba21691d4a41bf38cc2115da673f6a874d9bebfa0483f35",
+        "host_gen.go": "79b691b0bdee3dba882a0ad59c5b5ca408ef0ebda13e7b51ab56496ba6b6a515",
+        "qualification.json": "c4b3c44804d935df4aae40328e88adbab87065520289c04c91c56529a786493f",
+        "workflow.intent.yaml": "47f519ac25924c8ee8ce395f4702485aef524014936454a26b4fd166af147c19"
+      },
+      "qual_start_error": false,
+      "qual_start_ms": 6.755,
+      "qual_job_id": "job-829154786",
+      "qual_status": "passed",
+      "qual_wall_ms": 759.313,
+      "qual_polls": 4,
+      "cases_passed": 3,
+      "cases_total": 3,
+      "qual_duration_ms": null,
+      "qual_receipt": {
+        "id": "job-829154786",
+        "check": "generated",
+        "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+        "status": "passed",
+        "started": "2026-12-31T13:54:23.431301327Z",
+        "elapsed_ms": 698,
+        "bundle": "stage3-p1-b06-stock-audit",
+        "workflow": {
+          "profile": "experimental-go-application-v2",
+          "namespace": "campaign",
+          "id": "stock-audit-intake",
+          "version": "1.0.0",
+          "requirements_sha256": "b30dc9e1e863b8ccdeb72dfe44276c87ef3bbcbe6d95eb01c90bf14dc3c20c2e",
+          "workflow_sha256": "684ffb023dbddfcdd6c0404abc8a98862d623102b63d5dc6b77ac28bae289abb"
+        },
+        "suite_sha256": "ff3072b1df0511f69ef03aa0401c37b80196c4f9fce3bfeff62525e4ccf7fc6f",
+        "build": "contract_passed",
+        "binary_sha256": "27a9d5eb18cabd6c2d0a97b03810aa9e561ba02acb40491332dc6e3251d7ada1",
+        "execution": {
+          "wall_ms": 224,
+          "user_cpu_ms": 80,
+          "system_cpu_ms": 36,
+          "peak_rss_bytes": 16654336
+        },
+        "cases": [
+          {
+            "name": "happy-path",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "completed": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "scan-manifest",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "scan-manifest",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "parse-sku-list",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "parse-sku-list",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "normalize-warehouse",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "normalize-warehouse",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "check-unit-labels",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "check-unit-labels",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "reconcile-shelf-count",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "reconcile-shelf-count",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "compute-variance-label",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "compute-variance-label",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "tag-audit-status",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "tag-audit-status",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "format-audit-sheet",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "format-audit-sheet",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "summarize-exceptions",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "summarize-exceptions",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "archive-audit-log",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "archive-audit-log",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowCompleted"
+              }
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 1,
+            "max_parallel_steps_per_instance": 1,
+            "elapsed_ms": 65.722212,
+            "terminal_instances_per_second": 15.215556043670594,
+            "p50_ms": 65.511035,
+            "p95_ms": 65.511035
+          },
+          {
+            "name": "fail-at-reconcile-shelf-count",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "failed": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "scan-manifest",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "scan-manifest",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "parse-sku-list",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "parse-sku-list",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "normalize-warehouse",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "normalize-warehouse",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "check-unit-labels",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "check-unit-labels",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "reconcile-shelf-count",
+                "attempt": 1
+              },
+              {
+                "type": "StepFailed",
+                "step": "reconcile-shelf-count",
+                "code": "handler_error",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowFailed",
+                "code": "handler_error"
+              }
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 1,
+            "max_parallel_steps_per_instance": 1,
+            "elapsed_ms": 30.24257,
+            "terminal_instances_per_second": 33.065972898467294,
+            "p50_ms": 30.064084,
+            "p95_ms": 30.064084
+          },
+          {
+            "name": "concurrent-4",
+            "passed": true,
+            "instances": 4,
+            "statuses": {
+              "completed": 4
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "scan-manifest",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "scan-manifest",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "parse-sku-list",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "parse-sku-list",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "normalize-warehouse",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "normalize-warehouse",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "check-unit-labels",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "check-unit-labels",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "reconcile-shelf-count",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "reconcile-shelf-count",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "compute-variance-label",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "compute-variance-label",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "tag-audit-status",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "tag-audit-status",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "format-audit-sheet",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "format-audit-sheet",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "summarize-exceptions",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "summarize-exceptions",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "archive-audit-log",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "archive-audit-log",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowCompleted"
+              }
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 1,
+            "max_parallel_steps_per_instance": 1,
+            "elapsed_ms": 95.364565,
+            "terminal_instances_per_second": 41.9443007997782,
+            "p50_ms": 93.416247,
+            "p95_ms": 94.785898
+          }
+        ]
+      }
+    },
+    {
+      "experiment_id": "P1-B08",
+      "workflow": "B08",
+      "bundle": "stage3-p1-b08-batch-traveler",
+      "spec_sha256": "7cdc75b610e8ad45eee114b104dc21b61dc866ae09e9d333b12bd0fb99aae1a3",
+      "validate_error": false,
+      "validate_ms": 10.275,
+      "generate_error": false,
+      "generate_ms": 17.279,
+      "gen_file_count": 7,
+      "s2_file_count": 7,
+      "hash_matches": 7,
+      "hash_diffs": [],
+      "all_s2_files_identical": true,
+      "bundle_files": {
+        "README.md": "dd969e846a6b5e8a1287bf1b4b385d591144c239f598ed6e1534490cd1b90bc2",
+        "bindings_gen.go": "f2942eeced27b5c9e8d5fab09109e65d3afba1cab51cdc4fbfecb37a5bdba596",
+        "compile_gen_test.go": "b9758e1cb18e2f2cf1180bc1bd7ad02b763c9c25027bc1f8772a215802f34f0d",
+        "contracts_gen.go": "debbaa917c407a83019af7aa712c6a7a0bc7cc224d94aa414ded9f9be684fb3c",
+        "host_gen.go": "7f33bda1e7afa713f507f7ce326c1e150b4f662167e01355a7944f4f5073e9c0",
+        "qualification.json": "b61e4f042775af4d468d9b963ba1449aba5e597f93b51173c5d58b42d993c6df",
+        "workflow.intent.yaml": "4945dbb5318c739ccdacce5019b526f253c7df48da0c857a00c4ab6853cd1f5d"
+      },
+      "qual_start_error": false,
+      "qual_start_ms": 8.855,
+      "qual_job_id": "job-4067071159",
+      "qual_status": "passed",
+      "qual_wall_ms": 1011.642,
+      "qual_polls": 5,
+      "cases_passed": 3,
+      "cases_total": 3,
+      "qual_duration_ms": null,
+      "qual_receipt": {
+        "id": "job-4067071159",
+        "check": "generated",
+        "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+        "status": "passed",
+        "started": "2026-12-31T13:54:24.22200319Z",
+        "elapsed_ms": 820,
+        "bundle": "stage3-p1-b08-batch-traveler",
+        "workflow": {
+          "profile": "experimental-go-application-v2",
+          "namespace": "campaign",
+          "id": "batch-traveler-compile",
+          "version": "1.0.0",
+          "requirements_sha256": "7cdc75b610e8ad45eee114b104dc21b61dc866ae09e9d333b12bd0fb99aae1a3",
+          "workflow_sha256": "05beb3b15f5a6a91658a47457bccf673fc0dc7a09903393271cf516b404acb24"
+        },
+        "suite_sha256": "3f9701c98356813fa440ff18e877180a92e2f1f5559e477e3732b98810753f85",
+        "build": "contract_passed",
+        "binary_sha256": "339ca901e743740929d8d91cc61b0c48ec1e8eff95d0e3db607ce04824e3dc81",
+        "execution": {
+          "wall_ms": 396,
+          "user_cpu_ms": 180,
+          "system_cpu_ms": 34,
+          "peak_rss_bytes": 17825792
+        },
+        "cases": [
+          {
+            "name": "happy-path",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "completed": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "order-intake",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "order-intake",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "verify-bom-revision",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "verify-bom-revision",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "check-lot-format",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "check-lot-format",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "record-raw-alloy",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "record-raw-alloy",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "record-heat-number",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "record-heat-number",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "verify-machine-code",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "verify-machine-code",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "record-tooling-tag",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "record-tooling-tag",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "check-coolant-spec",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "check-coolant-spec",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "verify-gauge-calibration",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "verify-gauge-calibration",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "record-operator-badge",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "record-operator-badge",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "record-shift-window",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "record-shift-window",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "compute-batch-code",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "compute-batch-code",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "format-qc-sheet",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "format-qc-sheet",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "tag-packaging-spec",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "tag-packaging-spec",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "generate-barcode-label",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "generate-barcode-label",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "finalize-traveler-packet",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "finalize-traveler-packet",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowCompleted"
+              }
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 1,
+            "max_parallel_steps_per_instance": 1,
+            "elapsed_ms": 108.721421,
+            "terminal_instances_per_second": 9.197819443511504,
+            "p50_ms": 108.457196,
+            "p95_ms": 108.457196
+          },
+          {
+            "name": "fail-at-verify-gauge-calibration",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "failed": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "order-intake",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "order-intake",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "verify-bom-revision",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "verify-bom-revision",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "check-lot-format",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "check-lot-format",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "record-raw-alloy",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "record-raw-alloy",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "record-heat-number",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "record-heat-number",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "verify-machine-code",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "verify-machine-code",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "record-tooling-tag",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "record-tooling-tag",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "check-coolant-spec",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "check-coolant-spec",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "verify-gauge-calibration",
+                "attempt": 1
+              },
+              {
+                "type": "StepFailed",
+                "step": "verify-gauge-calibration",
+                "code": "handler_error",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowFailed",
+                "code": "handler_error"
+              }
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 1,
+            "max_parallel_steps_per_instance": 1,
+            "elapsed_ms": 56.441758,
+            "terminal_instances_per_second": 17.717378682641318,
+            "p50_ms": 56.277991,
+            "p95_ms": 56.277991
+          },
+          {
+            "name": "concurrent-8",
+            "passed": true,
+            "instances": 8,
+            "statuses": {
+              "completed": 8
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "order-intake",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "order-intake",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "verify-bom-revision",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "verify-bom-revision",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "check-lot-format",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "check-lot-format",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "record-raw-alloy",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "record-raw-alloy",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "record-heat-number",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "record-heat-number",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "verify-machine-code",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "verify-machine-code",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "record-tooling-tag",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "record-tooling-tag",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "check-coolant-spec",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "check-coolant-spec",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "verify-gauge-calibration",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "verify-gauge-calibration",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "record-operator-badge",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "record-operator-badge",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "record-shift-window",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "record-shift-window",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "compute-batch-code",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "compute-batch-code",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "format-qc-sheet",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "format-qc-sheet",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "tag-packaging-spec",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "tag-packaging-spec",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "generate-barcode-label",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "generate-barcode-label",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "finalize-traveler-packet",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "finalize-traveler-packet",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowCompleted"
+              }
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 1,
+            "max_parallel_steps_per_instance": 1,
+            "elapsed_ms": 196.188909,
+            "terminal_instances_per_second": 40.77702476035483,
+            "p50_ms": 193.306438,
+            "p95_ms": 194.834216
+          }
+        ]
+      }
+    },
+    {
+      "experiment_id": "P1-I03",
+      "workflow": "I03",
+      "bundle": "stage3-p1-i03-claim-adjudication",
+      "spec_sha256": "f8a1441c8e4f8f1e717098f0fe73ad859c79ebd7ead470f2aca04118a260205c",
+      "validate_error": false,
+      "validate_ms": 6.159,
+      "generate_error": false,
+      "generate_ms": 17.319,
+      "gen_file_count": 7,
+      "s2_file_count": 7,
+      "hash_matches": 7,
+      "hash_diffs": [],
+      "all_s2_files_identical": true,
+      "bundle_files": {
+        "README.md": "6b59baf0d958d4c335c9cfb1bcc76348ca457d50d6f0c04abc61dc5ff7f67462",
+        "bindings_gen.go": "d7131deb6e41fca9c5567c22a22e8a339f683d59ee2ab26f0640313e88608095",
+        "compile_gen_test.go": "09b780d4501dbc297050cd2d4a43ba6c6cb9e3a01f2b1b195e74c6c37972e6c9",
+        "contracts_gen.go": "086a0b6f898409b46d4a01a7eba7bb8b3fddd61fd1c6a8985a9c4d1d8b3cc2ca",
+        "host_gen.go": "a63fb043683f193e9aceb7ceba27d3fea7f8881effaee26a35e2538d73cdfc2d",
+        "qualification.json": "67b9d5e48bdc24d7502f931083feba0c90e90a5c8f879c3a3591e02a82ef7cd4",
+        "workflow.intent.yaml": "b05d3acfbde166bb4e239be57312e898e5250b2f239c6fe7c21d89a189e1945f"
+      },
+      "qual_start_error": false,
+      "qual_start_ms": 4.932,
+      "qual_job_id": "job-2564795574",
+      "qual_status": "passed",
+      "qual_wall_ms": 2762.138,
+      "qual_polls": 12,
+      "cases_passed": 4,
+      "cases_total": 4,
+      "qual_duration_ms": null,
+      "qual_receipt": {
+        "id": "job-2564795574",
+        "check": "generated",
+        "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+        "status": "passed",
+        "started": "2026-12-31T13:54:25.254643956Z",
+        "elapsed_ms": 2561,
+        "bundle": "stage3-p1-i03-claim-adjudication",
+        "workflow": {
+          "profile": "experimental-go-application-v2",
+          "namespace": "campaign",
+          "id": "claim-adjudication-flow",
+          "version": "1.0.0",
+          "requirements_sha256": "f8a1441c8e4f8f1e717098f0fe73ad859c79ebd7ead470f2aca04118a260205c",
+          "workflow_sha256": "e443c29a1b5499e1297735197ee685da17b74c1948dc7ddaea5b7bc1a42660c8"
+        },
+        "suite_sha256": "d8ca7304ffad4199a52c60037a73daeb83afcc23dedffb868dfec99291979697",
+        "build": "contract_passed",
+        "binary_sha256": "58943634901bf90d28827e4928fac55d0f46315a92a6132eec5221e984bf18ff",
+        "execution": {
+          "wall_ms": 2126,
+          "user_cpu_ms": 233,
+          "system_cpu_ms": 90,
+          "peak_rss_bytes": 17166336
+        },
+        "cases": [
+          {
+            "name": "covered-restart-at-wait-approved",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "completed": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "validate-claim",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "validate-claim",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "assess-policy",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "assess-policy",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "estimate-loss",
+                "attempt": 1
+              },
+              {
+                "type": "StepFailed",
+                "step": "estimate-loss",
+                "code": "handler_error",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "estimate-loss",
+                "attempt": 2
+              },
+              {
+                "type": "StepCompleted",
+                "step": "estimate-loss",
+                "attempt": 2
+              },
+              {
+                "type": "StepStarted",
+                "step": "await-adjuster-signoff",
+                "attempt": 1
+              },
+              {
+                "type": "SignalReceived"
+              },
+              {
+                "type": "StepCompleted",
+                "step": "await-adjuster-signoff",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "approve-payout",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "approve-payout",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowCompleted"
+              }
+            ],
+            "reopened_at_wait": true,
+            "max_active_adapters": 1,
+            "max_parallel_steps_per_instance": 1,
+            "elapsed_ms": 41.829704,
+            "terminal_instances_per_second": 23.90645652190128,
+            "p50_ms": 41.670125,
+            "p95_ms": 41.670125
+          },
+          {
+            "name": "not-covered-denied",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "completed": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "validate-claim",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "validate-claim",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "assess-policy",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "assess-policy",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "deny-claim",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "deny-claim",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowCompleted"
+              }
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 1,
+            "max_parallel_steps_per_instance": 1,
+            "elapsed_ms": 16.395663,
+            "terminal_instances_per_second": 60.99173909588164,
+            "p50_ms": 16.316945,
+            "p95_ms": 16.316945
+          },
+          {
+            "name": "validation-on-error-routes-terminal",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "completed": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "validate-claim",
+                "attempt": 1
+              },
+              {
+                "type": "StepFailed",
+                "step": "validate-claim",
+                "code": "handler_error",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "malformed-claim-reject",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "malformed-claim-reject",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowCompleted"
+              }
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 1,
+            "max_parallel_steps_per_instance": 1,
+            "elapsed_ms": 8.701857,
+            "terminal_instances_per_second": 114.91799968673352,
+            "p50_ms": 8.637026,
+            "p95_ms": 8.637026
+          },
+          {
+            "name": "signal-timeout-fails",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "failed": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "validate-claim",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "validate-claim",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "assess-policy",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "assess-policy",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "estimate-loss",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "estimate-loss",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "await-adjuster-signoff",
+                "attempt": 1
+              },
+              {
+                "type": "StepFailed",
+                "step": "await-adjuster-signoff",
+                "code": "signal_timeout",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowFailed",
+                "code": "signal_timeout"
+              }
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 1,
+            "max_parallel_steps_per_instance": 1,
+            "elapsed_ms": 2025.176216,
+            "terminal_instances_per_second": 0.4937841912715807,
+            "p50_ms": 2025.038298,
+            "p95_ms": 2025.038298
+          }
+        ]
+      }
+    },
+    {
+      "experiment_id": "P1-I04",
+      "workflow": "I04",
+      "bundle": "stage3-p1-i04-release-gate",
+      "spec_sha256": "ee93c0d7dc062094ff4f522a9ff74033667c1d5c91ca60c078599b9366836f32",
+      "validate_error": false,
+      "validate_ms": 6.694,
+      "generate_error": false,
+      "generate_ms": 14.754,
+      "gen_file_count": 7,
+      "s2_file_count": 7,
+      "hash_matches": 7,
+      "hash_diffs": [],
+      "all_s2_files_identical": true,
+      "bundle_files": {
+        "README.md": "413a091d85b74d5655918e52b75b5fbd17be8b4c0e4153afce1fcdf21bbfc848",
+        "bindings_gen.go": "27848dead83cd4be9fa9de123fb1b8d383dc8d9445de9a708a6c457e94d96a02",
+        "compile_gen_test.go": "8e1a35ef2bd93641d8bc5bedc074b52bcfe43aa9e5096ea5971b845757a4379e",
+        "contracts_gen.go": "b95cb9800c24f0b09c4dfcb372510df3b0c9452164af7b186268c5505ae517c4",
+        "host_gen.go": "aab2ce2a7e4dbbc6dd8223c587751cabd8cb8d2a6248101978eb6eb272ed8498",
+        "qualification.json": "192555edfc1feb21ed7d825abbdb1e5557504b6ac55b66935cd0108c82f4a41d",
+        "workflow.intent.yaml": "ccae011efaf980dd051be65269387ff712dbf4ff9c7f648e72aae325dd095676"
+      },
+      "qual_start_error": false,
+      "qual_start_ms": 6.852,
+      "qual_job_id": "job-2167930811",
+      "qual_status": "passed",
+      "qual_wall_ms": 759.972,
+      "qual_polls": 4,
+      "cases_passed": 3,
+      "cases_total": 3,
+      "qual_duration_ms": null,
+      "qual_receipt": {
+        "id": "job-2167930811",
+        "check": "generated",
+        "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+        "status": "passed",
+        "started": "2026-12-31T13:54:28.041335488Z",
+        "elapsed_ms": 647,
+        "bundle": "stage3-p1-i04-release-gate",
+        "workflow": {
+          "profile": "experimental-go-application-v2",
+          "namespace": "campaign",
+          "id": "release-gate-parallel",
+          "version": "1.0.0",
+          "requirements_sha256": "ee93c0d7dc062094ff4f522a9ff74033667c1d5c91ca60c078599b9366836f32",
+          "workflow_sha256": "85a831e75f1fc9ebdf4fa5332b344571a586e6ee7a20beb6c413b64e6a7258da"
+        },
+        "suite_sha256": "cd2618e666973dfeb654322a46dc78c2bcbcead8ba0994b7ff6c7526118e9195",
+        "build": "contract_passed",
+        "binary_sha256": "c23862af9b0ea4ab0e281a7bfe7c93b98e6e6a39fc25828407dc19bb165f1159",
+        "execution": {
+          "wall_ms": 211,
+          "user_cpu_ms": 30,
+          "system_cpu_ms": 22,
+          "peak_rss_bytes": 15163392
+        },
+        "cases": [
+          {
+            "name": "all-3-arms-parallel-promote",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "completed": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "checkout-tag",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "checkout-tag",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "unit-suite",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "lint-scan",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "license-audit",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "unit-suite",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "lint-scan",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "license-audit",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "aggregate-gate",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "aggregate-gate",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "promote-release",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "promote-release",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowCompleted"
+              }
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 3,
+            "max_parallel_steps_per_instance": 3,
+            "elapsed_ms": 146.758986,
+            "terminal_instances_per_second": 6.8138928133504555,
+            "p50_ms": 146.602342,
+            "p95_ms": 146.602342
+          },
+          {
+            "name": "lint-fails-gate-blocks",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "completed": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "checkout-tag",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "checkout-tag",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "unit-suite",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "lint-scan",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "license-audit",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "unit-suite",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "lint-scan",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "license-audit",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "aggregate-gate",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "aggregate-gate",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "block-release",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "block-release",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowCompleted"
+              }
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 1,
+            "max_parallel_steps_per_instance": 1,
+            "elapsed_ms": 24.817715,
+            "terminal_instances_per_second": 40.29379820019692,
+            "p50_ms": 24.706195,
+            "p95_ms": 24.706195
+          },
+          {
+            "name": "checkout-error-routes-alert",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "completed": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "checkout-tag",
+                "attempt": 1
+              },
+              {
+                "type": "StepFailed",
+                "step": "checkout-tag",
+                "code": "handler_error",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "checkout-failed",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "checkout-failed",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowCompleted"
+              }
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 1,
+            "max_parallel_steps_per_instance": 1,
+            "elapsed_ms": 8.388509,
+            "terminal_instances_per_second": 119.21069644200178,
+            "p50_ms": 8.326532,
+            "p95_ms": 8.326532
+          }
+        ]
+      }
+    },
+    {
+      "experiment_id": "P1-I06",
+      "workflow": "I06",
+      "bundle": "stage3-p1-i06-telecom-provision",
+      "spec_sha256": "05fc4d70b91c08e215dc390198dafc5cdd91741c170f4627139ba2c59eca77cc",
+      "validate_error": false,
+      "validate_ms": 8.429,
+      "generate_error": false,
+      "generate_ms": 20.83,
+      "gen_file_count": 7,
+      "s2_file_count": 7,
+      "hash_matches": 7,
+      "hash_diffs": [],
+      "all_s2_files_identical": true,
+      "bundle_files": {
+        "README.md": "eaaa7dbd10d673b959b80496ed56069068f6379c3cc425feb91fb9cfab83099b",
+        "bindings_gen.go": "aa544d2547c5323ab0311ceea5a0212662b67df2c35a148d540ca77afb8ee6c3",
+        "compile_gen_test.go": "e14fe7b08c4e684f0660a03cae7906210f14d09b47039d583ee4d94340f1c702",
+        "contracts_gen.go": "80d8c0116956e6662d945c9834e2050f898b29c12ffd4f75163efa2602bf2c53",
+        "host_gen.go": "6a146d8bd894d274193f5231d51525388e75b1ca9670b61c5fd4dba604f187f7",
+        "qualification.json": "57476a83b7778b52414454813d46d4f3b41e3090f962910995da1c33ae0ccaaf",
+        "workflow.intent.yaml": "3b3363371c30f0ef0497212f460419b4c15d84c640a97192b566d831a4e2da52"
+      },
+      "qual_start_error": false,
+      "qual_start_ms": 6.566,
+      "qual_job_id": "job-2121447966",
+      "qual_status": "passed",
+      "qual_wall_ms": 1009.686,
+      "qual_polls": 5,
+      "cases_passed": 2,
+      "cases_total": 2,
+      "qual_duration_ms": null,
+      "qual_receipt": {
+        "id": "job-2121447966",
+        "check": "generated",
+        "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+        "status": "passed",
+        "started": "2026-12-31T13:54:28.831604919Z",
+        "elapsed_ms": 863,
+        "bundle": "stage3-p1-i06-telecom-provision",
+        "workflow": {
+          "profile": "experimental-go-application-v2",
+          "namespace": "campaign",
+          "id": "subscriber-provisioning",
+          "version": "1.0.0",
+          "requirements_sha256": "05fc4d70b91c08e215dc390198dafc5cdd91741c170f4627139ba2c59eca77cc",
+          "workflow_sha256": "4766628e032d7e2200047daa67b7a2b1e11fd5f4e8b1703233e298f372a2289e"
+        },
+        "suite_sha256": "a5a9cc18770e1ea5e3656af1524ec65b149e2efd8ef6438c6a62b1cc6f9dadb1",
+        "build": "contract_passed",
+        "binary_sha256": "cbe6e06b23615c6fc972519ad07c73a245ddd8280349dcbec66ec45e526f7dcf",
+        "execution": {
+          "wall_ms": 237,
+          "user_cpu_ms": 37,
+          "system_cpu_ms": 11,
+          "peak_rss_bytes": 15577088
+        },
+        "cases": [
+          {
+            "name": "four-arm-parallel-activated",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "completed": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "validate-order",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "validate-order",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "check-line-capacity",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "check-line-capacity",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "assign-number",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "reserve-bandwidth",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "configure-voicemail",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "provision-callerid",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "assign-number",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "reserve-bandwidth",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "configure-voicemail",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "provision-callerid",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "activate-profile",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "activate-profile",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "await-install-confirm",
+                "attempt": 1
+              },
+              {
+                "type": "SignalReceived"
+              },
+              {
+                "type": "StepCompleted",
+                "step": "await-install-confirm",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "verify-dialtone",
+                "attempt": 1
+              },
+              {
+                "type": "StepFailed",
+                "step": "verify-dialtone",
+                "code": "handler_error",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "verify-dialtone",
+                "attempt": 2
+              },
+              {
+                "type": "StepCompleted",
+                "step": "verify-dialtone",
+                "attempt": 2
+              },
+              {
+                "type": "StepStarted",
+                "step": "send-activation",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "send-activation",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowCompleted"
+              }
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 4,
+            "max_parallel_steps_per_instance": 4,
+            "elapsed_ms": 171.594935,
+            "terminal_instances_per_second": 5.827677839092395,
+            "p50_ms": 171.385272,
+            "p95_ms": 171.385272
+          },
+          {
+            "name": "dialtone-fail-opens-ticket",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "completed": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "validate-order",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "validate-order",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "check-line-capacity",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "check-line-capacity",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "assign-number",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "reserve-bandwidth",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "configure-voicemail",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "provision-callerid",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "assign-number",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "reserve-bandwidth",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "configure-voicemail",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "provision-callerid",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "activate-profile",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "activate-profile",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "await-install-confirm",
+                "attempt": 1
+              },
+              {
+                "type": "SignalReceived"
+              },
+              {
+                "type": "StepCompleted",
+                "step": "await-install-confirm",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "verify-dialtone",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "verify-dialtone",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "open-field-ticket",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "open-field-ticket",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowCompleted"
+              }
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 1,
+            "max_parallel_steps_per_instance": 1,
+            "elapsed_ms": 42.899212,
+            "terminal_instances_per_second": 23.310451483351258,
+            "p50_ms": 42.766883,
+            "p95_ms": 42.766883
+          }
+        ]
+      }
+    },
+    {
+      "experiment_id": "P1-I08",
+      "workflow": "I08",
+      "bundle": "stage3-p1-i08-bridge-inspection",
+      "spec_sha256": "1070926a6fc1b385c8c71a7219e7a1fea6ad835f177dc279904de4177f2540ae",
+      "validate_error": false,
+      "validate_ms": 6.982,
+      "generate_error": false,
+      "generate_ms": 19.41,
+      "gen_file_count": 7,
+      "s2_file_count": 7,
+      "hash_matches": 7,
+      "hash_diffs": [],
+      "all_s2_files_identical": true,
+      "bundle_files": {
+        "README.md": "f40a031ff252668822ab4cc788c05dd928026c0486433e91fc4e1ba23a16e046",
+        "bindings_gen.go": "38d89a9beddc2e503f12ae80a98b145375431de2b79b48884366bb61a533708a",
+        "compile_gen_test.go": "ece3ef9a20ac5b230b7be67dac0756d314ef61121d47bff453c90eab14379d20",
+        "contracts_gen.go": "76d69efd6387ab1579b54f72b4e33a7122463b6577256f6204e1602dd9352b06",
+        "host_gen.go": "20d7c60ad520ef7dbbe50a2626667b357d13d15e0c20a682390f5c636d2d4f5f",
+        "qualification.json": "8226db3965a94021f4e9b27d009290e9e796f3c094f20bfd044fd2873f5b8ac0",
+        "workflow.intent.yaml": "ff990b5c324afd50db8534d077173c6ca817bbd7b2425f590419a114f0b86bb4"
+      },
+      "qual_start_error": false,
+      "qual_start_ms": 9.529,
+      "qual_job_id": "job-460868608",
+      "qual_status": "passed",
+      "qual_wall_ms": 1012.576,
+      "qual_polls": 5,
+      "cases_passed": 2,
+      "cases_total": 2,
+      "qual_duration_ms": null,
+      "qual_receipt": {
+        "id": "job-460868608",
+        "check": "generated",
+        "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+        "status": "passed",
+        "started": "2026-12-31T13:54:29.871799988Z",
+        "elapsed_ms": 756,
+        "bundle": "stage3-p1-i08-bridge-inspection",
+        "workflow": {
+          "profile": "experimental-go-application-v2",
+          "namespace": "campaign",
+          "id": "bridge-inspection-campaign",
+          "version": "1.0.0",
+          "requirements_sha256": "1070926a6fc1b385c8c71a7219e7a1fea6ad835f177dc279904de4177f2540ae",
+          "workflow_sha256": "c8a42a3b9a9a2adb6e22663422fc2e5978a3e94c7806a55c9c7219312f551036"
+        },
+        "suite_sha256": "8d5a8f6a33f09f882f549ea041bb941d9a87df2deecd40d7288c2662ff6d64ba",
+        "build": "contract_passed",
+        "binary_sha256": "c36bb1c6142656cd44d8f6fb0d3d0e79db723f9f63a3c9674487bfbed4372be4",
+        "execution": {
+          "wall_ms": 289,
+          "user_cpu_ms": 50,
+          "system_cpu_ms": 17,
+          "peak_rss_bytes": 16187392
+        },
+        "cases": [
+          {
+            "name": "dense-4x2-parallel-repair",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "completed": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "intake-ticket",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "intake-ticket",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "verify-permit",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "verify-permit",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "scan-deck",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "scan-piers",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "scan-cables",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "scan-bearings",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "scan-deck",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "scan-piers",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "scan-cables",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "scan-bearings",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "score-deck",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "score-piers",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "score-cables",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "score-bearings",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "score-deck",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "score-piers",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "score-cables",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "score-bearings",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "score-structural-risk",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "score-structural-risk",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "await-engineer-review",
+                "attempt": 1
+              },
+              {
+                "type": "SignalReceived"
+              },
+              {
+                "type": "StepCompleted",
+                "step": "await-engineer-review",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "schedule-repair",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "schedule-repair",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "archive-report",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "archive-report",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowCompleted"
+              }
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 4,
+            "max_parallel_steps_per_instance": 4,
+            "elapsed_ms": 220.41276,
+            "terminal_instances_per_second": 4.5369424165824155,
+            "p50_ms": 220.177898,
+            "p95_ms": 220.177898
+          },
+          {
+            "name": "critical-risk-closure",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "completed": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "intake-ticket",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "intake-ticket",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "verify-permit",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "verify-permit",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "scan-deck",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "scan-piers",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "scan-cables",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "scan-bearings",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "scan-deck",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "scan-piers",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "scan-cables",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "scan-bearings",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "score-deck",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "score-piers",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "score-cables",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "score-bearings",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "score-deck",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "score-piers",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "score-cables",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "score-bearings",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "score-structural-risk",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "score-structural-risk",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "issue-closure-order",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "issue-closure-order",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowCompleted"
+              }
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 1,
+            "max_parallel_steps_per_instance": 1,
+            "elapsed_ms": 42.26419,
+            "terminal_instances_per_second": 23.660692420699416,
+            "p50_ms": 42.079212,
+            "p95_ms": 42.079212
+          }
+        ]
+      }
+    },
+    {
+      "experiment_id": "P1-A01_linear-saga",
+      "workflow": "A01/linear-saga",
+      "bundle": "stage3-p1-a01-linear-saga",
+      "spec_sha256": "cf69aafbae091bf05f1b1275a1f954586d52c87c9f25263a5cdc09d1eff1e7d6",
+      "validate_error": false,
+      "validate_ms": 4.584,
+      "generate_error": false,
+      "generate_ms": 14.232,
+      "gen_file_count": 7,
+      "s2_file_count": 7,
+      "hash_matches": 7,
+      "hash_diffs": [],
+      "all_s2_files_identical": true,
+      "bundle_files": {
+        "README.md": "aa1e66c8773a58d771bd45237a245e337e5d1e0d81470c29d7ceaa1df83f49f1",
+        "bindings_gen.go": "19cab7656828568408caa6ae12de6b4fd893f738b69f25b6bd2950613b0ed7f7",
+        "compile_gen_test.go": "2d37e1d25702c824b1b6ed2b2db3ea1d2178a95653de5ac3bab2814acb5cea84",
+        "contracts_gen.go": "60d3d99587fbdf71988964eb2767b4857ff8d87da8e923d90f95a1812b9d34b1",
+        "host_gen.go": "0ced168eb065ef1eddf7f5619294fe02ea93d4747cc7721132acd2a3685cfaba",
+        "qualification.json": "874691e1c94c8ad527e0dc2fd4ce9ddb4ea1b93c4c17a8e163c2d6ed7112eb15",
+        "workflow.intent.yaml": "f923a9abe7e013de4138ab7ade5c7d73bfd8cf88a604a2e008ef6063e71ed1d3"
+      },
+      "qual_start_error": false,
+      "qual_start_ms": 3.694,
+      "qual_job_id": "job-3658392917",
+      "qual_status": "passed",
+      "qual_wall_ms": 756.213,
+      "qual_polls": 4,
+      "cases_passed": 4,
+      "cases_total": 4,
+      "qual_duration_ms": null,
+      "qual_receipt": {
+        "id": "job-3658392917",
+        "check": "generated",
+        "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+        "status": "passed",
+        "started": "2026-12-31T13:54:30.902367793Z",
+        "elapsed_ms": 551,
+        "bundle": "stage3-p1-a01-linear-saga",
+        "workflow": {
+          "profile": "experimental-go-application-v2",
+          "namespace": "campaign",
+          "id": "escrow-release-linear",
+          "version": "1.0.0",
+          "requirements_sha256": "cf69aafbae091bf05f1b1275a1f954586d52c87c9f25263a5cdc09d1eff1e7d6",
+          "workflow_sha256": "fe4e41a2dfd209de09dfcd3555ee65f462f31b0091fd7ae71c0ab28945e2f645"
+        },
+        "suite_sha256": "e942fae106000fe62c96cf886619e53ccd01781035d7e74042081ddc23ec9f4a",
+        "build": "contract_passed",
+        "binary_sha256": "a34266fdf2169206f0d32d215b8da7705f7c9e0442a552bd5ceffb9c4e01b654",
+        "execution": {
+          "wall_ms": 113,
+          "user_cpu_ms": 43,
+          "system_cpu_ms": 17,
+          "peak_rss_bytes": 15392768
+        },
+        "cases": [
+          {
+            "name": "happy-settle-no-undo",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "completed": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "reserve-budget",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "reserve-budget",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "lock-vendor-lot",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "lock-vendor-lot",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "record-escrow",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "record-escrow",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "settle-transfer",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "settle-transfer",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowCompleted"
+              }
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 1,
+            "max_parallel_steps_per_instance": 1,
+            "elapsed_ms": 23.288664,
+            "terminal_instances_per_second": 42.93934594101233,
+            "p50_ms": 23.167727,
+            "p95_ms": 23.167727
+          },
+          {
+            "name": "settle-fails-reverse-compensation",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "compensated": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "reserve-budget",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "reserve-budget",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "lock-vendor-lot",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "lock-vendor-lot",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "record-escrow",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "record-escrow",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "settle-transfer",
+                "attempt": 1
+              },
+              {
+                "type": "StepFailed",
+                "step": "settle-transfer",
+                "code": "handler_error",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowFailed",
+                "code": "handler_error"
+              },
+              {
+                "type": "WorkflowCompensating"
+              },
+              {
+                "type": "WorkflowCompensated"
+              }
+            ],
+            "undo": [
+              "record-escrow",
+              "lock-vendor-lot",
+              "reserve-budget"
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 1,
+            "max_parallel_steps_per_instance": 1,
+            "elapsed_ms": 24.028733,
+            "terminal_instances_per_second": 41.616842635856,
+            "p50_ms": 23.886205,
+            "p95_ms": 23.886205
+          },
+          {
+            "name": "partial-fail-only-completed-undone",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "compensated": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "reserve-budget",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "reserve-budget",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "lock-vendor-lot",
+                "attempt": 1
+              },
+              {
+                "type": "StepFailed",
+                "step": "lock-vendor-lot",
+                "code": "handler_error",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowFailed",
+                "code": "handler_error"
+              },
+              {
+                "type": "WorkflowCompensating"
+              },
+              {
+                "type": "WorkflowCompensated"
+              }
+            ],
+            "undo": [
+              "reserve-budget"
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 1,
+            "max_parallel_steps_per_instance": 1,
+            "elapsed_ms": 9.469629,
+            "terminal_instances_per_second": 105.60075796000034,
+            "p50_ms": 9.405599,
+            "p95_ms": 9.405599
+          },
+          {
+            "name": "undo-error-triggers-compensation-failed",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "compensation_failed": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "reserve-budget",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "reserve-budget",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "lock-vendor-lot",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "lock-vendor-lot",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "record-escrow",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "record-escrow",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "settle-transfer",
+                "attempt": 1
+              },
+              {
+                "type": "StepFailed",
+                "step": "settle-transfer",
+                "code": "handler_error",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowFailed",
+                "code": "handler_error"
+              },
+              {
+                "type": "WorkflowCompensating"
+              },
+              {
+                "type": "WorkflowCompensationFailed",
+                "step": "lock-vendor-lot",
+                "code": "handler_error"
+              }
+            ],
+            "undo": [
+              "record-escrow",
+              "lock-vendor-lot"
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 1,
+            "max_parallel_steps_per_instance": 1,
+            "elapsed_ms": 23.158038,
+            "terminal_instances_per_second": 43.18155104504103,
+            "p50_ms": 23.028125,
+            "p95_ms": 23.028125
+          }
+        ]
+      }
+    },
+    {
+      "experiment_id": "P1-A05_linear-5undo",
+      "workflow": "A05/linear-5undo",
+      "bundle": "stage3-p1-a05-linear-5undo",
+      "spec_sha256": "ccba4c68f3d3ac25c5d951899208342bb66600750684d6a7e4e3eed772a0ecaf",
+      "validate_error": false,
+      "validate_ms": 5.792,
+      "generate_error": false,
+      "generate_ms": 15.3,
+      "gen_file_count": 7,
+      "s2_file_count": 7,
+      "hash_matches": 7,
+      "hash_diffs": [],
+      "all_s2_files_identical": true,
+      "bundle_files": {
+        "README.md": "7a255d307e47332766863f948d4c91a104989d9073d6f6679df8d796e1ff27af",
+        "bindings_gen.go": "94c395df031bc6916e42c743815371f49a77e6cee97855761624f8bece6cc01c",
+        "compile_gen_test.go": "3ddeae559d3ec7ae5295219f9c4156c66a731647879e0b7587a9d22247c9f4a1",
+        "contracts_gen.go": "b70cf5f2344f6c9df63e64977446b319353515cf49f4e0208cbfb5012f94055f",
+        "host_gen.go": "77e926952e4d86d449111900b27ff6c2c46923c7d7f803cbc7444ae07984b2f6",
+        "qualification.json": "e3e20355f24f65409c31b6a23a1d22219837fb8528119d288627687fc659ad74",
+        "workflow.intent.yaml": "7875ec2d594aa2ec70992ebbf3aa1f96a007c072f7960cc6b46bd9286ef3846b"
+      },
+      "qual_start_error": false,
+      "qual_start_ms": 4.431,
+      "qual_job_id": "job-1789306006",
+      "qual_status": "passed",
+      "qual_wall_ms": 505.982,
+      "qual_polls": 3,
+      "cases_passed": 1,
+      "cases_total": 1,
+      "qual_duration_ms": null,
+      "qual_receipt": {
+        "id": "job-1789306006",
+        "check": "generated",
+        "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+        "status": "passed",
+        "started": "2026-12-31T13:54:31.685177008Z",
+        "elapsed_ms": 486,
+        "bundle": "stage3-p1-a05-linear-5undo",
+        "workflow": {
+          "profile": "experimental-go-application-v2",
+          "namespace": "campaign",
+          "id": "catastrophe-reinsurance-linear",
+          "version": "1.0.0",
+          "requirements_sha256": "ccba4c68f3d3ac25c5d951899208342bb66600750684d6a7e4e3eed772a0ecaf",
+          "workflow_sha256": "d32160296e5164256b7daba39d4bda9f2b15480ced594c3c4dc884c930cf1c64"
+        },
+        "suite_sha256": "60487b6211dfbd2e7b34a4101c6a99db4a56d40cc5c4cda1a0d74f38f969336a",
+        "build": "contract_passed",
+        "binary_sha256": "c1b1fea2cc910d0f54a2b61f80bb6e758d753e2a2f977a80aa03c4e112d2ccda",
+        "execution": {
+          "wall_ms": 52,
+          "user_cpu_ms": 15,
+          "system_cpu_ms": 8,
+          "peak_rss_bytes": 13340672
+        },
+        "cases": [
+          {
+            "name": "five-step-reverse-rollback",
+            "passed": true,
+            "instances": 1,
+            "statuses": {
+              "compensated": 1
+            },
+            "first_instance_events": [
+              {
+                "type": "WorkflowStarted"
+              },
+              {
+                "type": "StepStarted",
+                "step": "register-cat-event",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "register-cat-event",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "reserve-primary-layer",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "reserve-primary-layer",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "reserve-excess-layer",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "reserve-excess-layer",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "record-bordereau",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "record-bordereau",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "post-cedant-credit",
+                "attempt": 1
+              },
+              {
+                "type": "StepCompleted",
+                "step": "post-cedant-credit",
+                "attempt": 1
+              },
+              {
+                "type": "StepStarted",
+                "step": "update-solvency-ledger",
+                "attempt": 1
+              },
+              {
+                "type": "StepFailed",
+                "step": "update-solvency-ledger",
+                "code": "handler_error",
+                "attempt": 1
+              },
+              {
+                "type": "WorkflowFailed",
+                "code": "handler_error"
+              },
+              {
+                "type": "WorkflowCompensating"
+              },
+              {
+                "type": "WorkflowCompensated"
+              }
+            ],
+            "undo": [
+              "post-cedant-credit",
+              "record-bordereau",
+              "reserve-excess-layer",
+              "reserve-primary-layer",
+              "register-cat-event"
+            ],
+            "reopened_at_wait": false,
+            "max_active_adapters": 1,
+            "max_parallel_steps_per_instance": 1,
+            "elapsed_ms": 38.29058,
+            "terminal_instances_per_second": 26.11608390366508,
+            "p50_ms": 38.116694,
+            "p95_ms": 38.116694
+          }
+        ]
+      }
+    }
+  ]
+}

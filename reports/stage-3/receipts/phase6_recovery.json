@@ -1,0 +1,62 @@
+{
+  "phase": "Phase 6 - Persistence, Crash and Restart Recovery",
+  "results": [
+    {
+      "experiment_id": "P6-CLEAN-RESTART-BETWEEN-OPS",
+      "passed": true,
+      "expected": "resumes from s0003 after close/reopen, exactly 4 executions, monotonic events, integrity=ok",
+      "observed": "mid=running end=completed calls=4 events=10 monotonic=true recovery=4.82ms integrity=ok",
+      "recovery_ms": 4.818,
+      "db_integrity": "ok"
+    },
+    {
+      "experiment_id": "P6-SIGKILL-MID-STEP",
+      "passed": true,
+      "expected": "in-flight StepStarted settled as worker_crash (status=failed), 0 duplicate re-executions, integrity=ok",
+      "observed": "status=failed worker_crash=true calls_after_restart=0 events=6 recovery=3.28ms integrity=ok",
+      "recovery_ms": 3.283,
+      "db_integrity": "ok"
+    },
+    {
+      "experiment_id": "P6-SIGKILL-MID-WAIT",
+      "passed": true,
+      "expected": "wait survives SIGKILL; signal after restart resumes instance to completed, integrity=ok",
+      "observed": "reopen=waiting final=completed events=9 recovery=4.22ms integrity=ok",
+      "recovery_ms": 4.221,
+      "db_integrity": "ok"
+    },
+    {
+      "experiment_id": "P6-SIGKILL-MID-COMPENSATION-REFUSAL",
+      "passed": true,
+      "expected": "safety refusal: unknown undo-b outcome emits recovery_stopped (compensation_failed), 0 unsafe undo replays",
+      "observed": "status=compensation_failed recovery_stopped=true undo_replayed=0 recovery=3.27ms integrity=ok",
+      "recovery_ms": 3.273,
+      "db_integrity": "ok"
+    },
+    {
+      "experiment_id": "P6-RESTART-AROUND-RETRY",
+      "passed": true,
+      "expected": "hydrate reconstructs retry schedule across restart; attempt 2 runs and completes",
+      "observed": "mid=running end=completed calls=2 attempt2=2 recovery=6.07ms integrity=ok",
+      "recovery_ms": 6.071,
+      "db_integrity": "ok"
+    },
+    {
+      "experiment_id": "P6-RESTART-MULTI-VERSION",
+      "passed": true,
+      "expected": "in-flight v1.0.0 and v2.0.0 stay pinned to their exact definitions and handlers across restart",
+      "observed": "v1=(1.0.0,1.0.0,completed) v2=(2.0.0,2.0.0,completed) recovery=7.05ms integrity=ok",
+      "recovery_ms": 7.054,
+      "db_integrity": "ok"
+    },
+    {
+      "experiment_id": "P6-REPEATED-RESTART-16-STEPS",
+      "passed": true,
+      "expected": "16-step workflow completes across 16 consecutive restarts with exactly 16 step executions",
+      "observed": "status=completed restarts=16 calls=16 total=103.77ms integrity=ok",
+      "recovery_ms": 103.77,
+      "db_integrity": "ok"
+    }
+  ],
+  "stderr_log_bytes": 25545
+}
