@@ -36,6 +36,9 @@ var approvedChecks = map[string]approvedCheck{
 	"recovery":          {"engine.test", []string{"-test.run=^TestRestart_InFlightStepCrashRecovery_WithRetry$"}},
 }
 
+// The managed installer sets this from the source checkout used for the build.
+var qualificationRevision string
+
 var jobID = regexp.MustCompile(`^job-[0-9]{1,10}$`)
 
 type Qualification struct {
@@ -77,11 +80,14 @@ func OpenQualification(dir string) (*Qualification, error) {
 			return nil, fmt.Errorf("missing approved executable %s", name)
 		}
 	}
-	revision := "unknown"
-	if build, ok := debug.ReadBuildInfo(); ok {
-		for _, setting := range build.Settings {
-			if setting.Key == "vcs.revision" {
-				revision = setting.Value
+	revision := qualificationRevision
+	if revision == "" {
+		revision = "unknown"
+		if build, ok := debug.ReadBuildInfo(); ok {
+			for _, setting := range build.Settings {
+				if setting.Key == "vcs.revision" {
+					revision = setting.Value
+				}
 			}
 		}
 	}

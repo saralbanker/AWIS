@@ -29,7 +29,9 @@ case "${1:-}" in
         if [[ ! -d "$data/releases/$revision" ]]; then
             staging=$(mktemp -d "$data/releases/.build.XXXXXX")
             trap 'rm -rf -- "$staging"' EXIT
-            go build -mod=readonly -buildvcs=true -o "$staging/awis" ./cmd/awis
+            go build -mod=readonly -buildvcs=false \
+                -ldflags "-X github.com/awis/awis/internal/authormcp.qualificationRevision=$revision" \
+                -o "$staging/awis" ./cmd/awis
             go test -mod=readonly -c -o "$staging/engine.test" ./internal/engine
             go test -mod=readonly -c -o "$staging/reservation.test" ./examples/reservation
             install -m 600 "$assets/console.py" "$assets/dashboard.html" "$staging/"
