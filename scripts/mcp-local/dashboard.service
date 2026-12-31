@@ -1,0 +1,12 @@
+[Unit]
+Description=AWIS local MCP dashboard
+
+[Service]
+ExecStart=/usr/bin/python3 -I %h/.local/share/awis-mcp/current/console.py dashboard
+UMask=0077
+NoNewPrivileges=yes
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWIS MCP Console</title>
+<style>
+:root {{ color-scheme: light; font: 100%/1.55 system-ui, sans-serif; color: #1e2b28; background: #f5f4ee; }}
+body {{ max-width: 56rem; margin: 2.5rem auto; padding: 0 1rem; }}
+h1 {{ font-size: clamp(1.85rem, 6vw, 3rem); line-height: 1.1; margin: 0; }}
+h2 {{ font-size: 1.12rem; margin: 0 0 .75rem; }}
+header {{ border-top: .4rem solid #216047; border-bottom: 1px solid #aebcb4; padding: 1.35rem 0; }}
+header p {{ margin: .5rem 0 0; }}
+main {{ display: grid; gap: 1rem; margin-top: 1rem; }}
+section {{ background: #fffdf8; border: 1px solid #aebcb4; padding: 1.25rem; min-width: 0; }}
+dl {{ display: grid; grid-template-columns: minmax(6rem, 10rem) 1fr; gap: .45rem 1rem; }}
+dt {{ font-weight: 650; }}
+dd {{ margin: 0; overflow-wrap: anywhere; }}
+nav {{ display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }}
+form {{ margin: 0; }}
+button {{ font: inherit; padding: .48rem .9rem; border: 1px solid #216047; color: #164730; background: white; cursor: pointer; }}
+form:first-child button {{ color: white; background: #216047; }}
+a {{ color: #164730; padding: .48rem .35rem; }}
+:focus-visible {{ outline: 3px solid #965b20; outline-offset: 3px; }}
+pre {{ background: #20342d; color: #eff8f0; overflow: auto; padding: 1rem; margin: 0; font-size: .85rem; white-space: pre-wrap; overflow-wrap: anywhere; }}
+[role=alert] {{ color: #90281f; }}
+</style>
+<header>
+  <h1>AWIS MCP Console</h1>
+  <p>Local controls for the ChatGPT tunnel</p>
+</header>
+<main>
+  <section aria-labelledby="connection">
+    <h2 id="connection">Connection</h2>
+    <dl>
+      <dt>Service</dt><dd>{service}</dd>
+      <dt>Process health</dt><dd>{health}</dd>
+      <dt>Tunnel readiness</dt><dd>{ready}</dd>
+      <dt>Control plane</dt><dd>{polling}</dd>
+      <dt>MCP server</dt><dd>{child}</dd>
+      <dt>Tool discovery</dt><dd>{discovery}</dd>
+      <dt>Running revision</dt><dd><code>{running}</code></dd>
+      <dt>Installed revision</dt><dd><code>{installed}</code></dd>
+    </dl>
+    <nav aria-label="Service controls">
+      <form method="post" action="/start"><button>Start tunnel</button></form>
+      <form method="post" action="/restart"><button>Restart tunnel</button></form>
+      <form method="post" action="/stop"><button>Stop tunnel</button></form>
+      <a href="/">Refresh status</a>
+    </nav>
+    {feedback}
+  </section>
+  <section aria-labelledby="events">
+    <h2 id="events">Connection log</h2>
+    <pre tabindex="0">{logs}</pre>
+  </section>
+</main>
+</html>

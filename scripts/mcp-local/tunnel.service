@@ -1,0 +1,19 @@
+[Unit]
+Description=AWIS Secure MCP Tunnel and stdio server
+ConditionPathExists=%h/.config/awis-mcp/profile.yaml
+ConditionPathExists=%h/.config/awis-mcp/runtime-key
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/python3 -I %h/.local/share/awis-mcp/current/console.py tunnel
+LoadCredential=runtime-key:%h/.config/awis-mcp/runtime-key
+RuntimeDirectory=awis-mcp
+RuntimeDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+Restart=always
+RestartSec=10s
+TimeoutStopSec=10s
+
+[Install]
+WantedBy=default.target

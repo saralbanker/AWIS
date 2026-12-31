@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+data="$HOME/.local/share/awis-mcp"
+config="$HOME/.config/awis-mcp"
+units="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
+install_units() {
+    install -d -m 700 "$units"
+    for unit in tunnel dashboard; do
+        install -m 644 "$assets/$unit.service" "$units/awis-mcp-$unit.service"
+    done
+    systemctl --user daemon-reload
+}
+case "${1:-}" in
+    install)
+        assets=$(cd -- "$(dirname -- "$0")" && pwd -P)
+        repo=$(git -C "$assets" rev-parse --show-toplevel)
+        cd "$repo"
+        if [[ -n $(git status --porcelain) ]]; then
+            echo "Use a clean checkout to install a revision." >&2
+            exit 1
+        fi
+        if [[ "$data" =~ [[:space:]] || "$data" == *\"* || "$data" == *\'* || "$data" == *\\* || "$data" == *,* ]]; then
+            echo "The managed data path must be usable in a tunnel stdio command." >&2
+            exit 1
+        fi
+        revision=$(git rev-parse HEAD)
+        install -d -m 700 "$data" "$data/releases" "$data/remote-bundles" "$data/remote-jobs" "$data/local-bundles" "$data/local-jobs" "$HOME/.local/bin" "$config"
+        if [[ ! -d "$data/releases/$revision" ]]; then
+            staging=$(mktemp -d "$data/releases/.build.XXXXXX")
+            trap 'rm -rf -- "$staging"' EXIT
+            go build -mod=readonly -buildvcs=true -o "$staging/awis" ./cmd/awis
+            go test -mod=readonly -c -o "$staging/engine.test" ./internal/engine
+            go test -mod=readonly -c -o "$staging/reservation.test" ./examples/reservation
+            install -m 600 "$assets/console.py" "$assets/dashboard.html" "$staging/"
+            mv -T "$staging" "$data/releases/$revision"
+        fi
+        # Install does not activate the tunnel or stop an existing connection.
+        ln -sfn "$data/releases/$revision" "$data/.current"
+        mv -Tf "$data/.current" "$data/current"
+        install -m 755 "$assets/awis-mcpctl" "$HOME/.local/bin/awis-mcpctl"
+        install_units
+        echo "Installed $revision"
+        ;;
+    configure)
+        [[ $# == 2 && -f "$2" ]] || { echo "Usage: awis-mcpctl configure EXISTING_PROFILE" >&2; exit 2; }
+        client=$(command -v tunnel-client)
+        install -d -m 700 "$config"
+        printf 'Restricted tunnel runtime key: ' >/dev/tty
+        IFS= read -rs key </dev/tty
+        printf '\n' >/dev/tty
+        [[ -n "$key" ]] || exit 2
+        keyfile=$(mktemp "$config/.runtime-key.XXXXXX")
+        trap 'rm -f -- "$keyfile"' EXIT
+        printf '%s\n' "$key" > "$keyfile"
+        unset key
+        install -m 600 "$2" "$config/profile.yaml"
+        printf '%s\n' "$client" > "$config/client"
+        mv -Tf "$keyfile" "$config/runtime-key"
+        ;;
+    start|stop|restart)
+        target=${2:-tunnel}
+        case "$target" in tunnel|dashboard) ;; *) exit 2 ;; esac
+        unit="awis-mcp-$target.service"
+        if [[ $target == tunnel && $1 != stop ]] &&
+            [[ ! -s "$config/runtime-key" || ! -s "$config/profile.yaml" || ! -s "$config/client" ]]; then
+            echo "Configure the existing tunnel profile and runtime key first." >&2
+            exit 1
+        fi
+        case "$1" in
+            start) systemctl --user enable --now "$unit" ;;
+            stop) systemctl --user disable --now "$unit" ;;
+            restart) systemctl --user restart "$unit" ;;
+        esac
+        ;;
+    status)
+        systemctl --user show awis-mcp-tunnel.service awis-mcp-dashboard.service \
+            -p Id -p LoadState -p ActiveState -p SubState -p UnitFileState -p NRestarts
+        health="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/awis-mcp/status.json"
+        if [[ -r $health ]]; then cat "$health"; printf '\n'; fi
+        ;;
+    logs)
+        journalctl --user -u awis-mcp-tunnel.service -u awis-mcp-dashboard.service -n 60 --no-pager
+        ;;
+    local)
+        exec env -i "$data/current/awis" mcp serve --stdio --development \
+            --workspace "$data/local-bundles" "${@:2}"
+        ;;
+    remove)
+        for unit in awis-mcp-tunnel.service awis-mcp-dashboard.service; do
+            if [[ -f "$units/$unit" ]]; then
+                systemctl --user disable --now "$unit"
+                rm -- "$units/$unit"
+            fi
+        done
+        systemctl --user daemon-reload
+        rm -f -- "$data/current" "$HOME/.local/bin/awis-mcpctl" "$config/runtime-key"
+        echo "Removed services, command, and runtime key. Local releases, profile and evidence remain."
+        ;;
+    *)
+        echo "Usage: awis-mcpctl install | configure PROFILE | start|stop|restart [tunnel|dashboard] | status | logs | local | remove" >&2
+        exit 2
+        ;;
+esac
