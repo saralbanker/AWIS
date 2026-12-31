@@ -1,5 +1,9 @@
 # Development MCP integration
 
+For systemd installation, the dashboard, and the managed qualification tools,
+see [Local MCP operations](local-mcp-operations.md). The foreground procedure
+below remains available for development.
+
 For an isolated check on the product branch, run the
 [local stdio probe](README.md#profiles-architecture-and-replay).
 The [eight tools](#tools-and-bounds) include Go validation, fresh publication
