@@ -25,10 +25,16 @@ case "${1:-}" in
             exit 1
         fi
         revision=$(git rev-parse HEAD)
-        install -d -m 700 "$data" "$data/releases" "$data/remote-bundles" "$data/remote-jobs" "$data/local-bundles" "$data/local-jobs" "$HOME/.local/bin" "$config"
+        install -d -m 700 "$data/qualification-build-cache" "$data" "$data/releases" "$data/remote-bundles" "$data/remote-jobs" "$data/local-bundles" "$data/local-jobs" "$HOME/.local/bin" "$config"
         if [[ ! -d "$data/releases/$revision" ]]; then
             staging=$(mktemp -d "$data/releases/.build.XXXXXX")
             trap 'rm -rf -- "$staging"' EXIT
+            git archive HEAD go.mod go.sum sdk workflowhost internal | tar -x -C "$staging"
+            mkdir "$staging/source"
+            mv "$staging"/{go.mod,go.sum,sdk,workflowhost,internal} "$staging/source/"
+            (cd "$staging/source" && go mod vendor)
+            mkdir "$staging/source/qualification-job"
+            go env GOROOT > "$staging/go-root"
             go build -mod=readonly -buildvcs=false \
                 -ldflags "-X github.com/awis/awis/internal/authormcp.qualificationRevision=$revision" \
                 -o "$staging/awis" ./cmd/awis

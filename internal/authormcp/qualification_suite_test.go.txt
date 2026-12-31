@@ -1,0 +1,67 @@
+// Copied to a fresh workspace beside the generated package during qualification.
+package workflow
+
+import (
+	"bufio"
+	"context"
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+	"syscall"
+	"testing"
+	"time"
+
+	"github.com/awis/awis/internal/qualification"
+	"github.com/awis/awis/sdk"
+	"github.com/awis/awis/workflowhost"
+)
+
+func TestQualificationSuite(t *testing.T) {
+	in := bufio.NewReader(os.Stdin)
+	digest, err := in.ReadString('\n')
+	if err != nil {
+		t.Fatal(err)
+	}
+	var suite qualification.Suite
+	if err := json.NewDecoder(in).Decode(&suite); err != nil {
+		t.Fatal(err)
+	}
+	compile := func(s *qualification.Simulation) (*sdk.WorkflowDefinition, []sdk.StepHandler, workflowhost.PackageInfo, error) {
+		return Compile(simulatedAdapter{s})
+	}
+	ctx, cancel := context.WithTimeout(t.Context(), 70*time.Second)
+	defer cancel()
+	results := make([]qualification.CaseResult, 0, len(suite.Cases))
+	for i, c := range suite.Cases {
+		path := filepath.Join(t.TempDir(), fmt.Sprintf("case-%d.db", i))
+		r := qualification.RunCase(ctx, c, path, strings.TrimSpace(digest), compile)
+		results = append(results, r)
+		if !r.Passed {
+			t.Fail()
+		}
+		if ctx.Err() != nil {
+			break
+		}
+	}
+	var usage syscall.Rusage
+	if err := syscall.Getrusage(syscall.RUSAGE_SELF, &usage); err != nil {
+		t.Fatal(err)
+	}
+	receipt, err := json.Marshal(struct {
+		Cases        []qualification.CaseResult `json:"cases"`
+		UserCPUMS    int64                      `json:"user_cpu_ms"`
+		SystemCPUMS  int64                      `json:"system_cpu_ms"`
+		PeakRSSBytes int64                      `json:"peak_rss_bytes"`
+	}{
+		Cases:        results,
+		UserCPUMS:    syscall.TimevalToNsec(usage.Utime) / int64(time.Millisecond),
+		SystemCPUMS:  syscall.TimevalToNsec(usage.Stime) / int64(time.Millisecond),
+		PeakRSSBytes: usage.Maxrss * 1024,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	fmt.Printf("AWIS_SUITE_RESULT %s\n", receipt)
+}

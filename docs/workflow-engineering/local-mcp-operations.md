@@ -42,7 +42,7 @@ Removal stops and unregisters the units and removes the installed command and ru
 
 ## Approved qualification
 
-Use `create`, `test`, `awis_generate`, and `awis_inspect` as described in the [development MCP guide](chatgpt-mcp.md). Fixture tests run synchronously against built-in handlers. Generated Go submissions are rendered and checked for artifact integrity. The Go workflow check below executes the repository's compiled reservation acceptance test with its approved reference workflow.
+Use `create`, `test`, `awis_generate`, and `awis_inspect` as described in the [development MCP guide](chatgpt-mcp.md). Fixture tests run synchronously against built-in handlers. Generated Go submissions are rendered and checked for artifact integrity. The `workflow` check below executes the repository's compiled reservation acceptance test with its approved reference workflow. The managed [remote qualification interface](remote-qualification.md) also compiles and runs new generated packages with declarative acceptance suites.
 
 | `check` | Workload |
 | --- | --- |
@@ -58,11 +58,7 @@ The caller selects a check name and can retrieve a result by its ID. Each check 
 
 ## Independent ChatGPT verification
 
-1. Configure and start the managed tunnel. Confirm the dashboard shows the expected running revision, a running MCP child, and recent successful polls.
-2. In the founder's associated workspace, refresh the private AWIS Development connector's tool list. If the installed connector caches tools, reopen its configuration and refresh discovery there. Verify the two qualification tools appear alongside the existing eight.
-3. In a new ChatGPT conversation select AWIS Development. Attach `examples/authoring/routed.intent.yaml` and `routed-cases.json`. Ask it to call `discover`, publish the intent with `create` under a fresh bundle name, then call `test` with the returned workflow digest and fixture JSON. Verify both cases pass.
-4. Call `qualification_start` with `{"check":"concurrency-bench"}`. Poll `qualification_result` with the returned ID and verify `passed`, the running source revision, and the four-caller, sixteen-workflow benchmark line.
-5. Restart the tunnel locally. Once polling resumes, repeat `discover` and retrieve the same job in the original conversation. Test a new conversation if the original session fails. After a planned network interruption, wake, or reboot, repeat this pair of calls. Record any refresh or reconnect needed in ChatGPT separately from the service recovery time.
+Follow the [ChatGPT start and verification procedure](remote-qualification.md#start-stage-2-and-stage-3-in-chatgpt). A live local health check and a loopback tunnel transport test exercise different paths from the installed ChatGPT connector.
 
 The account, workspace association and connector controls are described in the [Secure MCP Tunnel guide](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels).
 

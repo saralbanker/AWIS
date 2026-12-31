@@ -75,6 +75,11 @@ func authoringTools(ws *workspace.Workspace) []tool {
 }
 
 func authoringTool(name, description string, readOnly bool, fields []argument, operation func(context.Context, map[string]string) (any, error)) tool {
+	return authoringToolOptional(name, description, readOnly, fields, nil, operation)
+}
+
+func authoringToolOptional(name, description string, readOnly bool, required, optional []argument, operation func(context.Context, map[string]string) (any, error)) tool {
+	fields := append(append([]argument(nil), required...), optional...)
 	schema := inputSchema{Type: "object", Properties: make(map[string]property, len(fields))}
 	for _, field := range fields {
 		prop := property{Type: "string", Description: field.description, MinLength: 1, MaxLength: field.maxBytes}
@@ -82,6 +87,8 @@ func authoringTool(name, description string, readOnly bool, fields []argument, o
 			prop.Pattern = bundlePattern
 		}
 		schema.Properties[field.name] = prop
+	}
+	for _, field := range required {
 		schema.Required = append(schema.Required, field.name)
 	}
 	return tool{
@@ -91,17 +98,23 @@ func authoringTool(name, description string, readOnly bool, fields []argument, o
 		},
 		invoke: func(ctx context.Context, raw json.RawMessage) toolResult {
 			var args map[string]string
-			if decodeObject(raw, &args) != nil || len(args) != len(fields) {
+			if decodeObject(raw, &args) != nil || args == nil || len(args) > len(fields) {
 				return toolFailure("invalid_arguments", "Provide only the required tool arguments.", nil)
 			}
-			for _, field := range fields {
+			for _, field := range required {
 				if args[field.name] == "" {
 					return toolFailure("invalid_arguments", "Provide all required tool arguments.", nil)
 				}
-				if field.name == "bundle" && !bundleName.MatchString(args[field.name]) {
+			}
+			for key, value := range args {
+				prop, known := schema.Properties[key]
+				if !known || value == "" {
+					return toolFailure("invalid_arguments", "Provide only declared, nonempty string arguments.", nil)
+				}
+				if key == "bundle" && !bundleName.MatchString(value) {
 					return toolFailure("invalid_path", "Use a simple bundle name in the workspace.", nil)
 				}
-				if len(args[field.name]) > field.maxBytes {
+				if len(value) > prop.MaxLength {
 					return toolFailure("input_too_large", "The tool argument exceeds its byte limit.", nil)
 				}
 			}
@@ -114,6 +127,10 @@ func authoringTool(name, description string, readOnly bool, fields []argument, o
 			if errors.As(err, &devErr) {
 				code = string(devErr)
 			}
+			var detail inputDiagnostic
+			if errors.As(err, &detail) {
+				return toolFailure(detail.code, detail.Error(), nil)
+			}
 			var evidence any
 			if code == "fixture_mismatch" {
 				evidence = result
@@ -123,6 +140,14 @@ func authoringTool(name, description string, readOnly bool, fields []argument, o
 			return toolFailure(code, diagnostic(code), evidence)
 		},
 	}
+}
+
+// inputDiagnostic is restricted to validation of caller-controlled data.
+type inputDiagnostic struct{ code, message string }
+
+func (e inputDiagnostic) Error() string {
+	runes := []rune(e.message)
+	return string(runes[:min(len(runes), 512)])
 }
 
 func toolFailure(code, message string, evidence any) toolResult {
@@ -149,6 +174,18 @@ func encodeToolResult(value any, failed bool) toolResult {
 
 func diagnostic(code string) string {
 	switch code {
+	case "invalid_check_arguments":
+		return "For generated supply check, bundle, specification and suite_json. For an installed check supply only check."
+	case "unknown_check":
+		return "Use one of the checks listed by discover."
+	case "qualification_busy":
+		return "One job is active. Use qualification_list or qualification_result before retrying."
+	case "qualification_archive_required":
+		return "The evidence directory has reached its retention limit. An operator must archive jobs."
+	case "unknown_job", "invalid_job_id":
+		return "Use an exact job ID from qualification_start or qualification_list."
+	case "sandbox_unavailable":
+		return "The managed sandbox is unavailable. Ask the operator to verify the installed tooling."
 	case "invalid_intent", "invalid_workflow":
 		return "Check the V1 intent schema, component references, and graph connections."
 	case "invalid_requirements":

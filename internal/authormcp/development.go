@@ -26,6 +26,10 @@ func ServeDevelopment(ctx context.Context, input io.ReadCloser, output io.WriteC
 }
 
 func developmentTools(ws *workspace.Workspace) []tool {
+	return developmentToolsWithQualification(ws, nil)
+}
+
+func developmentToolsWithQualification(ws *workspace.Workspace, q *Qualification) []tool {
 	refs := &references{}
 	bundle := argument{"bundle", "Simple workspace bundle name using lowercase letters, digits and hyphens.", 64}
 	spec := argument{"specification", "Inline fixture YAML, Go requirements JSON or a Go specification_ref from this development connection.", workspace.MaxFileBytes}
@@ -37,13 +41,18 @@ func developmentTools(ws *workspace.Workspace) []tool {
 	return []tool{
 		authoringTool("discover", "Report AWIS version, workflow formats, qualification support and trusted components.", true, nil,
 			func(_ context.Context, _ map[string]string) (any, error) {
-				return map[string]any{
+				result := map[string]any{
 					"version": buildinfo.Version, "mode": "development", "transport": "stdio",
 					"formats":         []string{"fixture-intent", "go-requirements"},
 					"qualification":   "V1 fixture suites with built-in components and isolated in-memory storage. Go operations render only.",
 					"go_requirements": map[string]any{"schema_versions": []int{1, 2}, "reference_limit": referenceLimit, "scope": "this stdio connection", "inspect": "artifact name, next_artifact or step:<id>"},
 					"components":      authoring.Discover(),
-				}, nil
+					"revision":        sourceRevision(),
+				}
+				if q != nil {
+					result["qualification"] = q.discovery()
+				}
+				return result, nil
 			}),
 		tools[1], tools[2], tools[3],
 		authoringTool("test", "Qualify a V1 fixture bundle against bounded declarative cases. Supply the exact workflow digest.", true,
@@ -151,7 +160,7 @@ func (r *references) build(input string) (*workflowgen.Package, string, error) {
 	}
 	pkg, err := workflowgen.Build([]byte(raw))
 	if err != nil && !errors.Is(err, workspace.ErrTooLarge) {
-		err = developmentError("invalid_requirements")
+		err = inputDiagnostic{"invalid_requirements", err.Error()}
 	}
 	return pkg, raw, err
 }
