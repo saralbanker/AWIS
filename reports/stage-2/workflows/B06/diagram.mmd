@@ -1,0 +1,20 @@
+flowchart LR
+    scan_manifest["scan-manifest"]
+    parse_sku_list["parse-sku-list"]
+    normalize_warehouse["normalize-warehouse"]
+    check_unit_labels["check-unit-labels"]
+    reconcile_shelf_count["reconcile-shelf-count"]
+    compute_variance_label["compute-variance-label"]
+    tag_audit_status["tag-audit-status"]
+    format_audit_sheet["format-audit-sheet"]
+    summarize_exceptions["summarize-exceptions"]
+    archive_audit_log["archive-audit-log"]
+    scan_manifest --> parse_sku_list
+    parse_sku_list --> normalize_warehouse
+    normalize_warehouse --> check_unit_labels
+    check_unit_labels --> reconcile_shelf_count
+    reconcile_shelf_count --> compute_variance_label
+    compute_variance_label --> tag_audit_status
+    tag_audit_status --> format_audit_sheet
+    format_audit_sheet --> summarize_exceptions
+    summarize_exceptions --> archive_audit_log

@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "name": "flattened-3-arm-containment",
+      "inputs": {
+        "incident_id": "INC-7",
+        "host_id": "SRV-12"
+      },
+      "adapters": {
+        "detect-breach": {
+          "outputs": {
+            "inc_ref": "IR-7"
+          }
+        },
+        "isolate-host": {
+          "delay_ms": 100,
+          "outputs": {
+            "iso_ok": "isolated"
+          }
+        },
+        "capture-memory": {
+          "delay_ms": 100,
+          "outputs": {
+            "mem_ref": "DUMP-7"
+          }
+        },
+        "revoke-tokens": {
+          "delay_ms": 100,
+          "outputs": {
+            "rev_ok": "revoked"
+          }
+        },
+        "declare-contained": {
+          "outputs": {
+            "report_id": "RPT-7"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "min_parallel": 3,
+        "outputs": {
+          "declare-contained": {
+            "report_id": "RPT-7"
+          }
+        }
+      }
+    }
+  ]
+}

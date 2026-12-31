@@ -1,0 +1,337 @@
+{
+  "id": "job-3234284642",
+  "check": "generated",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "passed",
+  "started": "2026-12-31T12:49:17.800218462Z",
+  "elapsed_ms": 829,
+  "bundle": "stage2-i08-bridge-inspection",
+  "workflow": {
+    "profile": "experimental-go-application-v2",
+    "namespace": "campaign",
+    "id": "bridge-inspection-campaign",
+    "version": "1.0.0",
+    "requirements_sha256": "1070926a6fc1b385c8c71a7219e7a1fea6ad835f177dc279904de4177f2540ae",
+    "workflow_sha256": "c8a42a3b9a9a2adb6e22663422fc2e5978a3e94c7806a55c9c7219312f551036"
+  },
+  "suite_sha256": "8d5a8f6a33f09f882f549ea041bb941d9a87df2deecd40d7288c2662ff6d64ba",
+  "build": "contract_passed",
+  "binary_sha256": "c36bb1c6142656cd44d8f6fb0d3d0e79db723f9f63a3c9674487bfbed4372be4",
+  "execution": {
+    "wall_ms": 288,
+    "user_cpu_ms": 55,
+    "system_cpu_ms": 11,
+    "peak_rss_bytes": 15839232
+  },
+  "cases": [
+    {
+      "name": "dense-4x2-parallel-repair",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "intake-ticket",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "intake-ticket",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "verify-permit",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "verify-permit",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "scan-deck",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "scan-piers",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "scan-cables",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "scan-bearings",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "scan-deck",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "scan-piers",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "scan-cables",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "scan-bearings",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "score-deck",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "score-piers",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "score-cables",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "score-bearings",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "score-deck",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "score-piers",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "score-cables",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "score-bearings",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "score-structural-risk",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "score-structural-risk",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "await-engineer-review",
+          "attempt": 1
+        },
+        {
+          "type": "SignalReceived"
+        },
+        {
+          "type": "StepCompleted",
+          "step": "await-engineer-review",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "schedule-repair",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "schedule-repair",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "archive-report",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "archive-report",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 4,
+      "max_parallel_steps_per_instance": 4,
+      "elapsed_ms": 221.008085,
+      "terminal_instances_per_second": 4.524721346732632,
+      "p50_ms": 220.784657,
+      "p95_ms": 220.784657
+    },
+    {
+      "name": "critical-risk-closure",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "intake-ticket",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "intake-ticket",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "verify-permit",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "verify-permit",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "scan-deck",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "scan-piers",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "scan-cables",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "scan-bearings",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "scan-deck",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "scan-piers",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "scan-cables",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "scan-bearings",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "score-deck",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "score-piers",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "score-cables",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "score-bearings",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "score-deck",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "score-piers",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "score-cables",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "score-bearings",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "score-structural-risk",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "score-structural-risk",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "issue-closure-order",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "issue-closure-order",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 40.838371,
+      "terminal_instances_per_second": 24.48677494996066,
+      "p50_ms": 40.625342,
+      "p95_ms": 40.625342
+    }
+  ]
+}

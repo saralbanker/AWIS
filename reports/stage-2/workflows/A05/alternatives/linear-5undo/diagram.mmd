@@ -1,0 +1,12 @@
+flowchart LR
+    register_cat_event["register-cat-event [comp]"]
+    reserve_primary_layer["reserve-primary-layer [comp]"]
+    reserve_excess_layer["reserve-excess-layer [comp]"]
+    record_bordereau["record-bordereau [comp]"]
+    post_cedant_credit["post-cedant-credit [comp]"]
+    update_solvency_ledger["update-solvency-ledger"]
+    register_cat_event --> reserve_primary_layer
+    reserve_primary_layer --> reserve_excess_layer
+    reserve_excess_layer --> record_bordereau
+    record_bordereau --> post_cedant_credit
+    post_cedant_credit --> update_solvency_ledger

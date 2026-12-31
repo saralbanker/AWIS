@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "clinic-intake-part-two",
+  "version": "1.0.0",
+  "name": "Clinic intake part 2 (clinical packet)",
+  "inputs": [
+    "handoff"
+  ],
+  "steps": [
+    {
+      "id": "screen-allergy-list",
+      "effect": "pure",
+      "inputs": {
+        "handoff": "workflow.inputs.handoff"
+      },
+      "outputs": {
+        "out_0": "string"
+      }
+    },
+    {
+      "id": "record-medication-list",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.screen-allergy-list.outputs.out_0"
+      },
+      "outputs": {
+        "out_1": "string"
+      }
+    },
+    {
+      "id": "capture-chief-complaint",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.record-medication-list.outputs.out_1"
+      },
+      "outputs": {
+        "out_2": "string"
+      }
+    },
+    {
+      "id": "assign-triage-band",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.capture-chief-complaint.outputs.out_2"
+      },
+      "outputs": {
+        "out_3": "string"
+      }
+    },
+    {
+      "id": "check-consent-privacy",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.assign-triage-band.outputs.out_3"
+      },
+      "outputs": {
+        "out_4": "string"
+      }
+    },
+    {
+      "id": "check-consent-treatment",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.check-consent-privacy.outputs.out_4"
+      },
+      "outputs": {
+        "out_5": "string"
+      }
+    },
+    {
+      "id": "check-consent-billing",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.check-consent-treatment.outputs.out_5"
+      },
+      "outputs": {
+        "out_6": "string"
+      }
+    },
+    {
+      "id": "assign-clinic-room",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.check-consent-billing.outputs.out_6"
+      },
+      "outputs": {
+        "out_7": "string"
+      }
+    },
+    {
+      "id": "generate-wristband-tag",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.assign-clinic-room.outputs.out_7"
+      },
+      "outputs": {
+        "out_8": "string"
+      }
+    },
+    {
+      "id": "attach-visit-summary",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.generate-wristband-tag.outputs.out_8"
+      },
+      "outputs": {
+        "out_9": "string"
+      }
+    },
+    {
+      "id": "format-intake-packet",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.attach-visit-summary.outputs.out_9"
+      },
+      "outputs": {
+        "out_10": "string"
+      }
+    },
+    {
+      "id": "archive-intake-record",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.format-intake-packet.outputs.out_10"
+      },
+      "outputs": {
+        "out_11": "string"
+      }
+    }
+  ]
+}

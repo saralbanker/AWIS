@@ -1,0 +1,70 @@
+{
+  "id": "p1",
+  "label": "Decomposed Part 1 (12 ops)",
+  "kind": "decomposed_subworkflow",
+  "bundle": "stage2-b10-alt-p1",
+  "operations": 12,
+  "graph_edges": 11,
+  "spec_bytes": 1774,
+  "spec_sha256": "1da13b3d9b79b929e6d34e99bced6008c1ff5236dd3a2254aba2461dee7d3ff6",
+  "workflow_sha256": "845c7b95e8166259a1838ddd0068f9fb5c0fe3c8fb9034e4a6c287b4e5909ce8",
+  "validate_ms": 7.485,
+  "generate_ms": 17.85,
+  "status": "qualified",
+  "job_id": "job-1051070526",
+  "qualification_elapsed_ms": 640,
+  "qualification_build": "contract_passed",
+  "cases_total": 2,
+  "cases_passed": 2,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 35802,
+    "go_source_lines": 749,
+    "go_test_lines": 22,
+    "doc_lines": 96,
+    "spec_meta_lines": 291,
+    "total_lines": 1158,
+    "adapter_contracts": 12,
+    "operation_bindings": 1,
+    "host_integration_funcs": 10,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 6290,
+        "lines": 96,
+        "sha256": "66eb8cc3b91e34c8061a390356d7c551f9973b00041a92f684a297fed78ff5e7"
+      },
+      "bindings_gen.go": {
+        "bytes": 13212,
+        "lines": 464,
+        "sha256": "2247e340f0f9c4bb8a280468b8d5c85aef6883c95f52fa67cc53ed33fd538f7a"
+      },
+      "compile_gen_test.go": {
+        "bytes": 737,
+        "lines": 22,
+        "sha256": "2c84468f0cb1c58feb1498ea5dfbeaa0b62b1dcb5259c1bbaaf70e91df8c5761"
+      },
+      "contracts_gen.go": {
+        "bytes": 3227,
+        "lines": 129,
+        "sha256": "afcf2815bf4705f3cc58538c85a8cd0a1d8fbc8b8cff364027cfd31b4256250d"
+      },
+      "host_gen.go": {
+        "bytes": 5000,
+        "lines": 156,
+        "sha256": "2d22aed3c2289effbce15151c9861c3f6c1580461d7d5e2fd279d7cacde3368b"
+      },
+      "qualification.json": {
+        "bytes": 3240,
+        "lines": 134,
+        "sha256": "81a3d741de69662b225f8e1707a0b1f3ffa09fdf629f94b9ab2574987c20e5db"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 4096,
+        "lines": 157,
+        "sha256": "f71bfa34415935ce927304bccc1ab9a7b31e524ceb2dde01b0dca9ceed5307c7"
+      }
+    }
+  },
+  "semantic_gap": "Stops at MRN assignment; app must launch Part 2."
+}

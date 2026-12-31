@@ -1,0 +1,132 @@
+{
+  "campaign_id": "I05",
+  "name": "International freight customs clearance",
+  "domain": "Logistics",
+  "complexity": "Intermediate",
+  "length_category": "Medium",
+  "bundle": "stage2-i05-freight-clearance",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "qualified",
+  "verification_level": "Level 5 - Simulated execution qualified",
+  "expected_unsupported": false,
+  "schema_version": 2,
+  "original_operations": 10,
+  "generated_operations": 10,
+  "graph_edges": 10,
+  "workflow_inputs": 3,
+  "requirements_count": 10,
+  "architecture_decisions": 6,
+  "control_flow_decisions": 2,
+  "failure_scenarios": 2,
+  "spec_bytes": 2172,
+  "spec_sha256": "f4602d8d03038684b3ceabbbc4a549678b7fd8b6122a395bdd1577d421d89d7f",
+  "workflow_sha256": "078264f050a56bef90b505e60aed2630dda29eaa9312a55c441db648a12c2fab",
+  "requirements_sha256": "f4602d8d03038684b3ceabbbc4a549678b7fd8b6122a395bdd1577d421d89d7f",
+  "first_attempt_accepted": true,
+  "generation_attempts": 1,
+  "primary_error": null,
+  "validate_ms": 6.548,
+  "generate_ms": 13.105,
+  "inspect_ms": 4.656,
+  "qualification_job_id": "job-2569991248",
+  "qualification_status": "passed",
+  "qualification_build": "contract_passed",
+  "qualification_elapsed_ms": 791,
+  "qualification_wall_ms": 1007.917,
+  "qualification_compile_est_ms": 543,
+  "qualification_exec_metrics": {
+    "wall_ms": 248,
+    "user_cpu_ms": 29,
+    "system_cpu_ms": 20,
+    "peak_rss_bytes": 15384576
+  },
+  "suite_sha256": "25b24c7fe9bef591a4b3a1e4f37ebeea2ef4fb65a52a324061f55605148bf407",
+  "binary_sha256": "50bd0c7a739c9425770f3526c7a6f25f57bf177c4334db6e5cca06b20dad268f",
+  "cases_total": 2,
+  "cases_passed": 2,
+  "cases_failed": 0,
+  "tool_calls": 10,
+  "total_req_bytes": 7877,
+  "total_resp_bytes": 17469,
+  "total_observable_ms": 1038.355,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 33233,
+    "go_source_lines": 702,
+    "go_test_lines": 22,
+    "doc_lines": 90,
+    "spec_meta_lines": 259,
+    "total_lines": 1073,
+    "adapter_contracts": 9,
+    "operation_bindings": 1,
+    "host_integration_funcs": 11,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 5691,
+        "lines": 90,
+        "sha256": "f99f98abfe092d922d5d458f7ba0645ec91a9ce8b0fa710a103dc6b41b9e70ed"
+      },
+      "bindings_gen.go": {
+        "bytes": 11468,
+        "lines": 407,
+        "sha256": "731ecae2e25dc5e7080dfc714cd6c1ac416027de34955c900c5f1f28bfd5c516"
+      },
+      "compile_gen_test.go": {
+        "bytes": 737,
+        "lines": 22,
+        "sha256": "4272974a508b7547bc6039b84603762839dc2232233279e8015a3d2ee6d8fab5"
+      },
+      "contracts_gen.go": {
+        "bytes": 2856,
+        "lines": 114,
+        "sha256": "4ae7f807474eed6c3557c6ca40529da2c3f0a5244f51f17c1596d2fbc12d1401"
+      },
+      "host_gen.go": {
+        "bytes": 5938,
+        "lines": 181,
+        "sha256": "b7bc371997a6b026298cecb47c01e94fb9d80f2ee6f6870e6405d1823180c052"
+      },
+      "qualification.json": {
+        "bytes": 2951,
+        "lines": 115,
+        "sha256": "e073ec3b457cfe01106af6e2b51136892bb5ad0aff44fb686a4e6675d293f876"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 3592,
+        "lines": 144,
+        "sha256": "fc4fc4b39634d044118b9380542242f4ea23c2932aa7460e75413da2d61a49ec"
+      }
+    }
+  },
+  "supported_features": [
+    "Multi-step linear parallel arms (2x2)",
+    "on_error terminal",
+    "Signal wait + restart_at_wait",
+    "Verified overlap (min_parallel: 2)"
+  ],
+  "unsupported_requirements": [
+    "Branching inside a parallel arm",
+    "Error routes inside parallel arms"
+  ],
+  "mapping_notes": "",
+  "saturation_boundary": "Multi-step linear parallel arms + durable wait verified; sanctions denial cannot branch directly inside Arm A.",
+  "remaining_implementation": [
+    "Customs EDI/HS lookup",
+    "OFAC/sanctions screening API",
+    "Carrier booking API",
+    "Broker portal auth",
+    "PDF BOL generation"
+  ],
+  "differentiator": "First workflow with multi-step (2-node) sequential chains inside each parallel arm plus post-join signal wait and SQLite restart.",
+  "requirements": [
+    "R1: Parse manifest; quarantine on error.",
+    "R2: Verify HS tariff band.",
+    "R3-R4: Arm A \u2014 screen sanctions then estimate customs duty.",
+    "R5-R6: Arm B \u2014 reserve carrier slot then quote route.",
+    "R7: Join both arms into clearance packet.",
+    "R8: Wait for broker approval (durable across SQLite restart).",
+    "R9: Issue bill of lading."
+  ],
+  "alternatives": []
+}

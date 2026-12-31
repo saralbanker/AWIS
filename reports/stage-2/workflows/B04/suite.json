@@ -1,0 +1,155 @@
+{
+  "cases": [
+    {
+      "name": "happy-path",
+      "inputs": {
+        "full_name": "Maya Patel",
+        "email": "maya@example.org",
+        "country_code": "IN"
+      },
+      "adapters": {
+        "validate-email": {
+          "inputs": {
+            "email": "maya@example.org"
+          },
+          "outputs": {
+            "normalized_email": "validate-email-normalized_email-ok",
+            "domain": "validate-email-domain-ok"
+          }
+        },
+        "normalize-profile": {
+          "inputs": {
+            "full_name": "Maya Patel",
+            "email": "validate-email-normalized_email-ok"
+          },
+          "outputs": {
+            "display_name": "normalize-profile-display_name-ok"
+          }
+        },
+        "assign-region": {
+          "inputs": {
+            "country_code": "IN",
+            "domain": "validate-email-domain-ok"
+          },
+          "outputs": {
+            "region": "assign-region-region-ok",
+            "locale": "assign-region-locale-ok"
+          }
+        },
+        "generate-account-code": {
+          "inputs": {
+            "display_name": "normalize-profile-display_name-ok",
+            "region": "assign-region-region-ok"
+          },
+          "outputs": {
+            "account_code": "generate-account-code-account_code-ok"
+          }
+        },
+        "prepare-welcome-brief": {
+          "inputs": {
+            "display_name": "normalize-profile-display_name-ok",
+            "locale": "assign-region-locale-ok",
+            "account_code": "generate-account-code-account_code-ok"
+          },
+          "outputs": {
+            "welcome_text": "prepare-welcome-brief-welcome_text-ok"
+          }
+        },
+        "record-onboarding-ticket": {
+          "inputs": {
+            "account_code": "generate-account-code-account_code-ok",
+            "email": "validate-email-normalized_email-ok",
+            "brief": "prepare-welcome-brief-welcome_text-ok"
+          },
+          "outputs": {
+            "ticket_id": "record-onboarding-ticket-ticket_id-ok"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "record-onboarding-ticket": {
+            "ticket_id": "record-onboarding-ticket-ticket_id-ok"
+          }
+        },
+        "events": [
+          {
+            "type": "WorkflowStarted"
+          },
+          {
+            "type": "StepCompleted",
+            "step": "validate-email",
+            "attempt": 1
+          },
+          {
+            "type": "StepCompleted",
+            "step": "record-onboarding-ticket",
+            "attempt": 1
+          },
+          {
+            "type": "WorkflowCompleted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fail-at-assign-region",
+      "inputs": {
+        "full_name": "Maya Patel",
+        "email": "maya@example.org",
+        "country_code": "IN"
+      },
+      "adapters": {
+        "validate-email": {
+          "outputs": {
+            "normalized_email": "validate-email-normalized_email-ok",
+            "domain": "validate-email-domain-ok"
+          }
+        },
+        "normalize-profile": {
+          "outputs": {
+            "display_name": "normalize-profile-display_name-ok"
+          }
+        },
+        "assign-region": {
+          "outputs": {
+            "region": "assign-region-region-ok",
+            "locale": "assign-region-locale-ok"
+          },
+          "fail_attempts": 1
+        },
+        "generate-account-code": {
+          "outputs": {
+            "account_code": "generate-account-code-account_code-ok"
+          }
+        },
+        "prepare-welcome-brief": {
+          "outputs": {
+            "welcome_text": "prepare-welcome-brief-welcome_text-ok"
+          }
+        },
+        "record-onboarding-ticket": {
+          "outputs": {
+            "ticket_id": "record-onboarding-ticket-ticket_id-ok"
+          }
+        }
+      },
+      "expect": {
+        "status": "failed",
+        "events": [
+          {
+            "type": "StepFailed",
+            "step": "assign-region",
+            "code": "handler_error",
+            "attempt": 1
+          },
+          {
+            "type": "WorkflowFailed",
+            "code": "handler_error"
+          }
+        ]
+      }
+    }
+  ]
+}

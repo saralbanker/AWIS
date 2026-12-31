@@ -1,0 +1,129 @@
+{
+  "campaign_id": "B03",
+  "name": "Subscription tier proration quote",
+  "domain": "Subscription management",
+  "complexity": "Basic",
+  "length_category": "Short",
+  "bundle": "stage2-b03-subscription-quote",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "qualified",
+  "verification_level": "Level 5 - Simulated execution qualified",
+  "expected_unsupported": false,
+  "schema_version": 1,
+  "original_operations": 5,
+  "generated_operations": 5,
+  "graph_edges": 4,
+  "workflow_inputs": 3,
+  "requirements_count": 6,
+  "architecture_decisions": 2,
+  "control_flow_decisions": 0,
+  "failure_scenarios": 1,
+  "spec_bytes": 1252,
+  "spec_sha256": "586460468de41ceb5df6b201ca488a6fda08590587198093b57810881cfd8e9f",
+  "workflow_sha256": "b4853544816dabe744179882540909ae88cc306a9c5c6918da1131ff4ce5caea",
+  "requirements_sha256": "586460468de41ceb5df6b201ca488a6fda08590587198093b57810881cfd8e9f",
+  "first_attempt_accepted": true,
+  "generation_attempts": 1,
+  "primary_error": null,
+  "validate_ms": 4.56,
+  "generate_ms": 17.683,
+  "inspect_ms": 4.878,
+  "qualification_job_id": "job-2415380051",
+  "qualification_status": "passed",
+  "qualification_build": "contract_passed",
+  "qualification_elapsed_ms": 630,
+  "qualification_wall_ms": 757.11,
+  "qualification_compile_est_ms": 517,
+  "qualification_exec_metrics": {
+    "wall_ms": 113,
+    "user_cpu_ms": 44,
+    "system_cpu_ms": 17,
+    "peak_rss_bytes": 15675392
+  },
+  "suite_sha256": "2c372c3b87bb3a9f7434091c1f8f8a8354741b7902ce6f90158811a645db6077",
+  "binary_sha256": "30eec6695388572bac77657aa2ace05563474efe47ae511f8014358d83e8484d",
+  "cases_total": 3,
+  "cases_passed": 3,
+  "cases_failed": 0,
+  "tool_calls": 9,
+  "total_req_bytes": 7363,
+  "total_resp_bytes": 14540,
+  "total_observable_ms": 791.27,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 20333,
+    "go_source_lines": 434,
+    "go_test_lines": 19,
+    "doc_lines": 51,
+    "spec_meta_lines": 154,
+    "total_lines": 658,
+    "adapter_contracts": 5,
+    "operation_bindings": 1,
+    "host_integration_funcs": 6,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 3351,
+        "lines": 51,
+        "sha256": "823467075cbe503a507d3e626f846d13e99883a0c42a6368a2985d8e6a8f1485"
+      },
+      "bindings_gen.go": {
+        "bytes": 7939,
+        "lines": 279,
+        "sha256": "86c52bf7ee9ee38f52ed5d3b322c6ca1e10710110a1a77f1ab22d83bf543c9d7"
+      },
+      "compile_gen_test.go": {
+        "bytes": 543,
+        "lines": 19,
+        "sha256": "b8741a4b75bc3d7ca39824409aa4ad54c2e298217f63ddc27f00d4960b7087eb"
+      },
+      "contracts_gen.go": {
+        "bytes": 1679,
+        "lines": 71,
+        "sha256": "cf7ed2d20f81a81ae2ac3d49fb385bc1047ad0bbacdb7e02f4d20f07fa34d58f"
+      },
+      "host_gen.go": {
+        "bytes": 2348,
+        "lines": 84,
+        "sha256": "9ac3fdbb03334542aac9cadf44d09bfcb7256273675cbb9e41351e928aa8adda"
+      },
+      "qualification.json": {
+        "bytes": 2243,
+        "lines": 73,
+        "sha256": "0fbee2347a711e5331ca6c3aa822b82e75fbf92fc4a500f426c16e76d3ea958d"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 2230,
+        "lines": 81,
+        "sha256": "477601d3055bf81c0d9fa00ec67742a7d21ab94aa2a13cd847370a76910e9cfd"
+      }
+    }
+  },
+  "supported_features": [
+    "Schema 1 compatibility",
+    "5-step sequential pipeline",
+    "Multi-port string propagation",
+    "Concurrent instance execution"
+  ],
+  "unsupported_requirements": [
+    "Numeric/decimal currency types (string-only ports in Schema 1)"
+  ],
+  "mapping_notes": "",
+  "saturation_boundary": "Schema 1 produces full sequential plumbing without Result struct or typed booleans; money arithmetic remains string-serialized application code.",
+  "remaining_implementation": [
+    "Exact decimal/currency math (no integer/decimal port type)",
+    "Billing catalog API integration",
+    "Tax lookup",
+    "Quote TTL persistence"
+  ],
+  "differentiator": "Exercises legacy Schema 1 (experimental-go-fixture-v1) profile with 5 steps, multi-input fan-in from workflow inputs and multiple ancestors, and 4-instance concurrency.",
+  "requirements": [
+    "R1: Accept account_id, target_plan, and billing_region.",
+    "R2: Look up current plan and billing cycle day.",
+    "R3: Fetch regional base rate and currency code.",
+    "R4: Compute prorated amount using decimal-safe arithmetic (string-encoded at port boundary).",
+    "R5: Format preview document and emit quote reference + summary.",
+    "R6: Abort cleanly if proration fails."
+  ],
+  "alternatives": []
+}

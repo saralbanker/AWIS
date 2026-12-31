@@ -1,0 +1,141 @@
+{
+  "campaign_id": "I08",
+  "name": "Bridge structural inspection and closure DAG",
+  "domain": "Infrastructure maintenance",
+  "complexity": "Intermediate",
+  "length_category": "Long",
+  "bundle": "stage2-i08-bridge-inspection",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "qualified",
+  "verification_level": "Level 5 - Simulated execution qualified",
+  "expected_unsupported": false,
+  "schema_version": 2,
+  "original_operations": 16,
+  "generated_operations": 16,
+  "graph_edges": 18,
+  "workflow_inputs": 2,
+  "requirements_count": 16,
+  "architecture_decisions": 8,
+  "control_flow_decisions": 5,
+  "failure_scenarios": 2,
+  "spec_bytes": 3448,
+  "spec_sha256": "1070926a6fc1b385c8c71a7219e7a1fea6ad835f177dc279904de4177f2540ae",
+  "workflow_sha256": "c8a42a3b9a9a2adb6e22663422fc2e5978a3e94c7806a55c9c7219312f551036",
+  "requirements_sha256": "1070926a6fc1b385c8c71a7219e7a1fea6ad835f177dc279904de4177f2540ae",
+  "first_attempt_accepted": true,
+  "generation_attempts": 1,
+  "primary_error": null,
+  "validate_ms": 9.942,
+  "generate_ms": 19.427,
+  "inspect_ms": 7.759,
+  "qualification_job_id": "job-3234284642",
+  "qualification_status": "passed",
+  "qualification_build": "contract_passed",
+  "qualification_elapsed_ms": 829,
+  "qualification_wall_ms": 1010.897,
+  "qualification_compile_est_ms": 541,
+  "qualification_exec_metrics": {
+    "wall_ms": 288,
+    "user_cpu_ms": 55,
+    "system_cpu_ms": 11,
+    "peak_rss_bytes": 15839232
+  },
+  "suite_sha256": "8d5a8f6a33f09f882f549ea041bb941d9a87df2deecd40d7288c2662ff6d64ba",
+  "binary_sha256": "c36bb1c6142656cd44d8f6fb0d3d0e79db723f9f63a3c9674487bfbed4372be4",
+  "cases_total": 2,
+  "cases_passed": 2,
+  "cases_failed": 0,
+  "tool_calls": 10,
+  "total_req_bytes": 11393,
+  "total_resp_bytes": 20411,
+  "total_observable_ms": 1057.004,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 45893,
+    "go_source_lines": 990,
+    "go_test_lines": 22,
+    "doc_lines": 110,
+    "spec_meta_lines": 409,
+    "total_lines": 1531,
+    "adapter_contracts": 15,
+    "operation_bindings": 1,
+    "host_integration_funcs": 11,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 7389,
+        "lines": 110,
+        "sha256": "f40a031ff252668822ab4cc788c05dd928026c0486433e91fc4e1ba23a16e046"
+      },
+      "bindings_gen.go": {
+        "bytes": 17357,
+        "lines": 625,
+        "sha256": "38d89a9beddc2e503f12ae80a98b145375431de2b79b48884366bb61a533708a"
+      },
+      "compile_gen_test.go": {
+        "bytes": 741,
+        "lines": 22,
+        "sha256": "ece3ef9a20ac5b230b7be67dac0756d314ef61121d47bff453c90eab14379d20"
+      },
+      "contracts_gen.go": {
+        "bytes": 4080,
+        "lines": 170,
+        "sha256": "76d69efd6387ab1579b54f72b4e33a7122463b6577256f6204e1602dd9352b06"
+      },
+      "host_gen.go": {
+        "bytes": 6392,
+        "lines": 195,
+        "sha256": "20d7c60ad520ef7dbbe50a2626667b357d13d15e0c20a682390f5c636d2d4f5f"
+      },
+      "qualification.json": {
+        "bytes": 4236,
+        "lines": 177,
+        "sha256": "8226db3965a94021f4e9b27d009290e9e796f3c094f20bfd044fd2873f5b8ac0"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 5698,
+        "lines": 232,
+        "sha256": "ff990b5c324afd50db8534d077173c6ca817bbd7b2425f590419a114f0b86bb4"
+      }
+    }
+  },
+  "supported_features": [
+    "EXACT 16-step max DAG",
+    "18 transitions",
+    "4x2 parallel inspection arms (min_parallel: 4)",
+    "on_error terminal",
+    "Conditional branch",
+    "Signal wait"
+  ],
+  "unsupported_requirements": [
+    "Archival step after closure branch (would require alternative merge, rejected)"
+  ],
+  "mapping_notes": "",
+  "saturation_boundary": "At 16-step ceiling with 4x2 parallel arms; adding shared post-branch archival requires alternative merge (unsupported).",
+  "remaining_implementation": [
+    "Drone/LiDAR image analysis",
+    "Structural scoring models",
+    "DOT closure notification API",
+    "Alternative merge for shared archival step"
+  ],
+  "differentiator": "Maximum-length (16 steps) AND highest-density (18 edges, 4x2 parallel arms) fully qualified Intermediate workflow.",
+  "requirements": [
+    "R1: Bridge inspection step intake-ticket.",
+    "R2: Bridge inspection step escalate-emergency.",
+    "R3: Bridge inspection step verify-permit.",
+    "R4: Bridge inspection step scan-deck.",
+    "R5: Bridge inspection step score-deck.",
+    "R6: Bridge inspection step scan-piers.",
+    "R7: Bridge inspection step score-piers.",
+    "R8: Bridge inspection step scan-cables.",
+    "R9: Bridge inspection step score-cables.",
+    "R10: Bridge inspection step scan-bearings.",
+    "R11: Bridge inspection step score-bearings.",
+    "R12: Bridge inspection step score-structural-risk.",
+    "R13: Bridge inspection step issue-closure-order.",
+    "R14: Bridge inspection step await-engineer-review.",
+    "R15: Bridge inspection step schedule-repair.",
+    "R16: Bridge inspection step archive-report."
+  ],
+  "alternatives": []
+}

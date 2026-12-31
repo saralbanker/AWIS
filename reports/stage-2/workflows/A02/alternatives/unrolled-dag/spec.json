@@ -1,0 +1,102 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "fx-settlement-unrolled",
+  "version": "1.0.0",
+  "name": "FX settlement unrolled 2-quote DAG",
+  "inputs": [
+    "pair",
+    "notional"
+  ],
+  "steps": [
+    {
+      "id": "fetch-quote-one",
+      "effect": "pure",
+      "max_attempts": 3,
+      "inputs": {
+        "pair": "workflow.inputs.pair",
+        "notional": "workflow.inputs.notional"
+      },
+      "outputs": {
+        "quote_id": "string",
+        "spread_ok": "boolean"
+      }
+    },
+    {
+      "id": "fetch-quote-two",
+      "effect": "pure",
+      "inputs": {
+        "pair": "workflow.inputs.pair",
+        "prev_quote": "steps.fetch-quote-one.outputs.quote_id"
+      },
+      "outputs": {
+        "quote_id": "string",
+        "spread_ok": "boolean"
+      }
+    },
+    {
+      "id": "book-primary",
+      "effect": "extension",
+      "inputs": {
+        "quote": "steps.fetch-quote-one.outputs.quote_id"
+      },
+      "outputs": {
+        "trade_ref": "string"
+      }
+    },
+    {
+      "id": "book-requote",
+      "effect": "extension",
+      "inputs": {
+        "quote": "steps.fetch-quote-two.outputs.quote_id"
+      },
+      "outputs": {
+        "trade_ref": "string"
+      }
+    },
+    {
+      "id": "escalate-desk",
+      "effect": "simulated",
+      "inputs": {
+        "quote": "steps.fetch-quote-two.outputs.quote_id"
+      },
+      "outputs": {
+        "desk_ticket": "string"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "fetch-quote-one",
+      "to": "book-primary",
+      "when": {
+        "output": "spread_ok",
+        "equals": true
+      }
+    },
+    {
+      "from": "fetch-quote-one",
+      "to": "fetch-quote-two",
+      "when": {
+        "output": "spread_ok",
+        "equals": false
+      }
+    },
+    {
+      "from": "fetch-quote-two",
+      "to": "book-requote",
+      "when": {
+        "output": "spread_ok",
+        "equals": true
+      }
+    },
+    {
+      "from": "fetch-quote-two",
+      "to": "escalate-desk",
+      "when": {
+        "output": "spread_ok",
+        "equals": false
+      }
+    }
+  ]
+}

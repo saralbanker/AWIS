@@ -1,0 +1,15 @@
+{
+  "attempt": 1,
+  "stage": "awis_validate",
+  "is_error": true,
+  "elapsed_ms": 0.689,
+  "req_bytes": 1408,
+  "resp_bytes": 532,
+  "response": {
+    "error": {
+      "code": "invalid_requirements",
+      "message": "compile \"escrow-release-saga\": route \"record-escrow\" to \"settle-transfer\" must be distinct, use known steps and never enter the initial step"
+    }
+  },
+  "spec_sha256": "898904f83e3decf5d6e81c05d733e8487009272556ad001bf313c3f246159363"
+}

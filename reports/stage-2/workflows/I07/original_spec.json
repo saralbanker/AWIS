@@ -1,0 +1,240 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "grid-dispatch-schedule",
+  "version": "1.0.0",
+  "name": "Regional grid dispatch scheduling",
+  "inputs": [
+    "window_id",
+    "zone_code"
+  ],
+  "steps": [
+    {
+      "id": "forecast-load",
+      "effect": "pure",
+      "inputs": {
+        "wid": "workflow.inputs.window_id",
+        "zone": "workflow.inputs.zone_code"
+      },
+      "outputs": {
+        "load_mw": "string"
+      }
+    },
+    {
+      "id": "fallback-safe-plan",
+      "effect": "simulated",
+      "inputs": {
+        "zone": "workflow.inputs.zone_code"
+      },
+      "outputs": {
+        "safe_plan_id": "string"
+      }
+    },
+    {
+      "id": "verify-reserves",
+      "effect": "pure",
+      "inputs": {
+        "load": "steps.forecast-load.outputs.load_mw"
+      },
+      "outputs": {
+        "reserve_band": "string"
+      }
+    },
+    {
+      "id": "check-solar",
+      "effect": "pure",
+      "inputs": {
+        "zone": "workflow.inputs.zone_code"
+      },
+      "outputs": {
+        "solar_raw": "string"
+      }
+    },
+    {
+      "id": "adjust-solar",
+      "effect": "pure",
+      "inputs": {
+        "raw": "steps.check-solar.outputs.solar_raw"
+      },
+      "outputs": {
+        "solar_mw": "string"
+      }
+    },
+    {
+      "id": "check-wind",
+      "effect": "pure",
+      "inputs": {
+        "zone": "workflow.inputs.zone_code"
+      },
+      "outputs": {
+        "wind_raw": "string"
+      }
+    },
+    {
+      "id": "adjust-wind",
+      "effect": "pure",
+      "inputs": {
+        "raw": "steps.check-wind.outputs.wind_raw"
+      },
+      "outputs": {
+        "wind_mw": "string"
+      }
+    },
+    {
+      "id": "check-hydro",
+      "effect": "pure",
+      "inputs": {
+        "zone": "workflow.inputs.zone_code"
+      },
+      "outputs": {
+        "hydro_raw": "string"
+      }
+    },
+    {
+      "id": "adjust-hydro",
+      "effect": "pure",
+      "inputs": {
+        "raw": "steps.check-hydro.outputs.hydro_raw"
+      },
+      "outputs": {
+        "hydro_mw": "string"
+      }
+    },
+    {
+      "id": "optimize-dispatch",
+      "effect": "pure",
+      "inputs": {
+        "res": "steps.verify-reserves.outputs.reserve_band",
+        "s": "steps.adjust-solar.outputs.solar_mw",
+        "w": "steps.adjust-wind.outputs.wind_mw",
+        "h": "steps.adjust-hydro.outputs.hydro_mw"
+      },
+      "outputs": {
+        "plan_doc": "string"
+      }
+    },
+    {
+      "id": "check-constraint",
+      "effect": "pure",
+      "inputs": {
+        "plan": "steps.optimize-dispatch.outputs.plan_doc"
+      },
+      "outputs": {
+        "feasible": "boolean"
+      }
+    },
+    {
+      "id": "issue-curtailment",
+      "effect": "simulated",
+      "inputs": {
+        "plan": "steps.optimize-dispatch.outputs.plan_doc"
+      },
+      "outputs": {
+        "alert_ref": "string"
+      }
+    },
+    {
+      "id": "await-operator-ack",
+      "wait_timeout": "2s",
+      "outputs": {
+        "operator": "string"
+      }
+    },
+    {
+      "id": "commit-schedule",
+      "effect": "simulated",
+      "inputs": {
+        "plan": "steps.optimize-dispatch.outputs.plan_doc",
+        "op": "steps.await-operator-ack.outputs.operator"
+      },
+      "outputs": {
+        "sched_id": "string"
+      }
+    },
+    {
+      "id": "notify-substations",
+      "effect": "simulated",
+      "inputs": {
+        "sched": "steps.commit-schedule.outputs.sched_id"
+      },
+      "outputs": {
+        "ack_summary": "string"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "forecast-load",
+      "to": "verify-reserves"
+    },
+    {
+      "from": "forecast-load",
+      "to": "fallback-safe-plan",
+      "on_error": true
+    },
+    {
+      "from": "verify-reserves",
+      "to": "check-solar"
+    },
+    {
+      "from": "verify-reserves",
+      "to": "check-wind"
+    },
+    {
+      "from": "verify-reserves",
+      "to": "check-hydro"
+    },
+    {
+      "from": "check-solar",
+      "to": "adjust-solar"
+    },
+    {
+      "from": "check-wind",
+      "to": "adjust-wind"
+    },
+    {
+      "from": "check-hydro",
+      "to": "adjust-hydro"
+    },
+    {
+      "from": "adjust-solar",
+      "to": "optimize-dispatch"
+    },
+    {
+      "from": "adjust-wind",
+      "to": "optimize-dispatch"
+    },
+    {
+      "from": "adjust-hydro",
+      "to": "optimize-dispatch"
+    },
+    {
+      "from": "optimize-dispatch",
+      "to": "check-constraint"
+    },
+    {
+      "from": "check-constraint",
+      "to": "issue-curtailment",
+      "when": {
+        "output": "feasible",
+        "equals": false
+      }
+    },
+    {
+      "from": "check-constraint",
+      "to": "await-operator-ack",
+      "when": {
+        "output": "feasible",
+        "equals": true
+      }
+    },
+    {
+      "from": "await-operator-ack",
+      "to": "commit-schedule"
+    },
+    {
+      "from": "commit-schedule",
+      "to": "notify-substations"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "campaign_id": "I01",
+  "name": "Ledger balance reconciliation routing",
+  "domain": "Financial reconciliation",
+  "complexity": "Intermediate",
+  "length_category": "Short",
+  "bundle": "stage2-i01-ledger-reconcile",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "qualified",
+  "verification_level": "Level 5 - Simulated execution qualified",
+  "expected_unsupported": false,
+  "schema_version": 2,
+  "original_operations": 4,
+  "generated_operations": 4,
+  "graph_edges": 3,
+  "workflow_inputs": 2,
+  "requirements_count": 6,
+  "architecture_decisions": 4,
+  "control_flow_decisions": 1,
+  "failure_scenarios": 2,
+  "spec_bytes": 1239,
+  "spec_sha256": "f28704b24a99dd5fc1f507ff6f209b451c87f3598b562cc455cbc7a6e83ddfe3",
+  "workflow_sha256": "fb2cbcf5cade8e84205827cf970fe8c52468fad3c2769a76ad9df9ea0a72f041",
+  "requirements_sha256": "f28704b24a99dd5fc1f507ff6f209b451c87f3598b562cc455cbc7a6e83ddfe3",
+  "first_attempt_accepted": true,
+  "generation_attempts": 1,
+  "primary_error": null,
+  "validate_ms": 3.891,
+  "generate_ms": 12.543,
+  "inspect_ms": 3.48,
+  "qualification_job_id": "job-2043554047",
+  "qualification_status": "passed",
+  "qualification_build": "contract_passed",
+  "qualification_elapsed_ms": 645,
+  "qualification_wall_ms": 756.78,
+  "qualification_compile_est_ms": 535,
+  "qualification_exec_metrics": {
+    "wall_ms": 110,
+    "user_cpu_ms": 42,
+    "system_cpu_ms": 14,
+    "peak_rss_bytes": 15126528
+  },
+  "suite_sha256": "bbd24170f5e7006c47bdc5fdbd5206c5c32ce891a09366a9874ff3681e4d5d69",
+  "binary_sha256": "cbac73d1fa1a3eb491c4714b93187fd2bdff5594674a46422928063043a6424f",
+  "cases_total": 4,
+  "cases_passed": 4,
+  "cases_failed": 0,
+  "tool_calls": 9,
+  "total_req_bytes": 6667,
+  "total_resp_bytes": 15394,
+  "total_observable_ms": 781.528,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 22549,
+    "go_source_lines": 461,
+    "go_test_lines": 22,
+    "doc_lines": 72,
+    "spec_meta_lines": 136,
+    "total_lines": 691,
+    "adapter_contracts": 4,
+    "operation_bindings": 1,
+    "host_integration_funcs": 10,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 4409,
+        "lines": 72,
+        "sha256": "1c7256e1ec76b5024c79f4cdd2a2ac7816733bce4a83d0ae88d27b16c3005f56"
+      },
+      "bindings_gen.go": {
+        "bytes": 6334,
+        "lines": 224,
+        "sha256": "d195148fa1306524553b125ec81903576a06a35d7d255f6ebb04f2e00eb978f3"
+      },
+      "compile_gen_test.go": {
+        "bytes": 735,
+        "lines": 22,
+        "sha256": "4146fb4833688df07f1a5399dbfc3e49851bbe126bb5a34714db98dc975b6747"
+      },
+      "contracts_gen.go": {
+        "bytes": 1774,
+        "lines": 65,
+        "sha256": "dd22402d40f996961b1185ab144274fc6f1b6b9f2e4549024e82fd45f674aa60"
+      },
+      "host_gen.go": {
+        "bytes": 5507,
+        "lines": 172,
+        "sha256": "15a7b52d294ce0455cd66000f74745be63b25c5defc5d54f8508f52a1b986166"
+      },
+      "qualification.json": {
+        "bytes": 1909,
+        "lines": 62,
+        "sha256": "2835a6025ddfad91857c0bb202200ae07bd8d77e6a8603e30832c0db64cfba5b"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 1881,
+        "lines": 74,
+        "sha256": "63ab3e9c9b80689758e214e90ec01a813e23b6921829e8e0113c42be5358904f"
+      }
+    }
+  },
+  "supported_features": [
+    "Binary boolean routing",
+    "Bounded immediate retry (3 attempts)",
+    "Alternative terminal outcomes",
+    "Shared upstream outputs"
+  ],
+  "unsupported_requirements": [
+    "Backoff delay (exponential/linear) not configurable in workflowgen Schema 2",
+    "Decimal numeric balance ports"
+  ],
+  "mapping_notes": "",
+  "saturation_boundary": "Conditional routing and immediate retry saturated; backoff strategies and numeric types exceed Schema 2 authoring.",
+  "remaining_implementation": [
+    "GL database adapters",
+    "Decimal balance comparison",
+    "Exponential backoff (not in Schema 2)",
+    "SOX audit trail & idempotent posting key"
+  ],
+  "differentiator": "Short Intermediate workflow proving binary conditional routing + retry exhaustion + retry recovery in only 4 steps.",
+  "requirements": [
+    "R1: Fetch debit/credit journal pair with up to 3 retry attempts.",
+    "R2: Compare balances and produce boolean matched + delta note.",
+    "R3: Route matched=true to post-reconcile.",
+    "R4: Route matched=false to flag-discrepancy.",
+    "R5: Exhausting 3 fetch attempts must terminate failed.",
+    "R6: Both terminal paths report typed outputs via Result struct."
+  ],
+  "alternatives": []
+}

@@ -1,0 +1,70 @@
+{
+  "id": "unrolled-dag",
+  "label": "Unrolled 2-quote DAG without cycle/merge",
+  "kind": "supported_alternative",
+  "bundle": "stage2-a02-alt-unrolled",
+  "operations": 5,
+  "graph_edges": 4,
+  "spec_bytes": 1347,
+  "spec_sha256": "d94d18d5615f09a72a505f3ce27c866fbb4d64799152e90c6a4f8d5e061e8844",
+  "workflow_sha256": "d5122f7fc6568b92f017c23d00ffaae5b5391eb37f12bd417e2f72a49783bfe4",
+  "validate_ms": 4.84,
+  "generate_ms": 18.32,
+  "status": "qualified",
+  "job_id": "job-3154911015",
+  "qualification_elapsed_ms": 593,
+  "qualification_build": "contract_passed",
+  "cases_total": 3,
+  "cases_passed": 3,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 23993,
+    "go_source_lines": 501,
+    "go_test_lines": 22,
+    "doc_lines": 75,
+    "spec_meta_lines": 161,
+    "total_lines": 759,
+    "adapter_contracts": 5,
+    "operation_bindings": 1,
+    "host_integration_funcs": 10,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 4586,
+        "lines": 75,
+        "sha256": "972a6bf8f637366e93c8e4ebeb239db71391fc47d89f47e2c4c00e75787e2fa9"
+      },
+      "bindings_gen.go": {
+        "bytes": 6751,
+        "lines": 241,
+        "sha256": "560fc174b90b0f423b456d844dbdc6f80af30ae9afa6fea4036afe19a61ec187"
+      },
+      "compile_gen_test.go": {
+        "bytes": 736,
+        "lines": 22,
+        "sha256": "d3a575b178c5b7eff6cb1d9ee28b2cea94ccad1e7b70b54506a360ded7e6e5eb"
+      },
+      "contracts_gen.go": {
+        "bytes": 1910,
+        "lines": 73,
+        "sha256": "a37c7499e5f4fa508390bd7e92da2228689907ecf64ad83896f5a36ec7d45209"
+      },
+      "host_gen.go": {
+        "bytes": 5906,
+        "lines": 187,
+        "sha256": "6a001e8f0b3ce61b0ce245bd66103d31bf1ea4ec9d1a48136fe034f2d8112280"
+      },
+      "qualification.json": {
+        "bytes": 1945,
+        "lines": 69,
+        "sha256": "ca03dd0d1570f94a933f1d816939d605b95f616bf5e106d7c811b8e878f4e683"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 2159,
+        "lines": 92,
+        "sha256": "78b289313ac1416b1340f2dc6cce5d62c3bae82c420bc8e7179cefc5a27799d3"
+      }
+    }
+  },
+  "semantic_gap": "Fixed cap of 2 quotes; booking step duplicated (book-primary / book-requote) due to no alternative merge; retry moved to pure."
+}

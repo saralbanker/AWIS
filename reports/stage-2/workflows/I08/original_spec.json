@@ -1,0 +1,259 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "bridge-inspection-campaign",
+  "version": "1.0.0",
+  "name": "Bridge structural inspection and closure DAG",
+  "inputs": [
+    "bridge_id",
+    "inspection_code"
+  ],
+  "steps": [
+    {
+      "id": "intake-ticket",
+      "effect": "pure",
+      "inputs": {
+        "bid": "workflow.inputs.bridge_id",
+        "code": "workflow.inputs.inspection_code"
+      },
+      "outputs": {
+        "ticket_key": "string"
+      }
+    },
+    {
+      "id": "escalate-emergency",
+      "effect": "simulated",
+      "inputs": {
+        "bid": "workflow.inputs.bridge_id"
+      },
+      "outputs": {
+        "esc_id": "string"
+      }
+    },
+    {
+      "id": "verify-permit",
+      "effect": "pure",
+      "inputs": {
+        "t": "steps.intake-ticket.outputs.ticket_key"
+      },
+      "outputs": {
+        "permit_ref": "string"
+      }
+    },
+    {
+      "id": "scan-deck",
+      "effect": "pure",
+      "inputs": {
+        "p": "steps.verify-permit.outputs.permit_ref"
+      },
+      "outputs": {
+        "deck_raw": "string"
+      }
+    },
+    {
+      "id": "score-deck",
+      "effect": "pure",
+      "inputs": {
+        "d": "steps.scan-deck.outputs.deck_raw"
+      },
+      "outputs": {
+        "deck_score": "string"
+      }
+    },
+    {
+      "id": "scan-piers",
+      "effect": "pure",
+      "inputs": {
+        "p": "steps.verify-permit.outputs.permit_ref"
+      },
+      "outputs": {
+        "pier_raw": "string"
+      }
+    },
+    {
+      "id": "score-piers",
+      "effect": "pure",
+      "inputs": {
+        "d": "steps.scan-piers.outputs.pier_raw"
+      },
+      "outputs": {
+        "pier_score": "string"
+      }
+    },
+    {
+      "id": "scan-cables",
+      "effect": "pure",
+      "inputs": {
+        "p": "steps.verify-permit.outputs.permit_ref"
+      },
+      "outputs": {
+        "cable_raw": "string"
+      }
+    },
+    {
+      "id": "score-cables",
+      "effect": "pure",
+      "inputs": {
+        "d": "steps.scan-cables.outputs.cable_raw"
+      },
+      "outputs": {
+        "cable_score": "string"
+      }
+    },
+    {
+      "id": "scan-bearings",
+      "effect": "pure",
+      "inputs": {
+        "p": "steps.verify-permit.outputs.permit_ref"
+      },
+      "outputs": {
+        "bear_raw": "string"
+      }
+    },
+    {
+      "id": "score-bearings",
+      "effect": "pure",
+      "inputs": {
+        "d": "steps.scan-bearings.outputs.bear_raw"
+      },
+      "outputs": {
+        "bear_score": "string"
+      }
+    },
+    {
+      "id": "score-structural-risk",
+      "effect": "pure",
+      "inputs": {
+        "a": "steps.score-deck.outputs.deck_score",
+        "b": "steps.score-piers.outputs.pier_score",
+        "c": "steps.score-cables.outputs.cable_score",
+        "d": "steps.score-bearings.outputs.bear_score"
+      },
+      "outputs": {
+        "close": "boolean",
+        "risk_note": "string"
+      }
+    },
+    {
+      "id": "issue-closure-order",
+      "effect": "simulated",
+      "inputs": {
+        "note": "steps.score-structural-risk.outputs.risk_note"
+      },
+      "outputs": {
+        "closure_id": "string"
+      }
+    },
+    {
+      "id": "await-engineer-review",
+      "wait_timeout": "2s",
+      "outputs": {
+        "eng_id": "string"
+      }
+    },
+    {
+      "id": "schedule-repair",
+      "effect": "simulated",
+      "inputs": {
+        "note": "steps.score-structural-risk.outputs.risk_note",
+        "eng": "steps.await-engineer-review.outputs.eng_id"
+      },
+      "outputs": {
+        "work_order": "string"
+      }
+    },
+    {
+      "id": "archive-report",
+      "effect": "simulated",
+      "inputs": {
+        "wo": "steps.schedule-repair.outputs.work_order"
+      },
+      "outputs": {
+        "archive_ref": "string"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "intake-ticket",
+      "to": "verify-permit"
+    },
+    {
+      "from": "intake-ticket",
+      "to": "escalate-emergency",
+      "on_error": true
+    },
+    {
+      "from": "verify-permit",
+      "to": "scan-deck"
+    },
+    {
+      "from": "verify-permit",
+      "to": "scan-piers"
+    },
+    {
+      "from": "verify-permit",
+      "to": "scan-cables"
+    },
+    {
+      "from": "verify-permit",
+      "to": "scan-bearings"
+    },
+    {
+      "from": "scan-deck",
+      "to": "score-deck"
+    },
+    {
+      "from": "scan-piers",
+      "to": "score-piers"
+    },
+    {
+      "from": "scan-cables",
+      "to": "score-cables"
+    },
+    {
+      "from": "scan-bearings",
+      "to": "score-bearings"
+    },
+    {
+      "from": "score-deck",
+      "to": "score-structural-risk"
+    },
+    {
+      "from": "score-piers",
+      "to": "score-structural-risk"
+    },
+    {
+      "from": "score-cables",
+      "to": "score-structural-risk"
+    },
+    {
+      "from": "score-bearings",
+      "to": "score-structural-risk"
+    },
+    {
+      "from": "score-structural-risk",
+      "to": "issue-closure-order",
+      "when": {
+        "output": "close",
+        "equals": true
+      }
+    },
+    {
+      "from": "score-structural-risk",
+      "to": "await-engineer-review",
+      "when": {
+        "output": "close",
+        "equals": false
+      }
+    },
+    {
+      "from": "await-engineer-review",
+      "to": "schedule-repair"
+    },
+    {
+      "from": "schedule-repair",
+      "to": "archive-report"
+    }
+  ]
+}

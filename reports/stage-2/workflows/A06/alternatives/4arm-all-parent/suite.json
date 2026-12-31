@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "name": "four-station-lock-burn",
+      "inputs": {
+        "sat_id": "SAT-1",
+        "burn_plan": "DV-12"
+      },
+      "adapters": {
+        "load-ephemeris": {
+          "outputs": {
+            "eph": "EPH-1"
+          }
+        },
+        "gs-goldstone": {
+          "delay_ms": 80,
+          "outputs": {
+            "t1": "lock"
+          }
+        },
+        "gs-madrid": {
+          "delay_ms": 80,
+          "outputs": {
+            "t2": "lock"
+          }
+        },
+        "gs-canberra": {
+          "delay_ms": 80,
+          "outputs": {
+            "t3": "lock"
+          }
+        },
+        "gs-bangalore": {
+          "delay_ms": 80,
+          "outputs": {
+            "t4": "lock"
+          }
+        },
+        "check-telemetry": {
+          "outputs": {
+            "locked": true
+          }
+        },
+        "enter-safe-mode": {
+          "outputs": {
+            "safe_ref": "x"
+          }
+        },
+        "execute-burn": {
+          "outputs": {
+            "burn_log": "BURN-OK"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "min_parallel": 4,
+        "outputs": {
+          "execute-burn": {
+            "burn_log": "BURN-OK"
+          }
+        }
+      }
+    }
+  ]
+}

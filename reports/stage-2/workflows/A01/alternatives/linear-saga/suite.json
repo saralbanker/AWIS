@@ -1,0 +1,199 @@
+{
+  "cases": [
+    {
+      "name": "happy-settle-no-undo",
+      "inputs": {
+        "deal_id": "DL-1",
+        "amount_label": "50000"
+      },
+      "adapters": {
+        "reserve-budget": {
+          "outputs": {
+            "reserve_ref": "RES-1"
+          }
+        },
+        "lock-vendor-lot": {
+          "outputs": {
+            "lot_ref": "LOT-1"
+          }
+        },
+        "record-escrow": {
+          "outputs": {
+            "escrow_id": "ESC-1"
+          }
+        },
+        "settle-transfer": {
+          "outputs": {
+            "tx_id": "TX-1"
+          }
+        },
+        "undo-reserve-budget": {},
+        "undo-lock-vendor-lot": {},
+        "undo-record-escrow": {}
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "settle-transfer": {
+            "tx_id": "TX-1"
+          }
+        },
+        "undo": []
+      }
+    },
+    {
+      "name": "settle-fails-reverse-compensation",
+      "inputs": {
+        "deal_id": "DL-2",
+        "amount_label": "50000"
+      },
+      "adapters": {
+        "reserve-budget": {
+          "outputs": {
+            "reserve_ref": "RES-2"
+          }
+        },
+        "lock-vendor-lot": {
+          "outputs": {
+            "lot_ref": "LOT-2"
+          }
+        },
+        "record-escrow": {
+          "outputs": {
+            "escrow_id": "ESC-2"
+          }
+        },
+        "settle-transfer": {
+          "fail_attempts": 1,
+          "outputs": {
+            "tx_id": "UNUSED"
+          }
+        },
+        "undo-record-escrow": {
+          "inputs": {
+            "escrow_id": "ESC-2"
+          }
+        },
+        "undo-lock-vendor-lot": {
+          "inputs": {
+            "lot_ref": "LOT-2"
+          }
+        },
+        "undo-reserve-budget": {
+          "inputs": {
+            "reserve_ref": "RES-2"
+          }
+        }
+      },
+      "expect": {
+        "status": "compensated",
+        "undo": [
+          "record-escrow",
+          "lock-vendor-lot",
+          "reserve-budget"
+        ],
+        "events": [
+          {
+            "type": "WorkflowCompensating"
+          },
+          {
+            "type": "WorkflowCompensated"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial-fail-only-completed-undone",
+      "inputs": {
+        "deal_id": "DL-3",
+        "amount_label": "50000"
+      },
+      "adapters": {
+        "reserve-budget": {
+          "outputs": {
+            "reserve_ref": "RES-3"
+          }
+        },
+        "lock-vendor-lot": {
+          "fail_attempts": 1,
+          "outputs": {
+            "lot_ref": "UNUSED"
+          }
+        },
+        "record-escrow": {
+          "outputs": {
+            "escrow_id": "UNUSED"
+          }
+        },
+        "settle-transfer": {
+          "outputs": {
+            "tx_id": "UNUSED"
+          }
+        },
+        "undo-reserve-budget": {
+          "inputs": {
+            "reserve_ref": "RES-3"
+          }
+        },
+        "undo-lock-vendor-lot": {},
+        "undo-record-escrow": {}
+      },
+      "expect": {
+        "status": "compensated",
+        "undo": [
+          "reserve-budget"
+        ]
+      }
+    },
+    {
+      "name": "undo-error-triggers-compensation-failed",
+      "inputs": {
+        "deal_id": "DL-4",
+        "amount_label": "50000"
+      },
+      "adapters": {
+        "reserve-budget": {
+          "outputs": {
+            "reserve_ref": "RES-4"
+          }
+        },
+        "lock-vendor-lot": {
+          "outputs": {
+            "lot_ref": "LOT-4"
+          }
+        },
+        "record-escrow": {
+          "outputs": {
+            "escrow_id": "ESC-4"
+          }
+        },
+        "settle-transfer": {
+          "fail_attempts": 1,
+          "outputs": {
+            "tx_id": "UNUSED"
+          }
+        },
+        "undo-record-escrow": {
+          "inputs": {
+            "escrow_id": "ESC-4"
+          }
+        },
+        "undo-lock-vendor-lot": {
+          "fail_attempts": 1
+        },
+        "undo-reserve-budget": {}
+      },
+      "expect": {
+        "status": "compensation_failed",
+        "events": [
+          {
+            "type": "WorkflowCompensating"
+          },
+          {
+            "type": "WorkflowCompensationFailed"
+          }
+        ]
+      }
+    }
+  ]
+}

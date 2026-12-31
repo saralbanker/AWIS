@@ -1,0 +1,481 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "regional-shelter-activation",
+  "version": "1.0.0",
+  "name": "Regional disaster shelter activation (4 zones)",
+  "inputs": [
+    "incident_id"
+  ],
+  "steps": [
+    {
+      "id": "declare-incident",
+      "effect": "pure",
+      "inputs": {
+        "inc": "workflow.inputs.incident_id"
+      },
+      "outputs": {
+        "inc_key": "string"
+      }
+    },
+    {
+      "id": "north-assess",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.declare-incident.outputs.inc_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "north-clear-route",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.north-assess.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "north-stage-supplies",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.north-clear-route.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "north-open-shelter",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.north-stage-supplies.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "north-assign-medics",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.north-open-shelter.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "north-verify-comms",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.north-assign-medics.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "north-report-headcount",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.north-verify-comms.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "south-assess",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.declare-incident.outputs.inc_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "south-clear-route",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.south-assess.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "south-stage-supplies",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.south-clear-route.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "south-open-shelter",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.south-stage-supplies.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "south-assign-medics",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.south-open-shelter.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "south-verify-comms",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.south-assign-medics.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "south-report-headcount",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.south-verify-comms.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "east-assess",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.declare-incident.outputs.inc_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "east-clear-route",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.east-assess.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "east-stage-supplies",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.east-clear-route.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "east-open-shelter",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.east-stage-supplies.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "east-assign-medics",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.east-open-shelter.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "east-verify-comms",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.east-assign-medics.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "east-report-headcount",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.east-verify-comms.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "west-assess",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.declare-incident.outputs.inc_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "west-clear-route",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.west-assess.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "west-stage-supplies",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.west-clear-route.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "west-open-shelter",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.west-stage-supplies.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "west-assign-medics",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.west-open-shelter.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "west-verify-comms",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.west-assign-medics.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "west-report-headcount",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.west-verify-comms.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "aggregate-readiness",
+      "effect": "pure",
+      "inputs": {
+        "north": "steps.north-report-headcount.outputs.out",
+        "south": "steps.south-report-headcount.outputs.out",
+        "east": "steps.east-report-headcount.outputs.out",
+        "west": "steps.west-report-headcount.outputs.out"
+      },
+      "outputs": {
+        "all_ready": "boolean"
+      }
+    },
+    {
+      "id": "publish-briefing",
+      "effect": "simulated",
+      "inputs": {
+        "ok": "steps.aggregate-readiness.outputs.all_ready"
+      },
+      "outputs": {
+        "brief_id": "string"
+      }
+    },
+    {
+      "id": "activate-mutual-aid",
+      "effect": "simulated",
+      "inputs": {
+        "ok": "steps.aggregate-readiness.outputs.all_ready"
+      },
+      "outputs": {
+        "aid_ref": "string"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "declare-incident",
+      "to": "north-assess"
+    },
+    {
+      "from": "north-assess",
+      "to": "north-clear-route"
+    },
+    {
+      "from": "north-clear-route",
+      "to": "north-stage-supplies"
+    },
+    {
+      "from": "north-stage-supplies",
+      "to": "north-open-shelter"
+    },
+    {
+      "from": "north-open-shelter",
+      "to": "north-assign-medics"
+    },
+    {
+      "from": "north-assign-medics",
+      "to": "north-verify-comms"
+    },
+    {
+      "from": "north-verify-comms",
+      "to": "north-report-headcount"
+    },
+    {
+      "from": "declare-incident",
+      "to": "south-assess"
+    },
+    {
+      "from": "south-assess",
+      "to": "south-clear-route"
+    },
+    {
+      "from": "south-clear-route",
+      "to": "south-stage-supplies"
+    },
+    {
+      "from": "south-stage-supplies",
+      "to": "south-open-shelter"
+    },
+    {
+      "from": "south-open-shelter",
+      "to": "south-assign-medics"
+    },
+    {
+      "from": "south-assign-medics",
+      "to": "south-verify-comms"
+    },
+    {
+      "from": "south-verify-comms",
+      "to": "south-report-headcount"
+    },
+    {
+      "from": "declare-incident",
+      "to": "east-assess"
+    },
+    {
+      "from": "east-assess",
+      "to": "east-clear-route"
+    },
+    {
+      "from": "east-clear-route",
+      "to": "east-stage-supplies"
+    },
+    {
+      "from": "east-stage-supplies",
+      "to": "east-open-shelter"
+    },
+    {
+      "from": "east-open-shelter",
+      "to": "east-assign-medics"
+    },
+    {
+      "from": "east-assign-medics",
+      "to": "east-verify-comms"
+    },
+    {
+      "from": "east-verify-comms",
+      "to": "east-report-headcount"
+    },
+    {
+      "from": "declare-incident",
+      "to": "west-assess"
+    },
+    {
+      "from": "west-assess",
+      "to": "west-clear-route"
+    },
+    {
+      "from": "west-clear-route",
+      "to": "west-stage-supplies"
+    },
+    {
+      "from": "west-stage-supplies",
+      "to": "west-open-shelter"
+    },
+    {
+      "from": "west-open-shelter",
+      "to": "west-assign-medics"
+    },
+    {
+      "from": "west-assign-medics",
+      "to": "west-verify-comms"
+    },
+    {
+      "from": "west-verify-comms",
+      "to": "west-report-headcount"
+    },
+    {
+      "from": "north-report-headcount",
+      "to": "aggregate-readiness"
+    },
+    {
+      "from": "south-report-headcount",
+      "to": "aggregate-readiness"
+    },
+    {
+      "from": "east-report-headcount",
+      "to": "aggregate-readiness"
+    },
+    {
+      "from": "west-report-headcount",
+      "to": "aggregate-readiness"
+    },
+    {
+      "from": "aggregate-readiness",
+      "to": "publish-briefing",
+      "when": {
+        "output": "all_ready",
+        "equals": true
+      }
+    },
+    {
+      "from": "aggregate-readiness",
+      "to": "activate-mutual-aid",
+      "when": {
+        "output": "all_ready",
+        "equals": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "campaign_id": "A05",
+  "name": "Catastrophe reinsurance multi-layer settlement",
+  "domain": "Insurance",
+  "complexity": "Advanced",
+  "length_category": "Long",
+  "bundle": "stage2-a05-reinsurance-12",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "expected_unsupported",
+  "verification_level": "Level 0 - Planned",
+  "expected_unsupported": true,
+  "schema_version": 2,
+  "original_operations": 12,
+  "generated_operations": 0,
+  "graph_edges": 12,
+  "workflow_inputs": 2,
+  "requirements_count": 12,
+  "architecture_decisions": 8,
+  "control_flow_decisions": 4,
+  "failure_scenarios": 4,
+  "spec_bytes": 2755,
+  "spec_sha256": "570f28b81ead8ee7bfcf0a5b8d452833e0745a6f1b111dcd4f3dd757b2f10399",
+  "workflow_sha256": null,
+  "requirements_sha256": null,
+  "first_attempt_accepted": false,
+  "generation_attempts": 1,
+  "primary_error": {
+    "error": {
+      "code": "invalid_requirements",
+      "message": "compile \"catastrophe-reinsurance-settlement\": step notify-reinsurer requires a native timeout between 10ms and 1m, got \"2m\""
+    }
+  },
+  "validate_ms": 1.088,
+  "generate_ms": 0.0,
+  "inspect_ms": 0.0,
+  "qualification_job_id": null,
+  "qualification_status": null,
+  "qualification_build": null,
+  "qualification_elapsed_ms": null,
+  "qualification_wall_ms": 0.0,
+  "qualification_compile_est_ms": null,
+  "qualification_exec_metrics": null,
+  "suite_sha256": null,
+  "binary_sha256": null,
+  "cases_total": 0,
+  "cases_passed": 0,
+  "cases_failed": 0,
+  "tool_calls": 1,
+  "total_req_bytes": 3290,
+  "total_resp_bytes": 491,
+  "total_observable_ms": 785.404,
+  "bundle_metrics": null,
+  "supported_features": [
+    "5-step linear reverse compensation chain verified (A05-alt)"
+  ],
+  "unsupported_requirements": [
+    "Alternative merge at compute-cession",
+    "Branching compensation",
+    "wait_timeout 24h (>1m)",
+    "Native timeout 2m (>1m)",
+    "Retry on effect:extension"
+  ],
+  "mapping_notes": "",
+  "saturation_boundary": "Authoring rejects alternative merge, branching compensation, >1m waits/timeouts, and non-pure retries. Linear 6-step core qualifies 5-deep reverse rollback.",
+  "remaining_implementation": [
+    "Treaty layer selection engine",
+    "Reinsurer EDI/SWIFT messaging",
+    "Solvency II reporting",
+    "Long-running wait & backoff"
+  ],
+  "differentiator": "Tests five interacting Advanced constraints simultaneously in a 12-step financial reinsurance workflow.",
+  "requirements": [
+    "R1: Reinsurance op register-cat-event.",
+    "R2: Reinsurance op assess-exposure.",
+    "R3: Reinsurance op reserve-primary-layer.",
+    "R4: Reinsurance op reserve-excess-layer.",
+    "R5: Reinsurance op compute-cession.",
+    "R6: Reinsurance op await-treaty-confirm.",
+    "R7: Reinsurance op notify-reinsurer.",
+    "R8: Reinsurance op record-bordereau.",
+    "R9: Reinsurance op post-cedant-credit.",
+    "R10: Reinsurance op update-solvency-ledger.",
+    "R11: Reinsurance op emit-regulatory-notice.",
+    "R12: Reinsurance op close-cat-settlement."
+  ],
+  "alternatives": [
+    {
+      "id": "linear-5undo",
+      "label": "6-step linear core with 5 compensatable steps",
+      "kind": "supported_alternative",
+      "bundle": "stage2-a05-alt-linear",
+      "operations": 6,
+      "graph_edges": 5,
+      "spec_bytes": 1135,
+      "spec_sha256": "ccba4c68f3d3ac25c5d951899208342bb66600750684d6a7e4e3eed772a0ecaf",
+      "workflow_sha256": "d32160296e5164256b7daba39d4bda9f2b15480ced594c3c4dc884c930cf1c64",
+      "validate_ms": 6.048,
+      "generate_ms": 18.29,
+      "status": "qualified",
+      "job_id": "job-1735038476",
+      "qualification_elapsed_ms": 579,
+      "qualification_build": "contract_passed",
+      "cases_total": 1,
+      "cases_passed": 1,
+      "bundle_metrics": {
+        "file_count": 7,
+        "total_bytes": 30835,
+        "go_source_lines": 613,
+        "go_test_lines": 22,
+        "doc_lines": 96,
+        "spec_meta_lines": 180,
+        "total_lines": 911,
+        "adapter_contracts": 11,
+        "operation_bindings": 1,
+        "host_integration_funcs": 11,
+        "handwritten_app_go_lines": 0,
+        "files": {
+          "README.md": {
+            "bytes": 5890,
+            "lines": 96,
+            "sha256": "7a255d307e47332766863f948d4c91a104989d9073d6f6679df8d796e1ff27af"
+          },
+          "bindings_gen.go": {
+            "bytes": 11574,
+            "lines": 369,
+            "sha256": "94c395df031bc6916e42c743815371f49a77e6cee97855761624f8bece6cc01c"
+          },
+          "compile_gen_test.go": {
+            "bytes": 745,
+            "lines": 22,
+            "sha256": "3ddeae559d3ec7ae5295219f9c4156c66a731647879e0b7587a9d22247c9f4a1"
+          },
+          "contracts_gen.go": {
+            "bytes": 2381,
+            "lines": 81,
+            "sha256": "b70cf5f2344f6c9df63e64977446b319353515cf49f4e0208cbfb5012f94055f"
+          },
+          "host_gen.go": {
+            "bytes": 5426,
+            "lines": 163,
+            "sha256": "77e926952e4d86d449111900b27ff6c2c46923c7d7f803cbc7444ae07984b2f6"
+          },
+          "qualification.json": {
+            "bytes": 2154,
+            "lines": 79,
+            "sha256": "e3e20355f24f65409c31b6a23a1d22219837fb8528119d288627687fc659ad74"
+          },
+          "workflow.intent.yaml": {
+            "bytes": 2665,
+            "lines": 101,
+            "sha256": "7875ec2d594aa2ec70992ebbf3aa1f96a007c072f7960cc6b46bd9286ef3846b"
+          }
+        }
+      },
+      "semantic_gap": "Drops layer branching, alternative merge, 24h treaty wait, and extension retry."
+    }
+  ]
+}

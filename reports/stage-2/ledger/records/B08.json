@@ -1,0 +1,137 @@
+{
+  "campaign_id": "B08",
+  "name": "Manufacturing batch traveler compilation",
+  "domain": "Manufacturing",
+  "complexity": "Basic",
+  "length_category": "Long",
+  "bundle": "stage2-b08-batch-traveler",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "qualified",
+  "verification_level": "Level 5 - Simulated execution qualified",
+  "expected_unsupported": false,
+  "schema_version": 2,
+  "original_operations": 16,
+  "generated_operations": 16,
+  "graph_edges": 15,
+  "workflow_inputs": 4,
+  "requirements_count": 16,
+  "architecture_decisions": 2,
+  "control_flow_decisions": 0,
+  "failure_scenarios": 1,
+  "spec_bytes": 2870,
+  "spec_sha256": "7cdc75b610e8ad45eee114b104dc21b61dc866ae09e9d333b12bd0fb99aae1a3",
+  "workflow_sha256": "05beb3b15f5a6a91658a47457bccf673fc0dc7a09903393271cf516b404acb24",
+  "requirements_sha256": "7cdc75b610e8ad45eee114b104dc21b61dc866ae09e9d333b12bd0fb99aae1a3",
+  "first_attempt_accepted": true,
+  "generation_attempts": 1,
+  "primary_error": null,
+  "validate_ms": 10.285,
+  "generate_ms": 17.687,
+  "inspect_ms": 6.61,
+  "qualification_job_id": "job-1169032265",
+  "qualification_status": "passed",
+  "qualification_build": "contract_passed",
+  "qualification_elapsed_ms": 949,
+  "qualification_wall_ms": 1011.341,
+  "qualification_compile_est_ms": 555,
+  "qualification_exec_metrics": {
+    "wall_ms": 394,
+    "user_cpu_ms": 178,
+    "system_cpu_ms": 33,
+    "peak_rss_bytes": 18055168
+  },
+  "suite_sha256": "3f9701c98356813fa440ff18e877180a92e2f1f5559e477e3732b98810753f85",
+  "binary_sha256": "339ca901e743740929d8d91cc61b0c48ec1e8eff95d0e3db607ce04824e3dc81",
+  "cases_total": 3,
+  "cases_passed": 3,
+  "cases_failed": 0,
+  "tool_calls": 10,
+  "total_req_bytes": 14316,
+  "total_resp_bytes": 20839,
+  "total_observable_ms": 1055.127,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 48322,
+    "go_source_lines": 1001,
+    "go_test_lines": 22,
+    "doc_lines": 108,
+    "spec_meta_lines": 396,
+    "total_lines": 1527,
+    "adapter_contracts": 16,
+    "operation_bindings": 1,
+    "host_integration_funcs": 10,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 7840,
+        "lines": 108,
+        "sha256": "dd969e846a6b5e8a1287bf1b4b385d591144c239f598ed6e1534490cd1b90bc2"
+      },
+      "bindings_gen.go": {
+        "bytes": 19398,
+        "lines": 667,
+        "sha256": "f2942eeced27b5c9e8d5fab09109e65d3afba1cab51cdc4fbfecb37a5bdba596"
+      },
+      "compile_gen_test.go": {
+        "bytes": 737,
+        "lines": 22,
+        "sha256": "b9758e1cb18e2f2cf1180bc1bd7ad02b763c9c25027bc1f8772a215802f34f0d"
+      },
+      "contracts_gen.go": {
+        "bytes": 4505,
+        "lines": 175,
+        "sha256": "debbaa917c407a83019af7aa712c6a7a0bc7cc224d94aa414ded9f9be684fb3c"
+      },
+      "host_gen.go": {
+        "bytes": 5164,
+        "lines": 159,
+        "sha256": "7f33bda1e7afa713f507f7ce326c1e150b4f662167e01355a7944f4f5073e9c0"
+      },
+      "qualification.json": {
+        "bytes": 4669,
+        "lines": 181,
+        "sha256": "b61e4f042775af4d468d9b963ba1449aba5e597f93b51173c5d58b42d993c6df"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 6009,
+        "lines": 215,
+        "sha256": "4945dbb5318c739ccdacce5019b526f253c7df48da0c857a00c4ab6853cd1f5d"
+      }
+    }
+  },
+  "supported_features": [
+    "Exact 16-step maximum chain",
+    "15 sequential edges",
+    "8-instance concurrency"
+  ],
+  "unsupported_requirements": [],
+  "mapping_notes": "",
+  "saturation_boundary": "EXACTLY AT maxItems=16 / maxGraphSteps=16 step cap. Adding a 17th manufacturing check fails generation.",
+  "remaining_implementation": [
+    "ERP BOM API",
+    "MES machine telemetry",
+    "Gauge calibration registry",
+    "Barcode/ZPL printer driver",
+    "GMP/ISO digital signature"
+  ],
+  "differentiator": "Sits on the EXACT maxGraphSteps=16 / maxItems=16 generation limit as a pure sequential chain \u2014 establishes the maximum generated Basic workflow length.",
+  "requirements": [
+    "R1: Record/verify order intake on shop-floor batch traveler.",
+    "R2: Record/verify verify bom revision on shop-floor batch traveler.",
+    "R3: Record/verify check lot format on shop-floor batch traveler.",
+    "R4: Record/verify record raw alloy on shop-floor batch traveler.",
+    "R5: Record/verify record heat number on shop-floor batch traveler.",
+    "R6: Record/verify verify machine code on shop-floor batch traveler.",
+    "R7: Record/verify record tooling tag on shop-floor batch traveler.",
+    "R8: Record/verify check coolant spec on shop-floor batch traveler.",
+    "R9: Record/verify verify gauge calibration on shop-floor batch traveler.",
+    "R10: Record/verify record operator badge on shop-floor batch traveler.",
+    "R11: Record/verify record shift window on shop-floor batch traveler.",
+    "R12: Record/verify compute batch code on shop-floor batch traveler.",
+    "R13: Record/verify format qc sheet on shop-floor batch traveler.",
+    "R14: Record/verify tag packaging spec on shop-floor batch traveler.",
+    "R15: Record/verify generate barcode label on shop-floor batch traveler.",
+    "R16: Record/verify finalize traveler packet on shop-floor batch traveler."
+  ],
+  "alternatives": []
+}

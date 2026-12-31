@@ -1,0 +1,183 @@
+{
+  "cases": [
+    {
+      "name": "happy-path",
+      "inputs": {
+        "req_key": "RK",
+        "vendor_key": "VK",
+        "vendor_state": "active",
+        "budget_key": "BK",
+        "tax_id": "T1",
+        "subtotal": "100"
+      },
+      "adapters": {
+        "compute-freight-estimate": {
+          "inputs": {
+            "vendor_key": "VK"
+          },
+          "outputs": {
+            "freight": "compute-freight-estimate-freight-ok"
+          }
+        },
+        "compute-tax-amount": {
+          "inputs": {
+            "subtotal": "100",
+            "tax_id": "T1"
+          },
+          "outputs": {
+            "tax_amt": "compute-tax-amount-tax_amt-ok"
+          }
+        },
+        "compute-grand-total": {
+          "inputs": {
+            "subtotal": "100",
+            "freight": "compute-freight-estimate-freight-ok",
+            "tax_amt": "compute-tax-amount-tax_amt-ok"
+          },
+          "outputs": {
+            "total": "compute-grand-total-total-ok"
+          }
+        },
+        "attach-payment-terms": {
+          "inputs": {
+            "vendor_state": "active"
+          },
+          "outputs": {
+            "terms": "attach-payment-terms-terms-ok"
+          }
+        },
+        "attach-delivery-schedule": {
+          "inputs": {
+            "req_key": "RK"
+          },
+          "outputs": {
+            "schedule": "attach-delivery-schedule-schedule-ok"
+          }
+        },
+        "format-po-header": {
+          "inputs": {
+            "budget_key": "BK",
+            "vendor_key": "VK"
+          },
+          "outputs": {
+            "po_header": "format-po-header-po_header-ok"
+          }
+        },
+        "format-po-body": {
+          "inputs": {
+            "po_header": "format-po-header-po_header-ok",
+            "total": "compute-grand-total-total-ok",
+            "terms": "attach-payment-terms-terms-ok",
+            "schedule": "attach-delivery-schedule-schedule-ok"
+          },
+          "outputs": {
+            "po_body": "format-po-body-po_body-ok"
+          }
+        },
+        "finalize-po-packet": {
+          "inputs": {
+            "po_body": "format-po-body-po_body-ok"
+          },
+          "outputs": {
+            "po_id": "finalize-po-packet-po_id-ok"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "finalize-po-packet": {
+            "po_id": "finalize-po-packet-po_id-ok"
+          }
+        },
+        "events": [
+          {
+            "type": "WorkflowStarted"
+          },
+          {
+            "type": "StepCompleted",
+            "step": "compute-freight-estimate",
+            "attempt": 1
+          },
+          {
+            "type": "StepCompleted",
+            "step": "finalize-po-packet",
+            "attempt": 1
+          },
+          {
+            "type": "WorkflowCompleted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fail-at-compute-freight-estimate",
+      "inputs": {
+        "req_key": "RK",
+        "vendor_key": "VK",
+        "vendor_state": "active",
+        "budget_key": "BK",
+        "tax_id": "T1",
+        "subtotal": "100"
+      },
+      "adapters": {
+        "compute-freight-estimate": {
+          "outputs": {
+            "freight": "compute-freight-estimate-freight-ok"
+          },
+          "fail_attempts": 1
+        },
+        "compute-tax-amount": {
+          "outputs": {
+            "tax_amt": "compute-tax-amount-tax_amt-ok"
+          }
+        },
+        "compute-grand-total": {
+          "outputs": {
+            "total": "compute-grand-total-total-ok"
+          }
+        },
+        "attach-payment-terms": {
+          "outputs": {
+            "terms": "attach-payment-terms-terms-ok"
+          }
+        },
+        "attach-delivery-schedule": {
+          "outputs": {
+            "schedule": "attach-delivery-schedule-schedule-ok"
+          }
+        },
+        "format-po-header": {
+          "outputs": {
+            "po_header": "format-po-header-po_header-ok"
+          }
+        },
+        "format-po-body": {
+          "outputs": {
+            "po_body": "format-po-body-po_body-ok"
+          }
+        },
+        "finalize-po-packet": {
+          "outputs": {
+            "po_id": "finalize-po-packet-po_id-ok"
+          }
+        }
+      },
+      "expect": {
+        "status": "failed",
+        "events": [
+          {
+            "type": "StepFailed",
+            "step": "compute-freight-estimate",
+            "code": "handler_error",
+            "attempt": 1
+          },
+          {
+            "type": "WorkflowFailed",
+            "code": "handler_error"
+          }
+        ]
+      }
+    }
+  ]
+}

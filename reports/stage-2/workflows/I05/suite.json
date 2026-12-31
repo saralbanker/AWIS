@@ -1,0 +1,150 @@
+{
+  "cases": [
+    {
+      "name": "multi-step-arms-and-broker-restart",
+      "inputs": {
+        "shipment_id": "SHP-77",
+        "hs_code": "8471.30",
+        "dest_port": "INNSA"
+      },
+      "restart_at_wait": "await-broker-approval",
+      "signals": {
+        "await-broker-approval": {
+          "broker_id": "BRK-4"
+        }
+      },
+      "adapters": {
+        "parse-manifest": {
+          "outputs": {
+            "manifest_ref": "MF-77"
+          }
+        },
+        "quarantine-manifest": {
+          "outputs": {
+            "quarantine_id": "UNUSED"
+          }
+        },
+        "verify-customs-hs": {
+          "outputs": {
+            "hs_band": "tech-0"
+          }
+        },
+        "screen-sanctions": {
+          "delay_ms": 80,
+          "outputs": {
+            "sanction_ok": true
+          }
+        },
+        "tax-estimate": {
+          "delay_ms": 80,
+          "outputs": {
+            "duty_note": "INR-1200"
+          }
+        },
+        "carrier-slot": {
+          "delay_ms": 80,
+          "outputs": {
+            "slot_id": "SLT-2"
+          }
+        },
+        "route-quote": {
+          "delay_ms": 80,
+          "outputs": {
+            "freight_note": "USD-450"
+          }
+        },
+        "build-clearance": {
+          "inputs": {
+            "duty": "INR-1200",
+            "freight": "USD-450"
+          },
+          "outputs": {
+            "packet_id": "PKT-77"
+          }
+        },
+        "issue-bol": {
+          "inputs": {
+            "packet": "PKT-77",
+            "broker": "BRK-4"
+          },
+          "outputs": {
+            "bol_number": "BOL-77"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "min_parallel": 2,
+        "outputs": {
+          "issue-bol": {
+            "bol_number": "BOL-77"
+          }
+        }
+      }
+    },
+    {
+      "name": "manifest-error-quarantined",
+      "inputs": {
+        "shipment_id": "SHP-BAD",
+        "hs_code": "0000",
+        "dest_port": "INNSA"
+      },
+      "adapters": {
+        "parse-manifest": {
+          "fail_attempts": 1,
+          "outputs": {
+            "manifest_ref": "x"
+          }
+        },
+        "quarantine-manifest": {
+          "outputs": {
+            "quarantine_id": "Q-1"
+          }
+        },
+        "verify-customs-hs": {
+          "outputs": {
+            "hs_band": "x"
+          }
+        },
+        "screen-sanctions": {
+          "outputs": {
+            "sanction_ok": false
+          }
+        },
+        "tax-estimate": {
+          "outputs": {
+            "duty_note": "x"
+          }
+        },
+        "carrier-slot": {
+          "outputs": {
+            "slot_id": "x"
+          }
+        },
+        "route-quote": {
+          "outputs": {
+            "freight_note": "x"
+          }
+        },
+        "build-clearance": {
+          "outputs": {
+            "packet_id": "x"
+          }
+        },
+        "issue-bol": {
+          "outputs": {
+            "bol_number": "x"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "quarantine-manifest": {
+            "quarantine_id": "Q-1"
+          }
+        }
+      }
+    }
+  ]
+}

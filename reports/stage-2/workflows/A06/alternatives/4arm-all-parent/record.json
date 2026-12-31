@@ -1,0 +1,70 @@
+{
+  "id": "4arm-all-parent",
+  "label": "4-station all-parent telemetry alternative (8 ops)",
+  "kind": "supported_alternative",
+  "bundle": "stage2-a06-alt-4arm",
+  "operations": 8,
+  "graph_edges": 10,
+  "spec_bytes": 1738,
+  "spec_sha256": "d1a9edb9b4d9b03f44551588ea9c300544c3ac7a7f5f114d3e1b9e1779e8da76",
+  "workflow_sha256": "a1720bdebde93562ce9985627376a414f37d131369f6e69d45926ca64339533d",
+  "validate_ms": 5.898,
+  "generate_ms": 17.167,
+  "status": "qualified",
+  "job_id": "job-1060071722",
+  "qualification_elapsed_ms": 647,
+  "qualification_build": "contract_passed",
+  "cases_total": 1,
+  "cases_passed": 1,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 28561,
+    "go_source_lines": 621,
+    "go_test_lines": 22,
+    "doc_lines": 87,
+    "spec_meta_lines": 230,
+    "total_lines": 960,
+    "adapter_contracts": 8,
+    "operation_bindings": 1,
+    "host_integration_funcs": 10,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 5185,
+        "lines": 87,
+        "sha256": "2844433805a0e6cc649ad09a16330e43cfffa5c1d82962af235f7c679ab1d889"
+      },
+      "bindings_gen.go": {
+        "bytes": 9537,
+        "lines": 351,
+        "sha256": "66e8e1329dd0e6bc4df4b39720ba69812db7ef070dbae6aa36e8b308c111c050"
+      },
+      "compile_gen_test.go": {
+        "bytes": 737,
+        "lines": 22,
+        "sha256": "ee65d92538a6b7e89d7be017ef8a6e4620d95e5f44041824be8a0f02b9a1d990"
+      },
+      "contracts_gen.go": {
+        "bytes": 2252,
+        "lines": 98,
+        "sha256": "d49f044357d1c87f8ec877dbc59bb22ca80628ba719fcdbeda72814d16772c51"
+      },
+      "host_gen.go": {
+        "bytes": 5470,
+        "lines": 172,
+        "sha256": "45bd0e9ca2d5036739259472c3e59a4898354a3d76b8e1e799941dcbf2ca05c8"
+      },
+      "qualification.json": {
+        "bytes": 2360,
+        "lines": 97,
+        "sha256": "4f053b4406fa4593b78d8d4b8f964084075be932c7cde050b5d4e8f301f5538e"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 3020,
+        "lines": 133,
+        "sha256": "2b48e407e3b4537f2fb430f92eeac78b54421cee3e4a8422fa7c814999be25cb"
+      }
+    }
+  },
+  "semantic_gap": "Drops 5th station, quorum semantics, thruster compensation, and post-burn orbit verification."
+}

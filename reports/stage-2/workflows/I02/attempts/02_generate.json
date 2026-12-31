@@ -1,0 +1,40 @@
+{
+  "attempt": 2,
+  "stage": "awis_generate",
+  "is_error": false,
+  "elapsed_ms": 17.391,
+  "req_bytes": 179,
+  "resp_bytes": 3016,
+  "response": {
+    "artifact_sha256": {
+      "stage2-i02-alert-triage/README.md": "98ab73a24da4a46815d736ee7fe2a4421ba528cdbe15b2f990a19272a4befa39",
+      "stage2-i02-alert-triage/bindings_gen.go": "dfad16fea09bb34cf912e0130616d7ba7c29bbde3cb84199d48f07b10fd9fa99",
+      "stage2-i02-alert-triage/compile_gen_test.go": "249b49df08368e92165044fe7ba71123555839e60a81800d165b0b36f4fc8d29",
+      "stage2-i02-alert-triage/contracts_gen.go": "b4747842f4c32c766311534755d3778fa4e8fecd1017c5ee67fee44ee7949569",
+      "stage2-i02-alert-triage/host_gen.go": "be9706f201caae0326614ceb93d0f92202af6b5cdcae7b85fde79b3335334f0a",
+      "stage2-i02-alert-triage/qualification.json": "a9900cf06ccf8397666074020497f373c94f6bb7eee3393952db7deab3673430",
+      "stage2-i02-alert-triage/workflow.intent.yaml": "81634485af7289ea06aec00bc257fb905423259c19bed153a4f6eeb2cf9191bc"
+    },
+    "bundle": "stage2-i02-alert-triage",
+    "specification_ref": "ref:GDMIHKKQHBUVOQ727WZMRFW2DN",
+    "status": {
+      "requirements": "valid",
+      "graph": "valid",
+      "render": "passed",
+      "integrity": "unchecked",
+      "build": "not_run",
+      "application_acceptance": "not_run",
+      "host_readiness": "unchecked",
+      "retained_compatibility": "unchecked",
+      "recovery": "unchecked"
+    },
+    "workflow": {
+      "profile": "experimental-go-application-v2",
+      "namespace": "campaign",
+      "id": "alert-triage-parallel",
+      "version": "1.0.0",
+      "requirements_sha256": "adc2511b4f59e0cfee043966fce2ae0d92ee0b2b6c3d472e3248756b3f68a181",
+      "workflow_sha256": "9b9fed97b2e71ca14553b8e8af5bceeb45ac3b9baf1e42ae5a68091c07d7912f"
+    }
+  }
+}

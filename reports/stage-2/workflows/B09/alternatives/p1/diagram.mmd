@@ -1,0 +1,18 @@
+flowchart LR
+    receive_requisition["receive-requisition"]
+    verify_cost_center["verify-cost-center"]
+    check_budget_code["check-budget-code"]
+    normalize_vendor_id["normalize-vendor-id"]
+    check_vendor_status["check-vendor-status"]
+    fetch_tax_profile["fetch-tax-profile"]
+    validate_item_catalog["validate-item-catalog"]
+    verify_unit_price["verify-unit-price"]
+    compute_line_subtotal["compute-line-subtotal"]
+    receive_requisition --> verify_cost_center
+    verify_cost_center --> check_budget_code
+    check_budget_code --> normalize_vendor_id
+    normalize_vendor_id --> check_vendor_status
+    check_vendor_status --> fetch_tax_profile
+    fetch_tax_profile --> validate_item_catalog
+    validate_item_catalog --> verify_unit_price
+    verify_unit_price --> compute_line_subtotal

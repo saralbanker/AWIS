@@ -1,0 +1,509 @@
+{
+  "id": "job-1169032265",
+  "check": "generated",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "passed",
+  "started": "2026-12-31T12:49:00.089342557Z",
+  "elapsed_ms": 949,
+  "bundle": "stage2-b08-batch-traveler",
+  "workflow": {
+    "profile": "experimental-go-application-v2",
+    "namespace": "campaign",
+    "id": "batch-traveler-compile",
+    "version": "1.0.0",
+    "requirements_sha256": "7cdc75b610e8ad45eee114b104dc21b61dc866ae09e9d333b12bd0fb99aae1a3",
+    "workflow_sha256": "05beb3b15f5a6a91658a47457bccf673fc0dc7a09903393271cf516b404acb24"
+  },
+  "suite_sha256": "3f9701c98356813fa440ff18e877180a92e2f1f5559e477e3732b98810753f85",
+  "build": "contract_passed",
+  "binary_sha256": "339ca901e743740929d8d91cc61b0c48ec1e8eff95d0e3db607ce04824e3dc81",
+  "execution": {
+    "wall_ms": 394,
+    "user_cpu_ms": 178,
+    "system_cpu_ms": 33,
+    "peak_rss_bytes": 18055168
+  },
+  "cases": [
+    {
+      "name": "happy-path",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "order-intake",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "order-intake",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "verify-bom-revision",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "verify-bom-revision",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-lot-format",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-lot-format",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "record-raw-alloy",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "record-raw-alloy",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "record-heat-number",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "record-heat-number",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "verify-machine-code",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "verify-machine-code",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "record-tooling-tag",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "record-tooling-tag",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-coolant-spec",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-coolant-spec",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "verify-gauge-calibration",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "verify-gauge-calibration",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "record-operator-badge",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "record-operator-badge",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "record-shift-window",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "record-shift-window",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "compute-batch-code",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "compute-batch-code",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "format-qc-sheet",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "format-qc-sheet",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "tag-packaging-spec",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "tag-packaging-spec",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "generate-barcode-label",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "generate-barcode-label",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "finalize-traveler-packet",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "finalize-traveler-packet",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 107.425984,
+      "terminal_instances_per_second": 9.308734840166789,
+      "p50_ms": 107.122035,
+      "p95_ms": 107.122035
+    },
+    {
+      "name": "fail-at-verify-gauge-calibration",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "failed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "order-intake",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "order-intake",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "verify-bom-revision",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "verify-bom-revision",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-lot-format",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-lot-format",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "record-raw-alloy",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "record-raw-alloy",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "record-heat-number",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "record-heat-number",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "verify-machine-code",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "verify-machine-code",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "record-tooling-tag",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "record-tooling-tag",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-coolant-spec",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-coolant-spec",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "verify-gauge-calibration",
+          "attempt": 1
+        },
+        {
+          "type": "StepFailed",
+          "step": "verify-gauge-calibration",
+          "code": "handler_error",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowFailed",
+          "code": "handler_error"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 56.590017,
+      "terminal_instances_per_second": 17.670961293402684,
+      "p50_ms": 56.425239,
+      "p95_ms": 56.425239
+    },
+    {
+      "name": "concurrent-8",
+      "passed": true,
+      "instances": 8,
+      "statuses": {
+        "completed": 8
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "order-intake",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "order-intake",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "verify-bom-revision",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "verify-bom-revision",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-lot-format",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-lot-format",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "record-raw-alloy",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "record-raw-alloy",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "record-heat-number",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "record-heat-number",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "verify-machine-code",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "verify-machine-code",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "record-tooling-tag",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "record-tooling-tag",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-coolant-spec",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-coolant-spec",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "verify-gauge-calibration",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "verify-gauge-calibration",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "record-operator-badge",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "record-operator-badge",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "record-shift-window",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "record-shift-window",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "compute-batch-code",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "compute-batch-code",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "format-qc-sheet",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "format-qc-sheet",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "tag-packaging-spec",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "tag-packaging-spec",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "generate-barcode-label",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "generate-barcode-label",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "finalize-traveler-packet",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "finalize-traveler-packet",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 193.306468,
+      "terminal_instances_per_second": 41.38506115584296,
+      "p50_ms": 190.686585,
+      "p95_ms": 191.911788
+    }
+  ]
+}

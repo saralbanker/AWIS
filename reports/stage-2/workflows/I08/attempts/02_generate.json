@@ -1,0 +1,40 @@
+{
+  "attempt": 2,
+  "stage": "awis_generate",
+  "is_error": false,
+  "elapsed_ms": 19.427,
+  "req_bytes": 184,
+  "resp_bytes": 3106,
+  "response": {
+    "artifact_sha256": {
+      "stage2-i08-bridge-inspection/README.md": "f40a031ff252668822ab4cc788c05dd928026c0486433e91fc4e1ba23a16e046",
+      "stage2-i08-bridge-inspection/bindings_gen.go": "38d89a9beddc2e503f12ae80a98b145375431de2b79b48884366bb61a533708a",
+      "stage2-i08-bridge-inspection/compile_gen_test.go": "ece3ef9a20ac5b230b7be67dac0756d314ef61121d47bff453c90eab14379d20",
+      "stage2-i08-bridge-inspection/contracts_gen.go": "76d69efd6387ab1579b54f72b4e33a7122463b6577256f6204e1602dd9352b06",
+      "stage2-i08-bridge-inspection/host_gen.go": "20d7c60ad520ef7dbbe50a2626667b357d13d15e0c20a682390f5c636d2d4f5f",
+      "stage2-i08-bridge-inspection/qualification.json": "8226db3965a94021f4e9b27d009290e9e796f3c094f20bfd044fd2873f5b8ac0",
+      "stage2-i08-bridge-inspection/workflow.intent.yaml": "ff990b5c324afd50db8534d077173c6ca817bbd7b2425f590419a114f0b86bb4"
+    },
+    "bundle": "stage2-i08-bridge-inspection",
+    "specification_ref": "ref:IXWVOYDUBV2WX5KVB7AHZGAI73",
+    "status": {
+      "requirements": "valid",
+      "graph": "valid",
+      "render": "passed",
+      "integrity": "unchecked",
+      "build": "not_run",
+      "application_acceptance": "not_run",
+      "host_readiness": "unchecked",
+      "retained_compatibility": "unchecked",
+      "recovery": "unchecked"
+    },
+    "workflow": {
+      "profile": "experimental-go-application-v2",
+      "namespace": "campaign",
+      "id": "bridge-inspection-campaign",
+      "version": "1.0.0",
+      "requirements_sha256": "1070926a6fc1b385c8c71a7219e7a1fea6ad835f177dc279904de4177f2540ae",
+      "workflow_sha256": "c8a42a3b9a9a2adb6e22663422fc2e5978a3e94c7806a55c9c7219312f551036"
+    }
+  }
+}

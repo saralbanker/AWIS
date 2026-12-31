@@ -1,0 +1,40 @@
+{
+  "attempt": 2,
+  "stage": "awis_generate",
+  "is_error": false,
+  "elapsed_ms": 17.24,
+  "req_bytes": 179,
+  "resp_bytes": 3016,
+  "response": {
+    "artifact_sha256": {
+      "stage2-i04-release-gate/README.md": "413a091d85b74d5655918e52b75b5fbd17be8b4c0e4153afce1fcdf21bbfc848",
+      "stage2-i04-release-gate/bindings_gen.go": "27848dead83cd4be9fa9de123fb1b8d383dc8d9445de9a708a6c457e94d96a02",
+      "stage2-i04-release-gate/compile_gen_test.go": "8e1a35ef2bd93641d8bc5bedc074b52bcfe43aa9e5096ea5971b845757a4379e",
+      "stage2-i04-release-gate/contracts_gen.go": "b95cb9800c24f0b09c4dfcb372510df3b0c9452164af7b186268c5505ae517c4",
+      "stage2-i04-release-gate/host_gen.go": "aab2ce2a7e4dbbc6dd8223c587751cabd8cb8d2a6248101978eb6eb272ed8498",
+      "stage2-i04-release-gate/qualification.json": "192555edfc1feb21ed7d825abbdb1e5557504b6ac55b66935cd0108c82f4a41d",
+      "stage2-i04-release-gate/workflow.intent.yaml": "ccae011efaf980dd051be65269387ff712dbf4ff9c7f648e72aae325dd095676"
+    },
+    "bundle": "stage2-i04-release-gate",
+    "specification_ref": "ref:LISZXQPQ5V7D64K2EU2HLB2SQF",
+    "status": {
+      "requirements": "valid",
+      "graph": "valid",
+      "render": "passed",
+      "integrity": "unchecked",
+      "build": "not_run",
+      "application_acceptance": "not_run",
+      "host_readiness": "unchecked",
+      "retained_compatibility": "unchecked",
+      "recovery": "unchecked"
+    },
+    "workflow": {
+      "profile": "experimental-go-application-v2",
+      "namespace": "campaign",
+      "id": "release-gate-parallel",
+      "version": "1.0.0",
+      "requirements_sha256": "ee93c0d7dc062094ff4f522a9ff74033667c1d5c91ca60c078599b9366836f32",
+      "workflow_sha256": "85a831e75f1fc9ebdf4fa5332b344571a586e6ee7a20beb6c413b64e6a7258da"
+    }
+  }
+}

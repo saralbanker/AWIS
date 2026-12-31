@@ -1,0 +1,102 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "clinical-trial-cohort-fanout",
+  "version": "1.0.0",
+  "name": "Clinical trial dynamic cohort enrollment",
+  "inputs": [
+    "trial_id",
+    "patient_ids"
+  ],
+  "input_types": {
+    "patient_ids": "array"
+  },
+  "steps": [
+    {
+      "id": "load-trial-protocol",
+      "effect": "pure",
+      "inputs": {
+        "tid": "workflow.inputs.trial_id"
+      },
+      "outputs": {
+        "proto_ref": "string"
+      }
+    },
+    {
+      "id": "screen-cohort",
+      "effect": "pure",
+      "inputs": {
+        "pids": "workflow.inputs.patient_ids",
+        "proto": "steps.load-trial-protocol.outputs.proto_ref"
+      },
+      "outputs": {
+        "eligible_list": "array"
+      }
+    },
+    {
+      "id": "await-ethics-board",
+      "wait_timeout": "72h",
+      "outputs": {
+        "approved": "boolean",
+        "board_ref": "string"
+      }
+    },
+    {
+      "id": "send-consent-forms",
+      "effect": "simulated",
+      "inputs": {
+        "list": "steps.screen-cohort.outputs.eligible_list"
+      },
+      "outputs": {
+        "sent_count": "integer"
+      }
+    },
+    {
+      "id": "await-patient-consent",
+      "wait_timeout": "48h",
+      "outputs": {
+        "signed_count": "integer"
+      }
+    },
+    {
+      "id": "randomize-arms",
+      "effect": "pure",
+      "inputs": {
+        "signed": "steps.await-patient-consent.outputs.signed_count"
+      },
+      "outputs": {
+        "assignment_map": "object"
+      }
+    },
+    {
+      "id": "schedule-baseline-visits",
+      "effect": "simulated",
+      "inputs": {
+        "map": "steps.randomize-arms.outputs.assignment_map"
+      },
+      "outputs": {
+        "visit_batch": "string"
+      }
+    },
+    {
+      "id": "notify-pi",
+      "effect": "simulated",
+      "inputs": {
+        "batch": "steps.schedule-baseline-visits.outputs.visit_batch"
+      },
+      "outputs": {
+        "pi_ack": "string"
+      }
+    },
+    {
+      "id": "lock-enrollment-log",
+      "effect": "simulated",
+      "inputs": {
+        "ack": "steps.notify-pi.outputs.pi_ack"
+      },
+      "outputs": {
+        "log_ref": "string"
+      }
+    }
+  ]
+}

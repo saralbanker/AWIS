@@ -1,0 +1,11 @@
+flowchart LR
+    ingest_alert["ingest-alert"]
+    enrich_ip["enrich-ip (x2)"]
+    check_hash["check-hash"]
+    classify_severity["classify-severity"]
+    dispatch_ticket["dispatch-ticket"]
+    ingest_alert --> enrich_ip
+    ingest_alert --> check_hash
+    enrich_ip --> classify_severity
+    check_hash --> classify_severity
+    classify_severity --> dispatch_ticket

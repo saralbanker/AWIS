@@ -1,0 +1,8 @@
+flowchart LR
+    reserve_budget["reserve-budget [comp]"]
+    lock_vendor_lot["lock-vendor-lot [comp]"]
+    record_escrow["record-escrow [comp]"]
+    settle_transfer["settle-transfer"]
+    reserve_budget --> lock_vendor_lot
+    lock_vendor_lot --> record_escrow
+    record_escrow --> settle_transfer

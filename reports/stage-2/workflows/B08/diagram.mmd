@@ -1,0 +1,32 @@
+flowchart LR
+    order_intake["order-intake"]
+    verify_bom_revision["verify-bom-revision"]
+    check_lot_format["check-lot-format"]
+    record_raw_alloy["record-raw-alloy"]
+    record_heat_number["record-heat-number"]
+    verify_machine_code["verify-machine-code"]
+    record_tooling_tag["record-tooling-tag"]
+    check_coolant_spec["check-coolant-spec"]
+    verify_gauge_calibration["verify-gauge-calibration"]
+    record_operator_badge["record-operator-badge"]
+    record_shift_window["record-shift-window"]
+    compute_batch_code["compute-batch-code"]
+    format_qc_sheet["format-qc-sheet"]
+    tag_packaging_spec["tag-packaging-spec"]
+    generate_barcode_label["generate-barcode-label"]
+    finalize_traveler_packet["finalize-traveler-packet"]
+    order_intake --> verify_bom_revision
+    verify_bom_revision --> check_lot_format
+    check_lot_format --> record_raw_alloy
+    record_raw_alloy --> record_heat_number
+    record_heat_number --> verify_machine_code
+    verify_machine_code --> record_tooling_tag
+    record_tooling_tag --> check_coolant_spec
+    check_coolant_spec --> verify_gauge_calibration
+    verify_gauge_calibration --> record_operator_badge
+    record_operator_badge --> record_shift_window
+    record_shift_window --> compute_batch_code
+    compute_batch_code --> format_qc_sheet
+    format_qc_sheet --> tag_packaging_spec
+    tag_packaging_spec --> generate_barcode_label
+    generate_barcode_label --> finalize_traveler_packet

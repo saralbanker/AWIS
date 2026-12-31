@@ -1,0 +1,10 @@
+flowchart LR
+    lookup_account["lookup-account"]
+    fetch_plan_rate["fetch-plan-rate"]
+    compute_proration["compute-proration"]
+    format_invoice_preview["format-invoice-preview"]
+    emit_quote_summary["emit-quote-summary"]
+    lookup_account --> fetch_plan_rate
+    fetch_plan_rate --> compute_proration
+    compute_proration --> format_invoice_preview
+    format_invoice_preview --> emit_quote_summary

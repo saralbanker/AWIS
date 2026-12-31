@@ -1,0 +1,237 @@
+{
+  "campaign_id": "B10",
+  "name": "Outpatient clinic intake checklist",
+  "domain": "Healthcare administration",
+  "complexity": "Basic",
+  "length_category": "Extreme",
+  "bundle": "stage2-b10-clinic-intake-24",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "expected_unsupported",
+  "verification_level": "Level 0 - Planned",
+  "expected_unsupported": true,
+  "schema_version": 2,
+  "original_operations": 24,
+  "generated_operations": 0,
+  "graph_edges": 23,
+  "workflow_inputs": 1,
+  "requirements_count": 24,
+  "architecture_decisions": 2,
+  "control_flow_decisions": 0,
+  "failure_scenarios": 1,
+  "spec_bytes": 3439,
+  "spec_sha256": "e8c3aa8b7cc43194d1ea55b0d4248e88d7e1b980d0d4b2b8ff3a27b9657a28b3",
+  "workflow_sha256": null,
+  "requirements_sha256": null,
+  "first_attempt_accepted": false,
+  "generation_attempts": 1,
+  "primary_error": {
+    "error": {
+      "code": "invalid_requirements",
+      "message": "invalid requirements: provide schema_version 1 or 2, workflow and namespace IDs matching ^[a-z][a-z0-9-]{0,47}$, and 1\u201316 steps"
+    }
+  },
+  "validate_ms": 0.867,
+  "generate_ms": 0.0,
+  "inspect_ms": 0.0,
+  "qualification_job_id": null,
+  "qualification_status": null,
+  "qualification_build": null,
+  "qualification_elapsed_ms": null,
+  "qualification_wall_ms": 0.0,
+  "qualification_compile_est_ms": null,
+  "qualification_exec_metrics": null,
+  "suite_sha256": null,
+  "binary_sha256": null,
+  "cases_total": 0,
+  "cases_passed": 0,
+  "cases_failed": 0,
+  "tool_calls": 1,
+  "total_req_bytes": 4084,
+  "total_resp_bytes": 487,
+  "total_observable_ms": 1576.63,
+  "bundle_metrics": null,
+  "supported_features": [
+    "Decomposable into 2 independent 12-step packages"
+  ],
+  "unsupported_requirements": [
+    "24 steps in a single generated workflow (exceeds maxItems=16 / maxGraphSteps=16 by 8 steps)"
+  ],
+  "mapping_notes": "Primary 24-step spec rejected as expected. Decomposed into 12+12 independent packages (not one coordinated execution).",
+  "saturation_boundary": "Single-workflow cap is 16; 24-step linear checklist requires manual split into >=2 packages plus application-owned chaining.",
+  "remaining_implementation": [
+    "Cross-workflow coordination",
+    "HL7/FHIR EHR adapter",
+    "HIPAA audit & encryption",
+    "PHI access control",
+    "Wristband printer driver"
+  ],
+  "differentiator": "Representative 24-operation extreme-length sequential Basic workflow across clinical administration.",
+  "requirements": [
+    "R1: Complete register patient for outpatient intake.",
+    "R2: Complete verify photo id for outpatient intake.",
+    "R3: Complete capture demographics for outpatient intake.",
+    "R4: Complete normalize address for outpatient intake.",
+    "R5: Complete record emergency contact for outpatient intake.",
+    "R6: Complete check insurance card for outpatient intake.",
+    "R7: Complete verify member number for outpatient intake.",
+    "R8: Complete fetch payer code for outpatient intake.",
+    "R9: Complete confirm copay tier for outpatient intake.",
+    "R10: Complete capture referral ref for outpatient intake.",
+    "R11: Complete record primary physician for outpatient intake.",
+    "R12: Complete assign mrn tag for outpatient intake.",
+    "R13: Complete screen allergy list for outpatient intake.",
+    "R14: Complete record medication list for outpatient intake.",
+    "R15: Complete capture chief complaint for outpatient intake.",
+    "R16: Complete assign triage band for outpatient intake.",
+    "R17: Complete check consent privacy for outpatient intake.",
+    "R18: Complete check consent treatment for outpatient intake.",
+    "R19: Complete check consent billing for outpatient intake.",
+    "R20: Complete assign clinic room for outpatient intake.",
+    "R21: Complete generate wristband tag for outpatient intake.",
+    "R22: Complete attach visit summary for outpatient intake.",
+    "R23: Complete format intake packet for outpatient intake.",
+    "R24: Complete archive intake record for outpatient intake."
+  ],
+  "alternatives": [
+    {
+      "id": "p1",
+      "label": "Decomposed Part 1 (12 ops)",
+      "kind": "decomposed_subworkflow",
+      "bundle": "stage2-b10-alt-p1",
+      "operations": 12,
+      "graph_edges": 11,
+      "spec_bytes": 1774,
+      "spec_sha256": "1da13b3d9b79b929e6d34e99bced6008c1ff5236dd3a2254aba2461dee7d3ff6",
+      "workflow_sha256": "845c7b95e8166259a1838ddd0068f9fb5c0fe3c8fb9034e4a6c287b4e5909ce8",
+      "validate_ms": 7.485,
+      "generate_ms": 17.85,
+      "status": "qualified",
+      "job_id": "job-1051070526",
+      "qualification_elapsed_ms": 640,
+      "qualification_build": "contract_passed",
+      "cases_total": 2,
+      "cases_passed": 2,
+      "bundle_metrics": {
+        "file_count": 7,
+        "total_bytes": 35802,
+        "go_source_lines": 749,
+        "go_test_lines": 22,
+        "doc_lines": 96,
+        "spec_meta_lines": 291,
+        "total_lines": 1158,
+        "adapter_contracts": 12,
+        "operation_bindings": 1,
+        "host_integration_funcs": 10,
+        "handwritten_app_go_lines": 0,
+        "files": {
+          "README.md": {
+            "bytes": 6290,
+            "lines": 96,
+            "sha256": "66eb8cc3b91e34c8061a390356d7c551f9973b00041a92f684a297fed78ff5e7"
+          },
+          "bindings_gen.go": {
+            "bytes": 13212,
+            "lines": 464,
+            "sha256": "2247e340f0f9c4bb8a280468b8d5c85aef6883c95f52fa67cc53ed33fd538f7a"
+          },
+          "compile_gen_test.go": {
+            "bytes": 737,
+            "lines": 22,
+            "sha256": "2c84468f0cb1c58feb1498ea5dfbeaa0b62b1dcb5259c1bbaaf70e91df8c5761"
+          },
+          "contracts_gen.go": {
+            "bytes": 3227,
+            "lines": 129,
+            "sha256": "afcf2815bf4705f3cc58538c85a8cd0a1d8fbc8b8cff364027cfd31b4256250d"
+          },
+          "host_gen.go": {
+            "bytes": 5000,
+            "lines": 156,
+            "sha256": "2d22aed3c2289effbce15151c9861c3f6c1580461d7d5e2fd279d7cacde3368b"
+          },
+          "qualification.json": {
+            "bytes": 3240,
+            "lines": 134,
+            "sha256": "81a3d741de69662b225f8e1707a0b1f3ffa09fdf629f94b9ab2574987c20e5db"
+          },
+          "workflow.intent.yaml": {
+            "bytes": 4096,
+            "lines": 157,
+            "sha256": "f71bfa34415935ce927304bccc1ab9a7b31e524ceb2dde01b0dca9ceed5307c7"
+          }
+        }
+      },
+      "semantic_gap": "Stops at MRN assignment; app must launch Part 2."
+    },
+    {
+      "id": "p2",
+      "label": "Decomposed Part 2 (12 ops)",
+      "kind": "decomposed_subworkflow",
+      "bundle": "stage2-b10-alt-p2",
+      "operations": 12,
+      "graph_edges": 11,
+      "spec_bytes": 1806,
+      "spec_sha256": "b113510f1c6cd81703d2df7345d65d8d11a981109d5867cc0d0a33b169b36348",
+      "workflow_sha256": "4c8fb84953446ffa4491fac612a6e1ce8159f2cf1deaa98a865c0d0d9f23f102",
+      "validate_ms": 7.144,
+      "generate_ms": 20.035,
+      "status": "qualified",
+      "job_id": "job-4059271893",
+      "qualification_elapsed_ms": 634,
+      "qualification_build": "contract_passed",
+      "cases_total": 2,
+      "cases_passed": 2,
+      "bundle_metrics": {
+        "file_count": 7,
+        "total_bytes": 36402,
+        "go_source_lines": 749,
+        "go_test_lines": 22,
+        "doc_lines": 96,
+        "spec_meta_lines": 291,
+        "total_lines": 1158,
+        "adapter_contracts": 12,
+        "operation_bindings": 1,
+        "host_integration_funcs": 10,
+        "handwritten_app_go_lines": 0,
+        "files": {
+          "README.md": {
+            "bytes": 6469,
+            "lines": 96,
+            "sha256": "57e3af84c10d3c8e503a504142a17c55057f635be8957472f3d28bc8de7d683d"
+          },
+          "bindings_gen.go": {
+            "bytes": 13335,
+            "lines": 464,
+            "sha256": "5060377fee47abc4ace5f61e74c5f0a25814660ce9faee659e15d28f3880545b"
+          },
+          "compile_gen_test.go": {
+            "bytes": 737,
+            "lines": 22,
+            "sha256": "7e5685901107e8863d11d6432a5d8bbb22e5cfffd0893a81e01e1405269ddef6"
+          },
+          "contracts_gen.go": {
+            "bytes": 3343,
+            "lines": 129,
+            "sha256": "e8ddcf84ad09b2cd6b8bc022043077b13a1996c396941a896e96beb0d9330e6f"
+          },
+          "host_gen.go": {
+            "bytes": 5028,
+            "lines": 156,
+            "sha256": "1fcb98091e0013e9fc12bd4ab6d06b51d7c012fb988f8b5f70d428b259d40d23"
+          },
+          "qualification.json": {
+            "bytes": 3273,
+            "lines": 134,
+            "sha256": "7c59d76dd1b271980ba42d8d9f1a9b04ef6697921afecf37c7f3757c872483fb"
+          },
+          "workflow.intent.yaml": {
+            "bytes": 4217,
+            "lines": 157,
+            "sha256": "d46a83e6d5272cbde4c6fbe7ed5879820a632935ed990483084b1c5d1d68b68e"
+          }
+        }
+      },
+      "semantic_gap": "Separate SQLite history/instance ID; no atomic intake transaction."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "fx-settlement-cycle",
+  "version": "1.0.0",
+  "name": "FX settlement cyclic quote rework",
+  "inputs": [
+    "pair",
+    "notional"
+  ],
+  "steps": [
+    {
+      "id": "fetch-spot-quote",
+      "effect": "extension",
+      "max_attempts": 3,
+      "inputs": {
+        "pair": "workflow.inputs.pair",
+        "notional": "workflow.inputs.notional"
+      },
+      "outputs": {
+        "quote_id": "string",
+        "spread_ok": "boolean"
+      }
+    },
+    {
+      "id": "check-spread-gate",
+      "effect": "pure",
+      "inputs": {
+        "quote": "steps.fetch-spot-quote.outputs.quote_id",
+        "ok": "steps.fetch-spot-quote.outputs.spread_ok"
+      },
+      "outputs": {
+        "approved": "boolean"
+      }
+    },
+    {
+      "id": "rework-quote-adjust",
+      "effect": "pure",
+      "inputs": {
+        "quote": "steps.fetch-spot-quote.outputs.quote_id"
+      },
+      "outputs": {
+        "retry_note": "string"
+      }
+    },
+    {
+      "id": "book-fx-trade",
+      "effect": "extension",
+      "inputs": {
+        "quote": "steps.fetch-spot-quote.outputs.quote_id"
+      },
+      "outputs": {
+        "trade_ref": "string"
+      }
+    },
+    {
+      "id": "emit-confirm",
+      "effect": "simulated",
+      "inputs": {
+        "trade": "steps.book-fx-trade.outputs.trade_ref"
+      },
+      "outputs": {
+        "confirm_id": "string"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "fetch-spot-quote",
+      "to": "check-spread-gate"
+    },
+    {
+      "from": "check-spread-gate",
+      "to": "book-fx-trade",
+      "when": {
+        "output": "approved",
+        "equals": true
+      }
+    },
+    {
+      "from": "check-spread-gate",
+      "to": "rework-quote-adjust",
+      "when": {
+        "output": "approved",
+        "equals": false
+      }
+    },
+    {
+      "from": "rework-quote-adjust",
+      "to": "fetch-spot-quote"
+    },
+    {
+      "from": "book-fx-trade",
+      "to": "emit-confirm"
+    }
+  ]
+}

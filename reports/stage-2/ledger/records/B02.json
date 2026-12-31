@@ -1,0 +1,126 @@
+{
+  "campaign_id": "B02",
+  "name": "Course enrollment eligibility check",
+  "domain": "Education",
+  "complexity": "Basic",
+  "length_category": "Short",
+  "bundle": "stage2-b02-course-enrollment",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "qualified",
+  "verification_level": "Level 5 - Simulated execution qualified",
+  "expected_unsupported": false,
+  "schema_version": 2,
+  "original_operations": 3,
+  "generated_operations": 3,
+  "graph_edges": 2,
+  "workflow_inputs": 3,
+  "requirements_count": 5,
+  "architecture_decisions": 2,
+  "control_flow_decisions": 0,
+  "failure_scenarios": 1,
+  "spec_bytes": 932,
+  "spec_sha256": "ee3412594b6936ac76c6b1b4ffd78950e0a4dc441aea5471ac2a22227c6c6735",
+  "workflow_sha256": "f0bbbca7daa20a08efc6aa9c67a7f3165b50267baa79b715caa74dc5d52ffa05",
+  "requirements_sha256": "ee3412594b6936ac76c6b1b4ffd78950e0a4dc441aea5471ac2a22227c6c6735",
+  "first_attempt_accepted": true,
+  "generation_attempts": 1,
+  "primary_error": null,
+  "validate_ms": 3.5,
+  "generate_ms": 14.379,
+  "inspect_ms": 4.892,
+  "qualification_job_id": "job-950303567",
+  "qualification_status": "passed",
+  "qualification_build": "contract_passed",
+  "qualification_elapsed_ms": 583,
+  "qualification_wall_ms": 756.091,
+  "qualification_compile_est_ms": 519,
+  "qualification_exec_metrics": {
+    "wall_ms": 64,
+    "user_cpu_ms": 21,
+    "system_cpu_ms": 14,
+    "peak_rss_bytes": 13590528
+  },
+  "suite_sha256": "7a0f124d524439ce2db9ca68e69b53e74c2e825e07f7ce1103b158d959f91593",
+  "binary_sha256": "d4028e0cae3079161af2ed4c070c664be0156a921e1e3a033bb715a91d4c1b2c",
+  "cases_total": 3,
+  "cases_passed": 3,
+  "cases_failed": 0,
+  "tool_calls": 9,
+  "total_req_bytes": 5324,
+  "total_resp_bytes": 14982,
+  "total_observable_ms": 783.974,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 20813,
+    "go_source_lines": 412,
+    "go_test_lines": 22,
+    "doc_lines": 69,
+    "spec_meta_lines": 105,
+    "total_lines": 608,
+    "adapter_contracts": 3,
+    "operation_bindings": 1,
+    "host_integration_funcs": 10,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 4113,
+        "lines": 69,
+        "sha256": "82b5dc11f937d2373baac720cfb8216a1c93deda43cee39d626d07038579a993"
+      },
+      "bindings_gen.go": {
+        "bytes": 5979,
+        "lines": 198,
+        "sha256": "356624de6c18b4ba526bb0f4372f2f9a9d8dde3017ee624d91cf0e206b510ad1"
+      },
+      "compile_gen_test.go": {
+        "bytes": 737,
+        "lines": 22,
+        "sha256": "30535e6d2a2e98408e1cb5926c3912693a4e55c0475c1c89f15d8ebe422d4673"
+      },
+      "contracts_gen.go": {
+        "bytes": 1613,
+        "lines": 56,
+        "sha256": "38c2559ec9f9c391e59c7e5c37906558106a21cf81730252ce2f7d7527ef5eb1"
+      },
+      "host_gen.go": {
+        "bytes": 5153,
+        "lines": 158,
+        "sha256": "4e3350865911f9327539517123302694e59f5be81cf2baef36fde1e1493a5903"
+      },
+      "qualification.json": {
+        "bytes": 1690,
+        "lines": 50,
+        "sha256": "555f594d659bf0d40bf7f3cbd77f1ef8f7efc56ce9390b3c546b6bc6d4fcfd4e"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 1528,
+        "lines": 55,
+        "sha256": "869a9ed6248f324c494989f22675f224fdd5354b4c6384b7065ad0cb6145b45c"
+      }
+    }
+  },
+  "supported_features": [
+    "Sequential chain",
+    "Schema 2 typed boolean workflow input",
+    "Typed boolean inter-step propagation",
+    "Shared upstream output"
+  ],
+  "unsupported_requirements": [],
+  "mapping_notes": "",
+  "saturation_boundary": "100% of sequential typed orchestration generated; remaining work is exclusively registrar domain logic and SIS persistence.",
+  "remaining_implementation": [
+    "SIS database query for standing",
+    "Course seat counter & locking/idempotency",
+    "Roster persistence & email notification",
+    "Student authentication/authorization"
+  ],
+  "differentiator": "Unlike B01 (single string port linear 2-step), exercises Schema 2 boolean workflow input and typed boolean propagation across 3 steps with multi-port assembly.",
+  "requirements": [
+    "R1: Accept student_id (string), course_code (string), and prerequisite_waived (boolean).",
+    "R2: Verify student academic standing and produce standing label and eligible flag.",
+    "R3: Check seat availability using course_code and eligibility flag.",
+    "R4: Confirm roster entry combining standing, seat token, and availability.",
+    "R5: Fail cleanly if any lookup returns an error."
+  ],
+  "alternatives": []
+}

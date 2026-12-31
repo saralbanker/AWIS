@@ -1,0 +1,50 @@
+{
+  "file_count": 7,
+  "total_bytes": 33233,
+  "go_source_lines": 702,
+  "go_test_lines": 22,
+  "doc_lines": 90,
+  "spec_meta_lines": 259,
+  "total_lines": 1073,
+  "adapter_contracts": 9,
+  "operation_bindings": 1,
+  "host_integration_funcs": 11,
+  "handwritten_app_go_lines": 0,
+  "files": {
+    "README.md": {
+      "bytes": 5691,
+      "lines": 90,
+      "sha256": "f99f98abfe092d922d5d458f7ba0645ec91a9ce8b0fa710a103dc6b41b9e70ed"
+    },
+    "bindings_gen.go": {
+      "bytes": 11468,
+      "lines": 407,
+      "sha256": "731ecae2e25dc5e7080dfc714cd6c1ac416027de34955c900c5f1f28bfd5c516"
+    },
+    "compile_gen_test.go": {
+      "bytes": 737,
+      "lines": 22,
+      "sha256": "4272974a508b7547bc6039b84603762839dc2232233279e8015a3d2ee6d8fab5"
+    },
+    "contracts_gen.go": {
+      "bytes": 2856,
+      "lines": 114,
+      "sha256": "4ae7f807474eed6c3557c6ca40529da2c3f0a5244f51f17c1596d2fbc12d1401"
+    },
+    "host_gen.go": {
+      "bytes": 5938,
+      "lines": 181,
+      "sha256": "b7bc371997a6b026298cecb47c01e94fb9d80f2ee6f6870e6405d1823180c052"
+    },
+    "qualification.json": {
+      "bytes": 2951,
+      "lines": 115,
+      "sha256": "e073ec3b457cfe01106af6e2b51136892bb5ad0aff44fb686a4e6675d293f876"
+    },
+    "workflow.intent.yaml": {
+      "bytes": 3592,
+      "lines": 144,
+      "sha256": "fc4fc4b39634d044118b9380542242f4ea23c2932aa7460e75413da2d61a49ec"
+    }
+  }
+}

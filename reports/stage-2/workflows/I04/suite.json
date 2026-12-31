@@ -1,0 +1,193 @@
+{
+  "cases": [
+    {
+      "name": "all-3-arms-parallel-promote",
+      "inputs": {
+        "repo_name": "core/api",
+        "git_tag": "v2.4.0"
+      },
+      "adapters": {
+        "checkout-tag": {
+          "outputs": {
+            "commit_sha": "abc1234"
+          }
+        },
+        "unit-suite": {
+          "delay_ms": 120,
+          "outputs": {
+            "unit_ok": true
+          }
+        },
+        "lint-scan": {
+          "delay_ms": 120,
+          "outputs": {
+            "lint_ok": true
+          }
+        },
+        "license-audit": {
+          "delay_ms": 120,
+          "outputs": {
+            "lic_ok": true
+          }
+        },
+        "aggregate-gate": {
+          "inputs": {
+            "unit_ok": true,
+            "lint_ok": true,
+            "lic_ok": true
+          },
+          "outputs": {
+            "passed": true,
+            "summary": "3/3 pass"
+          }
+        },
+        "promote-release": {
+          "outputs": {
+            "release_url": "rel/v2.4.0"
+          }
+        },
+        "block-release": {
+          "outputs": {
+            "block_ticket": "UNUSED"
+          }
+        },
+        "checkout-failed": {
+          "outputs": {
+            "alert_id": "UNUSED"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "min_parallel": 3,
+        "outputs": {
+          "promote-release": {
+            "release_url": "rel/v2.4.0"
+          }
+        }
+      }
+    },
+    {
+      "name": "lint-fails-gate-blocks",
+      "inputs": {
+        "repo_name": "core/api",
+        "git_tag": "v2.4.1"
+      },
+      "adapters": {
+        "checkout-tag": {
+          "outputs": {
+            "commit_sha": "def5678"
+          }
+        },
+        "unit-suite": {
+          "outputs": {
+            "unit_ok": true
+          }
+        },
+        "lint-scan": {
+          "outputs": {
+            "lint_ok": false
+          }
+        },
+        "license-audit": {
+          "outputs": {
+            "lic_ok": true
+          }
+        },
+        "aggregate-gate": {
+          "inputs": {
+            "unit_ok": true,
+            "lint_ok": false,
+            "lic_ok": true
+          },
+          "outputs": {
+            "passed": false,
+            "summary": "lint failed"
+          }
+        },
+        "promote-release": {
+          "outputs": {
+            "release_url": "UNUSED"
+          }
+        },
+        "block-release": {
+          "outputs": {
+            "block_ticket": "BLK-41"
+          }
+        },
+        "checkout-failed": {
+          "outputs": {
+            "alert_id": "UNUSED"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "block-release": {
+            "block_ticket": "BLK-41"
+          }
+        }
+      }
+    },
+    {
+      "name": "checkout-error-routes-alert",
+      "inputs": {
+        "repo_name": "core/api",
+        "git_tag": "bad-tag"
+      },
+      "adapters": {
+        "checkout-tag": {
+          "fail_attempts": 1,
+          "outputs": {
+            "commit_sha": "x"
+          }
+        },
+        "unit-suite": {
+          "outputs": {
+            "unit_ok": false
+          }
+        },
+        "lint-scan": {
+          "outputs": {
+            "lint_ok": false
+          }
+        },
+        "license-audit": {
+          "outputs": {
+            "lic_ok": false
+          }
+        },
+        "aggregate-gate": {
+          "outputs": {
+            "passed": false,
+            "summary": "x"
+          }
+        },
+        "promote-release": {
+          "outputs": {
+            "release_url": "x"
+          }
+        },
+        "block-release": {
+          "outputs": {
+            "block_ticket": "x"
+          }
+        },
+        "checkout-failed": {
+          "outputs": {
+            "alert_id": "ALT-9"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "checkout-failed": {
+            "alert_id": "ALT-9"
+          }
+        }
+      }
+    }
+  ]
+}

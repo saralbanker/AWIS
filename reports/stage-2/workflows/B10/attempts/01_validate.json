@@ -1,0 +1,15 @@
+{
+  "attempt": 1,
+  "stage": "awis_validate",
+  "is_error": true,
+  "elapsed_ms": 0.867,
+  "req_bytes": 4084,
+  "resp_bytes": 487,
+  "response": {
+    "error": {
+      "code": "invalid_requirements",
+      "message": "invalid requirements: provide schema_version 1 or 2, workflow and namespace IDs matching ^[a-z][a-z0-9-]{0,47}$, and 1\u201316 steps"
+    }
+  },
+  "spec_sha256": "e8c3aa8b7cc43194d1ea55b0d4248e88d7e1b980d0d4b2b8ff3a27b9657a28b3"
+}

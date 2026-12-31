@@ -1,0 +1,36 @@
+flowchart LR
+    detect_grid_fault["detect-grid-fault"]
+    open_tie_breaker["open-tie-breaker [comp]"]
+    start_battery_inv["start-battery-inv [comp]"]
+    start_diesel_gen["start-diesel-gen [comp]"]
+    shed_noncritical["shed-noncritical"]
+    balance_freq["balance-freq"]
+    stabilize_voltage["stabilize-voltage"]
+    await_utility_clear(["await-utility-clear (wait 10m)"])
+    check_phase_angle["check-phase-angle"]
+    adjust_phase["adjust-phase"]
+    close_tie_breaker["close-tie-breaker"]
+    restore_loads["restore-loads"]
+    ramp_down_diesel["ramp-down-diesel"]
+    reset_battery_mode["reset-battery-mode"]
+    safe_blackout_hold["safe-blackout-hold"]
+    file_event_report["file-event-report"]
+    detect_grid_fault --> open_tie_breaker
+    detect_grid_fault -.->|on_error| safe_blackout_hold
+    open_tie_breaker --> start_battery_inv
+    open_tie_breaker --> start_diesel_gen
+    open_tie_breaker --> shed_noncritical
+    start_battery_inv --> balance_freq
+    start_diesel_gen --> balance_freq
+    shed_noncritical --> balance_freq
+    balance_freq --> stabilize_voltage
+    stabilize_voltage -->|"v_ok==true"| await_utility_clear
+    stabilize_voltage -->|"v_ok==false"| safe_blackout_hold
+    await_utility_clear --> check_phase_angle
+    check_phase_angle -->|"aligned==true"| close_tie_breaker
+    check_phase_angle -->|"aligned==false"| adjust_phase
+    adjust_phase --> check_phase_angle
+    close_tie_breaker --> restore_loads
+    restore_loads --> ramp_down_diesel
+    ramp_down_diesel --> reset_battery_mode
+    reset_battery_mode --> file_event_report

@@ -1,0 +1,229 @@
+{
+  "id": "job-2415380051",
+  "check": "generated",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "passed",
+  "started": "2026-12-31T12:48:55.587044071Z",
+  "elapsed_ms": 630,
+  "bundle": "stage2-b03-subscription-quote",
+  "workflow": {
+    "profile": "experimental-go-fixture-v1",
+    "namespace": "campaign",
+    "id": "subscription-tier-quote",
+    "version": "1.0.0",
+    "requirements_sha256": "586460468de41ceb5df6b201ca488a6fda08590587198093b57810881cfd8e9f",
+    "workflow_sha256": "b4853544816dabe744179882540909ae88cc306a9c5c6918da1131ff4ce5caea"
+  },
+  "suite_sha256": "2c372c3b87bb3a9f7434091c1f8f8a8354741b7902ce6f90158811a645db6077",
+  "build": "contract_passed",
+  "binary_sha256": "30eec6695388572bac77657aa2ace05563474efe47ae511f8014358d83e8484d",
+  "execution": {
+    "wall_ms": 113,
+    "user_cpu_ms": 44,
+    "system_cpu_ms": 17,
+    "peak_rss_bytes": 15675392
+  },
+  "cases": [
+    {
+      "name": "happy-path",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "lookup-account",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "lookup-account",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "fetch-plan-rate",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "fetch-plan-rate",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "compute-proration",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "compute-proration",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "format-invoice-preview",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "format-invoice-preview",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "emit-quote-summary",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "emit-quote-summary",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 29.87,
+      "terminal_instances_per_second": 33.47840642785403,
+      "p50_ms": 29.730119,
+      "p95_ms": 29.730119
+    },
+    {
+      "name": "fail-at-compute-proration",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "failed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "lookup-account",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "lookup-account",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "fetch-plan-rate",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "fetch-plan-rate",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "compute-proration",
+          "attempt": 1
+        },
+        {
+          "type": "StepFailed",
+          "step": "compute-proration",
+          "code": "handler_error",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowFailed",
+          "code": "handler_error"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 15.635376,
+      "terminal_instances_per_second": 63.95752810805445,
+      "p50_ms": 15.550387,
+      "p95_ms": 15.550387
+    },
+    {
+      "name": "concurrent-4",
+      "passed": true,
+      "instances": 4,
+      "statuses": {
+        "completed": 4
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "lookup-account",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "lookup-account",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "fetch-plan-rate",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "fetch-plan-rate",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "compute-proration",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "compute-proration",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "format-invoice-preview",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "format-invoice-preview",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "emit-quote-summary",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "emit-quote-summary",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 41.250092,
+      "terminal_instances_per_second": 96.96948069837032,
+      "p50_ms": 40.413526,
+      "p95_ms": 40.824905
+    }
+  ]
+}

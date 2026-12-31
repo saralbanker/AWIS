@@ -1,0 +1,148 @@
+{
+  "campaign_id": "A02",
+  "name": "FX settlement cyclic quote rework",
+  "domain": "Financial reconciliation",
+  "complexity": "Advanced",
+  "length_category": "Short",
+  "bundle": "stage2-a02-fx-cycle",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "expected_unsupported",
+  "verification_level": "Level 0 - Planned",
+  "expected_unsupported": true,
+  "schema_version": 2,
+  "original_operations": 5,
+  "generated_operations": 0,
+  "graph_edges": 5,
+  "workflow_inputs": 2,
+  "requirements_count": 6,
+  "architecture_decisions": 5,
+  "control_flow_decisions": 2,
+  "failure_scenarios": 3,
+  "spec_bytes": 1323,
+  "spec_sha256": "62d910c98642217bb0cef0bb89f59c42d1eb6ab5cb68ce960f35b8544df68e4a",
+  "workflow_sha256": null,
+  "requirements_sha256": null,
+  "first_attempt_accepted": false,
+  "generation_attempts": 1,
+  "primary_error": {
+    "error": {
+      "code": "invalid_requirements",
+      "message": "compile \"fx-settlement-cycle\": step fetch-spot-quote requires 1\u20135 total attempts and pure behavior for retries, got 3 with extension"
+    }
+  },
+  "validate_ms": 0.83,
+  "generate_ms": 0.0,
+  "inspect_ms": 0.0,
+  "qualification_job_id": null,
+  "qualification_status": null,
+  "qualification_build": null,
+  "qualification_elapsed_ms": null,
+  "qualification_wall_ms": 0.0,
+  "qualification_compile_est_ms": null,
+  "qualification_exec_metrics": null,
+  "suite_sha256": null,
+  "binary_sha256": null,
+  "cases_total": 0,
+  "cases_passed": 0,
+  "cases_failed": 0,
+  "tool_calls": 1,
+  "total_req_bytes": 1662,
+  "total_resp_bytes": 505,
+  "total_observable_ms": 782.995,
+  "bundle_metrics": null,
+  "supported_features": [
+    "Bounded unrolled 2-attempt DAG alternative (A02-alt)"
+  ],
+  "unsupported_requirements": [
+    "Cyclic dependency / rework loop (rejected in BOTH authoring/routes.go AND core validate.go)",
+    "Retry on effect:extension (max_attempts>1 requires pure)",
+    "Entering initial step disallowed"
+  ],
+  "mapping_notes": "",
+  "saturation_boundary": "Fundamental engine DAG invariant: cycles forbidden in validate.go, routes.go, and engine semantics. Static unrolling duplicates booking step because alternative merges are also forbidden.",
+  "remaining_implementation": [
+    "Dynamic N-attempt quote loop (must live in app code or unroll statically)",
+    "FIX/LP liquidity provider integration",
+    "Decimal FX math"
+  ],
+  "differentiator": "Short (5 ops) Advanced cyclic workflow; proves AWIS forbids cycles at EVERY layer (authoring AND core validator).",
+  "requirements": [
+    "R1: Fetch live FX spot quote (extension, retried).",
+    "R2: Check spread tolerance.",
+    "R3: On stale spread, loop back to adjust and re-quote.",
+    "R4: Book FX trade once spread passes.",
+    "R5: Emit settlement confirmation."
+  ],
+  "alternatives": [
+    {
+      "id": "unrolled-dag",
+      "label": "Unrolled 2-quote DAG without cycle/merge",
+      "kind": "supported_alternative",
+      "bundle": "stage2-a02-alt-unrolled",
+      "operations": 5,
+      "graph_edges": 4,
+      "spec_bytes": 1347,
+      "spec_sha256": "d94d18d5615f09a72a505f3ce27c866fbb4d64799152e90c6a4f8d5e061e8844",
+      "workflow_sha256": "d5122f7fc6568b92f017c23d00ffaae5b5391eb37f12bd417e2f72a49783bfe4",
+      "validate_ms": 4.84,
+      "generate_ms": 18.32,
+      "status": "qualified",
+      "job_id": "job-3154911015",
+      "qualification_elapsed_ms": 593,
+      "qualification_build": "contract_passed",
+      "cases_total": 3,
+      "cases_passed": 3,
+      "bundle_metrics": {
+        "file_count": 7,
+        "total_bytes": 23993,
+        "go_source_lines": 501,
+        "go_test_lines": 22,
+        "doc_lines": 75,
+        "spec_meta_lines": 161,
+        "total_lines": 759,
+        "adapter_contracts": 5,
+        "operation_bindings": 1,
+        "host_integration_funcs": 10,
+        "handwritten_app_go_lines": 0,
+        "files": {
+          "README.md": {
+            "bytes": 4586,
+            "lines": 75,
+            "sha256": "972a6bf8f637366e93c8e4ebeb239db71391fc47d89f47e2c4c00e75787e2fa9"
+          },
+          "bindings_gen.go": {
+            "bytes": 6751,
+            "lines": 241,
+            "sha256": "560fc174b90b0f423b456d844dbdc6f80af30ae9afa6fea4036afe19a61ec187"
+          },
+          "compile_gen_test.go": {
+            "bytes": 736,
+            "lines": 22,
+            "sha256": "d3a575b178c5b7eff6cb1d9ee28b2cea94ccad1e7b70b54506a360ded7e6e5eb"
+          },
+          "contracts_gen.go": {
+            "bytes": 1910,
+            "lines": 73,
+            "sha256": "a37c7499e5f4fa508390bd7e92da2228689907ecf64ad83896f5a36ec7d45209"
+          },
+          "host_gen.go": {
+            "bytes": 5906,
+            "lines": 187,
+            "sha256": "6a001e8f0b3ce61b0ce245bd66103d31bf1ea4ec9d1a48136fe034f2d8112280"
+          },
+          "qualification.json": {
+            "bytes": 1945,
+            "lines": 69,
+            "sha256": "ca03dd0d1570f94a933f1d816939d605b95f616bf5e106d7c811b8e878f4e683"
+          },
+          "workflow.intent.yaml": {
+            "bytes": 2159,
+            "lines": 92,
+            "sha256": "78b289313ac1416b1340f2dc6cce5d62c3bae82c420bc8e7179cefc5a27799d3"
+          }
+        }
+      },
+      "semantic_gap": "Fixed cap of 2 quotes; booking step duplicated (book-primary / book-requote) due to no alternative merge; retry moved to pure."
+    }
+  ]
+}

@@ -1,0 +1,622 @@
+{
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "awis_binary_sha256": "81e9acd1c1b86a0b1b2128d0cd5fbe7e711f4e45cb2a8b6ceb31dd2335f80772",
+  "campaign_totals": {
+    "primary_workflows": 30,
+    "baseline_retained": 1,
+    "new_primary_investigated": 29,
+    "primary_qualified_level5": 16,
+    "primary_expected_unsupported": 14,
+    "primary_unexpected_failures": 0,
+    "supported_or_decomposed_alternatives_run": 9,
+    "alternatives_qualified_level5": 9,
+    "total_distinct_qualified_bundles": 25,
+    "primary_acceptance_cases_passed": 42,
+    "primary_acceptance_cases_total": 42,
+    "alt_acceptance_cases_passed": 18,
+    "alt_acceptance_cases_total": 18,
+    "handwritten_app_go_lines": 0,
+    "validation_probes_matched": "47/47",
+    "reproducibility_identical_all_7_files": 3,
+    "reproducibility_total": 3,
+    "fixed_checks_passed": 3,
+    "fixed_checks_total": 3,
+    "local_tool_calls_29_primaries": 165,
+    "local_req_bytes_29_primaries": 233731,
+    "local_resp_bytes_29_primaries": 267229,
+    "token_proxy_chars_div_4_note": "Proxy only (UTF-8 JSON-RPC request+response bytes / 4); actual LLM token/billing telemetry is unavailable in this environment.",
+    "token_proxy_est_29_primaries": 125240,
+    "local_observable_elapsed_ms_29_primaries": 23266.856
+  },
+  "extrema": {
+    "max_generated_operations": 16,
+    "max_qualified_operations": 16,
+    "max_qualified_edges": 18,
+    "max_qualified_fork_width": 4,
+    "longest_basic_qualified": "B08 (16 ops, 15 edges)",
+    "longest_intermediate_qualified": "I08 (16 ops, 18 edges, 4x2 parallel arms)",
+    "longest_advanced_primary_qualified": null,
+    "longest_advanced_alt_qualified": "A06/4arm-all-parent (8 ops, 10 edges) & A05/linear-5undo (6 ops, 5 undo steps)",
+    "shortest_advanced_primary": "A01 (4 ops \u2014 unsupported due to branched/duplicate-route compensation)",
+    "first_unsupported_length": "17 operations (B09 & P01 step-count-17)",
+    "largest_generated_package": [
+      "B08",
+      48322,
+      1001
+    ],
+    "largest_rejected_spec": [
+      "A10",
+      120,
+      22813
+    ]
+  },
+  "matrix": {
+    "Basic": {
+      "Short": {
+        "planned": 3,
+        "accepted": 3,
+        "generated": 3,
+        "compiled": 3,
+        "qualified": 3,
+        "expected_unsupported": 0,
+        "unexpected_failure": 0
+      },
+      "Medium": {
+        "planned": 3,
+        "accepted": 3,
+        "generated": 3,
+        "compiled": 3,
+        "qualified": 3,
+        "expected_unsupported": 0,
+        "unexpected_failure": 0
+      },
+      "Long": {
+        "planned": 2,
+        "accepted": 2,
+        "generated": 2,
+        "compiled": 2,
+        "qualified": 2,
+        "expected_unsupported": 0,
+        "unexpected_failure": 0
+      },
+      "Extreme": {
+        "planned": 2,
+        "accepted": 0,
+        "generated": 0,
+        "compiled": 0,
+        "qualified": 0,
+        "expected_unsupported": 2,
+        "unexpected_failure": 0
+      }
+    },
+    "Intermediate": {
+      "Short": {
+        "planned": 2,
+        "accepted": 2,
+        "generated": 2,
+        "compiled": 2,
+        "qualified": 2,
+        "expected_unsupported": 0,
+        "unexpected_failure": 0
+      },
+      "Medium": {
+        "planned": 3,
+        "accepted": 3,
+        "generated": 3,
+        "compiled": 3,
+        "qualified": 3,
+        "expected_unsupported": 0,
+        "unexpected_failure": 0
+      },
+      "Long": {
+        "planned": 3,
+        "accepted": 3,
+        "generated": 3,
+        "compiled": 3,
+        "qualified": 3,
+        "expected_unsupported": 0,
+        "unexpected_failure": 0
+      },
+      "Extreme": {
+        "planned": 2,
+        "accepted": 0,
+        "generated": 0,
+        "compiled": 0,
+        "qualified": 0,
+        "expected_unsupported": 2,
+        "unexpected_failure": 0
+      }
+    },
+    "Advanced": {
+      "Short": {
+        "planned": 2,
+        "accepted": 0,
+        "generated": 0,
+        "compiled": 0,
+        "qualified": 0,
+        "expected_unsupported": 2,
+        "unexpected_failure": 0
+      },
+      "Medium": {
+        "planned": 2,
+        "accepted": 0,
+        "generated": 0,
+        "compiled": 0,
+        "qualified": 0,
+        "expected_unsupported": 2,
+        "unexpected_failure": 0
+      },
+      "Long": {
+        "planned": 3,
+        "accepted": 0,
+        "generated": 0,
+        "compiled": 0,
+        "qualified": 0,
+        "expected_unsupported": 3,
+        "unexpected_failure": 0
+      },
+      "Extreme": {
+        "planned": 3,
+        "accepted": 0,
+        "generated": 0,
+        "compiled": 0,
+        "qualified": 0,
+        "expected_unsupported": 3,
+        "unexpected_failure": 0
+      }
+    }
+  },
+  "by_complexity": {
+    "Basic": {
+      "total": 10,
+      "qualified": 8,
+      "unsupported": 2,
+      "spec_bytes": {
+        "n": 10,
+        "median": 1734.5,
+        "min": 390,
+        "max": 3439
+      },
+      "generate_ms": {
+        "n": 7,
+        "median": 17.687,
+        "min": 14.379,
+        "max": 273.016
+      },
+      "qual_elapsed_ms": {
+        "n": 7,
+        "median": 630,
+        "min": 583,
+        "max": 949
+      },
+      "go_source_lines": {
+        "n": 7,
+        "median": 630,
+        "min": 412,
+        "max": 1001
+      },
+      "requirements_count": {
+        "n": 10,
+        "median": 9.0,
+        "min": 3,
+        "max": 24
+      },
+      "architecture_decisions": {
+        "n": 10,
+        "median": 2.0,
+        "min": 1,
+        "max": 2
+      }
+    },
+    "Intermediate": {
+      "total": 10,
+      "qualified": 8,
+      "unsupported": 2,
+      "spec_bytes": {
+        "n": 10,
+        "median": 2574.5,
+        "min": 1239,
+        "max": 9048
+      },
+      "generate_ms": {
+        "n": 8,
+        "median": 17.85,
+        "min": 12.543,
+        "max": 19.904
+      },
+      "qual_elapsed_ms": {
+        "n": 8,
+        "median": 816.5,
+        "min": 645,
+        "max": 2664
+      },
+      "go_source_lines": {
+        "n": 8,
+        "median": 685.5,
+        "min": 461,
+        "max": 990
+      },
+      "requirements_count": {
+        "n": 10,
+        "median": 11.0,
+        "min": 6,
+        "max": 50
+      },
+      "architecture_decisions": {
+        "n": 10,
+        "median": 6.0,
+        "min": 4,
+        "max": 8
+      }
+    },
+    "Advanced": {
+      "total": 10,
+      "qualified": 0,
+      "unsupported": 10,
+      "spec_bytes": {
+        "n": 10,
+        "median": 2914.5,
+        "min": 1104,
+        "max": 22813
+      },
+      "generate_ms": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "qual_elapsed_ms": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "go_source_lines": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "requirements_count": {
+        "n": 10,
+        "median": 13.0,
+        "min": 6,
+        "max": 120
+      },
+      "architecture_decisions": {
+        "n": 10,
+        "median": 8.5,
+        "min": 5,
+        "max": 12
+      }
+    }
+  },
+  "by_length": {
+    "Short": {
+      "total": 7,
+      "qualified": 5,
+      "unsupported": 2,
+      "spec_bytes": {
+        "n": 7,
+        "median": 1239,
+        "min": 390,
+        "max": 1323
+      },
+      "generate_ms": {
+        "n": 4,
+        "median": 15.885,
+        "min": 12.543,
+        "max": 17.683
+      },
+      "qual_elapsed_ms": {
+        "n": 4,
+        "median": 637.5,
+        "min": 583,
+        "max": 1034
+      },
+      "go_source_lines": {
+        "n": 4,
+        "median": 447.5,
+        "min": 412,
+        "max": 485
+      }
+    },
+    "Medium": {
+      "total": 8,
+      "qualified": 6,
+      "unsupported": 2,
+      "spec_bytes": {
+        "n": 8,
+        "median": 1737.5,
+        "min": 1443,
+        "max": 2172
+      },
+      "generate_ms": {
+        "n": 6,
+        "median": 17.774,
+        "min": 13.105,
+        "max": 273.016
+      },
+      "qual_elapsed_ms": {
+        "n": 6,
+        "median": 750.0,
+        "min": 590,
+        "max": 2664
+      },
+      "go_source_lines": {
+        "n": 6,
+        "median": 649.5,
+        "min": 565,
+        "max": 725
+      }
+    },
+    "Long": {
+      "total": 8,
+      "qualified": 5,
+      "unsupported": 3,
+      "spec_bytes": {
+        "n": 8,
+        "median": 3025.5,
+        "min": 2321,
+        "max": 3638
+      },
+      "generate_ms": {
+        "n": 5,
+        "median": 19.384,
+        "min": 17.687,
+        "max": 19.904
+      },
+      "qual_elapsed_ms": {
+        "n": 5,
+        "median": 829,
+        "min": 685,
+        "max": 949
+      },
+      "go_source_lines": {
+        "n": 5,
+        "median": 943,
+        "min": 833,
+        "max": 1001
+      }
+    },
+    "Extreme": {
+      "total": 7,
+      "qualified": 0,
+      "unsupported": 7,
+      "spec_bytes": {
+        "n": 7,
+        "median": 9048,
+        "min": 2976,
+        "max": 22813
+      },
+      "generate_ms": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "qual_elapsed_ms": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "go_source_lines": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      }
+    }
+  },
+  "amplification": [
+    {
+      "id": "B01",
+      "ops": 2,
+      "edges": 1,
+      "complexity": "Basic",
+      "spec_bytes": 390,
+      "bundle_bytes": 15024,
+      "go_source_lines": 309,
+      "byte_ratio": 38.52,
+      "go_loc_per_op": 154.5,
+      "generate_ms": 3960.0,
+      "qual_elapsed_ms": 475
+    },
+    {
+      "id": "B02",
+      "ops": 3,
+      "edges": 2,
+      "complexity": "Basic",
+      "spec_bytes": 932,
+      "bundle_bytes": 20813,
+      "go_source_lines": 412,
+      "byte_ratio": 22.33,
+      "go_loc_per_op": 137.33,
+      "generate_ms": 14.379,
+      "qual_elapsed_ms": 583
+    },
+    {
+      "id": "B03",
+      "ops": 5,
+      "edges": 4,
+      "complexity": "Basic",
+      "spec_bytes": 1252,
+      "bundle_bytes": 20333,
+      "go_source_lines": 434,
+      "byte_ratio": 16.24,
+      "go_loc_per_op": 86.8,
+      "generate_ms": 17.683,
+      "qual_elapsed_ms": 630
+    },
+    {
+      "id": "B04",
+      "ops": 6,
+      "edges": 5,
+      "complexity": "Basic",
+      "spec_bytes": 1458,
+      "bundle_bytes": 27764,
+      "go_source_lines": 565,
+      "byte_ratio": 19.04,
+      "go_loc_per_op": 94.17,
+      "generate_ms": 16.936,
+      "qual_elapsed_ms": 590
+    },
+    {
+      "id": "B05",
+      "ops": 8,
+      "edges": 7,
+      "complexity": "Basic",
+      "spec_bytes": 1523,
+      "bundle_bytes": 29967,
+      "go_source_lines": 630,
+      "byte_ratio": 19.68,
+      "go_loc_per_op": 78.75,
+      "generate_ms": 273.016,
+      "qual_elapsed_ms": 613
+    },
+    {
+      "id": "B06",
+      "ops": 10,
+      "edges": 9,
+      "complexity": "Basic",
+      "spec_bytes": 1946,
+      "bundle_bytes": 34995,
+      "go_source_lines": 725,
+      "byte_ratio": 17.98,
+      "go_loc_per_op": 72.5,
+      "generate_ms": 18.917,
+      "qual_elapsed_ms": 759
+    },
+    {
+      "id": "B07",
+      "ops": 12,
+      "edges": 11,
+      "complexity": "Basic",
+      "spec_bytes": 2321,
+      "bundle_bytes": 40052,
+      "go_source_lines": 833,
+      "byte_ratio": 17.26,
+      "go_loc_per_op": 69.42,
+      "generate_ms": 19.384,
+      "qual_elapsed_ms": 685
+    },
+    {
+      "id": "B08",
+      "ops": 16,
+      "edges": 15,
+      "complexity": "Basic",
+      "spec_bytes": 2870,
+      "bundle_bytes": 48322,
+      "go_source_lines": 1001,
+      "byte_ratio": 16.84,
+      "go_loc_per_op": 62.56,
+      "generate_ms": 17.687,
+      "qual_elapsed_ms": 949
+    },
+    {
+      "id": "I01",
+      "ops": 4,
+      "edges": 3,
+      "complexity": "Intermediate",
+      "spec_bytes": 1239,
+      "bundle_bytes": 22549,
+      "go_source_lines": 461,
+      "byte_ratio": 18.2,
+      "go_loc_per_op": 115.25,
+      "generate_ms": 12.543,
+      "qual_elapsed_ms": 645
+    },
+    {
+      "id": "I02",
+      "ops": 5,
+      "edges": 5,
+      "complexity": "Intermediate",
+      "spec_bytes": 1317,
+      "bundle_bytes": 23240,
+      "go_source_lines": 485,
+      "byte_ratio": 17.65,
+      "go_loc_per_op": 97.0,
+      "generate_ms": 17.391,
+      "qual_elapsed_ms": 1034
+    },
+    {
+      "id": "I03",
+      "ops": 7,
+      "edges": 6,
+      "complexity": "Intermediate",
+      "spec_bytes": 1950,
+      "bundle_bytes": 30196,
+      "go_source_lines": 622,
+      "byte_ratio": 15.49,
+      "go_loc_per_op": 88.86,
+      "generate_ms": 18.309,
+      "qual_elapsed_ms": 2664
+    },
+    {
+      "id": "I04",
+      "ops": 8,
+      "edges": 9,
+      "complexity": "Intermediate",
+      "spec_bytes": 1956,
+      "bundle_bytes": 31143,
+      "go_source_lines": 669,
+      "byte_ratio": 15.92,
+      "go_loc_per_op": 83.62,
+      "generate_ms": 17.24,
+      "qual_elapsed_ms": 741
+    },
+    {
+      "id": "I05",
+      "ops": 10,
+      "edges": 10,
+      "complexity": "Intermediate",
+      "spec_bytes": 2172,
+      "bundle_bytes": 33233,
+      "go_source_lines": 702,
+      "byte_ratio": 15.3,
+      "go_loc_per_op": 70.2,
+      "generate_ms": 13.105,
+      "qual_elapsed_ms": 791
+    },
+    {
+      "id": "I06",
+      "ops": 12,
+      "edges": 14,
+      "complexity": "Intermediate",
+      "spec_bytes": 2977,
+      "bundle_bytes": 40003,
+      "go_source_lines": 836,
+      "byte_ratio": 13.44,
+      "go_loc_per_op": 69.67,
+      "generate_ms": 18.661,
+      "qual_elapsed_ms": 804
+    },
+    {
+      "id": "I07",
+      "ops": 15,
+      "edges": 16,
+      "complexity": "Intermediate",
+      "spec_bytes": 3150,
+      "bundle_bytes": 43660,
+      "go_source_lines": 943,
+      "byte_ratio": 13.86,
+      "go_loc_per_op": 62.87,
+      "generate_ms": 19.904,
+      "qual_elapsed_ms": 849
+    },
+    {
+      "id": "I08",
+      "ops": 16,
+      "edges": 18,
+      "complexity": "Intermediate",
+      "spec_bytes": 3448,
+      "bundle_bytes": 45893,
+      "go_source_lines": 990,
+      "byte_ratio": 13.31,
+      "go_loc_per_op": 61.88,
+      "generate_ms": 19.427,
+      "qual_elapsed_ms": 829
+    }
+  ]
+}

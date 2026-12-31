@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "catastrophe-reinsurance-linear",
+  "version": "1.0.0",
+  "name": "Catastrophe reinsurance linear compensation core",
+  "inputs": [
+    "event_id",
+    "layer_code"
+  ],
+  "steps": [
+    {
+      "id": "register-cat-event",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "eid": "workflow.inputs.event_id"
+      },
+      "outputs": {
+        "cat_ref": "string"
+      }
+    },
+    {
+      "id": "reserve-primary-layer",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "ref": "steps.register-cat-event.outputs.cat_ref"
+      },
+      "outputs": {
+        "pri_res": "string"
+      }
+    },
+    {
+      "id": "reserve-excess-layer",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "ref": "steps.reserve-primary-layer.outputs.pri_res"
+      },
+      "outputs": {
+        "exc_res": "string"
+      }
+    },
+    {
+      "id": "record-bordereau",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "res": "steps.reserve-excess-layer.outputs.exc_res"
+      },
+      "outputs": {
+        "bord_id": "string"
+      }
+    },
+    {
+      "id": "post-cedant-credit",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "bord": "steps.record-bordereau.outputs.bord_id"
+      },
+      "outputs": {
+        "credit_id": "string"
+      }
+    },
+    {
+      "id": "update-solvency-ledger",
+      "effect": "simulated",
+      "inputs": {
+        "credit": "steps.post-cedant-credit.outputs.credit_id"
+      },
+      "outputs": {
+        "solv_ref": "string"
+      }
+    }
+  ]
+}

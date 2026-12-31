@@ -1,0 +1,349 @@
+{
+  "id": "job-2781246715",
+  "check": "generated",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "passed",
+  "started": "2026-12-31T12:48:58.233573827Z",
+  "elapsed_ms": 759,
+  "bundle": "stage2-b06-stock-audit",
+  "workflow": {
+    "profile": "experimental-go-application-v2",
+    "namespace": "campaign",
+    "id": "stock-audit-intake",
+    "version": "1.0.0",
+    "requirements_sha256": "b30dc9e1e863b8ccdeb72dfe44276c87ef3bbcbe6d95eb01c90bf14dc3c20c2e",
+    "workflow_sha256": "684ffb023dbddfcdd6c0404abc8a98862d623102b63d5dc6b77ac28bae289abb"
+  },
+  "suite_sha256": "ff3072b1df0511f69ef03aa0401c37b80196c4f9fce3bfeff62525e4ccf7fc6f",
+  "build": "contract_passed",
+  "binary_sha256": "27a9d5eb18cabd6c2d0a97b03810aa9e561ba02acb40491332dc6e3251d7ada1",
+  "execution": {
+    "wall_ms": 219,
+    "user_cpu_ms": 89,
+    "system_cpu_ms": 21,
+    "peak_rss_bytes": 16650240
+  },
+  "cases": [
+    {
+      "name": "happy-path",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "scan-manifest",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "scan-manifest",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "parse-sku-list",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "parse-sku-list",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "normalize-warehouse",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "normalize-warehouse",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-unit-labels",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-unit-labels",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "reconcile-shelf-count",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "reconcile-shelf-count",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "compute-variance-label",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "compute-variance-label",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "tag-audit-status",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "tag-audit-status",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "format-audit-sheet",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "format-audit-sheet",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "summarize-exceptions",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "summarize-exceptions",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "archive-audit-log",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "archive-audit-log",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 66.896838,
+      "terminal_instances_per_second": 14.948389638386196,
+      "p50_ms": 66.664073,
+      "p95_ms": 66.664073
+    },
+    {
+      "name": "fail-at-reconcile-shelf-count",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "failed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "scan-manifest",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "scan-manifest",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "parse-sku-list",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "parse-sku-list",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "normalize-warehouse",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "normalize-warehouse",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-unit-labels",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-unit-labels",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "reconcile-shelf-count",
+          "attempt": 1
+        },
+        {
+          "type": "StepFailed",
+          "step": "reconcile-shelf-count",
+          "code": "handler_error",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowFailed",
+          "code": "handler_error"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 30.965962,
+      "terminal_instances_per_second": 32.293522804168006,
+      "p50_ms": 30.807586,
+      "p95_ms": 30.807586
+    },
+    {
+      "name": "concurrent-4",
+      "passed": true,
+      "instances": 4,
+      "statuses": {
+        "completed": 4
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "scan-manifest",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "scan-manifest",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "parse-sku-list",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "parse-sku-list",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "normalize-warehouse",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "normalize-warehouse",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-unit-labels",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-unit-labels",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "reconcile-shelf-count",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "reconcile-shelf-count",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "compute-variance-label",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "compute-variance-label",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "tag-audit-status",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "tag-audit-status",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "format-audit-sheet",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "format-audit-sheet",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "summarize-exceptions",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "summarize-exceptions",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "archive-audit-log",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "archive-audit-log",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 89.911538,
+      "terminal_instances_per_second": 44.48817236337344,
+      "p50_ms": 88.193061,
+      "p95_ms": 89.006795
+    }
+  ]
+}

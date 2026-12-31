@@ -1,0 +1,133 @@
+{
+  "campaign_id": "I03",
+  "name": "Insurance claim adjudication with adjuster approval",
+  "domain": "Insurance",
+  "complexity": "Intermediate",
+  "length_category": "Medium",
+  "bundle": "stage2-i03-claim-adjudication",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "qualified",
+  "verification_level": "Level 5 - Simulated execution qualified",
+  "expected_unsupported": false,
+  "schema_version": 2,
+  "original_operations": 7,
+  "generated_operations": 7,
+  "graph_edges": 6,
+  "workflow_inputs": 3,
+  "requirements_count": 9,
+  "architecture_decisions": 6,
+  "control_flow_decisions": 3,
+  "failure_scenarios": 3,
+  "spec_bytes": 1950,
+  "spec_sha256": "f8a1441c8e4f8f1e717098f0fe73ad859c79ebd7ead470f2aca04118a260205c",
+  "workflow_sha256": "e443c29a1b5499e1297735197ee685da17b74c1948dc7ddaea5b7bc1a42660c8",
+  "requirements_sha256": "f8a1441c8e4f8f1e717098f0fe73ad859c79ebd7ead470f2aca04118a260205c",
+  "first_attempt_accepted": true,
+  "generation_attempts": 1,
+  "primary_error": null,
+  "validate_ms": 6.376,
+  "generate_ms": 18.309,
+  "inspect_ms": 5.041,
+  "qualification_job_id": "job-1718961863",
+  "qualification_status": "passed",
+  "qualification_build": "contract_passed",
+  "qualification_elapsed_ms": 2664,
+  "qualification_wall_ms": 2762.206,
+  "qualification_compile_est_ms": 536,
+  "qualification_exec_metrics": {
+    "wall_ms": 2128,
+    "user_cpu_ms": 236,
+    "system_cpu_ms": 92,
+    "peak_rss_bytes": 16683008
+  },
+  "suite_sha256": "d8ca7304ffad4199a52c60037a73daeb83afcc23dedffb868dfec99291979697",
+  "binary_sha256": "58943634901bf90d28827e4928fac55d0f46315a92a6132eec5221e984bf18ff",
+  "cases_total": 4,
+  "cases_passed": 4,
+  "cases_failed": 0,
+  "tool_calls": 17,
+  "total_req_bytes": 8594,
+  "total_resp_bytes": 16967,
+  "total_observable_ms": 2798.175,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 30196,
+    "go_source_lines": 622,
+    "go_test_lines": 22,
+    "doc_lines": 80,
+    "spec_meta_lines": 207,
+    "total_lines": 931,
+    "adapter_contracts": 6,
+    "operation_bindings": 1,
+    "host_integration_funcs": 11,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 5299,
+        "lines": 80,
+        "sha256": "6b59baf0d958d4c335c9cfb1bcc76348ca457d50d6f0c04abc61dc5ff7f67462"
+      },
+      "bindings_gen.go": {
+        "bytes": 9502,
+        "lines": 332,
+        "sha256": "d7131deb6e41fca9c5567c22a22e8a339f683d59ee2ab26f0640313e88608095"
+      },
+      "compile_gen_test.go": {
+        "bytes": 737,
+        "lines": 22,
+        "sha256": "09b780d4501dbc297050cd2d4a43ba6c6cb9e3a01f2b1b195e74c6c37972e6c9"
+      },
+      "contracts_gen.go": {
+        "bytes": 2515,
+        "lines": 93,
+        "sha256": "086a0b6f898409b46d4a01a7eba7bb8b3fddd61fd1c6a8985a9c4d1d8b3cc2ca"
+      },
+      "host_gen.go": {
+        "bytes": 6447,
+        "lines": 197,
+        "sha256": "a63fb043683f193e9aceb7ceba27d3fea7f8881effaee26a35e2538d73cdfc2d"
+      },
+      "qualification.json": {
+        "bytes": 2661,
+        "lines": 92,
+        "sha256": "67b9d5e48bdc24d7502f931083feba0c90e90a5c8f879c3a3591e02a82ef7cd4"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 3035,
+        "lines": 115,
+        "sha256": "b05d3acfbde166bb4e239be57312e898e5250b2f239c6fe7c21d89a189e1945f"
+      }
+    }
+  },
+  "supported_features": [
+    "on_error failure routing to dedicated terminal",
+    "Binary policy coverage branch",
+    "Bounded retry (3)",
+    "Signal wait with SQLite restart_at_wait recovery",
+    "Wait timeout failure"
+  ],
+  "unsupported_requirements": [
+    "Real-world multi-day adjuster SLA wait (>1m rejected by authoring)",
+    "Signal sender authorization"
+  ],
+  "mapping_notes": "",
+  "saturation_boundary": "Rich single-process coordination verified including restart_at_wait; real SLA windows (>1m) hit authoring timeout cap. (Wait: test used 30s \u2014 note timeout test case takes ~30s unless shorter!)",
+  "remaining_implementation": [
+    "Policy engine",
+    "Actuarial loss model",
+    "Adjuster UI & RBAC signal auth",
+    "Payment gateway",
+    "Multi-day SLA escalation (wait_timeout capped at 1m)"
+  ],
+  "differentiator": "Combines FOUR orchestration primitives in one 7-step graph: on_error terminal routing, conditional branch, retry, and durable signal wait with SQLite restart.",
+  "requirements": [
+    "R1: Validate claim; on error route to malformed-claim-reject terminal.",
+    "R2: Assess policy coverage (boolean).",
+    "R3: If uncovered, deny claim.",
+    "R4: If covered, estimate loss with 3 retry attempts.",
+    "R5: Pause for adjuster sign-off signal and survive SQLite reopen.",
+    "R6: Approve payout using adjuster decision.",
+    "R7: Missing adjuster signal times out and fails the instance."
+  ],
+  "alternatives": []
+}

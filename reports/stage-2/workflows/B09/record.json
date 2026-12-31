@@ -1,0 +1,229 @@
+{
+  "campaign_id": "B09",
+  "name": "Purchase order document assembly",
+  "domain": "Procurement",
+  "complexity": "Basic",
+  "length_category": "Extreme",
+  "bundle": "stage2-b09-po-assembly-17",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "expected_unsupported",
+  "verification_level": "Level 0 - Planned",
+  "expected_unsupported": true,
+  "schema_version": 2,
+  "original_operations": 17,
+  "generated_operations": 0,
+  "graph_edges": 16,
+  "workflow_inputs": 2,
+  "requirements_count": 17,
+  "architecture_decisions": 2,
+  "control_flow_decisions": 0,
+  "failure_scenarios": 1,
+  "spec_bytes": 2976,
+  "spec_sha256": "a7d930ebed5790c418da322c7b8c00dbe58a5feb1add3863775c56eb72fa25d8",
+  "workflow_sha256": null,
+  "requirements_sha256": null,
+  "first_attempt_accepted": false,
+  "generation_attempts": 1,
+  "primary_error": {
+    "error": {
+      "code": "invalid_requirements",
+      "message": "invalid requirements: provide schema_version 1 or 2, workflow and namespace IDs matching ^[a-z][a-z0-9-]{0,47}$, and 1\u201316 steps"
+    }
+  },
+  "validate_ms": 0.906,
+  "generate_ms": 0.0,
+  "inspect_ms": 0.0,
+  "qualification_job_id": null,
+  "qualification_status": null,
+  "qualification_build": null,
+  "qualification_elapsed_ms": null,
+  "qualification_wall_ms": 0.0,
+  "qualification_compile_est_ms": null,
+  "qualification_exec_metrics": null,
+  "suite_sha256": null,
+  "binary_sha256": null,
+  "cases_total": 0,
+  "cases_passed": 0,
+  "cases_failed": 0,
+  "tool_calls": 1,
+  "total_req_bytes": 3511,
+  "total_resp_bytes": 487,
+  "total_observable_ms": 1568.493,
+  "bundle_metrics": null,
+  "supported_features": [
+    "Individually representable as 2 separate workflows (9+8 ops)"
+  ],
+  "unsupported_requirements": [
+    "17 steps in a single generated workflow (maxItems=16 in workflowgen/spec.go, maxGraphSteps=16 in internal/authoring/compose.go)"
+  ],
+  "mapping_notes": "Primary 17-step spec intentionally NOT shrunk. Two independent packages (9+8 ops) generated separately to measure decomposition overhead.",
+  "saturation_boundary": "HARD STOP at 17 steps in both workflowgen/spec.go and internal/authoring/compose.go. Planning cannot bypass 16-step cap in one package.",
+  "remaining_implementation": [
+    "Application-owned orchestrator chaining part-1 outputs into part-2 inputs (no native sub-workflow composition)",
+    "ERP vendor/tax APIs",
+    "Decimal pricing math",
+    "PO PDF rendering"
+  ],
+  "differentiator": "Exact first unsupported length value (17 sequential ops, Basic complexity). Proves the 16-step ceiling hits even trivial linear chains.",
+  "requirements": [
+    "R1: Execute receive requisition during PO assembly.",
+    "R2: Execute verify cost center during PO assembly.",
+    "R3: Execute check budget code during PO assembly.",
+    "R4: Execute normalize vendor id during PO assembly.",
+    "R5: Execute check vendor status during PO assembly.",
+    "R6: Execute fetch tax profile during PO assembly.",
+    "R7: Execute validate item catalog during PO assembly.",
+    "R8: Execute verify unit price during PO assembly.",
+    "R9: Execute compute line subtotal during PO assembly.",
+    "R10: Execute compute freight estimate during PO assembly.",
+    "R11: Execute compute tax amount during PO assembly.",
+    "R12: Execute compute grand total during PO assembly.",
+    "R13: Execute attach payment terms during PO assembly.",
+    "R14: Execute attach delivery schedule during PO assembly.",
+    "R15: Execute format po header during PO assembly.",
+    "R16: Execute format po body during PO assembly.",
+    "R17: Execute finalize po packet during PO assembly."
+  ],
+  "alternatives": [
+    {
+      "id": "p1",
+      "label": "Decomposed Part 1 (9 ops)",
+      "kind": "decomposed_subworkflow",
+      "bundle": "stage2-b09-alt-p1",
+      "operations": 9,
+      "graph_edges": 8,
+      "spec_bytes": 1449,
+      "spec_sha256": "14b665da028fc1ca9b3ef7319cf590bfc0bbdb5369812b9ecd28ecbaff4acd2b",
+      "workflow_sha256": "7db43d1d8fd8917a7bf75dc6cffc44cdaf3fc51a54ae5a2fc44a19a0c68c3b2e",
+      "validate_ms": 6.268,
+      "generate_ms": 14.831,
+      "status": "qualified",
+      "job_id": "job-4160527359",
+      "qualification_elapsed_ms": 610,
+      "qualification_build": "contract_passed",
+      "cases_total": 2,
+      "cases_passed": 2,
+      "bundle_metrics": {
+        "file_count": 7,
+        "total_bytes": 30268,
+        "go_source_lines": 619,
+        "go_test_lines": 22,
+        "doc_lines": 87,
+        "spec_meta_lines": 226,
+        "total_lines": 954,
+        "adapter_contracts": 9,
+        "operation_bindings": 1,
+        "host_integration_funcs": 10,
+        "handwritten_app_go_lines": 0,
+        "files": {
+          "README.md": {
+            "bytes": 5511,
+            "lines": 87,
+            "sha256": "491acef288294bf93720fcda27405e3a6599aa9e99e5df42ddbb2030d7484fcd"
+          },
+          "bindings_gen.go": {
+            "bytes": 10386,
+            "lines": 359,
+            "sha256": "586cb1187f573cfd4c3960cf5f3d64dee125c968823ed88e498e61e3e5ca212c"
+          },
+          "compile_gen_test.go": {
+            "bytes": 734,
+            "lines": 22,
+            "sha256": "f96a89ac0ecc79e9ebcbecda3f6af8c658b99c3ccdd9c65a0b0df378df966e8c"
+          },
+          "contracts_gen.go": {
+            "bytes": 2715,
+            "lines": 103,
+            "sha256": "945aeeb69b79f26301a98b54e4a2977ca2f50f8c081757e358f62ec9c6d2acf5"
+          },
+          "host_gen.go": {
+            "bytes": 5064,
+            "lines": 157,
+            "sha256": "745cc7de11f43075c73e5ebe1bac71c84fac6e78171415564b387a6de421118a"
+          },
+          "qualification.json": {
+            "bytes": 2677,
+            "lines": 104,
+            "sha256": "7771b268d54780633a0aad83cb6bda77d02bb93de5970865c61d495f40ccb0e8"
+          },
+          "workflow.intent.yaml": {
+            "bytes": 3181,
+            "lines": 122,
+            "sha256": "74cd26c045fa197809eda732997ecd82e14d5f7683da184b8b821e53faa1926d"
+          }
+        }
+      },
+      "semantic_gap": "Requires app-owned handoff of 6 intermediate outputs to Part 2."
+    },
+    {
+      "id": "p2",
+      "label": "Decomposed Part 2 (8 ops)",
+      "kind": "decomposed_subworkflow",
+      "bundle": "stage2-b09-alt-p2",
+      "operations": 8,
+      "graph_edges": 7,
+      "spec_bytes": 1625,
+      "spec_sha256": "7c6c6cf5042b7ef00d69da8c608d620bffd4117a270b0a68f6be6ea965509f5d",
+      "workflow_sha256": "adc91ba927cb262832398a169d01fb27b368110bc9841d96fb64c1d0355ed5fd",
+      "validate_ms": 6.206,
+      "generate_ms": 18.009,
+      "status": "qualified",
+      "job_id": "job-2398475267",
+      "qualification_elapsed_ms": 612,
+      "qualification_build": "contract_passed",
+      "cases_total": 2,
+      "cases_passed": 2,
+      "bundle_metrics": {
+        "file_count": 7,
+        "total_bytes": 31450,
+        "go_source_lines": 653,
+        "go_test_lines": 22,
+        "doc_lines": 84,
+        "spec_meta_lines": 222,
+        "total_lines": 981,
+        "adapter_contracts": 8,
+        "operation_bindings": 1,
+        "host_integration_funcs": 10,
+        "handwritten_app_go_lines": 0,
+        "files": {
+          "README.md": {
+            "bytes": 5573,
+            "lines": 84,
+            "sha256": "8375cb904d0681c06b04dae05e042148bb42e84a4696eb024b1259c41d6782c0"
+          },
+          "bindings_gen.go": {
+            "bytes": 11056,
+            "lines": 387,
+            "sha256": "3e0527e90d9dcf67c6e6b6d838733b40e6d7f55b3bef55ff294d74c519263f77"
+          },
+          "compile_gen_test.go": {
+            "bytes": 734,
+            "lines": 22,
+            "sha256": "40470b5b22906b831375445d6c73a29f24ad9b2fca57e9fff3bd9390fe5e9795"
+          },
+          "contracts_gen.go": {
+            "bytes": 2755,
+            "lines": 105,
+            "sha256": "35c44a1d09827c096b02ab08853ab7f47b7ca974e3721e1e0e713b5a9442c205"
+          },
+          "host_gen.go": {
+            "bytes": 5182,
+            "lines": 161,
+            "sha256": "5fcb48a47e766088abdfc5289edc44574979bc3261631ec9920867ffbcf0b3d1"
+          },
+          "qualification.json": {
+            "bytes": 2793,
+            "lines": 101,
+            "sha256": "a2d8ee24f8be821fb913fd856a85c209cff364b5034840dc02484fee257e9112"
+          },
+          "workflow.intent.yaml": {
+            "bytes": 3357,
+            "lines": 121,
+            "sha256": "eace483bfc3a7f876f6f39a9dde942bdb06939c11c014475d30f670a7bca5532"
+          }
+        }
+      },
+      "semantic_gap": "Not a single coordinated durable execution; cross-workflow failure does not roll back Part 1."
+    }
+  ]
+}

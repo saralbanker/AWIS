@@ -1,0 +1,218 @@
+{
+  "cases": [
+    {
+      "name": "happy-path",
+      "inputs": {
+        "patient_ref": "PT-9001"
+      },
+      "adapters": {
+        "register-patient": {
+          "inputs": {
+            "patient_ref": "PT-9001"
+          },
+          "outputs": {
+            "out_0": "register-patient-out_0-ok"
+          }
+        },
+        "verify-photo-id": {
+          "inputs": {
+            "prev": "register-patient-out_0-ok"
+          },
+          "outputs": {
+            "out_1": "verify-photo-id-out_1-ok"
+          }
+        },
+        "capture-demographics": {
+          "inputs": {
+            "prev": "verify-photo-id-out_1-ok"
+          },
+          "outputs": {
+            "out_2": "capture-demographics-out_2-ok"
+          }
+        },
+        "normalize-address": {
+          "inputs": {
+            "prev": "capture-demographics-out_2-ok"
+          },
+          "outputs": {
+            "out_3": "normalize-address-out_3-ok"
+          }
+        },
+        "record-emergency-contact": {
+          "inputs": {
+            "prev": "normalize-address-out_3-ok"
+          },
+          "outputs": {
+            "out_4": "record-emergency-contact-out_4-ok"
+          }
+        },
+        "check-insurance-card": {
+          "inputs": {
+            "prev": "record-emergency-contact-out_4-ok"
+          },
+          "outputs": {
+            "out_5": "check-insurance-card-out_5-ok"
+          }
+        },
+        "verify-member-number": {
+          "inputs": {
+            "prev": "check-insurance-card-out_5-ok"
+          },
+          "outputs": {
+            "out_6": "verify-member-number-out_6-ok"
+          }
+        },
+        "fetch-payer-code": {
+          "inputs": {
+            "prev": "verify-member-number-out_6-ok"
+          },
+          "outputs": {
+            "out_7": "fetch-payer-code-out_7-ok"
+          }
+        },
+        "confirm-copay-tier": {
+          "inputs": {
+            "prev": "fetch-payer-code-out_7-ok"
+          },
+          "outputs": {
+            "out_8": "confirm-copay-tier-out_8-ok"
+          }
+        },
+        "capture-referral-ref": {
+          "inputs": {
+            "prev": "confirm-copay-tier-out_8-ok"
+          },
+          "outputs": {
+            "out_9": "capture-referral-ref-out_9-ok"
+          }
+        },
+        "record-primary-physician": {
+          "inputs": {
+            "prev": "capture-referral-ref-out_9-ok"
+          },
+          "outputs": {
+            "out_10": "record-primary-physician-out_10-ok"
+          }
+        },
+        "assign-mrn-tag": {
+          "inputs": {
+            "prev": "record-primary-physician-out_10-ok"
+          },
+          "outputs": {
+            "out_11": "assign-mrn-tag-out_11-ok"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "assign-mrn-tag": {
+            "out_11": "assign-mrn-tag-out_11-ok"
+          }
+        },
+        "events": [
+          {
+            "type": "WorkflowStarted"
+          },
+          {
+            "type": "StepCompleted",
+            "step": "register-patient",
+            "attempt": 1
+          },
+          {
+            "type": "StepCompleted",
+            "step": "assign-mrn-tag",
+            "attempt": 1
+          },
+          {
+            "type": "WorkflowCompleted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fail-at-register-patient",
+      "inputs": {
+        "patient_ref": "PT-9001"
+      },
+      "adapters": {
+        "register-patient": {
+          "outputs": {
+            "out_0": "register-patient-out_0-ok"
+          },
+          "fail_attempts": 1
+        },
+        "verify-photo-id": {
+          "outputs": {
+            "out_1": "verify-photo-id-out_1-ok"
+          }
+        },
+        "capture-demographics": {
+          "outputs": {
+            "out_2": "capture-demographics-out_2-ok"
+          }
+        },
+        "normalize-address": {
+          "outputs": {
+            "out_3": "normalize-address-out_3-ok"
+          }
+        },
+        "record-emergency-contact": {
+          "outputs": {
+            "out_4": "record-emergency-contact-out_4-ok"
+          }
+        },
+        "check-insurance-card": {
+          "outputs": {
+            "out_5": "check-insurance-card-out_5-ok"
+          }
+        },
+        "verify-member-number": {
+          "outputs": {
+            "out_6": "verify-member-number-out_6-ok"
+          }
+        },
+        "fetch-payer-code": {
+          "outputs": {
+            "out_7": "fetch-payer-code-out_7-ok"
+          }
+        },
+        "confirm-copay-tier": {
+          "outputs": {
+            "out_8": "confirm-copay-tier-out_8-ok"
+          }
+        },
+        "capture-referral-ref": {
+          "outputs": {
+            "out_9": "capture-referral-ref-out_9-ok"
+          }
+        },
+        "record-primary-physician": {
+          "outputs": {
+            "out_10": "record-primary-physician-out_10-ok"
+          }
+        },
+        "assign-mrn-tag": {
+          "outputs": {
+            "out_11": "assign-mrn-tag-out_11-ok"
+          }
+        }
+      },
+      "expect": {
+        "status": "failed",
+        "events": [
+          {
+            "type": "StepFailed",
+            "step": "register-patient",
+            "code": "handler_error",
+            "attempt": 1
+          },
+          {
+            "type": "WorkflowFailed",
+            "code": "handler_error"
+          }
+        ]
+      }
+    }
+  ]
+}

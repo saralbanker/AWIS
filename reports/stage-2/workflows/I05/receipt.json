@@ -1,0 +1,188 @@
+{
+  "id": "job-2569991248",
+  "check": "generated",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "passed",
+  "started": "2026-12-31T12:49:14.635513834Z",
+  "elapsed_ms": 791,
+  "bundle": "stage2-i05-freight-clearance",
+  "workflow": {
+    "profile": "experimental-go-application-v2",
+    "namespace": "campaign",
+    "id": "freight-clearance-chain",
+    "version": "1.0.0",
+    "requirements_sha256": "f4602d8d03038684b3ceabbbc4a549678b7fd8b6122a395bdd1577d421d89d7f",
+    "workflow_sha256": "078264f050a56bef90b505e60aed2630dda29eaa9312a55c441db648a12c2fab"
+  },
+  "suite_sha256": "25b24c7fe9bef591a4b3a1e4f37ebeea2ef4fb65a52a324061f55605148bf407",
+  "build": "contract_passed",
+  "binary_sha256": "50bd0c7a739c9425770f3526c7a6f25f57bf177c4334db6e5cca06b20dad268f",
+  "execution": {
+    "wall_ms": 248,
+    "user_cpu_ms": 29,
+    "system_cpu_ms": 20,
+    "peak_rss_bytes": 15384576
+  },
+  "cases": [
+    {
+      "name": "multi-step-arms-and-broker-restart",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "parse-manifest",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "parse-manifest",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "verify-customs-hs",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "verify-customs-hs",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "screen-sanctions",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "carrier-slot",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "screen-sanctions",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "carrier-slot",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "tax-estimate",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "route-quote",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "tax-estimate",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "route-quote",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "build-clearance",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "build-clearance",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "await-broker-approval",
+          "attempt": 1
+        },
+        {
+          "type": "SignalReceived"
+        },
+        {
+          "type": "StepCompleted",
+          "step": "await-broker-approval",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "issue-bol",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "issue-bol",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": true,
+      "max_active_adapters": 2,
+      "max_parallel_steps_per_instance": 2,
+      "elapsed_ms": 215.850232,
+      "terminal_instances_per_second": 4.6328419049371234,
+      "p50_ms": 215.614702,
+      "p95_ms": 215.614702
+    },
+    {
+      "name": "manifest-error-quarantined",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "parse-manifest",
+          "attempt": 1
+        },
+        {
+          "type": "StepFailed",
+          "step": "parse-manifest",
+          "code": "handler_error",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "quarantine-manifest",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "quarantine-manifest",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 9.285784,
+      "terminal_instances_per_second": 107.69149917766772,
+      "p50_ms": 9.216423,
+      "p95_ms": 9.216423
+    }
+  ]
+}

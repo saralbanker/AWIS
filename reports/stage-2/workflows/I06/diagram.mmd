@@ -1,0 +1,27 @@
+flowchart LR
+    validate_order["validate-order"]
+    check_line_capacity["check-line-capacity"]
+    assign_number["assign-number"]
+    reserve_bandwidth["reserve-bandwidth"]
+    configure_voicemail["configure-voicemail"]
+    provision_callerid["provision-callerid"]
+    activate_profile["activate-profile"]
+    await_install_confirm(["await-install-confirm (wait 2s)"])
+    verify_dialtone["verify-dialtone (x2)"]
+    send_activation["send-activation"]
+    open_field_ticket["open-field-ticket"]
+    reject_bad_order["reject-bad-order"]
+    validate_order --> check_line_capacity
+    validate_order -.->|on_error| reject_bad_order
+    check_line_capacity --> assign_number
+    check_line_capacity --> reserve_bandwidth
+    check_line_capacity --> configure_voicemail
+    check_line_capacity --> provision_callerid
+    assign_number --> activate_profile
+    reserve_bandwidth --> activate_profile
+    configure_voicemail --> activate_profile
+    provision_callerid --> activate_profile
+    activate_profile --> await_install_confirm
+    await_install_confirm --> verify_dialtone
+    verify_dialtone -->|"ready==true"| send_activation
+    verify_dialtone -->|"ready==false"| open_field_ticket

@@ -1,0 +1,166 @@
+{
+  "id": "job-973644374",
+  "check": "generated",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "passed",
+  "started": "2026-12-31T12:48:56.37895011Z",
+  "elapsed_ms": 590,
+  "bundle": "stage2-b04-customer-onboarding",
+  "workflow": {
+    "profile": "experimental-go-application-v2",
+    "namespace": "campaign",
+    "id": "customer-welcome-prep",
+    "version": "1.0.0",
+    "requirements_sha256": "4dd6aa8fb58b202f9947f609ac85bc6c3e32ce6f360d7648e8f24f597ab6aecd",
+    "workflow_sha256": "3797d45546dab12eb21691d8b87c4ddc1378d05a3b32fae8059e6b37ce95762a"
+  },
+  "suite_sha256": "20666e5ee4c46a4012763f829716e4dee612fa5659dba885e0e5bc98d8203e80",
+  "build": "contract_passed",
+  "binary_sha256": "773bf6351b23b59fde94ec8fad1f7c013ae7d1cb55d075f315de8b81dddc0b54",
+  "execution": {
+    "wall_ms": 76,
+    "user_cpu_ms": 21,
+    "system_cpu_ms": 16,
+    "peak_rss_bytes": 14667776
+  },
+  "cases": [
+    {
+      "name": "happy-path",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "validate-email",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "validate-email",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "normalize-profile",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "normalize-profile",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "assign-region",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "assign-region",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "generate-account-code",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "generate-account-code",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "prepare-welcome-brief",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "prepare-welcome-brief",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "record-onboarding-ticket",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "record-onboarding-ticket",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 37.857541,
+      "terminal_instances_per_second": 26.414816535495532,
+      "p50_ms": 37.697542,
+      "p95_ms": 37.697542
+    },
+    {
+      "name": "fail-at-assign-region",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "failed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "validate-email",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "validate-email",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "normalize-profile",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "normalize-profile",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "assign-region",
+          "attempt": 1
+        },
+        {
+          "type": "StepFailed",
+          "step": "assign-region",
+          "code": "handler_error",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowFailed",
+          "code": "handler_error"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 16.258913,
+      "terminal_instances_per_second": 61.504726668996874,
+      "p50_ms": 16.184214,
+      "p95_ms": 16.184214
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "job-1060071722",
+  "check": "generated",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "passed",
+  "started": "2026-12-31T12:49:27.327839983Z",
+  "elapsed_ms": 647,
+  "bundle": "stage2-a06-alt-4arm",
+  "workflow": {
+    "profile": "experimental-go-application-v2",
+    "namespace": "campaign",
+    "id": "satellite-maneuver-4arm",
+    "version": "1.0.0",
+    "requirements_sha256": "d1a9edb9b4d9b03f44551588ea9c300544c3ac7a7f5f114d3e1b9e1779e8da76",
+    "workflow_sha256": "a1720bdebde93562ce9985627376a414f37d131369f6e69d45926ca64339533d"
+  },
+  "suite_sha256": "6ad60b5ac73d621871e656ecf19bed0c98db8cd2b06776a1be48bce856af00ef",
+  "build": "contract_passed",
+  "binary_sha256": "a78df8d7357152ced2222a6194c3d07633dacf7955a1804966d0d7e1157a06b3",
+  "execution": {
+    "wall_ms": 123,
+    "user_cpu_ms": 15,
+    "system_cpu_ms": 9,
+    "peak_rss_bytes": 13266944
+  },
+  "cases": [
+    {
+      "name": "four-station-lock-burn",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "load-ephemeris",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "load-ephemeris",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "gs-goldstone",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "gs-madrid",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "gs-canberra",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "gs-bangalore",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "gs-goldstone",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "gs-madrid",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "gs-canberra",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "gs-bangalore",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-telemetry",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-telemetry",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "execute-burn",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "execute-burn",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 4,
+      "max_parallel_steps_per_instance": 4,
+      "elapsed_ms": 108.183074,
+      "terminal_instances_per_second": 9.24359017566833,
+      "p50_ms": 108.000742,
+      "p95_ms": 108.000742
+    }
+  ]
+}

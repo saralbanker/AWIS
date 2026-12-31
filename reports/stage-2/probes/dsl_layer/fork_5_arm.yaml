@@ -1,0 +1,57 @@
+schema_version: 1
+id: dsl-fork-5
+version: 1.0.0
+namespace: probe
+name: 5 arm fork
+initial_step: root
+final_steps: [join]
+steps:
+  - id: root
+    name: root
+    type: native
+    handler: h/r
+  - id: join
+    name: join
+    type: native
+    handler: h/j
+  - id: a-0
+    name: a-0
+    type: native
+    handler: h/a-0
+  - id: a-1
+    name: a-1
+    type: native
+    handler: h/a-1
+  - id: a-2
+    name: a-2
+    type: native
+    handler: h/a-2
+  - id: a-3
+    name: a-3
+    type: native
+    handler: h/a-3
+  - id: a-4
+    name: a-4
+    type: native
+    handler: h/a-4
+transitions:
+  - from: root
+    to: a-0
+  - from: a-0
+    to: join
+  - from: root
+    to: a-1
+  - from: a-1
+    to: join
+  - from: root
+    to: a-2
+  - from: a-2
+    to: join
+  - from: root
+    to: a-3
+  - from: a-3
+    to: join
+  - from: root
+    to: a-4
+  - from: a-4
+    to: join

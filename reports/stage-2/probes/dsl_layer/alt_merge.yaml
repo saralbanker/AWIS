@@ -1,0 +1,35 @@
+schema_version: 1
+id: dsl-alt-merge
+version: 1.0.0
+namespace: probe
+name: Alt merge
+initial_step: d
+final_steps: [m]
+steps:
+  - id: d
+    name: d
+    type: native
+    handler: h/d
+  - id: t
+    name: t
+    type: native
+    handler: h/t
+  - id: f
+    name: f
+    type: native
+    handler: h/f
+  - id: m
+    name: m
+    type: native
+    handler: h/m
+transitions:
+  - from: d
+    to: t
+    condition: "steps.d.outputs.ok == true"
+  - from: d
+    to: f
+    condition: "steps.d.outputs.ok == false"
+  - from: t
+    to: m
+  - from: f
+    to: m

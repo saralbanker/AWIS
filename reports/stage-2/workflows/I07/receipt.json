@@ -1,0 +1,317 @@
+{
+  "id": "job-2691547701",
+  "check": "generated",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "passed",
+  "started": "2026-12-31T12:49:16.742859891Z",
+  "elapsed_ms": 849,
+  "bundle": "stage2-i07-grid-dispatch",
+  "workflow": {
+    "profile": "experimental-go-application-v2",
+    "namespace": "campaign",
+    "id": "grid-dispatch-schedule",
+    "version": "1.0.0",
+    "requirements_sha256": "32ce79741400c3b7d4e701ae0835cfd58d875299b68dd66261b0171e171f5b75",
+    "workflow_sha256": "8ccb599b5f69ba2e8d4f3f55798d86c2d7dae214f382476b4499f6c27c9aa529"
+  },
+  "suite_sha256": "de613f628cdc46dd757f62d45072b6b64cc8defd9dffd9085b83d3cc74bb09f5",
+  "build": "contract_passed",
+  "binary_sha256": "4f7b7d7c9a18d7779dac5517a1f3b1139bc5646e0d78fcd8f801927eca434aa6",
+  "execution": {
+    "wall_ms": 300,
+    "user_cpu_ms": 54,
+    "system_cpu_ms": 14,
+    "peak_rss_bytes": 15867904
+  },
+  "cases": [
+    {
+      "name": "feasible-3x2-parallel-committed",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "forecast-load",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "forecast-load",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "verify-reserves",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "verify-reserves",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-solar",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-wind",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-hydro",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-solar",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-wind",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-hydro",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "adjust-solar",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "adjust-wind",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "adjust-hydro",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "adjust-solar",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "adjust-wind",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "adjust-hydro",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "optimize-dispatch",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "optimize-dispatch",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-constraint",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-constraint",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "await-operator-ack",
+          "attempt": 1
+        },
+        {
+          "type": "SignalReceived"
+        },
+        {
+          "type": "StepCompleted",
+          "step": "await-operator-ack",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "commit-schedule",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "commit-schedule",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "notify-substations",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "notify-substations",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 3,
+      "max_parallel_steps_per_instance": 3,
+      "elapsed_ms": 226.382925,
+      "terminal_instances_per_second": 4.41729428135978,
+      "p50_ms": 226.153836,
+      "p95_ms": 226.153836
+    },
+    {
+      "name": "infeasible-curtailment",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "forecast-load",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "forecast-load",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "verify-reserves",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "verify-reserves",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-solar",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-wind",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-hydro",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-solar",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-wind",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-hydro",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "adjust-solar",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "adjust-wind",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "adjust-hydro",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "adjust-solar",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "adjust-wind",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "adjust-hydro",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "optimize-dispatch",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "optimize-dispatch",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-constraint",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-constraint",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "issue-curtailment",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "issue-curtailment",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 47.666022,
+      "terminal_instances_per_second": 20.979304713114093,
+      "p50_ms": 47.49906,
+      "p95_ms": 47.49906
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "subscriber-provisioning",
+  "version": "1.0.0",
+  "name": "Telecom subscriber 4-arm provisioning",
+  "inputs": [
+    "order_id",
+    "plan_code",
+    "region"
+  ],
+  "steps": [
+    {
+      "id": "validate-order",
+      "effect": "pure",
+      "inputs": {
+        "oid": "workflow.inputs.order_id",
+        "plan": "workflow.inputs.plan_code"
+      },
+      "outputs": {
+        "order_key": "string"
+      }
+    },
+    {
+      "id": "check-line-capacity",
+      "effect": "pure",
+      "inputs": {
+        "region": "workflow.inputs.region"
+      },
+      "outputs": {
+        "node_id": "string"
+      }
+    },
+    {
+      "id": "assign-number",
+      "effect": "pure",
+      "inputs": {
+        "node": "steps.check-line-capacity.outputs.node_id"
+      },
+      "outputs": {
+        "msisdn": "string"
+      }
+    },
+    {
+      "id": "reserve-bandwidth",
+      "effect": "pure",
+      "inputs": {
+        "node": "steps.check-line-capacity.outputs.node_id"
+      },
+      "outputs": {
+        "bw_slot": "string"
+      }
+    },
+    {
+      "id": "configure-voicemail",
+      "effect": "pure",
+      "inputs": {
+        "oid": "steps.validate-order.outputs.order_key"
+      },
+      "outputs": {
+        "vm_box": "string"
+      }
+    },
+    {
+      "id": "provision-callerid",
+      "effect": "pure",
+      "inputs": {
+        "oid": "steps.validate-order.outputs.order_key"
+      },
+      "outputs": {
+        "cid_tag": "string"
+      }
+    },
+    {
+      "id": "activate-profile",
+      "effect": "pure",
+      "inputs": {
+        "msisdn": "steps.assign-number.outputs.msisdn",
+        "bw": "steps.reserve-bandwidth.outputs.bw_slot",
+        "vm": "steps.configure-voicemail.outputs.vm_box",
+        "cid": "steps.provision-callerid.outputs.cid_tag"
+      },
+      "outputs": {
+        "profile_ref": "string"
+      }
+    },
+    {
+      "id": "await-install-confirm",
+      "wait_timeout": "2s",
+      "outputs": {
+        "tech_id": "string"
+      }
+    },
+    {
+      "id": "verify-dialtone",
+      "effect": "pure",
+      "max_attempts": 2,
+      "timeout": "5s",
+      "inputs": {
+        "profile": "steps.activate-profile.outputs.profile_ref",
+        "tech": "steps.await-install-confirm.outputs.tech_id"
+      },
+      "outputs": {
+        "ready": "boolean",
+        "diag_note": "string"
+      }
+    },
+    {
+      "id": "send-activation",
+      "effect": "simulated",
+      "inputs": {
+        "profile": "steps.activate-profile.outputs.profile_ref",
+        "diag": "steps.verify-dialtone.outputs.diag_note"
+      },
+      "outputs": {
+        "welcome_id": "string"
+      }
+    },
+    {
+      "id": "open-field-ticket",
+      "effect": "simulated",
+      "inputs": {
+        "profile": "steps.activate-profile.outputs.profile_ref",
+        "diag": "steps.verify-dialtone.outputs.diag_note"
+      },
+      "outputs": {
+        "ticket_id": "string"
+      }
+    },
+    {
+      "id": "reject-bad-order",
+      "effect": "simulated",
+      "inputs": {
+        "oid": "workflow.inputs.order_id"
+      },
+      "outputs": {
+        "reject_ref": "string"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "validate-order",
+      "to": "check-line-capacity"
+    },
+    {
+      "from": "validate-order",
+      "to": "reject-bad-order",
+      "on_error": true
+    },
+    {
+      "from": "check-line-capacity",
+      "to": "assign-number"
+    },
+    {
+      "from": "check-line-capacity",
+      "to": "reserve-bandwidth"
+    },
+    {
+      "from": "check-line-capacity",
+      "to": "configure-voicemail"
+    },
+    {
+      "from": "check-line-capacity",
+      "to": "provision-callerid"
+    },
+    {
+      "from": "assign-number",
+      "to": "activate-profile"
+    },
+    {
+      "from": "reserve-bandwidth",
+      "to": "activate-profile"
+    },
+    {
+      "from": "configure-voicemail",
+      "to": "activate-profile"
+    },
+    {
+      "from": "provision-callerid",
+      "to": "activate-profile"
+    },
+    {
+      "from": "activate-profile",
+      "to": "await-install-confirm"
+    },
+    {
+      "from": "await-install-confirm",
+      "to": "verify-dialtone"
+    },
+    {
+      "from": "verify-dialtone",
+      "to": "send-activation",
+      "when": {
+        "output": "ready",
+        "equals": true
+      }
+    },
+    {
+      "from": "verify-dialtone",
+      "to": "open-field-ticket",
+      "when": {
+        "output": "ready",
+        "equals": false
+      }
+    }
+  ]
+}

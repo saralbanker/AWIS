@@ -1,0 +1,32 @@
+flowchart LR
+    forecast_load["forecast-load"]
+    fallback_safe_plan["fallback-safe-plan"]
+    verify_reserves["verify-reserves"]
+    check_solar["check-solar"]
+    adjust_solar["adjust-solar"]
+    check_wind["check-wind"]
+    adjust_wind["adjust-wind"]
+    check_hydro["check-hydro"]
+    adjust_hydro["adjust-hydro"]
+    optimize_dispatch["optimize-dispatch"]
+    check_constraint["check-constraint"]
+    issue_curtailment["issue-curtailment"]
+    await_operator_ack(["await-operator-ack (wait 2s)"])
+    commit_schedule["commit-schedule"]
+    notify_substations["notify-substations"]
+    forecast_load --> verify_reserves
+    forecast_load -.->|on_error| fallback_safe_plan
+    verify_reserves --> check_solar
+    verify_reserves --> check_wind
+    verify_reserves --> check_hydro
+    check_solar --> adjust_solar
+    check_wind --> adjust_wind
+    check_hydro --> adjust_hydro
+    adjust_solar --> optimize_dispatch
+    adjust_wind --> optimize_dispatch
+    adjust_hydro --> optimize_dispatch
+    optimize_dispatch --> check_constraint
+    check_constraint -->|"feasible==false"| issue_curtailment
+    check_constraint -->|"feasible==true"| await_operator_ack
+    await_operator_ack --> commit_schedule
+    commit_schedule --> notify_substations

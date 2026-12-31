@@ -1,0 +1,133 @@
+{
+  "campaign_id": "B06",
+  "name": "Warehouse stock audit intake",
+  "domain": "Inventory management",
+  "complexity": "Basic",
+  "length_category": "Medium",
+  "bundle": "stage2-b06-stock-audit",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "qualified",
+  "verification_level": "Level 5 - Simulated execution qualified",
+  "expected_unsupported": false,
+  "schema_version": 2,
+  "original_operations": 10,
+  "generated_operations": 10,
+  "graph_edges": 9,
+  "workflow_inputs": 3,
+  "requirements_count": 10,
+  "architecture_decisions": 2,
+  "control_flow_decisions": 0,
+  "failure_scenarios": 1,
+  "spec_bytes": 1946,
+  "spec_sha256": "b30dc9e1e863b8ccdeb72dfe44276c87ef3bbcbe6d95eb01c90bf14dc3c20c2e",
+  "workflow_sha256": "684ffb023dbddfcdd6c0404abc8a98862d623102b63d5dc6b77ac28bae289abb",
+  "requirements_sha256": "b30dc9e1e863b8ccdeb72dfe44276c87ef3bbcbe6d95eb01c90bf14dc3c20c2e",
+  "first_attempt_accepted": true,
+  "generation_attempts": 1,
+  "primary_error": null,
+  "validate_ms": 8.487,
+  "generate_ms": 18.917,
+  "inspect_ms": 8.279,
+  "qualification_job_id": "job-2781246715",
+  "qualification_status": "passed",
+  "qualification_build": "contract_passed",
+  "qualification_elapsed_ms": 759,
+  "qualification_wall_ms": 1009.208,
+  "qualification_compile_est_ms": 540,
+  "qualification_exec_metrics": {
+    "wall_ms": 219,
+    "user_cpu_ms": 89,
+    "system_cpu_ms": 21,
+    "peak_rss_bytes": 16650240
+  },
+  "suite_sha256": "ff3072b1df0511f69ef03aa0401c37b80196c4f9fce3bfeff62525e4ccf7fc6f",
+  "binary_sha256": "27a9d5eb18cabd6c2d0a97b03810aa9e561ba02acb40491332dc6e3251d7ada1",
+  "cases_total": 3,
+  "cases_passed": 3,
+  "cases_failed": 0,
+  "tool_calls": 10,
+  "total_req_bytes": 10137,
+  "total_resp_bytes": 17621,
+  "total_observable_ms": 1054.055,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 34995,
+    "go_source_lines": 725,
+    "go_test_lines": 22,
+    "doc_lines": 90,
+    "spec_meta_lines": 261,
+    "total_lines": 1098,
+    "adapter_contracts": 10,
+    "operation_bindings": 1,
+    "host_integration_funcs": 10,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 6071,
+        "lines": 90,
+        "sha256": "2e0d13f9cdf8db8c0391f2b5d9db4c85fb671b987b922a0be0ccfe10b15b55c1"
+      },
+      "bindings_gen.go": {
+        "bytes": 12799,
+        "lines": 448,
+        "sha256": "c8bebb6533100f8d29acbb621777b5e67c68b2a78635b895603b858faa2f0136"
+      },
+      "compile_gen_test.go": {
+        "bytes": 733,
+        "lines": 22,
+        "sha256": "01c6610bc59dc68df4526347b7ba883476f1589da12e34db5672e18be2304f1d"
+      },
+      "contracts_gen.go": {
+        "bytes": 3093,
+        "lines": 119,
+        "sha256": "b6eb7a5fa94d1d759ba21691d4a41bf38cc2115da673f6a874d9bebfa0483f35"
+      },
+      "host_gen.go": {
+        "bytes": 5101,
+        "lines": 158,
+        "sha256": "79b691b0bdee3dba882a0ad59c5b5ca408ef0ebda13e7b51ab56496ba6b6a515"
+      },
+      "qualification.json": {
+        "bytes": 3300,
+        "lines": 120,
+        "sha256": "c4b3c44804d935df4aae40328e88adbab87065520289c04c91c56529a786493f"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 3898,
+        "lines": 141,
+        "sha256": "47f519ac25924c8ee8ce395f4702485aef524014936454a26b4fd166af147c19"
+      }
+    }
+  },
+  "supported_features": [
+    "10-step sequential pipeline",
+    "Multi-input step fan-in",
+    "4-instance concurrency"
+  ],
+  "unsupported_requirements": [
+    "Batch/collection SKU array types (serialized as strings)"
+  ],
+  "mapping_notes": "",
+  "saturation_boundary": "Pure sequential control flow saturated; structured array/numeric SKU records require JSON-inside-string marshaling.",
+  "remaining_implementation": [
+    "Barcode scanner integration",
+    "WMS database queries",
+    "Structured SKU list parsing",
+    "Numeric variance calculation",
+    "Audit log immutability/WORM storage"
+  ],
+  "differentiator": "Top edge of Medium length (10 ops) with zero orchestration complexity; demonstrates linear growth of generated contracts and bindings.",
+  "requirements": [
+    "R1: Perform scan manifest for warehouse audit.",
+    "R2: Perform parse sku list for warehouse audit.",
+    "R3: Perform normalize warehouse for warehouse audit.",
+    "R4: Perform check unit labels for warehouse audit.",
+    "R5: Perform reconcile shelf count for warehouse audit.",
+    "R6: Perform compute variance label for warehouse audit.",
+    "R7: Perform tag audit status for warehouse audit.",
+    "R8: Perform format audit sheet for warehouse audit.",
+    "R9: Perform summarize exceptions for warehouse audit.",
+    "R10: Perform archive audit log for warehouse audit."
+  ],
+  "alternatives": []
+}

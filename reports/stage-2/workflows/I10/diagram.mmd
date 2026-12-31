@@ -1,0 +1,104 @@
+flowchart LR
+    open_countdown["open-countdown"]
+    prop_power_on["prop-power-on"]
+    prop_self_test["prop-self-test"]
+    prop_sensor_sync["prop-sensor-sync"]
+    prop_cal_verify["prop-cal-verify"]
+    prop_link_lock["prop-link-lock"]
+    prop_margin_calc["prop-margin-calc"]
+    prop_fault_clear["prop-fault-clear"]
+    prop_redundancy["prop-redundancy"]
+    prop_signoff["prop-signoff"]
+    avio_power_on["avio-power-on"]
+    avio_self_test["avio-self-test"]
+    avio_sensor_sync["avio-sensor-sync"]
+    avio_cal_verify["avio-cal-verify"]
+    avio_link_lock["avio-link-lock"]
+    avio_margin_calc["avio-margin-calc"]
+    avio_fault_clear["avio-fault-clear"]
+    avio_redundancy["avio-redundancy"]
+    avio_signoff["avio-signoff"]
+    tele_power_on["tele-power-on"]
+    tele_self_test["tele-self-test"]
+    tele_sensor_sync["tele-sensor-sync"]
+    tele_cal_verify["tele-cal-verify"]
+    tele_link_lock["tele-link-lock"]
+    tele_margin_calc["tele-margin-calc"]
+    tele_fault_clear["tele-fault-clear"]
+    tele_redundancy["tele-redundancy"]
+    tele_signoff["tele-signoff"]
+    rang_power_on["rang-power-on"]
+    rang_self_test["rang-self-test"]
+    rang_sensor_sync["rang-sensor-sync"]
+    rang_cal_verify["rang-cal-verify"]
+    rang_link_lock["rang-link-lock"]
+    rang_margin_calc["rang-margin-calc"]
+    rang_fault_clear["rang-fault-clear"]
+    rang_redundancy["rang-redundancy"]
+    rang_signoff["rang-signoff"]
+    weat_power_on["weat-power-on"]
+    weat_self_test["weat-self-test"]
+    weat_sensor_sync["weat-sensor-sync"]
+    weat_cal_verify["weat-cal-verify"]
+    weat_link_lock["weat-link-lock"]
+    weat_margin_calc["weat-margin-calc"]
+    weat_fault_clear["weat-fault-clear"]
+    weat_redundancy["weat-redundancy"]
+    weat_signoff["weat-signoff"]
+    poll_go_nogo["poll-go-nogo"]
+    await_flight_director(["await-flight-director (wait 30s)"])
+    authorize_terminal_count["authorize-terminal-count"]
+    hold_and_scrub["hold-and-scrub"]
+    open_countdown --> prop_power_on
+    prop_power_on --> prop_self_test
+    prop_self_test --> prop_sensor_sync
+    prop_sensor_sync --> prop_cal_verify
+    prop_cal_verify --> prop_link_lock
+    prop_link_lock --> prop_margin_calc
+    prop_margin_calc --> prop_fault_clear
+    prop_fault_clear --> prop_redundancy
+    prop_redundancy --> prop_signoff
+    open_countdown --> avio_power_on
+    avio_power_on --> avio_self_test
+    avio_self_test --> avio_sensor_sync
+    avio_sensor_sync --> avio_cal_verify
+    avio_cal_verify --> avio_link_lock
+    avio_link_lock --> avio_margin_calc
+    avio_margin_calc --> avio_fault_clear
+    avio_fault_clear --> avio_redundancy
+    avio_redundancy --> avio_signoff
+    open_countdown --> tele_power_on
+    tele_power_on --> tele_self_test
+    tele_self_test --> tele_sensor_sync
+    tele_sensor_sync --> tele_cal_verify
+    tele_cal_verify --> tele_link_lock
+    tele_link_lock --> tele_margin_calc
+    tele_margin_calc --> tele_fault_clear
+    tele_fault_clear --> tele_redundancy
+    tele_redundancy --> tele_signoff
+    open_countdown --> rang_power_on
+    rang_power_on --> rang_self_test
+    rang_self_test --> rang_sensor_sync
+    rang_sensor_sync --> rang_cal_verify
+    rang_cal_verify --> rang_link_lock
+    rang_link_lock --> rang_margin_calc
+    rang_margin_calc --> rang_fault_clear
+    rang_fault_clear --> rang_redundancy
+    rang_redundancy --> rang_signoff
+    open_countdown --> weat_power_on
+    weat_power_on --> weat_self_test
+    weat_self_test --> weat_sensor_sync
+    weat_sensor_sync --> weat_cal_verify
+    weat_cal_verify --> weat_link_lock
+    weat_link_lock --> weat_margin_calc
+    weat_margin_calc --> weat_fault_clear
+    weat_fault_clear --> weat_redundancy
+    weat_redundancy --> weat_signoff
+    prop_signoff --> poll_go_nogo
+    avio_signoff --> poll_go_nogo
+    tele_signoff --> poll_go_nogo
+    rang_signoff --> poll_go_nogo
+    weat_signoff --> poll_go_nogo
+    poll_go_nogo -->|"go==true"| await_flight_director
+    await_flight_director --> authorize_terminal_count
+    poll_go_nogo -->|"go==false"| hold_and_scrub

@@ -1,0 +1,182 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "batch-traveler-compile",
+  "version": "1.0.0",
+  "name": "Manufacturing batch traveler compilation",
+  "inputs": [
+    "order_ref",
+    "lot_code",
+    "machine_id",
+    "operator_id"
+  ],
+  "steps": [
+    {
+      "id": "order-intake",
+      "effect": "pure",
+      "inputs": {
+        "order_ref": "workflow.inputs.order_ref"
+      },
+      "outputs": {
+        "order_key": "string"
+      }
+    },
+    {
+      "id": "verify-bom-revision",
+      "effect": "pure",
+      "inputs": {
+        "order_key": "steps.order-intake.outputs.order_key"
+      },
+      "outputs": {
+        "bom_rev": "string"
+      }
+    },
+    {
+      "id": "check-lot-format",
+      "effect": "pure",
+      "inputs": {
+        "lot_code": "workflow.inputs.lot_code"
+      },
+      "outputs": {
+        "lot_key": "string"
+      }
+    },
+    {
+      "id": "record-raw-alloy",
+      "effect": "pure",
+      "inputs": {
+        "lot_key": "steps.check-lot-format.outputs.lot_key"
+      },
+      "outputs": {
+        "alloy_spec": "string"
+      }
+    },
+    {
+      "id": "record-heat-number",
+      "effect": "pure",
+      "inputs": {
+        "lot_key": "steps.check-lot-format.outputs.lot_key"
+      },
+      "outputs": {
+        "heat_no": "string"
+      }
+    },
+    {
+      "id": "verify-machine-code",
+      "effect": "pure",
+      "inputs": {
+        "machine_id": "workflow.inputs.machine_id"
+      },
+      "outputs": {
+        "machine_ok": "string"
+      }
+    },
+    {
+      "id": "record-tooling-tag",
+      "effect": "pure",
+      "inputs": {
+        "machine_ok": "steps.verify-machine-code.outputs.machine_ok"
+      },
+      "outputs": {
+        "tooling_tag": "string"
+      }
+    },
+    {
+      "id": "check-coolant-spec",
+      "effect": "pure",
+      "inputs": {
+        "machine_ok": "steps.verify-machine-code.outputs.machine_ok"
+      },
+      "outputs": {
+        "coolant_ok": "string"
+      }
+    },
+    {
+      "id": "verify-gauge-calibration",
+      "effect": "pure",
+      "inputs": {
+        "tooling_tag": "steps.record-tooling-tag.outputs.tooling_tag"
+      },
+      "outputs": {
+        "gauge_cert": "string"
+      }
+    },
+    {
+      "id": "record-operator-badge",
+      "effect": "pure",
+      "inputs": {
+        "operator_id": "workflow.inputs.operator_id"
+      },
+      "outputs": {
+        "badge_ok": "string"
+      }
+    },
+    {
+      "id": "record-shift-window",
+      "effect": "pure",
+      "inputs": {
+        "badge_ok": "steps.record-operator-badge.outputs.badge_ok"
+      },
+      "outputs": {
+        "shift_tag": "string"
+      }
+    },
+    {
+      "id": "compute-batch-code",
+      "effect": "pure",
+      "inputs": {
+        "bom_rev": "steps.verify-bom-revision.outputs.bom_rev",
+        "heat_no": "steps.record-heat-number.outputs.heat_no"
+      },
+      "outputs": {
+        "batch_code": "string"
+      }
+    },
+    {
+      "id": "format-qc-sheet",
+      "effect": "pure",
+      "inputs": {
+        "batch_code": "steps.compute-batch-code.outputs.batch_code",
+        "gauge_cert": "steps.verify-gauge-calibration.outputs.gauge_cert",
+        "alloy_spec": "steps.record-raw-alloy.outputs.alloy_spec"
+      },
+      "outputs": {
+        "qc_sheet": "string"
+      }
+    },
+    {
+      "id": "tag-packaging-spec",
+      "effect": "pure",
+      "inputs": {
+        "batch_code": "steps.compute-batch-code.outputs.batch_code",
+        "coolant_ok": "steps.check-coolant-spec.outputs.coolant_ok"
+      },
+      "outputs": {
+        "pkg_spec": "string"
+      }
+    },
+    {
+      "id": "generate-barcode-label",
+      "effect": "pure",
+      "inputs": {
+        "batch_code": "steps.compute-batch-code.outputs.batch_code",
+        "shift_tag": "steps.record-shift-window.outputs.shift_tag"
+      },
+      "outputs": {
+        "barcode": "string"
+      }
+    },
+    {
+      "id": "finalize-traveler-packet",
+      "effect": "pure",
+      "inputs": {
+        "qc_sheet": "steps.format-qc-sheet.outputs.qc_sheet",
+        "pkg_spec": "steps.tag-packaging-spec.outputs.pkg_spec",
+        "barcode": "steps.generate-barcode-label.outputs.barcode"
+      },
+      "outputs": {
+        "traveler_id": "string"
+      }
+    }
+  ]
+}

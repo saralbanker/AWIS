@@ -1,0 +1,192 @@
+{
+  "cases": [
+    {
+      "name": "happy-path",
+      "inputs": {
+        "account_id": "ACC-77",
+        "target_plan": "pro-annual",
+        "billing_region": "IN"
+      },
+      "adapters": {
+        "lookup-account": {
+          "inputs": {
+            "account_id": "ACC-77"
+          },
+          "outputs": {
+            "current_plan": "lookup-account-current_plan-ok",
+            "cycle_day": "lookup-account-cycle_day-ok"
+          }
+        },
+        "fetch-plan-rate": {
+          "inputs": {
+            "target_plan": "pro-annual",
+            "region": "IN"
+          },
+          "outputs": {
+            "base_rate": "fetch-plan-rate-base_rate-ok",
+            "currency": "fetch-plan-rate-currency-ok"
+          }
+        },
+        "compute-proration": {
+          "inputs": {
+            "current_plan": "lookup-account-current_plan-ok",
+            "cycle_day": "lookup-account-cycle_day-ok",
+            "base_rate": "fetch-plan-rate-base_rate-ok"
+          },
+          "outputs": {
+            "prorated_amount": "compute-proration-prorated_amount-ok"
+          }
+        },
+        "format-invoice-preview": {
+          "inputs": {
+            "account_id": "ACC-77",
+            "amount": "compute-proration-prorated_amount-ok",
+            "currency": "fetch-plan-rate-currency-ok"
+          },
+          "outputs": {
+            "preview_doc": "format-invoice-preview-preview_doc-ok"
+          }
+        },
+        "emit-quote-summary": {
+          "inputs": {
+            "preview": "format-invoice-preview-preview_doc-ok",
+            "plan": "pro-annual"
+          },
+          "outputs": {
+            "quote_ref": "emit-quote-summary-quote_ref-ok",
+            "summary": "emit-quote-summary-summary-ok"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "emit-quote-summary": {
+            "quote_ref": "emit-quote-summary-quote_ref-ok",
+            "summary": "emit-quote-summary-summary-ok"
+          }
+        },
+        "events": [
+          {
+            "type": "WorkflowStarted"
+          },
+          {
+            "type": "StepCompleted",
+            "step": "lookup-account",
+            "attempt": 1
+          },
+          {
+            "type": "StepCompleted",
+            "step": "emit-quote-summary",
+            "attempt": 1
+          },
+          {
+            "type": "WorkflowCompleted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fail-at-compute-proration",
+      "inputs": {
+        "account_id": "ACC-77",
+        "target_plan": "pro-annual",
+        "billing_region": "IN"
+      },
+      "adapters": {
+        "lookup-account": {
+          "outputs": {
+            "current_plan": "lookup-account-current_plan-ok",
+            "cycle_day": "lookup-account-cycle_day-ok"
+          }
+        },
+        "fetch-plan-rate": {
+          "outputs": {
+            "base_rate": "fetch-plan-rate-base_rate-ok",
+            "currency": "fetch-plan-rate-currency-ok"
+          }
+        },
+        "compute-proration": {
+          "outputs": {
+            "prorated_amount": "compute-proration-prorated_amount-ok"
+          },
+          "fail_attempts": 1
+        },
+        "format-invoice-preview": {
+          "outputs": {
+            "preview_doc": "format-invoice-preview-preview_doc-ok"
+          }
+        },
+        "emit-quote-summary": {
+          "outputs": {
+            "quote_ref": "emit-quote-summary-quote_ref-ok",
+            "summary": "emit-quote-summary-summary-ok"
+          }
+        }
+      },
+      "expect": {
+        "status": "failed",
+        "events": [
+          {
+            "type": "StepFailed",
+            "step": "compute-proration",
+            "code": "handler_error",
+            "attempt": 1
+          },
+          {
+            "type": "WorkflowFailed",
+            "code": "handler_error"
+          }
+        ]
+      }
+    },
+    {
+      "name": "concurrent-4",
+      "inputs": {
+        "account_id": "ACC-77",
+        "target_plan": "pro-annual",
+        "billing_region": "IN"
+      },
+      "adapters": {
+        "lookup-account": {
+          "outputs": {
+            "current_plan": "lookup-account-current_plan-ok",
+            "cycle_day": "lookup-account-cycle_day-ok"
+          }
+        },
+        "fetch-plan-rate": {
+          "outputs": {
+            "base_rate": "fetch-plan-rate-base_rate-ok",
+            "currency": "fetch-plan-rate-currency-ok"
+          }
+        },
+        "compute-proration": {
+          "outputs": {
+            "prorated_amount": "compute-proration-prorated_amount-ok"
+          }
+        },
+        "format-invoice-preview": {
+          "outputs": {
+            "preview_doc": "format-invoice-preview-preview_doc-ok"
+          }
+        },
+        "emit-quote-summary": {
+          "outputs": {
+            "quote_ref": "emit-quote-summary-quote_ref-ok",
+            "summary": "emit-quote-summary-summary-ok"
+          }
+        }
+      },
+      "instances": 4,
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "emit-quote-summary": {
+            "quote_ref": "emit-quote-summary-quote_ref-ok",
+            "summary": "emit-quote-summary-summary-ok"
+          }
+        }
+      }
+    }
+  ]
+}

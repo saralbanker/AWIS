@@ -1,0 +1,24 @@
+flowchart LR
+    screen_allergy_list["screen-allergy-list"]
+    record_medication_list["record-medication-list"]
+    capture_chief_complaint["capture-chief-complaint"]
+    assign_triage_band["assign-triage-band"]
+    check_consent_privacy["check-consent-privacy"]
+    check_consent_treatment["check-consent-treatment"]
+    check_consent_billing["check-consent-billing"]
+    assign_clinic_room["assign-clinic-room"]
+    generate_wristband_tag["generate-wristband-tag"]
+    attach_visit_summary["attach-visit-summary"]
+    format_intake_packet["format-intake-packet"]
+    archive_intake_record["archive-intake-record"]
+    screen_allergy_list --> record_medication_list
+    record_medication_list --> capture_chief_complaint
+    capture_chief_complaint --> assign_triage_band
+    assign_triage_band --> check_consent_privacy
+    check_consent_privacy --> check_consent_treatment
+    check_consent_treatment --> check_consent_billing
+    check_consent_billing --> assign_clinic_room
+    assign_clinic_room --> generate_wristband_tag
+    generate_wristband_tag --> attach_visit_summary
+    attach_visit_summary --> format_intake_packet
+    format_intake_packet --> archive_intake_record

@@ -1,0 +1,40 @@
+{
+  "attempt": 2,
+  "stage": "awis_generate",
+  "is_error": false,
+  "elapsed_ms": 17.683,
+  "req_bytes": 185,
+  "resp_bytes": 3108,
+  "response": {
+    "artifact_sha256": {
+      "stage2-b03-subscription-quote/README.md": "823467075cbe503a507d3e626f846d13e99883a0c42a6368a2985d8e6a8f1485",
+      "stage2-b03-subscription-quote/bindings_gen.go": "86c52bf7ee9ee38f52ed5d3b322c6ca1e10710110a1a77f1ab22d83bf543c9d7",
+      "stage2-b03-subscription-quote/compile_gen_test.go": "b8741a4b75bc3d7ca39824409aa4ad54c2e298217f63ddc27f00d4960b7087eb",
+      "stage2-b03-subscription-quote/contracts_gen.go": "cf7ed2d20f81a81ae2ac3d49fb385bc1047ad0bbacdb7e02f4d20f07fa34d58f",
+      "stage2-b03-subscription-quote/host_gen.go": "9ac3fdbb03334542aac9cadf44d09bfcb7256273675cbb9e41351e928aa8adda",
+      "stage2-b03-subscription-quote/qualification.json": "0fbee2347a711e5331ca6c3aa822b82e75fbf92fc4a500f426c16e76d3ea958d",
+      "stage2-b03-subscription-quote/workflow.intent.yaml": "477601d3055bf81c0d9fa00ec67742a7d21ab94aa2a13cd847370a76910e9cfd"
+    },
+    "bundle": "stage2-b03-subscription-quote",
+    "specification_ref": "ref:3N4SVPRTWCXPGDPSQ6OXZOIQO4",
+    "status": {
+      "requirements": "valid",
+      "graph": "valid",
+      "render": "passed",
+      "integrity": "unchecked",
+      "build": "not_run",
+      "application_acceptance": "not_run",
+      "host_readiness": "unchecked",
+      "retained_compatibility": "unchecked",
+      "recovery": "unchecked"
+    },
+    "workflow": {
+      "profile": "experimental-go-fixture-v1",
+      "namespace": "campaign",
+      "id": "subscription-tier-quote",
+      "version": "1.0.0",
+      "requirements_sha256": "586460468de41ceb5df6b201ca488a6fda08590587198093b57810881cfd8e9f",
+      "workflow_sha256": "b4853544816dabe744179882540909ae88cc306a9c5c6918da1131ff4ce5caea"
+    }
+  }
+}

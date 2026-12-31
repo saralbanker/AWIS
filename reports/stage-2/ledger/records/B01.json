@@ -1,0 +1,123 @@
+{
+  "campaign_id": "B01",
+  "provenance": "externally_established_chatgpt_baseline",
+  "name": "Document metadata extraction",
+  "domain": "Document processing",
+  "complexity": "Basic",
+  "length_category": "Short",
+  "bundle": "stage2-b01-document-metadata",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "qualified",
+  "verification_level": "Level 5 - Simulated execution qualified",
+  "expected_unsupported": false,
+  "schema_version": 2,
+  "original_operations": 2,
+  "generated_operations": 2,
+  "graph_edges": 1,
+  "workflow_inputs": 1,
+  "requirements_count": 3,
+  "architecture_decisions": 1,
+  "control_flow_decisions": 0,
+  "failure_scenarios": 1,
+  "spec_bytes": 390,
+  "spec_sha256": "2c8602b7cdeab5c80d577d81af657156651fff7546e3ae53f40224b4b69b731f",
+  "workflow_sha256": "ea82b27a1e74facaaad53c258e06a8b87f6028d72ff54bac7d045fc36fb6d487",
+  "requirements_sha256": "2c8602b7cdeab5c80d577d81af657156651fff7546e3ae53f40224b4b69b731f",
+  "first_attempt_accepted": true,
+  "generation_attempts": 1,
+  "primary_error": null,
+  "validate_ms": null,
+  "generate_ms": 3960.0,
+  "inspect_ms": null,
+  "qualification_job_id": "job-2620250515",
+  "qualification_status": "passed",
+  "qualification_build": "contract_passed",
+  "qualification_elapsed_ms": 475,
+  "qualification_wall_ms": 27,
+  "qualification_compile_est_ms": 448,
+  "qualification_exec_metrics": {
+    "wall_ms": 27,
+    "user_cpu_ms": 13,
+    "system_cpu_ms": 5,
+    "peak_rss_bytes": 16257024
+  },
+  "suite_sha256": "76dcbe066f2667a37832eb11925a71a59f08efc3a4a59affa0db65e1519296a4",
+  "binary_sha256": "9f0b5620e1f92b4463710bb906a51eec12b938ec3d04aa19f228473fe9ee9064",
+  "cases_total": 2,
+  "cases_passed": 2,
+  "cases_failed": 0,
+  "tool_calls": null,
+  "total_req_bytes": null,
+  "total_resp_bytes": null,
+  "total_observable_ms": 4435.0,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 15024,
+    "go_source_lines": 309,
+    "go_test_lines": 22,
+    "doc_lines": 66,
+    "spec_meta_lines": 71,
+    "total_lines": 468,
+    "adapter_contracts": 2,
+    "operation_bindings": 2,
+    "host_integration_funcs": 6,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 3418,
+        "lines": 66,
+        "sha256": "d481f9009f925de833d80a65f6a259df9d1a7de37ff22c3d36fd3f56ed6f063d"
+      },
+      "bindings_gen.go": {
+        "bytes": 3079,
+        "lines": 114,
+        "sha256": "837132b1ac21e00254b7c2d773d7ed6a3d7a8d1f02d42bb3ff285e6d69fdb4ef"
+      },
+      "compile_gen_test.go": {
+        "bytes": 731,
+        "lines": 22,
+        "sha256": "0fd2514675db52c91ba0e81908382d9ea170058ff71dcff7a38066893f985ff6"
+      },
+      "contracts_gen.go": {
+        "bytes": 984,
+        "lines": 39,
+        "sha256": "c1ceaad319b3767d46fb3d3fa1be2bf9b62c9c16b5c6d72d7ef3850acd6e460c"
+      },
+      "host_gen.go": {
+        "bytes": 4968,
+        "lines": 156,
+        "sha256": "2dcc94a64656315dbe4ae16e7c9575165b32232b69d3bc28c039867757869e39"
+      },
+      "qualification.json": {
+        "bytes": 1111,
+        "lines": 34,
+        "sha256": "f00fed9fe63477b0294a63a6d662cdb949d23b9e0602e6f5c2ff5421536e9853"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 733,
+        "lines": 37,
+        "sha256": "5eaaf3357813cfa63db9c4c0db942d46a6fa303f04c079d68be284817080743d"
+      }
+    }
+  },
+  "supported_features": [
+    "2-step sequential pipeline",
+    "String propagation",
+    "Failure behavior"
+  ],
+  "unsupported_requirements": [],
+  "mapping_notes": "Retained as pre-existing ChatGPT baseline; independently verified bundle hashes and job-2620250515 receipt.",
+  "saturation_boundary": "100% of sequential 2-step wiring generated; real PDF extraction and normalization algorithms unimplemented.",
+  "remaining_implementation": [
+    "PDF parsing library",
+    "Metadata normalization rules",
+    "Document storage & auth"
+  ],
+  "differentiator": "Baseline minimal 2-step workflow (retained from ChatGPT run).",
+  "requirements": [
+    "R1: Accept document reference (string).",
+    "R2: Extract simulated metadata string.",
+    "R3: Normalize metadata into record string; fail cleanly on extraction error."
+  ],
+  "alternatives": []
+}

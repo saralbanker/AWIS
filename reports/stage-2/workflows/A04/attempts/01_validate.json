@@ -1,0 +1,15 @@
+{
+  "attempt": 1,
+  "stage": "awis_validate",
+  "is_error": true,
+  "elapsed_ms": 0.585,
+  "req_bytes": 1792,
+  "resp_bytes": 489,
+  "response": {
+    "error": {
+      "code": "invalid_requirements",
+      "message": "invalid requirements: input_types requires an existing string or boolean workflow input, got \"patient_ids\" of type \"array\""
+    }
+  },
+  "spec_sha256": "a9c81c08548f80397cd4a7bfbcd70013d0fa7dc4dee984c7f8701f049672f102"
+}

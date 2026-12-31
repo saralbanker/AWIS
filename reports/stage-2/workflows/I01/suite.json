@@ -1,0 +1,219 @@
+{
+  "cases": [
+    {
+      "name": "matched-posts-reconcile",
+      "inputs": {
+        "batch_id": "B-10",
+        "ledger_date": "2026-12-30"
+      },
+      "adapters": {
+        "fetch-journal-pair": {
+          "inputs": {
+            "batch_id": "B-10"
+          },
+          "outputs": {
+            "debit_hash": "D1",
+            "credit_hash": "C1"
+          }
+        },
+        "compare-balances": {
+          "outputs": {
+            "matched": true,
+            "delta_note": "zero"
+          }
+        },
+        "post-reconcile": {
+          "inputs": {
+            "batch_id": "B-10",
+            "note": "zero"
+          },
+          "outputs": {
+            "journal_ref": "JRN-10"
+          }
+        },
+        "flag-discrepancy": {
+          "outputs": {
+            "ticket_ref": "UNUSED"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "post-reconcile": {
+            "journal_ref": "JRN-10"
+          }
+        },
+        "events": [
+          {
+            "type": "StepCompleted",
+            "step": "post-reconcile"
+          },
+          {
+            "type": "WorkflowCompleted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mismatch-flags-discrepancy",
+      "inputs": {
+        "batch_id": "B-11",
+        "ledger_date": "2026-12-30"
+      },
+      "adapters": {
+        "fetch-journal-pair": {
+          "outputs": {
+            "debit_hash": "D2",
+            "credit_hash": "C9"
+          }
+        },
+        "compare-balances": {
+          "outputs": {
+            "matched": false,
+            "delta_note": "diff=42.00"
+          }
+        },
+        "post-reconcile": {
+          "outputs": {
+            "journal_ref": "UNUSED"
+          }
+        },
+        "flag-discrepancy": {
+          "inputs": {
+            "batch_id": "B-11",
+            "note": "diff=42.00"
+          },
+          "outputs": {
+            "ticket_ref": "EXC-11"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "flag-discrepancy": {
+            "ticket_ref": "EXC-11"
+          }
+        },
+        "events": [
+          {
+            "type": "StepCompleted",
+            "step": "flag-discrepancy"
+          },
+          {
+            "type": "WorkflowCompleted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "transient-fetch-retry-succeeds",
+      "inputs": {
+        "batch_id": "B-12",
+        "ledger_date": "2026-12-30"
+      },
+      "adapters": {
+        "fetch-journal-pair": {
+          "fail_attempts": 2,
+          "outputs": {
+            "debit_hash": "D3",
+            "credit_hash": "C3"
+          }
+        },
+        "compare-balances": {
+          "outputs": {
+            "matched": true,
+            "delta_note": "zero"
+          }
+        },
+        "post-reconcile": {
+          "outputs": {
+            "journal_ref": "JRN-12"
+          }
+        },
+        "flag-discrepancy": {
+          "outputs": {
+            "ticket_ref": "UNUSED"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "post-reconcile": {
+            "journal_ref": "JRN-12"
+          }
+        },
+        "events": [
+          {
+            "type": "StepFailed",
+            "step": "fetch-journal-pair",
+            "code": "handler_error",
+            "attempt": 1
+          },
+          {
+            "type": "StepFailed",
+            "step": "fetch-journal-pair",
+            "code": "handler_error",
+            "attempt": 2
+          },
+          {
+            "type": "StepCompleted",
+            "step": "fetch-journal-pair",
+            "attempt": 3
+          },
+          {
+            "type": "WorkflowCompleted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "retry-exhausted-fails",
+      "inputs": {
+        "batch_id": "B-13",
+        "ledger_date": "2026-12-30"
+      },
+      "adapters": {
+        "fetch-journal-pair": {
+          "fail_attempts": 3,
+          "outputs": {
+            "debit_hash": "x",
+            "credit_hash": "y"
+          }
+        },
+        "compare-balances": {
+          "outputs": {
+            "matched": false,
+            "delta_note": "x"
+          }
+        },
+        "post-reconcile": {
+          "outputs": {
+            "journal_ref": "x"
+          }
+        },
+        "flag-discrepancy": {
+          "outputs": {
+            "ticket_ref": "x"
+          }
+        }
+      },
+      "expect": {
+        "status": "failed",
+        "events": [
+          {
+            "type": "StepFailed",
+            "step": "fetch-journal-pair",
+            "attempt": 3
+          },
+          {
+            "type": "WorkflowFailed",
+            "code": "handler_error"
+          }
+        ]
+      }
+    }
+  ]
+}

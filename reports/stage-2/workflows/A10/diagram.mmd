@@ -1,0 +1,245 @@
+flowchart LR
+    open_cohort_study["open-cohort-study"]
+    site_1_ingest_fastq["site-1-ingest-fastq"]
+    site_1_checksum_raw["site-1-checksum-raw"]
+    site_1_trim_adapters["site-1-trim-adapters"]
+    site_1_qc_metrics["site-1-qc-metrics"]
+    site_1_align_reads["site-1-align-reads"]
+    site_1_sort_bam["site-1-sort-bam"]
+    site_1_dedup_marks["site-1-dedup-marks"]
+    site_1_recalibrate["site-1-recalibrate"]
+    site_1_call_variants["site-1-call-variants"]
+    site_1_filter_vcf["site-1-filter-vcf"]
+    site_1_annotate_genes["site-1-annotate-genes"]
+    site_1_qc_variants["site-1-qc-variants"]
+    site_1_deidentify["site-1-deidentify"]
+    site_1_encrypt_bundle["site-1-encrypt-bundle"]
+    site_1_stage_upload["site-1-stage-upload"]
+    site_1_verify_hash["site-1-verify-hash"]
+    site_1_sign_site["site-1-sign-site"]
+    site_1_publish_manifest["site-1-publish-manifest"]
+    site_1_audit_chain["site-1-audit-chain"]
+    site_2_ingest_fastq["site-2-ingest-fastq"]
+    site_2_checksum_raw["site-2-checksum-raw"]
+    site_2_trim_adapters["site-2-trim-adapters"]
+    site_2_qc_metrics["site-2-qc-metrics"]
+    site_2_align_reads["site-2-align-reads"]
+    site_2_sort_bam["site-2-sort-bam"]
+    site_2_dedup_marks["site-2-dedup-marks"]
+    site_2_recalibrate["site-2-recalibrate"]
+    site_2_call_variants["site-2-call-variants"]
+    site_2_filter_vcf["site-2-filter-vcf"]
+    site_2_annotate_genes["site-2-annotate-genes"]
+    site_2_qc_variants["site-2-qc-variants"]
+    site_2_deidentify["site-2-deidentify"]
+    site_2_encrypt_bundle["site-2-encrypt-bundle"]
+    site_2_stage_upload["site-2-stage-upload"]
+    site_2_verify_hash["site-2-verify-hash"]
+    site_2_sign_site["site-2-sign-site"]
+    site_2_publish_manifest["site-2-publish-manifest"]
+    site_2_audit_chain["site-2-audit-chain"]
+    site_3_ingest_fastq["site-3-ingest-fastq"]
+    site_3_checksum_raw["site-3-checksum-raw"]
+    site_3_trim_adapters["site-3-trim-adapters"]
+    site_3_qc_metrics["site-3-qc-metrics"]
+    site_3_align_reads["site-3-align-reads"]
+    site_3_sort_bam["site-3-sort-bam"]
+    site_3_dedup_marks["site-3-dedup-marks"]
+    site_3_recalibrate["site-3-recalibrate"]
+    site_3_call_variants["site-3-call-variants"]
+    site_3_filter_vcf["site-3-filter-vcf"]
+    site_3_annotate_genes["site-3-annotate-genes"]
+    site_3_qc_variants["site-3-qc-variants"]
+    site_3_deidentify["site-3-deidentify"]
+    site_3_encrypt_bundle["site-3-encrypt-bundle"]
+    site_3_stage_upload["site-3-stage-upload"]
+    site_3_verify_hash["site-3-verify-hash"]
+    site_3_sign_site["site-3-sign-site"]
+    site_3_publish_manifest["site-3-publish-manifest"]
+    site_3_audit_chain["site-3-audit-chain"]
+    site_4_ingest_fastq["site-4-ingest-fastq"]
+    site_4_checksum_raw["site-4-checksum-raw"]
+    site_4_trim_adapters["site-4-trim-adapters"]
+    site_4_qc_metrics["site-4-qc-metrics"]
+    site_4_align_reads["site-4-align-reads"]
+    site_4_sort_bam["site-4-sort-bam"]
+    site_4_dedup_marks["site-4-dedup-marks"]
+    site_4_recalibrate["site-4-recalibrate"]
+    site_4_call_variants["site-4-call-variants"]
+    site_4_filter_vcf["site-4-filter-vcf"]
+    site_4_annotate_genes["site-4-annotate-genes"]
+    site_4_qc_variants["site-4-qc-variants"]
+    site_4_deidentify["site-4-deidentify"]
+    site_4_encrypt_bundle["site-4-encrypt-bundle"]
+    site_4_stage_upload["site-4-stage-upload"]
+    site_4_verify_hash["site-4-verify-hash"]
+    site_4_sign_site["site-4-sign-site"]
+    site_4_publish_manifest["site-4-publish-manifest"]
+    site_4_audit_chain["site-4-audit-chain"]
+    site_5_ingest_fastq["site-5-ingest-fastq"]
+    site_5_checksum_raw["site-5-checksum-raw"]
+    site_5_trim_adapters["site-5-trim-adapters"]
+    site_5_qc_metrics["site-5-qc-metrics"]
+    site_5_align_reads["site-5-align-reads"]
+    site_5_sort_bam["site-5-sort-bam"]
+    site_5_dedup_marks["site-5-dedup-marks"]
+    site_5_recalibrate["site-5-recalibrate"]
+    site_5_call_variants["site-5-call-variants"]
+    site_5_filter_vcf["site-5-filter-vcf"]
+    site_5_annotate_genes["site-5-annotate-genes"]
+    site_5_qc_variants["site-5-qc-variants"]
+    site_5_deidentify["site-5-deidentify"]
+    site_5_encrypt_bundle["site-5-encrypt-bundle"]
+    site_5_stage_upload["site-5-stage-upload"]
+    site_5_verify_hash["site-5-verify-hash"]
+    site_5_sign_site["site-5-sign-site"]
+    site_5_publish_manifest["site-5-publish-manifest"]
+    site_5_audit_chain["site-5-audit-chain"]
+    site_6_ingest_fastq["site-6-ingest-fastq"]
+    site_6_checksum_raw["site-6-checksum-raw"]
+    site_6_trim_adapters["site-6-trim-adapters"]
+    site_6_qc_metrics["site-6-qc-metrics"]
+    site_6_align_reads["site-6-align-reads"]
+    site_6_sort_bam["site-6-sort-bam"]
+    site_6_dedup_marks["site-6-dedup-marks"]
+    site_6_recalibrate["site-6-recalibrate"]
+    site_6_call_variants["site-6-call-variants"]
+    site_6_filter_vcf["site-6-filter-vcf"]
+    site_6_annotate_genes["site-6-annotate-genes"]
+    site_6_qc_variants["site-6-qc-variants"]
+    site_6_deidentify["site-6-deidentify"]
+    site_6_encrypt_bundle["site-6-encrypt-bundle"]
+    site_6_stage_upload["site-6-stage-upload"]
+    site_6_verify_hash["site-6-verify-hash"]
+    site_6_sign_site["site-6-sign-site"]
+    site_6_publish_manifest["site-6-publish-manifest"]
+    site_6_audit_chain["site-6-audit-chain"]
+    federate_manifests["federate-manifests"]
+    harmonize_cohort["harmonize-cohort"]
+    meta_analysis["meta-analysis"]
+    await_irb_release(["await-irb-release (wait 168h)"])
+    archive_study["archive-study"]
+    open_cohort_study --> site_1_ingest_fastq
+    site_1_ingest_fastq --> site_1_checksum_raw
+    site_1_checksum_raw --> site_1_trim_adapters
+    site_1_trim_adapters --> site_1_qc_metrics
+    site_1_qc_metrics --> site_1_align_reads
+    site_1_align_reads --> site_1_sort_bam
+    site_1_sort_bam --> site_1_dedup_marks
+    site_1_dedup_marks --> site_1_recalibrate
+    site_1_recalibrate --> site_1_call_variants
+    site_1_call_variants --> site_1_filter_vcf
+    site_1_filter_vcf --> site_1_annotate_genes
+    site_1_annotate_genes --> site_1_qc_variants
+    site_1_qc_variants --> site_1_deidentify
+    site_1_deidentify --> site_1_encrypt_bundle
+    site_1_encrypt_bundle --> site_1_stage_upload
+    site_1_stage_upload --> site_1_verify_hash
+    site_1_verify_hash --> site_1_sign_site
+    site_1_sign_site --> site_1_publish_manifest
+    site_1_publish_manifest --> site_1_audit_chain
+    open_cohort_study --> site_2_ingest_fastq
+    site_2_ingest_fastq --> site_2_checksum_raw
+    site_2_checksum_raw --> site_2_trim_adapters
+    site_2_trim_adapters --> site_2_qc_metrics
+    site_2_qc_metrics --> site_2_align_reads
+    site_2_align_reads --> site_2_sort_bam
+    site_2_sort_bam --> site_2_dedup_marks
+    site_2_dedup_marks --> site_2_recalibrate
+    site_2_recalibrate --> site_2_call_variants
+    site_2_call_variants --> site_2_filter_vcf
+    site_2_filter_vcf --> site_2_annotate_genes
+    site_2_annotate_genes --> site_2_qc_variants
+    site_2_qc_variants --> site_2_deidentify
+    site_2_deidentify --> site_2_encrypt_bundle
+    site_2_encrypt_bundle --> site_2_stage_upload
+    site_2_stage_upload --> site_2_verify_hash
+    site_2_verify_hash --> site_2_sign_site
+    site_2_sign_site --> site_2_publish_manifest
+    site_2_publish_manifest --> site_2_audit_chain
+    open_cohort_study --> site_3_ingest_fastq
+    site_3_ingest_fastq --> site_3_checksum_raw
+    site_3_checksum_raw --> site_3_trim_adapters
+    site_3_trim_adapters --> site_3_qc_metrics
+    site_3_qc_metrics --> site_3_align_reads
+    site_3_align_reads --> site_3_sort_bam
+    site_3_sort_bam --> site_3_dedup_marks
+    site_3_dedup_marks --> site_3_recalibrate
+    site_3_recalibrate --> site_3_call_variants
+    site_3_call_variants --> site_3_filter_vcf
+    site_3_filter_vcf --> site_3_annotate_genes
+    site_3_annotate_genes --> site_3_qc_variants
+    site_3_qc_variants --> site_3_deidentify
+    site_3_deidentify --> site_3_encrypt_bundle
+    site_3_encrypt_bundle --> site_3_stage_upload
+    site_3_stage_upload --> site_3_verify_hash
+    site_3_verify_hash --> site_3_sign_site
+    site_3_sign_site --> site_3_publish_manifest
+    site_3_publish_manifest --> site_3_audit_chain
+    open_cohort_study --> site_4_ingest_fastq
+    site_4_ingest_fastq --> site_4_checksum_raw
+    site_4_checksum_raw --> site_4_trim_adapters
+    site_4_trim_adapters --> site_4_qc_metrics
+    site_4_qc_metrics --> site_4_align_reads
+    site_4_align_reads --> site_4_sort_bam
+    site_4_sort_bam --> site_4_dedup_marks
+    site_4_dedup_marks --> site_4_recalibrate
+    site_4_recalibrate --> site_4_call_variants
+    site_4_call_variants --> site_4_filter_vcf
+    site_4_filter_vcf --> site_4_annotate_genes
+    site_4_annotate_genes --> site_4_qc_variants
+    site_4_qc_variants --> site_4_deidentify
+    site_4_deidentify --> site_4_encrypt_bundle
+    site_4_encrypt_bundle --> site_4_stage_upload
+    site_4_stage_upload --> site_4_verify_hash
+    site_4_verify_hash --> site_4_sign_site
+    site_4_sign_site --> site_4_publish_manifest
+    site_4_publish_manifest --> site_4_audit_chain
+    open_cohort_study --> site_5_ingest_fastq
+    site_5_ingest_fastq --> site_5_checksum_raw
+    site_5_checksum_raw --> site_5_trim_adapters
+    site_5_trim_adapters --> site_5_qc_metrics
+    site_5_qc_metrics --> site_5_align_reads
+    site_5_align_reads --> site_5_sort_bam
+    site_5_sort_bam --> site_5_dedup_marks
+    site_5_dedup_marks --> site_5_recalibrate
+    site_5_recalibrate --> site_5_call_variants
+    site_5_call_variants --> site_5_filter_vcf
+    site_5_filter_vcf --> site_5_annotate_genes
+    site_5_annotate_genes --> site_5_qc_variants
+    site_5_qc_variants --> site_5_deidentify
+    site_5_deidentify --> site_5_encrypt_bundle
+    site_5_encrypt_bundle --> site_5_stage_upload
+    site_5_stage_upload --> site_5_verify_hash
+    site_5_verify_hash --> site_5_sign_site
+    site_5_sign_site --> site_5_publish_manifest
+    site_5_publish_manifest --> site_5_audit_chain
+    open_cohort_study --> site_6_ingest_fastq
+    site_6_ingest_fastq --> site_6_checksum_raw
+    site_6_checksum_raw --> site_6_trim_adapters
+    site_6_trim_adapters --> site_6_qc_metrics
+    site_6_qc_metrics --> site_6_align_reads
+    site_6_align_reads --> site_6_sort_bam
+    site_6_sort_bam --> site_6_dedup_marks
+    site_6_dedup_marks --> site_6_recalibrate
+    site_6_recalibrate --> site_6_call_variants
+    site_6_call_variants --> site_6_filter_vcf
+    site_6_filter_vcf --> site_6_annotate_genes
+    site_6_annotate_genes --> site_6_qc_variants
+    site_6_qc_variants --> site_6_deidentify
+    site_6_deidentify --> site_6_encrypt_bundle
+    site_6_encrypt_bundle --> site_6_stage_upload
+    site_6_stage_upload --> site_6_verify_hash
+    site_6_verify_hash --> site_6_sign_site
+    site_6_sign_site --> site_6_publish_manifest
+    site_6_publish_manifest --> site_6_audit_chain
+    site_1_audit_chain --> federate_manifests
+    site_2_audit_chain --> federate_manifests
+    site_3_audit_chain --> federate_manifests
+    site_4_audit_chain --> federate_manifests
+    site_5_audit_chain --> federate_manifests
+    site_6_audit_chain --> federate_manifests
+    federate_manifests --> harmonize_cohort
+    harmonize_cohort --> meta_analysis
+    meta_analysis --> await_irb_release
+    await_irb_release --> archive_study

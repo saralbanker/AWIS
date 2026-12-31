@@ -1,0 +1,158 @@
+{
+  "cases": [
+    {
+      "name": "waived-enroll-ok",
+      "inputs": {
+        "student_id": "STU-104",
+        "course_code": "CS-301",
+        "prerequisite_waived": true
+      },
+      "adapters": {
+        "verify-standing": {
+          "inputs": {
+            "student_id": "STU-104",
+            "waived": true
+          },
+          "outputs": {
+            "standing": "good",
+            "eligible": true
+          }
+        },
+        "check-seat-availability": {
+          "inputs": {
+            "course_code": "CS-301",
+            "eligible": true
+          },
+          "outputs": {
+            "seat_token": "SEAT-9",
+            "available": true
+          }
+        },
+        "confirm-roster-entry": {
+          "inputs": {
+            "standing": "good",
+            "seat_token": "SEAT-9",
+            "available": true
+          },
+          "outputs": {
+            "confirmation": "ENROLLED-CS301"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "confirm-roster-entry": {
+            "confirmation": "ENROLLED-CS301"
+          }
+        },
+        "events": [
+          {
+            "type": "StepCompleted",
+            "step": "verify-standing",
+            "attempt": 1
+          },
+          {
+            "type": "StepCompleted",
+            "step": "check-seat-availability",
+            "attempt": 1
+          },
+          {
+            "type": "StepCompleted",
+            "step": "confirm-roster-entry",
+            "attempt": 1
+          },
+          {
+            "type": "WorkflowCompleted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "unwaived-bool-false-propagation",
+      "inputs": {
+        "student_id": "STU-202",
+        "course_code": "CS-401",
+        "prerequisite_waived": false
+      },
+      "adapters": {
+        "verify-standing": {
+          "inputs": {
+            "student_id": "STU-202",
+            "waived": false
+          },
+          "outputs": {
+            "standing": "probation",
+            "eligible": false
+          }
+        },
+        "check-seat-availability": {
+          "inputs": {
+            "course_code": "CS-401",
+            "eligible": false
+          },
+          "outputs": {
+            "seat_token": "NONE",
+            "available": false
+          }
+        },
+        "confirm-roster-entry": {
+          "inputs": {
+            "standing": "probation",
+            "seat_token": "NONE",
+            "available": false
+          },
+          "outputs": {
+            "confirmation": "WAITLISTED"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "confirm-roster-entry": {
+            "confirmation": "WAITLISTED"
+          }
+        }
+      }
+    },
+    {
+      "name": "seat-lookup-failure",
+      "inputs": {
+        "student_id": "STU-104",
+        "course_code": "CS-301",
+        "prerequisite_waived": true
+      },
+      "adapters": {
+        "verify-standing": {
+          "outputs": {
+            "standing": "good",
+            "eligible": true
+          }
+        },
+        "check-seat-availability": {
+          "fail_attempts": 1,
+          "outputs": {
+            "seat_token": "x",
+            "available": false
+          }
+        },
+        "confirm-roster-entry": {
+          "outputs": {
+            "confirmation": "x"
+          }
+        }
+      },
+      "expect": {
+        "status": "failed",
+        "events": [
+          {
+            "type": "StepFailed",
+            "step": "check-seat-availability",
+            "code": "handler_error"
+          }
+        ]
+      }
+    }
+  ]
+}

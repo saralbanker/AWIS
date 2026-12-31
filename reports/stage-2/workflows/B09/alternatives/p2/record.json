@@ -1,0 +1,70 @@
+{
+  "id": "p2",
+  "label": "Decomposed Part 2 (8 ops)",
+  "kind": "decomposed_subworkflow",
+  "bundle": "stage2-b09-alt-p2",
+  "operations": 8,
+  "graph_edges": 7,
+  "spec_bytes": 1625,
+  "spec_sha256": "7c6c6cf5042b7ef00d69da8c608d620bffd4117a270b0a68f6be6ea965509f5d",
+  "workflow_sha256": "adc91ba927cb262832398a169d01fb27b368110bc9841d96fb64c1d0355ed5fd",
+  "validate_ms": 6.206,
+  "generate_ms": 18.009,
+  "status": "qualified",
+  "job_id": "job-2398475267",
+  "qualification_elapsed_ms": 612,
+  "qualification_build": "contract_passed",
+  "cases_total": 2,
+  "cases_passed": 2,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 31450,
+    "go_source_lines": 653,
+    "go_test_lines": 22,
+    "doc_lines": 84,
+    "spec_meta_lines": 222,
+    "total_lines": 981,
+    "adapter_contracts": 8,
+    "operation_bindings": 1,
+    "host_integration_funcs": 10,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 5573,
+        "lines": 84,
+        "sha256": "8375cb904d0681c06b04dae05e042148bb42e84a4696eb024b1259c41d6782c0"
+      },
+      "bindings_gen.go": {
+        "bytes": 11056,
+        "lines": 387,
+        "sha256": "3e0527e90d9dcf67c6e6b6d838733b40e6d7f55b3bef55ff294d74c519263f77"
+      },
+      "compile_gen_test.go": {
+        "bytes": 734,
+        "lines": 22,
+        "sha256": "40470b5b22906b831375445d6c73a29f24ad9b2fca57e9fff3bd9390fe5e9795"
+      },
+      "contracts_gen.go": {
+        "bytes": 2755,
+        "lines": 105,
+        "sha256": "35c44a1d09827c096b02ab08853ab7f47b7ca974e3721e1e0e713b5a9442c205"
+      },
+      "host_gen.go": {
+        "bytes": 5182,
+        "lines": 161,
+        "sha256": "5fcb48a47e766088abdfc5289edc44574979bc3261631ec9920867ffbcf0b3d1"
+      },
+      "qualification.json": {
+        "bytes": 2793,
+        "lines": 101,
+        "sha256": "a2d8ee24f8be821fb913fd856a85c209cff364b5034840dc02484fee257e9112"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 3357,
+        "lines": 121,
+        "sha256": "eace483bfc3a7f876f6f39a9dde942bdb06939c11c014475d30f670a7bca5532"
+      }
+    }
+  },
+  "semantic_gap": "Not a single coordinated durable execution; cross-workflow failure does not roll back Part 1."
+}

@@ -1,0 +1,1 @@
+{"cases":[{"name":"c16","inputs":{"course_code":"CS","prerequisite_waived":true,"student_id":"STU-1"},"adapters":{"check-seat-availability":{"outputs":{"available":true,"seat_token":"S"}},"confirm-roster-entry":{"outputs":{"confirmation":"OK"}},"verify-standing":{"outputs":{"eligible":true,"standing":"ok"}}},"instances":16,"expect":{"status":"completed"}}]}

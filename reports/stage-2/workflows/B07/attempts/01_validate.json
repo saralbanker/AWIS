@@ -1,0 +1,41 @@
+{
+  "attempt": 1,
+  "stage": "awis_validate",
+  "is_error": false,
+  "elapsed_ms": 8.032,
+  "req_bytes": 2762,
+  "resp_bytes": 2628,
+  "response": {
+    "artifact_sha256": {
+      "README.md": "a7f0fecd0947649fa9e05ebc1204658724316cbf49140dd535a1f64d61d60548",
+      "bindings_gen.go": "0a66a5bf384a55d0540d1e76f622445085498c1b5d9813d7df1d2ebc415601e7",
+      "compile_gen_test.go": "a5275259ec68e43980339b094080edcd1f9c2b6983d6f7d259ca2b773ca72187",
+      "contracts_gen.go": "3ad6e3730a2529d9aef493af017da95b7e5b058d42311f450950462c3f69e4c2",
+      "host_gen.go": "e167e19587acc1dd949e531c0e81692d51997c44b4148041a0093e85aad87bc5",
+      "qualification.json": "29fc5c732bb3aa018d42d9f465406e65ff170aa82274a817cc56cb450560f181",
+      "workflow.intent.yaml": "30c8c6933dd7c12686567946671a8d1bd38529c0a636b4b19808d62f06da0c5b"
+    },
+    "bundle": "",
+    "specification_ref": "ref:ZPBTABQD57LIP3RW43WNZPQKY3",
+    "status": {
+      "requirements": "valid",
+      "graph": "valid",
+      "render": "passed",
+      "integrity": "unchecked",
+      "build": "not_run",
+      "application_acceptance": "not_run",
+      "host_readiness": "unchecked",
+      "retained_compatibility": "unchecked",
+      "recovery": "unchecked"
+    },
+    "workflow": {
+      "profile": "experimental-go-application-v2",
+      "namespace": "campaign",
+      "id": "air-quality-report",
+      "version": "1.0.0",
+      "requirements_sha256": "9ac8eef5e5456b681794d20852719a796efc5438ff71cbced73f67cb3547bec1",
+      "workflow_sha256": "8b1a6954d9feee9c42535758fea4c95d0521898090da53eba6b3760e1dfe59fc"
+    }
+  },
+  "spec_sha256": "9ac8eef5e5456b681794d20852719a796efc5438ff71cbced73f67cb3547bec1"
+}

@@ -1,0 +1,146 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "satellite-maneuver-4arm",
+  "version": "1.0.0",
+  "name": "Satellite maneuver 4-station telemetry DAG",
+  "inputs": [
+    "sat_id",
+    "burn_plan"
+  ],
+  "steps": [
+    {
+      "id": "load-ephemeris",
+      "effect": "pure",
+      "inputs": {
+        "sid": "workflow.inputs.sat_id"
+      },
+      "outputs": {
+        "eph": "string"
+      }
+    },
+    {
+      "id": "gs-goldstone",
+      "effect": "pure",
+      "inputs": {
+        "sid": "workflow.inputs.sat_id"
+      },
+      "outputs": {
+        "t1": "string"
+      }
+    },
+    {
+      "id": "gs-madrid",
+      "effect": "pure",
+      "inputs": {
+        "sid": "workflow.inputs.sat_id"
+      },
+      "outputs": {
+        "t2": "string"
+      }
+    },
+    {
+      "id": "gs-canberra",
+      "effect": "pure",
+      "inputs": {
+        "sid": "workflow.inputs.sat_id"
+      },
+      "outputs": {
+        "t3": "string"
+      }
+    },
+    {
+      "id": "gs-bangalore",
+      "effect": "pure",
+      "inputs": {
+        "sid": "workflow.inputs.sat_id"
+      },
+      "outputs": {
+        "t4": "string"
+      }
+    },
+    {
+      "id": "check-telemetry",
+      "effect": "pure",
+      "inputs": {
+        "t1": "steps.gs-goldstone.outputs.t1",
+        "t2": "steps.gs-madrid.outputs.t2",
+        "t3": "steps.gs-canberra.outputs.t3",
+        "t4": "steps.gs-bangalore.outputs.t4"
+      },
+      "outputs": {
+        "locked": "boolean"
+      }
+    },
+    {
+      "id": "enter-safe-mode",
+      "effect": "simulated",
+      "inputs": {
+        "sid": "workflow.inputs.sat_id"
+      },
+      "outputs": {
+        "safe_ref": "string"
+      }
+    },
+    {
+      "id": "execute-burn",
+      "effect": "simulated",
+      "inputs": {
+        "plan": "workflow.inputs.burn_plan"
+      },
+      "outputs": {
+        "burn_log": "string"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "load-ephemeris",
+      "to": "gs-goldstone"
+    },
+    {
+      "from": "load-ephemeris",
+      "to": "gs-madrid"
+    },
+    {
+      "from": "load-ephemeris",
+      "to": "gs-canberra"
+    },
+    {
+      "from": "load-ephemeris",
+      "to": "gs-bangalore"
+    },
+    {
+      "from": "gs-goldstone",
+      "to": "check-telemetry"
+    },
+    {
+      "from": "gs-madrid",
+      "to": "check-telemetry"
+    },
+    {
+      "from": "gs-canberra",
+      "to": "check-telemetry"
+    },
+    {
+      "from": "gs-bangalore",
+      "to": "check-telemetry"
+    },
+    {
+      "from": "check-telemetry",
+      "to": "execute-burn",
+      "when": {
+        "output": "locked",
+        "equals": true
+      }
+    },
+    {
+      "from": "check-telemetry",
+      "to": "enter-safe-mode",
+      "when": {
+        "output": "locked",
+        "equals": false
+      }
+    }
+  ]
+}

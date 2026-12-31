@@ -1,0 +1,133 @@
+flowchart LR
+    open_cutover_window["open-cutover-window"]
+    nor_precheck["nor-precheck"]
+    nor_drain["nor-drain"]
+    nor_snapshot["nor-snapshot"]
+    nor_upgrade["nor-upgrade [comp]"]
+    nor_smoke["nor-smoke"]
+    nor_rebalance["nor-rebalance"]
+    nor_verify["nor-verify"]
+    nor_commit["nor-commit"]
+    nor_audit["nor-audit"]
+    nor_cleanup["nor-cleanup"]
+    sou_precheck["sou-precheck"]
+    sou_drain["sou-drain"]
+    sou_snapshot["sou-snapshot"]
+    sou_upgrade["sou-upgrade [comp]"]
+    sou_smoke["sou-smoke"]
+    sou_rebalance["sou-rebalance"]
+    sou_verify["sou-verify"]
+    sou_commit["sou-commit"]
+    sou_audit["sou-audit"]
+    sou_cleanup["sou-cleanup"]
+    eas_precheck["eas-precheck"]
+    eas_drain["eas-drain"]
+    eas_snapshot["eas-snapshot"]
+    eas_upgrade["eas-upgrade [comp]"]
+    eas_smoke["eas-smoke"]
+    eas_rebalance["eas-rebalance"]
+    eas_verify["eas-verify"]
+    eas_commit["eas-commit"]
+    eas_audit["eas-audit"]
+    eas_cleanup["eas-cleanup"]
+    wes_precheck["wes-precheck"]
+    wes_drain["wes-drain"]
+    wes_snapshot["wes-snapshot"]
+    wes_upgrade["wes-upgrade [comp]"]
+    wes_smoke["wes-smoke"]
+    wes_rebalance["wes-rebalance"]
+    wes_verify["wes-verify"]
+    wes_commit["wes-commit"]
+    wes_audit["wes-audit"]
+    wes_cleanup["wes-cleanup"]
+    cen_precheck["cen-precheck"]
+    cen_drain["cen-drain"]
+    cen_snapshot["cen-snapshot"]
+    cen_upgrade["cen-upgrade [comp]"]
+    cen_smoke["cen-smoke"]
+    cen_rebalance["cen-rebalance"]
+    cen_verify["cen-verify"]
+    cen_commit["cen-commit"]
+    cen_audit["cen-audit"]
+    cen_cleanup["cen-cleanup"]
+    met_precheck["met-precheck"]
+    met_drain["met-drain"]
+    met_snapshot["met-snapshot"]
+    met_upgrade["met-upgrade [comp]"]
+    met_smoke["met-smoke"]
+    met_rebalance["met-rebalance"]
+    met_verify["met-verify"]
+    met_commit["met-commit"]
+    met_audit["met-audit"]
+    met_cleanup["met-cleanup"]
+    cross_region_quorum["cross-region-quorum"]
+    await_noc_signoff(["await-noc-signoff (wait 24h)"])
+    close_cutover["close-cutover"]
+    open_cutover_window --> nor_precheck
+    nor_precheck --> nor_drain
+    nor_drain --> nor_snapshot
+    nor_snapshot --> nor_upgrade
+    nor_upgrade --> nor_smoke
+    nor_smoke --> nor_rebalance
+    nor_rebalance --> nor_verify
+    nor_verify --> nor_commit
+    nor_commit --> nor_audit
+    nor_audit --> nor_cleanup
+    open_cutover_window --> sou_precheck
+    sou_precheck --> sou_drain
+    sou_drain --> sou_snapshot
+    sou_snapshot --> sou_upgrade
+    sou_upgrade --> sou_smoke
+    sou_smoke --> sou_rebalance
+    sou_rebalance --> sou_verify
+    sou_verify --> sou_commit
+    sou_commit --> sou_audit
+    sou_audit --> sou_cleanup
+    open_cutover_window --> eas_precheck
+    eas_precheck --> eas_drain
+    eas_drain --> eas_snapshot
+    eas_snapshot --> eas_upgrade
+    eas_upgrade --> eas_smoke
+    eas_smoke --> eas_rebalance
+    eas_rebalance --> eas_verify
+    eas_verify --> eas_commit
+    eas_commit --> eas_audit
+    eas_audit --> eas_cleanup
+    open_cutover_window --> wes_precheck
+    wes_precheck --> wes_drain
+    wes_drain --> wes_snapshot
+    wes_snapshot --> wes_upgrade
+    wes_upgrade --> wes_smoke
+    wes_smoke --> wes_rebalance
+    wes_rebalance --> wes_verify
+    wes_verify --> wes_commit
+    wes_commit --> wes_audit
+    wes_audit --> wes_cleanup
+    open_cutover_window --> cen_precheck
+    cen_precheck --> cen_drain
+    cen_drain --> cen_snapshot
+    cen_snapshot --> cen_upgrade
+    cen_upgrade --> cen_smoke
+    cen_smoke --> cen_rebalance
+    cen_rebalance --> cen_verify
+    cen_verify --> cen_commit
+    cen_commit --> cen_audit
+    cen_audit --> cen_cleanup
+    open_cutover_window --> met_precheck
+    met_precheck --> met_drain
+    met_drain --> met_snapshot
+    met_snapshot --> met_upgrade
+    met_upgrade --> met_smoke
+    met_smoke --> met_rebalance
+    met_rebalance --> met_verify
+    met_verify --> met_commit
+    met_commit --> met_audit
+    met_audit --> met_cleanup
+    nor_cleanup --> cross_region_quorum
+    sou_cleanup --> cross_region_quorum
+    eas_cleanup --> cross_region_quorum
+    wes_cleanup --> cross_region_quorum
+    cen_cleanup --> cross_region_quorum
+    met_cleanup --> cross_region_quorum
+    cross_region_quorum -->|"ok==true"| await_noc_signoff
+    await_noc_signoff --> close_cutover

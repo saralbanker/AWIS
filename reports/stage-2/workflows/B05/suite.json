@@ -1,0 +1,177 @@
+{
+  "cases": [
+    {
+      "name": "happy-path",
+      "inputs": {
+        "manuscript_id": "MS-901",
+        "author_name": "R. Rao",
+        "section": "science"
+      },
+      "adapters": {
+        "ingest-manuscript": {
+          "inputs": {
+            "manuscript_id": "MS-901"
+          },
+          "outputs": {
+            "raw_body": "ingest-manuscript-raw_body-ok"
+          }
+        },
+        "strip-markup": {
+          "inputs": {
+            "raw_body": "ingest-manuscript-raw_body-ok"
+          },
+          "outputs": {
+            "clean_text": "strip-markup-clean_text-ok"
+          }
+        },
+        "extract-headings": {
+          "inputs": {
+            "clean_text": "strip-markup-clean_text-ok"
+          },
+          "outputs": {
+            "toc": "extract-headings-toc-ok",
+            "title": "extract-headings-title-ok"
+          }
+        },
+        "check-word-count": {
+          "inputs": {
+            "clean_text": "strip-markup-clean_text-ok"
+          },
+          "outputs": {
+            "word_band": "check-word-count-word_band-ok"
+          }
+        },
+        "generate-slug": {
+          "inputs": {
+            "title": "extract-headings-title-ok",
+            "section": "science"
+          },
+          "outputs": {
+            "slug": "generate-slug-slug-ok"
+          }
+        },
+        "build-excerpt": {
+          "inputs": {
+            "clean_text": "strip-markup-clean_text-ok",
+            "word_band": "check-word-count-word_band-ok"
+          },
+          "outputs": {
+            "excerpt": "build-excerpt-excerpt-ok"
+          }
+        },
+        "assign-archive-key": {
+          "inputs": {
+            "slug": "generate-slug-slug-ok",
+            "author": "R. Rao"
+          },
+          "outputs": {
+            "archive_key": "assign-archive-key-archive_key-ok"
+          }
+        },
+        "stage-draft-bundle": {
+          "inputs": {
+            "archive_key": "assign-archive-key-archive_key-ok",
+            "toc": "extract-headings-toc-ok",
+            "excerpt": "build-excerpt-excerpt-ok"
+          },
+          "outputs": {
+            "bundle_ref": "stage-draft-bundle-bundle_ref-ok"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "stage-draft-bundle": {
+            "bundle_ref": "stage-draft-bundle-bundle_ref-ok"
+          }
+        },
+        "events": [
+          {
+            "type": "WorkflowStarted"
+          },
+          {
+            "type": "StepCompleted",
+            "step": "ingest-manuscript",
+            "attempt": 1
+          },
+          {
+            "type": "StepCompleted",
+            "step": "stage-draft-bundle",
+            "attempt": 1
+          },
+          {
+            "type": "WorkflowCompleted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fail-at-strip-markup",
+      "inputs": {
+        "manuscript_id": "MS-901",
+        "author_name": "R. Rao",
+        "section": "science"
+      },
+      "adapters": {
+        "ingest-manuscript": {
+          "outputs": {
+            "raw_body": "ingest-manuscript-raw_body-ok"
+          }
+        },
+        "strip-markup": {
+          "outputs": {
+            "clean_text": "strip-markup-clean_text-ok"
+          },
+          "fail_attempts": 1
+        },
+        "extract-headings": {
+          "outputs": {
+            "toc": "extract-headings-toc-ok",
+            "title": "extract-headings-title-ok"
+          }
+        },
+        "check-word-count": {
+          "outputs": {
+            "word_band": "check-word-count-word_band-ok"
+          }
+        },
+        "generate-slug": {
+          "outputs": {
+            "slug": "generate-slug-slug-ok"
+          }
+        },
+        "build-excerpt": {
+          "outputs": {
+            "excerpt": "build-excerpt-excerpt-ok"
+          }
+        },
+        "assign-archive-key": {
+          "outputs": {
+            "archive_key": "assign-archive-key-archive_key-ok"
+          }
+        },
+        "stage-draft-bundle": {
+          "outputs": {
+            "bundle_ref": "stage-draft-bundle-bundle_ref-ok"
+          }
+        }
+      },
+      "expect": {
+        "status": "failed",
+        "events": [
+          {
+            "type": "StepFailed",
+            "step": "strip-markup",
+            "code": "handler_error",
+            "attempt": 1
+          },
+          {
+            "type": "WorkflowFailed",
+            "code": "handler_error"
+          }
+        ]
+      }
+    }
+  ]
+}

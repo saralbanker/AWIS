@@ -1,0 +1,277 @@
+{
+  "id": "job-1718961863",
+  "check": "generated",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "passed",
+  "started": "2026-12-31T12:49:11.049984739Z",
+  "elapsed_ms": 2664,
+  "bundle": "stage2-i03-claim-adjudication",
+  "workflow": {
+    "profile": "experimental-go-application-v2",
+    "namespace": "campaign",
+    "id": "claim-adjudication-flow",
+    "version": "1.0.0",
+    "requirements_sha256": "f8a1441c8e4f8f1e717098f0fe73ad859c79ebd7ead470f2aca04118a260205c",
+    "workflow_sha256": "e443c29a1b5499e1297735197ee685da17b74c1948dc7ddaea5b7bc1a42660c8"
+  },
+  "suite_sha256": "d8ca7304ffad4199a52c60037a73daeb83afcc23dedffb868dfec99291979697",
+  "build": "contract_passed",
+  "binary_sha256": "58943634901bf90d28827e4928fac55d0f46315a92a6132eec5221e984bf18ff",
+  "execution": {
+    "wall_ms": 2128,
+    "user_cpu_ms": 236,
+    "system_cpu_ms": 92,
+    "peak_rss_bytes": 16683008
+  },
+  "cases": [
+    {
+      "name": "covered-restart-at-wait-approved",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "validate-claim",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "validate-claim",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "assess-policy",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "assess-policy",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "estimate-loss",
+          "attempt": 1
+        },
+        {
+          "type": "StepFailed",
+          "step": "estimate-loss",
+          "code": "handler_error",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "estimate-loss",
+          "attempt": 2
+        },
+        {
+          "type": "StepCompleted",
+          "step": "estimate-loss",
+          "attempt": 2
+        },
+        {
+          "type": "StepStarted",
+          "step": "await-adjuster-signoff",
+          "attempt": 1
+        },
+        {
+          "type": "SignalReceived"
+        },
+        {
+          "type": "StepCompleted",
+          "step": "await-adjuster-signoff",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "approve-payout",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "approve-payout",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": true,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 42.572363,
+      "terminal_instances_per_second": 23.489417301078635,
+      "p50_ms": 42.380474,
+      "p95_ms": 42.380474
+    },
+    {
+      "name": "not-covered-denied",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "validate-claim",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "validate-claim",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "assess-policy",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "assess-policy",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "deny-claim",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "deny-claim",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 15.446064,
+      "terminal_instances_per_second": 64.7414124400883,
+      "p50_ms": 15.367086,
+      "p95_ms": 15.367086
+    },
+    {
+      "name": "validation-on-error-routes-terminal",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "validate-claim",
+          "attempt": 1
+        },
+        {
+          "type": "StepFailed",
+          "step": "validate-claim",
+          "code": "handler_error",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "malformed-claim-reject",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "malformed-claim-reject",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 8.67497,
+      "terminal_instances_per_second": 115.27417385881449,
+      "p50_ms": 8.598105,
+      "p95_ms": 8.598105
+    },
+    {
+      "name": "signal-timeout-fails",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "failed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "validate-claim",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "validate-claim",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "assess-policy",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "assess-policy",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "estimate-loss",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "estimate-loss",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "await-adjuster-signoff",
+          "attempt": 1
+        },
+        {
+          "type": "StepFailed",
+          "step": "await-adjuster-signoff",
+          "code": "signal_timeout",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowFailed",
+          "code": "signal_timeout"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 2025.186437,
+      "terminal_instances_per_second": 0.4937816991710378,
+      "p50_ms": 2025.035905,
+      "p95_ms": 2025.035905
+    }
+  ]
+}

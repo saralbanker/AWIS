@@ -1,0 +1,15 @@
+{
+  "attempt": 1,
+  "stage": "awis_validate",
+  "is_error": true,
+  "elapsed_ms": 1.459,
+  "req_bytes": 4327,
+  "resp_bytes": 517,
+  "response": {
+    "error": {
+      "code": "invalid_requirements",
+      "message": "compile \"microgrid-island-recovery\": step open-tie-breaker requires 1\u20135 total attempts and pure behavior for retries, got 3 with extension"
+    }
+  },
+  "spec_sha256": "31c0ce94a70b499c87d7252448ca345c598a7b7afbb50be785127f0bc2d03200"
+}

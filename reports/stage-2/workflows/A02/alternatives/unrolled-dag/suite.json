@@ -1,0 +1,136 @@
+{
+  "cases": [
+    {
+      "name": "first-quote-accepted",
+      "inputs": {
+        "pair": "USDINR",
+        "notional": "100000"
+      },
+      "adapters": {
+        "fetch-quote-one": {
+          "outputs": {
+            "quote_id": "Q1",
+            "spread_ok": true
+          }
+        },
+        "fetch-quote-two": {
+          "outputs": {
+            "quote_id": "x",
+            "spread_ok": false
+          }
+        },
+        "book-primary": {
+          "outputs": {
+            "trade_ref": "FX-1"
+          }
+        },
+        "book-requote": {
+          "outputs": {
+            "trade_ref": "x"
+          }
+        },
+        "escalate-desk": {
+          "outputs": {
+            "desk_ticket": "x"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "book-primary": {
+            "trade_ref": "FX-1"
+          }
+        }
+      }
+    },
+    {
+      "name": "requote-accepted",
+      "inputs": {
+        "pair": "USDINR",
+        "notional": "100000"
+      },
+      "adapters": {
+        "fetch-quote-one": {
+          "outputs": {
+            "quote_id": "Q1",
+            "spread_ok": false
+          }
+        },
+        "fetch-quote-two": {
+          "outputs": {
+            "quote_id": "Q2",
+            "spread_ok": true
+          }
+        },
+        "book-primary": {
+          "outputs": {
+            "trade_ref": "x"
+          }
+        },
+        "book-requote": {
+          "outputs": {
+            "trade_ref": "FX-2"
+          }
+        },
+        "escalate-desk": {
+          "outputs": {
+            "desk_ticket": "x"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "book-requote": {
+            "trade_ref": "FX-2"
+          }
+        }
+      }
+    },
+    {
+      "name": "both-stale-escalated",
+      "inputs": {
+        "pair": "USDINR",
+        "notional": "100000"
+      },
+      "adapters": {
+        "fetch-quote-one": {
+          "outputs": {
+            "quote_id": "Q1",
+            "spread_ok": false
+          }
+        },
+        "fetch-quote-two": {
+          "outputs": {
+            "quote_id": "Q2",
+            "spread_ok": false
+          }
+        },
+        "book-primary": {
+          "outputs": {
+            "trade_ref": "x"
+          }
+        },
+        "book-requote": {
+          "outputs": {
+            "trade_ref": "x"
+          }
+        },
+        "escalate-desk": {
+          "outputs": {
+            "desk_ticket": "DESK-9"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "escalate-desk": {
+            "desk_ticket": "DESK-9"
+          }
+        }
+      }
+    }
+  ]
+}

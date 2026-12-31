@@ -1,0 +1,21 @@
+flowchart LR
+    parse_manifest["parse-manifest"]
+    quarantine_manifest["quarantine-manifest"]
+    verify_customs_hs["verify-customs-hs"]
+    screen_sanctions["screen-sanctions"]
+    tax_estimate["tax-estimate"]
+    carrier_slot["carrier-slot"]
+    route_quote["route-quote"]
+    build_clearance["build-clearance"]
+    await_broker_approval(["await-broker-approval (wait 2s)"])
+    issue_bol["issue-bol"]
+    parse_manifest --> verify_customs_hs
+    parse_manifest -.->|on_error| quarantine_manifest
+    verify_customs_hs --> screen_sanctions
+    verify_customs_hs --> carrier_slot
+    screen_sanctions --> tax_estimate
+    carrier_slot --> route_quote
+    tax_estimate --> build_clearance
+    route_quote --> build_clearance
+    build_clearance --> await_broker_approval
+    await_broker_approval --> issue_bol

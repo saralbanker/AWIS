@@ -1,0 +1,136 @@
+{
+  "campaign_id": "I06",
+  "name": "Telecom subscriber 4-arm provisioning",
+  "domain": "Telecommunications",
+  "complexity": "Intermediate",
+  "length_category": "Long",
+  "bundle": "stage2-i06-telecom-provision",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "qualified",
+  "verification_level": "Level 5 - Simulated execution qualified",
+  "expected_unsupported": false,
+  "schema_version": 2,
+  "original_operations": 12,
+  "generated_operations": 12,
+  "graph_edges": 14,
+  "workflow_inputs": 3,
+  "requirements_count": 12,
+  "architecture_decisions": 7,
+  "control_flow_decisions": 4,
+  "failure_scenarios": 2,
+  "spec_bytes": 2977,
+  "spec_sha256": "05fc4d70b91c08e215dc390198dafc5cdd91741c170f4627139ba2c59eca77cc",
+  "workflow_sha256": "4766628e032d7e2200047daa67b7a2b1e11fd5f4e8b1703233e298f372a2289e",
+  "requirements_sha256": "05fc4d70b91c08e215dc390198dafc5cdd91741c170f4627139ba2c59eca77cc",
+  "first_attempt_accepted": true,
+  "generation_attempts": 1,
+  "primary_error": null,
+  "validate_ms": 8.52,
+  "generate_ms": 18.661,
+  "inspect_ms": 7.137,
+  "qualification_job_id": "job-2927040172",
+  "qualification_status": "passed",
+  "qualification_build": "contract_passed",
+  "qualification_elapsed_ms": 804,
+  "qualification_wall_ms": 1009.562,
+  "qualification_compile_est_ms": 555,
+  "qualification_exec_metrics": {
+    "wall_ms": 249,
+    "user_cpu_ms": 43,
+    "system_cpu_ms": 17,
+    "peak_rss_bytes": 15462400
+  },
+  "suite_sha256": "a5a9cc18770e1ea5e3656af1524ec65b149e2efd8ef6438c6a62b1cc6f9dadb1",
+  "binary_sha256": "cbe6e06b23615c6fc972519ad07c73a245ddd8280349dcbec66ec45e526f7dcf",
+  "cases_total": 2,
+  "cases_passed": 2,
+  "cases_failed": 0,
+  "tool_calls": 10,
+  "total_req_bytes": 9918,
+  "total_resp_bytes": 19061,
+  "total_observable_ms": 1051.419,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 40003,
+    "go_source_lines": 836,
+    "go_test_lines": 22,
+    "doc_lines": 98,
+    "spec_meta_lines": 328,
+    "total_lines": 1284,
+    "adapter_contracts": 11,
+    "operation_bindings": 1,
+    "host_integration_funcs": 11,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 6778,
+        "lines": 98,
+        "sha256": "eaaa7dbd10d673b959b80496ed56069068f6379c3cc425feb91fb9cfab83099b"
+      },
+      "bindings_gen.go": {
+        "bytes": 14134,
+        "lines": 503,
+        "sha256": "aa544d2547c5323ab0311ceea5a0212662b67df2c35a148d540ca77afb8ee6c3"
+      },
+      "compile_gen_test.go": {
+        "bytes": 738,
+        "lines": 22,
+        "sha256": "e14fe7b08c4e684f0660a03cae7906210f14d09b47039d583ee4d94340f1c702"
+      },
+      "contracts_gen.go": {
+        "bytes": 3492,
+        "lines": 137,
+        "sha256": "80d8c0116956e6662d945c9834e2050f898b29c12ffd4f75163efa2602bf2c53"
+      },
+      "host_gen.go": {
+        "bytes": 6386,
+        "lines": 196,
+        "sha256": "6a146d8bd894d274193f5231d51525388e75b1ca9670b61c5fd4dba604f187f7"
+      },
+      "qualification.json": {
+        "bytes": 3633,
+        "lines": 141,
+        "sha256": "57476a83b7778b52414454813d46d4f3b41e3090f962910995da1c33ae0ccaaf"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 4842,
+        "lines": 187,
+        "sha256": "3b3363371c30f0ef0497212f460419b4c15d84c640a97192b566d831a4e2da52"
+      }
+    }
+  },
+  "supported_features": [
+    "EXACT max fork width (4 arms, min_parallel: 4)",
+    "on_error terminal",
+    "Signal wait",
+    "Retry on verification",
+    "Post-verify binary routing"
+  ],
+  "unsupported_requirements": [
+    "Rollback of already-allocated telecom resources if dialtone fails (compensation disallowed on branched graphs)"
+  ],
+  "mapping_notes": "",
+  "saturation_boundary": "Max 4-arm fork verified; real-world telecom rollback on partial activation failure cannot be paired with branching in authoring.",
+  "remaining_implementation": [
+    "OSS/BSS provisioning APIs",
+    "OLT bandwidth reservation",
+    "SIP/dialtone probe",
+    "Rollback of reserved number/bandwidth on failure (unsupported on branched DAGs)"
+  ],
+  "differentiator": "Hits EXACT maximum supported fork width (4 concurrent arms) verified with min_parallel: 4 in a 12-step DAG with signal wait and routing.",
+  "requirements": [
+    "R1: Telecom provisioning step validate-order.",
+    "R2: Telecom provisioning step check-line-capacity.",
+    "R3: Telecom provisioning step assign-number.",
+    "R4: Telecom provisioning step reserve-bandwidth.",
+    "R5: Telecom provisioning step configure-voicemail.",
+    "R6: Telecom provisioning step provision-callerid.",
+    "R7: Telecom provisioning step activate-profile.",
+    "R8: Telecom provisioning step await-install-confirm.",
+    "R9: Telecom provisioning step verify-dialtone.",
+    "R10: Telecom provisioning step send-activation.",
+    "R11: Telecom provisioning step open-field-ticket.",
+    "R12: Telecom provisioning step reject-bad-order."
+  ],
+  "alternatives": []
+}

@@ -1,0 +1,19 @@
+flowchart LR
+    load_ephemeris["load-ephemeris"]
+    gs_goldstone["gs-goldstone"]
+    gs_madrid["gs-madrid"]
+    gs_canberra["gs-canberra"]
+    gs_bangalore["gs-bangalore"]
+    check_telemetry["check-telemetry"]
+    enter_safe_mode["enter-safe-mode"]
+    execute_burn["execute-burn"]
+    load_ephemeris --> gs_goldstone
+    load_ephemeris --> gs_madrid
+    load_ephemeris --> gs_canberra
+    load_ephemeris --> gs_bangalore
+    gs_goldstone --> check_telemetry
+    gs_madrid --> check_telemetry
+    gs_canberra --> check_telemetry
+    gs_bangalore --> check_telemetry
+    check_telemetry -->|"locked==true"| execute_burn
+    check_telemetry -->|"locked==false"| enter_safe_mode

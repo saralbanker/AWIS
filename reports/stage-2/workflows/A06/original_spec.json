@@ -1,0 +1,249 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "satellite-orbit-maneuver",
+  "version": "1.0.0",
+  "name": "Satellite orbital maneuver with 5-arm quorum",
+  "inputs": [
+    "sat_id",
+    "burn_plan"
+  ],
+  "steps": [
+    {
+      "id": "load-ephemeris",
+      "effect": "pure",
+      "inputs": {
+        "sid": "workflow.inputs.sat_id"
+      },
+      "outputs": {
+        "eph": "string"
+      }
+    },
+    {
+      "id": "verify-fuel-margin",
+      "effect": "pure",
+      "inputs": {
+        "eph": "steps.load-ephemeris.outputs.eph",
+        "plan": "workflow.inputs.burn_plan"
+      },
+      "outputs": {
+        "margin_ok": "boolean"
+      }
+    },
+    {
+      "id": "gs-goldstone",
+      "effect": "pure",
+      "inputs": {
+        "sid": "workflow.inputs.sat_id"
+      },
+      "outputs": {
+        "t1": "string"
+      }
+    },
+    {
+      "id": "gs-madrid",
+      "effect": "pure",
+      "inputs": {
+        "sid": "workflow.inputs.sat_id"
+      },
+      "outputs": {
+        "t2": "string"
+      }
+    },
+    {
+      "id": "gs-canberra",
+      "effect": "pure",
+      "inputs": {
+        "sid": "workflow.inputs.sat_id"
+      },
+      "outputs": {
+        "t3": "string"
+      }
+    },
+    {
+      "id": "gs-svalbard",
+      "effect": "pure",
+      "inputs": {
+        "sid": "workflow.inputs.sat_id"
+      },
+      "outputs": {
+        "t4": "string"
+      }
+    },
+    {
+      "id": "gs-bangalore",
+      "effect": "pure",
+      "inputs": {
+        "sid": "workflow.inputs.sat_id"
+      },
+      "outputs": {
+        "t5": "string"
+      }
+    },
+    {
+      "id": "quorum-telemetry",
+      "effect": "pure",
+      "inputs": {
+        "t1": "steps.gs-goldstone.outputs.t1",
+        "t2": "steps.gs-madrid.outputs.t2",
+        "t3": "steps.gs-canberra.outputs.t3",
+        "t4": "steps.gs-svalbard.outputs.t4",
+        "t5": "steps.gs-bangalore.outputs.t5"
+      },
+      "outputs": {
+        "locked": "boolean"
+      }
+    },
+    {
+      "id": "arm-thrusters",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "plan": "workflow.inputs.burn_plan"
+      },
+      "outputs": {
+        "arm_ref": "string"
+      }
+    },
+    {
+      "id": "execute-burn",
+      "effect": "extension",
+      "inputs": {
+        "arm": "steps.arm-thrusters.outputs.arm_ref"
+      },
+      "outputs": {
+        "burn_log": "string"
+      }
+    },
+    {
+      "id": "verify-orbit",
+      "effect": "pure",
+      "inputs": {
+        "log": "steps.execute-burn.outputs.burn_log"
+      },
+      "outputs": {
+        "orbit_ok": "boolean"
+      }
+    },
+    {
+      "id": "enter-safe-mode",
+      "effect": "simulated",
+      "inputs": {
+        "sid": "workflow.inputs.sat_id"
+      },
+      "outputs": {
+        "safe_ref": "string"
+      }
+    },
+    {
+      "id": "recovery-burn",
+      "effect": "simulated",
+      "inputs": {
+        "safe": "steps.enter-safe-mode.outputs.safe_ref"
+      },
+      "outputs": {
+        "rec_ref": "string"
+      }
+    },
+    {
+      "id": "log-maneuver",
+      "effect": "simulated",
+      "inputs": {
+        "log": "steps.execute-burn.outputs.burn_log"
+      },
+      "outputs": {
+        "archive_id": "string"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "load-ephemeris",
+      "to": "verify-fuel-margin"
+    },
+    {
+      "from": "verify-fuel-margin",
+      "to": "gs-goldstone"
+    },
+    {
+      "from": "verify-fuel-margin",
+      "to": "gs-madrid"
+    },
+    {
+      "from": "verify-fuel-margin",
+      "to": "gs-canberra"
+    },
+    {
+      "from": "verify-fuel-margin",
+      "to": "gs-svalbard"
+    },
+    {
+      "from": "verify-fuel-margin",
+      "to": "gs-bangalore"
+    },
+    {
+      "from": "gs-goldstone",
+      "to": "quorum-telemetry"
+    },
+    {
+      "from": "gs-madrid",
+      "to": "quorum-telemetry"
+    },
+    {
+      "from": "gs-canberra",
+      "to": "quorum-telemetry"
+    },
+    {
+      "from": "gs-svalbard",
+      "to": "quorum-telemetry"
+    },
+    {
+      "from": "gs-bangalore",
+      "to": "quorum-telemetry"
+    },
+    {
+      "from": "quorum-telemetry",
+      "to": "arm-thrusters",
+      "when": {
+        "output": "locked",
+        "equals": true
+      }
+    },
+    {
+      "from": "quorum-telemetry",
+      "to": "enter-safe-mode",
+      "when": {
+        "output": "locked",
+        "equals": false
+      }
+    },
+    {
+      "from": "arm-thrusters",
+      "to": "execute-burn"
+    },
+    {
+      "from": "execute-burn",
+      "to": "verify-orbit"
+    },
+    {
+      "from": "verify-orbit",
+      "to": "log-maneuver",
+      "when": {
+        "output": "orbit_ok",
+        "equals": true
+      }
+    },
+    {
+      "from": "verify-orbit",
+      "to": "enter-safe-mode",
+      "when": {
+        "output": "orbit_ok",
+        "equals": false
+      }
+    },
+    {
+      "from": "enter-safe-mode",
+      "to": "recovery-burn"
+    }
+  ]
+}

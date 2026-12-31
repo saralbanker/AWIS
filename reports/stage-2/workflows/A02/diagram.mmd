@@ -1,0 +1,11 @@
+flowchart LR
+    fetch_spot_quote["fetch-spot-quote (x3)"]
+    check_spread_gate["check-spread-gate"]
+    rework_quote_adjust["rework-quote-adjust"]
+    book_fx_trade["book-fx-trade"]
+    emit_confirm["emit-confirm"]
+    fetch_spot_quote --> check_spread_gate
+    check_spread_gate -->|"approved==true"| book_fx_trade
+    check_spread_gate -->|"approved==false"| rework_quote_adjust
+    rework_quote_adjust --> fetch_spot_quote
+    book_fx_trade --> emit_confirm

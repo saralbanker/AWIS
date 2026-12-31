@@ -1,0 +1,141 @@
+{
+  "campaign_id": "I07",
+  "name": "Regional grid dispatch scheduling",
+  "domain": "Energy management",
+  "complexity": "Intermediate",
+  "length_category": "Long",
+  "bundle": "stage2-i07-grid-dispatch",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "qualified",
+  "verification_level": "Level 5 - Simulated execution qualified",
+  "expected_unsupported": false,
+  "schema_version": 2,
+  "original_operations": 15,
+  "generated_operations": 15,
+  "graph_edges": 16,
+  "workflow_inputs": 2,
+  "requirements_count": 15,
+  "architecture_decisions": 7,
+  "control_flow_decisions": 4,
+  "failure_scenarios": 2,
+  "spec_bytes": 3150,
+  "spec_sha256": "32ce79741400c3b7d4e701ae0835cfd58d875299b68dd66261b0171e171f5b75",
+  "workflow_sha256": "8ccb599b5f69ba2e8d4f3f55798d86c2d7dae214f382476b4499f6c27c9aa529",
+  "requirements_sha256": "32ce79741400c3b7d4e701ae0835cfd58d875299b68dd66261b0171e171f5b75",
+  "first_attempt_accepted": true,
+  "generation_attempts": 1,
+  "primary_error": null,
+  "validate_ms": 9.209,
+  "generate_ms": 19.904,
+  "inspect_ms": 7.4,
+  "qualification_job_id": "job-2691547701",
+  "qualification_status": "passed",
+  "qualification_build": "contract_passed",
+  "qualification_elapsed_ms": 849,
+  "qualification_wall_ms": 1010.667,
+  "qualification_compile_est_ms": 549,
+  "qualification_exec_metrics": {
+    "wall_ms": 300,
+    "user_cpu_ms": 54,
+    "system_cpu_ms": 14,
+    "peak_rss_bytes": 15867904
+  },
+  "suite_sha256": "de613f628cdc46dd757f62d45072b6b64cc8defd9dffd9085b83d3cc74bb09f5",
+  "binary_sha256": "4f7b7d7c9a18d7779dac5517a1f3b1139bc5646e0d78fcd8f801927eca434aa6",
+  "cases_total": 2,
+  "cases_passed": 2,
+  "cases_failed": 0,
+  "tool_calls": 10,
+  "total_req_bytes": 10519,
+  "total_resp_bytes": 19807,
+  "total_observable_ms": 1055.152,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 43660,
+    "go_source_lines": 943,
+    "go_test_lines": 22,
+    "doc_lines": 106,
+    "spec_meta_lines": 382,
+    "total_lines": 1453,
+    "adapter_contracts": 14,
+    "operation_bindings": 1,
+    "host_integration_funcs": 11,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 7075,
+        "lines": 106,
+        "sha256": "208e89a33969e24369d85fb881d98fec645d05329ba5cfeed8fc42b4614a91dc"
+      },
+      "bindings_gen.go": {
+        "bytes": 16332,
+        "lines": 588,
+        "sha256": "ac6207b83d1b380a69b8c7dcec43b40c3ade2ccfa1bdb3ad3133ae7d7c4eeb35"
+      },
+      "compile_gen_test.go": {
+        "bytes": 737,
+        "lines": 22,
+        "sha256": "4efe7a4e6340545ceb28ebd4e12f36c40534a82efb5e82bdf6e51e6b9c5362bb"
+      },
+      "contracts_gen.go": {
+        "bytes": 3885,
+        "lines": 160,
+        "sha256": "2712fff8a84e8c48690b5dba860411167590e7776ead45e90cb36a8de0f19b72"
+      },
+      "host_gen.go": {
+        "bytes": 6382,
+        "lines": 195,
+        "sha256": "8c4fa694754e446afdef80417d894f83abe2112f4c92eafcdd0cd2542b8d9c19"
+      },
+      "qualification.json": {
+        "bytes": 3972,
+        "lines": 166,
+        "sha256": "6901e85c0ab1fd4010e491132064bf80a0754f4486579dbdb6bc16a1564da8f3"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 5277,
+        "lines": 216,
+        "sha256": "e47fc26257f931814dbd522a9a90a1ac4b6c2cad6f278408eff598e1c03514f0"
+      }
+    }
+  },
+  "supported_features": [
+    "15-step DAG (limit-1 probe)",
+    "3x2 multi-step parallel arms",
+    "min_parallel: 3",
+    "on_error fallback",
+    "Conditional branch",
+    "Signal wait"
+  ],
+  "unsupported_requirements": [
+    "Real numeric MW optimization ports",
+    "Iterative re-dispatch loop on infeasible plan"
+  ],
+  "mapping_notes": "",
+  "saturation_boundary": "Just below 16-step cap; real grid dispatch requires numeric vectors and iterative re-solve loops.",
+  "remaining_implementation": [
+    "SCADA telemetry feeds",
+    "Linear programming optimizer",
+    "Substation ICCP protocol",
+    "Operator console & auth"
+  ],
+  "differentiator": "15-step boundary neighbor (limit-1) combining 3 multi-step parallel generation arms, constraint branching, operator signal, and fallback plan.",
+  "requirements": [
+    "R1: Grid dispatch operation forecast-load.",
+    "R2: Grid dispatch operation fallback-safe-plan.",
+    "R3: Grid dispatch operation verify-reserves.",
+    "R4: Grid dispatch operation check-solar.",
+    "R5: Grid dispatch operation adjust-solar.",
+    "R6: Grid dispatch operation check-wind.",
+    "R7: Grid dispatch operation adjust-wind.",
+    "R8: Grid dispatch operation check-hydro.",
+    "R9: Grid dispatch operation adjust-hydro.",
+    "R10: Grid dispatch operation optimize-dispatch.",
+    "R11: Grid dispatch operation check-constraint.",
+    "R12: Grid dispatch operation issue-curtailment.",
+    "R13: Grid dispatch operation await-operator-ack.",
+    "R14: Grid dispatch operation commit-schedule.",
+    "R15: Grid dispatch operation notify-substations."
+  ],
+  "alternatives": []
+}

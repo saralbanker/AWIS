@@ -1,0 +1,271 @@
+{
+  "cases": [
+    {
+      "name": "happy-path",
+      "inputs": {
+        "manifest_ref": "MAN-44",
+        "warehouse_code": "BLR-2",
+        "auditor_id": "AUD-11"
+      },
+      "adapters": {
+        "scan-manifest": {
+          "inputs": {
+            "manifest_ref": "MAN-44"
+          },
+          "outputs": {
+            "raw_lines": "scan-manifest-raw_lines-ok"
+          }
+        },
+        "parse-sku-list": {
+          "inputs": {
+            "raw_lines": "scan-manifest-raw_lines-ok"
+          },
+          "outputs": {
+            "sku_list": "parse-sku-list-sku_list-ok"
+          }
+        },
+        "normalize-warehouse": {
+          "inputs": {
+            "warehouse": "BLR-2"
+          },
+          "outputs": {
+            "wh_key": "normalize-warehouse-wh_key-ok"
+          }
+        },
+        "check-unit-labels": {
+          "inputs": {
+            "sku_list": "parse-sku-list-sku_list-ok"
+          },
+          "outputs": {
+            "unit_status": "check-unit-labels-unit_status-ok"
+          }
+        },
+        "reconcile-shelf-count": {
+          "inputs": {
+            "wh_key": "normalize-warehouse-wh_key-ok",
+            "sku_list": "parse-sku-list-sku_list-ok"
+          },
+          "outputs": {
+            "count_sheet": "reconcile-shelf-count-count_sheet-ok"
+          }
+        },
+        "compute-variance-label": {
+          "inputs": {
+            "count_sheet": "reconcile-shelf-count-count_sheet-ok"
+          },
+          "outputs": {
+            "variance_label": "compute-variance-label-variance_label-ok"
+          }
+        },
+        "tag-audit-status": {
+          "inputs": {
+            "variance": "compute-variance-label-variance_label-ok",
+            "units": "check-unit-labels-unit_status-ok"
+          },
+          "outputs": {
+            "audit_tag": "tag-audit-status-audit_tag-ok"
+          }
+        },
+        "format-audit-sheet": {
+          "inputs": {
+            "sheet": "reconcile-shelf-count-count_sheet-ok",
+            "tag": "tag-audit-status-audit_tag-ok"
+          },
+          "outputs": {
+            "formatted_sheet": "format-audit-sheet-formatted_sheet-ok"
+          }
+        },
+        "summarize-exceptions": {
+          "inputs": {
+            "variance": "compute-variance-label-variance_label-ok",
+            "wh_key": "normalize-warehouse-wh_key-ok"
+          },
+          "outputs": {
+            "exception_note": "summarize-exceptions-exception_note-ok"
+          }
+        },
+        "archive-audit-log": {
+          "inputs": {
+            "sheet": "format-audit-sheet-formatted_sheet-ok",
+            "note": "summarize-exceptions-exception_note-ok",
+            "auditor": "AUD-11"
+          },
+          "outputs": {
+            "archive_id": "archive-audit-log-archive_id-ok"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "archive-audit-log": {
+            "archive_id": "archive-audit-log-archive_id-ok"
+          }
+        },
+        "events": [
+          {
+            "type": "WorkflowStarted"
+          },
+          {
+            "type": "StepCompleted",
+            "step": "scan-manifest",
+            "attempt": 1
+          },
+          {
+            "type": "StepCompleted",
+            "step": "archive-audit-log",
+            "attempt": 1
+          },
+          {
+            "type": "WorkflowCompleted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fail-at-reconcile-shelf-count",
+      "inputs": {
+        "manifest_ref": "MAN-44",
+        "warehouse_code": "BLR-2",
+        "auditor_id": "AUD-11"
+      },
+      "adapters": {
+        "scan-manifest": {
+          "outputs": {
+            "raw_lines": "scan-manifest-raw_lines-ok"
+          }
+        },
+        "parse-sku-list": {
+          "outputs": {
+            "sku_list": "parse-sku-list-sku_list-ok"
+          }
+        },
+        "normalize-warehouse": {
+          "outputs": {
+            "wh_key": "normalize-warehouse-wh_key-ok"
+          }
+        },
+        "check-unit-labels": {
+          "outputs": {
+            "unit_status": "check-unit-labels-unit_status-ok"
+          }
+        },
+        "reconcile-shelf-count": {
+          "outputs": {
+            "count_sheet": "reconcile-shelf-count-count_sheet-ok"
+          },
+          "fail_attempts": 1
+        },
+        "compute-variance-label": {
+          "outputs": {
+            "variance_label": "compute-variance-label-variance_label-ok"
+          }
+        },
+        "tag-audit-status": {
+          "outputs": {
+            "audit_tag": "tag-audit-status-audit_tag-ok"
+          }
+        },
+        "format-audit-sheet": {
+          "outputs": {
+            "formatted_sheet": "format-audit-sheet-formatted_sheet-ok"
+          }
+        },
+        "summarize-exceptions": {
+          "outputs": {
+            "exception_note": "summarize-exceptions-exception_note-ok"
+          }
+        },
+        "archive-audit-log": {
+          "outputs": {
+            "archive_id": "archive-audit-log-archive_id-ok"
+          }
+        }
+      },
+      "expect": {
+        "status": "failed",
+        "events": [
+          {
+            "type": "StepFailed",
+            "step": "reconcile-shelf-count",
+            "code": "handler_error",
+            "attempt": 1
+          },
+          {
+            "type": "WorkflowFailed",
+            "code": "handler_error"
+          }
+        ]
+      }
+    },
+    {
+      "name": "concurrent-4",
+      "inputs": {
+        "manifest_ref": "MAN-44",
+        "warehouse_code": "BLR-2",
+        "auditor_id": "AUD-11"
+      },
+      "adapters": {
+        "scan-manifest": {
+          "outputs": {
+            "raw_lines": "scan-manifest-raw_lines-ok"
+          }
+        },
+        "parse-sku-list": {
+          "outputs": {
+            "sku_list": "parse-sku-list-sku_list-ok"
+          }
+        },
+        "normalize-warehouse": {
+          "outputs": {
+            "wh_key": "normalize-warehouse-wh_key-ok"
+          }
+        },
+        "check-unit-labels": {
+          "outputs": {
+            "unit_status": "check-unit-labels-unit_status-ok"
+          }
+        },
+        "reconcile-shelf-count": {
+          "outputs": {
+            "count_sheet": "reconcile-shelf-count-count_sheet-ok"
+          }
+        },
+        "compute-variance-label": {
+          "outputs": {
+            "variance_label": "compute-variance-label-variance_label-ok"
+          }
+        },
+        "tag-audit-status": {
+          "outputs": {
+            "audit_tag": "tag-audit-status-audit_tag-ok"
+          }
+        },
+        "format-audit-sheet": {
+          "outputs": {
+            "formatted_sheet": "format-audit-sheet-formatted_sheet-ok"
+          }
+        },
+        "summarize-exceptions": {
+          "outputs": {
+            "exception_note": "summarize-exceptions-exception_note-ok"
+          }
+        },
+        "archive-audit-log": {
+          "outputs": {
+            "archive_id": "archive-audit-log-archive_id-ok"
+          }
+        }
+      },
+      "instances": 4,
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "archive-audit-log": {
+            "archive_id": "archive-audit-log-archive_id-ok"
+          }
+        }
+      }
+    }
+  ]
+}

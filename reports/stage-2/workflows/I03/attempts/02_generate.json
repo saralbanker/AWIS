@@ -1,0 +1,40 @@
+{
+  "attempt": 2,
+  "stage": "awis_generate",
+  "is_error": false,
+  "elapsed_ms": 18.309,
+  "req_bytes": 185,
+  "resp_bytes": 3116,
+  "response": {
+    "artifact_sha256": {
+      "stage2-i03-claim-adjudication/README.md": "6b59baf0d958d4c335c9cfb1bcc76348ca457d50d6f0c04abc61dc5ff7f67462",
+      "stage2-i03-claim-adjudication/bindings_gen.go": "d7131deb6e41fca9c5567c22a22e8a339f683d59ee2ab26f0640313e88608095",
+      "stage2-i03-claim-adjudication/compile_gen_test.go": "09b780d4501dbc297050cd2d4a43ba6c6cb9e3a01f2b1b195e74c6c37972e6c9",
+      "stage2-i03-claim-adjudication/contracts_gen.go": "086a0b6f898409b46d4a01a7eba7bb8b3fddd61fd1c6a8985a9c4d1d8b3cc2ca",
+      "stage2-i03-claim-adjudication/host_gen.go": "a63fb043683f193e9aceb7ceba27d3fea7f8881effaee26a35e2538d73cdfc2d",
+      "stage2-i03-claim-adjudication/qualification.json": "67b9d5e48bdc24d7502f931083feba0c90e90a5c8f879c3a3591e02a82ef7cd4",
+      "stage2-i03-claim-adjudication/workflow.intent.yaml": "b05d3acfbde166bb4e239be57312e898e5250b2f239c6fe7c21d89a189e1945f"
+    },
+    "bundle": "stage2-i03-claim-adjudication",
+    "specification_ref": "ref:345QEHRQMQEMQQX6GAQP527V4Z",
+    "status": {
+      "requirements": "valid",
+      "graph": "valid",
+      "render": "passed",
+      "integrity": "unchecked",
+      "build": "not_run",
+      "application_acceptance": "not_run",
+      "host_readiness": "unchecked",
+      "retained_compatibility": "unchecked",
+      "recovery": "unchecked"
+    },
+    "workflow": {
+      "profile": "experimental-go-application-v2",
+      "namespace": "campaign",
+      "id": "claim-adjudication-flow",
+      "version": "1.0.0",
+      "requirements_sha256": "f8a1441c8e4f8f1e717098f0fe73ad859c79ebd7ead470f2aca04118a260205c",
+      "workflow_sha256": "e443c29a1b5499e1297735197ee685da17b74c1948dc7ddaea5b7bc1a42660c8"
+    }
+  }
+}

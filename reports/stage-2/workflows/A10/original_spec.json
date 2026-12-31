@@ -1,0 +1,1712 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "multi-site-genomics-federation",
+  "version": "1.0.0",
+  "name": "Federated 6-site genomics cohort pipeline (120 ops)",
+  "inputs": [
+    "study_id"
+  ],
+  "steps": [
+    {
+      "id": "open-cohort-study",
+      "effect": "pure",
+      "inputs": {
+        "study": "workflow.inputs.study_id"
+      },
+      "outputs": {
+        "study_key": "string"
+      }
+    },
+    {
+      "id": "site-1-ingest-fastq",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.open-cohort-study.outputs.study_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-1-checksum-raw",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-1-ingest-fastq.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-1-trim-adapters",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-1-checksum-raw.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-1-qc-metrics",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-1-trim-adapters.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-1-align-reads",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-1-qc-metrics.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-1-sort-bam",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-1-align-reads.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-1-dedup-marks",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-1-sort-bam.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-1-recalibrate",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-1-dedup-marks.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-1-call-variants",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-1-recalibrate.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-1-filter-vcf",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-1-call-variants.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-1-annotate-genes",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-1-filter-vcf.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-1-qc-variants",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-1-annotate-genes.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-1-deidentify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-1-qc-variants.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-1-encrypt-bundle",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-1-deidentify.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-1-stage-upload",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-1-encrypt-bundle.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-1-verify-hash",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-1-stage-upload.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-1-sign-site",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-1-verify-hash.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-1-publish-manifest",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-1-sign-site.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-1-audit-chain",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-1-publish-manifest.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-2-ingest-fastq",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.open-cohort-study.outputs.study_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-2-checksum-raw",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-2-ingest-fastq.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-2-trim-adapters",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-2-checksum-raw.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-2-qc-metrics",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-2-trim-adapters.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-2-align-reads",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-2-qc-metrics.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-2-sort-bam",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-2-align-reads.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-2-dedup-marks",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-2-sort-bam.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-2-recalibrate",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-2-dedup-marks.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-2-call-variants",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-2-recalibrate.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-2-filter-vcf",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-2-call-variants.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-2-annotate-genes",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-2-filter-vcf.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-2-qc-variants",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-2-annotate-genes.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-2-deidentify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-2-qc-variants.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-2-encrypt-bundle",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-2-deidentify.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-2-stage-upload",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-2-encrypt-bundle.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-2-verify-hash",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-2-stage-upload.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-2-sign-site",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-2-verify-hash.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-2-publish-manifest",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-2-sign-site.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-2-audit-chain",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-2-publish-manifest.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-3-ingest-fastq",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.open-cohort-study.outputs.study_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-3-checksum-raw",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-3-ingest-fastq.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-3-trim-adapters",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-3-checksum-raw.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-3-qc-metrics",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-3-trim-adapters.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-3-align-reads",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-3-qc-metrics.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-3-sort-bam",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-3-align-reads.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-3-dedup-marks",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-3-sort-bam.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-3-recalibrate",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-3-dedup-marks.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-3-call-variants",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-3-recalibrate.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-3-filter-vcf",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-3-call-variants.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-3-annotate-genes",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-3-filter-vcf.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-3-qc-variants",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-3-annotate-genes.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-3-deidentify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-3-qc-variants.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-3-encrypt-bundle",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-3-deidentify.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-3-stage-upload",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-3-encrypt-bundle.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-3-verify-hash",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-3-stage-upload.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-3-sign-site",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-3-verify-hash.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-3-publish-manifest",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-3-sign-site.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-3-audit-chain",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-3-publish-manifest.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-4-ingest-fastq",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.open-cohort-study.outputs.study_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-4-checksum-raw",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-4-ingest-fastq.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-4-trim-adapters",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-4-checksum-raw.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-4-qc-metrics",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-4-trim-adapters.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-4-align-reads",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-4-qc-metrics.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-4-sort-bam",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-4-align-reads.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-4-dedup-marks",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-4-sort-bam.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-4-recalibrate",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-4-dedup-marks.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-4-call-variants",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-4-recalibrate.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-4-filter-vcf",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-4-call-variants.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-4-annotate-genes",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-4-filter-vcf.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-4-qc-variants",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-4-annotate-genes.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-4-deidentify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-4-qc-variants.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-4-encrypt-bundle",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-4-deidentify.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-4-stage-upload",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-4-encrypt-bundle.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-4-verify-hash",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-4-stage-upload.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-4-sign-site",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-4-verify-hash.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-4-publish-manifest",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-4-sign-site.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-4-audit-chain",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-4-publish-manifest.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-5-ingest-fastq",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.open-cohort-study.outputs.study_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-5-checksum-raw",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-5-ingest-fastq.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-5-trim-adapters",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-5-checksum-raw.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-5-qc-metrics",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-5-trim-adapters.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-5-align-reads",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-5-qc-metrics.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-5-sort-bam",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-5-align-reads.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-5-dedup-marks",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-5-sort-bam.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-5-recalibrate",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-5-dedup-marks.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-5-call-variants",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-5-recalibrate.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-5-filter-vcf",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-5-call-variants.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-5-annotate-genes",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-5-filter-vcf.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-5-qc-variants",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-5-annotate-genes.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-5-deidentify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-5-qc-variants.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-5-encrypt-bundle",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-5-deidentify.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-5-stage-upload",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-5-encrypt-bundle.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-5-verify-hash",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-5-stage-upload.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-5-sign-site",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-5-verify-hash.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-5-publish-manifest",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-5-sign-site.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-5-audit-chain",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-5-publish-manifest.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-6-ingest-fastq",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.open-cohort-study.outputs.study_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-6-checksum-raw",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-6-ingest-fastq.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-6-trim-adapters",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-6-checksum-raw.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-6-qc-metrics",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-6-trim-adapters.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-6-align-reads",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-6-qc-metrics.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-6-sort-bam",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-6-align-reads.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-6-dedup-marks",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-6-sort-bam.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-6-recalibrate",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-6-dedup-marks.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-6-call-variants",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-6-recalibrate.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-6-filter-vcf",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-6-call-variants.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-6-annotate-genes",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-6-filter-vcf.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-6-qc-variants",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-6-annotate-genes.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-6-deidentify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-6-qc-variants.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-6-encrypt-bundle",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-6-deidentify.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-6-stage-upload",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-6-encrypt-bundle.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-6-verify-hash",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-6-stage-upload.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-6-sign-site",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-6-verify-hash.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-6-publish-manifest",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-6-sign-site.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "site-6-audit-chain",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.site-6-publish-manifest.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "federate-manifests",
+      "effect": "pure",
+      "inputs": {
+        "s0": "steps.site-1-publish-manifest.outputs.out",
+        "s1": "steps.site-2-publish-manifest.outputs.out",
+        "s2": "steps.site-3-publish-manifest.outputs.out",
+        "s3": "steps.site-4-publish-manifest.outputs.out",
+        "s4": "steps.site-5-publish-manifest.outputs.out",
+        "s5": "steps.site-6-publish-manifest.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "harmonize-cohort",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.federate-manifests.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "meta-analysis",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.harmonize-cohort.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "await-irb-release",
+      "wait_timeout": "168h",
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "archive-study",
+      "effect": "simulated",
+      "inputs": {
+        "ref": "steps.await-irb-release.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "open-cohort-study",
+      "to": "site-1-ingest-fastq"
+    },
+    {
+      "from": "site-1-ingest-fastq",
+      "to": "site-1-checksum-raw"
+    },
+    {
+      "from": "site-1-checksum-raw",
+      "to": "site-1-trim-adapters"
+    },
+    {
+      "from": "site-1-trim-adapters",
+      "to": "site-1-qc-metrics"
+    },
+    {
+      "from": "site-1-qc-metrics",
+      "to": "site-1-align-reads"
+    },
+    {
+      "from": "site-1-align-reads",
+      "to": "site-1-sort-bam"
+    },
+    {
+      "from": "site-1-sort-bam",
+      "to": "site-1-dedup-marks"
+    },
+    {
+      "from": "site-1-dedup-marks",
+      "to": "site-1-recalibrate"
+    },
+    {
+      "from": "site-1-recalibrate",
+      "to": "site-1-call-variants"
+    },
+    {
+      "from": "site-1-call-variants",
+      "to": "site-1-filter-vcf"
+    },
+    {
+      "from": "site-1-filter-vcf",
+      "to": "site-1-annotate-genes"
+    },
+    {
+      "from": "site-1-annotate-genes",
+      "to": "site-1-qc-variants"
+    },
+    {
+      "from": "site-1-qc-variants",
+      "to": "site-1-deidentify"
+    },
+    {
+      "from": "site-1-deidentify",
+      "to": "site-1-encrypt-bundle"
+    },
+    {
+      "from": "site-1-encrypt-bundle",
+      "to": "site-1-stage-upload"
+    },
+    {
+      "from": "site-1-stage-upload",
+      "to": "site-1-verify-hash"
+    },
+    {
+      "from": "site-1-verify-hash",
+      "to": "site-1-sign-site"
+    },
+    {
+      "from": "site-1-sign-site",
+      "to": "site-1-publish-manifest"
+    },
+    {
+      "from": "site-1-publish-manifest",
+      "to": "site-1-audit-chain"
+    },
+    {
+      "from": "open-cohort-study",
+      "to": "site-2-ingest-fastq"
+    },
+    {
+      "from": "site-2-ingest-fastq",
+      "to": "site-2-checksum-raw"
+    },
+    {
+      "from": "site-2-checksum-raw",
+      "to": "site-2-trim-adapters"
+    },
+    {
+      "from": "site-2-trim-adapters",
+      "to": "site-2-qc-metrics"
+    },
+    {
+      "from": "site-2-qc-metrics",
+      "to": "site-2-align-reads"
+    },
+    {
+      "from": "site-2-align-reads",
+      "to": "site-2-sort-bam"
+    },
+    {
+      "from": "site-2-sort-bam",
+      "to": "site-2-dedup-marks"
+    },
+    {
+      "from": "site-2-dedup-marks",
+      "to": "site-2-recalibrate"
+    },
+    {
+      "from": "site-2-recalibrate",
+      "to": "site-2-call-variants"
+    },
+    {
+      "from": "site-2-call-variants",
+      "to": "site-2-filter-vcf"
+    },
+    {
+      "from": "site-2-filter-vcf",
+      "to": "site-2-annotate-genes"
+    },
+    {
+      "from": "site-2-annotate-genes",
+      "to": "site-2-qc-variants"
+    },
+    {
+      "from": "site-2-qc-variants",
+      "to": "site-2-deidentify"
+    },
+    {
+      "from": "site-2-deidentify",
+      "to": "site-2-encrypt-bundle"
+    },
+    {
+      "from": "site-2-encrypt-bundle",
+      "to": "site-2-stage-upload"
+    },
+    {
+      "from": "site-2-stage-upload",
+      "to": "site-2-verify-hash"
+    },
+    {
+      "from": "site-2-verify-hash",
+      "to": "site-2-sign-site"
+    },
+    {
+      "from": "site-2-sign-site",
+      "to": "site-2-publish-manifest"
+    },
+    {
+      "from": "site-2-publish-manifest",
+      "to": "site-2-audit-chain"
+    },
+    {
+      "from": "open-cohort-study",
+      "to": "site-3-ingest-fastq"
+    },
+    {
+      "from": "site-3-ingest-fastq",
+      "to": "site-3-checksum-raw"
+    },
+    {
+      "from": "site-3-checksum-raw",
+      "to": "site-3-trim-adapters"
+    },
+    {
+      "from": "site-3-trim-adapters",
+      "to": "site-3-qc-metrics"
+    },
+    {
+      "from": "site-3-qc-metrics",
+      "to": "site-3-align-reads"
+    },
+    {
+      "from": "site-3-align-reads",
+      "to": "site-3-sort-bam"
+    },
+    {
+      "from": "site-3-sort-bam",
+      "to": "site-3-dedup-marks"
+    },
+    {
+      "from": "site-3-dedup-marks",
+      "to": "site-3-recalibrate"
+    },
+    {
+      "from": "site-3-recalibrate",
+      "to": "site-3-call-variants"
+    },
+    {
+      "from": "site-3-call-variants",
+      "to": "site-3-filter-vcf"
+    },
+    {
+      "from": "site-3-filter-vcf",
+      "to": "site-3-annotate-genes"
+    },
+    {
+      "from": "site-3-annotate-genes",
+      "to": "site-3-qc-variants"
+    },
+    {
+      "from": "site-3-qc-variants",
+      "to": "site-3-deidentify"
+    },
+    {
+      "from": "site-3-deidentify",
+      "to": "site-3-encrypt-bundle"
+    },
+    {
+      "from": "site-3-encrypt-bundle",
+      "to": "site-3-stage-upload"
+    },
+    {
+      "from": "site-3-stage-upload",
+      "to": "site-3-verify-hash"
+    },
+    {
+      "from": "site-3-verify-hash",
+      "to": "site-3-sign-site"
+    },
+    {
+      "from": "site-3-sign-site",
+      "to": "site-3-publish-manifest"
+    },
+    {
+      "from": "site-3-publish-manifest",
+      "to": "site-3-audit-chain"
+    },
+    {
+      "from": "open-cohort-study",
+      "to": "site-4-ingest-fastq"
+    },
+    {
+      "from": "site-4-ingest-fastq",
+      "to": "site-4-checksum-raw"
+    },
+    {
+      "from": "site-4-checksum-raw",
+      "to": "site-4-trim-adapters"
+    },
+    {
+      "from": "site-4-trim-adapters",
+      "to": "site-4-qc-metrics"
+    },
+    {
+      "from": "site-4-qc-metrics",
+      "to": "site-4-align-reads"
+    },
+    {
+      "from": "site-4-align-reads",
+      "to": "site-4-sort-bam"
+    },
+    {
+      "from": "site-4-sort-bam",
+      "to": "site-4-dedup-marks"
+    },
+    {
+      "from": "site-4-dedup-marks",
+      "to": "site-4-recalibrate"
+    },
+    {
+      "from": "site-4-recalibrate",
+      "to": "site-4-call-variants"
+    },
+    {
+      "from": "site-4-call-variants",
+      "to": "site-4-filter-vcf"
+    },
+    {
+      "from": "site-4-filter-vcf",
+      "to": "site-4-annotate-genes"
+    },
+    {
+      "from": "site-4-annotate-genes",
+      "to": "site-4-qc-variants"
+    },
+    {
+      "from": "site-4-qc-variants",
+      "to": "site-4-deidentify"
+    },
+    {
+      "from": "site-4-deidentify",
+      "to": "site-4-encrypt-bundle"
+    },
+    {
+      "from": "site-4-encrypt-bundle",
+      "to": "site-4-stage-upload"
+    },
+    {
+      "from": "site-4-stage-upload",
+      "to": "site-4-verify-hash"
+    },
+    {
+      "from": "site-4-verify-hash",
+      "to": "site-4-sign-site"
+    },
+    {
+      "from": "site-4-sign-site",
+      "to": "site-4-publish-manifest"
+    },
+    {
+      "from": "site-4-publish-manifest",
+      "to": "site-4-audit-chain"
+    },
+    {
+      "from": "open-cohort-study",
+      "to": "site-5-ingest-fastq"
+    },
+    {
+      "from": "site-5-ingest-fastq",
+      "to": "site-5-checksum-raw"
+    },
+    {
+      "from": "site-5-checksum-raw",
+      "to": "site-5-trim-adapters"
+    },
+    {
+      "from": "site-5-trim-adapters",
+      "to": "site-5-qc-metrics"
+    },
+    {
+      "from": "site-5-qc-metrics",
+      "to": "site-5-align-reads"
+    },
+    {
+      "from": "site-5-align-reads",
+      "to": "site-5-sort-bam"
+    },
+    {
+      "from": "site-5-sort-bam",
+      "to": "site-5-dedup-marks"
+    },
+    {
+      "from": "site-5-dedup-marks",
+      "to": "site-5-recalibrate"
+    },
+    {
+      "from": "site-5-recalibrate",
+      "to": "site-5-call-variants"
+    },
+    {
+      "from": "site-5-call-variants",
+      "to": "site-5-filter-vcf"
+    },
+    {
+      "from": "site-5-filter-vcf",
+      "to": "site-5-annotate-genes"
+    },
+    {
+      "from": "site-5-annotate-genes",
+      "to": "site-5-qc-variants"
+    },
+    {
+      "from": "site-5-qc-variants",
+      "to": "site-5-deidentify"
+    },
+    {
+      "from": "site-5-deidentify",
+      "to": "site-5-encrypt-bundle"
+    },
+    {
+      "from": "site-5-encrypt-bundle",
+      "to": "site-5-stage-upload"
+    },
+    {
+      "from": "site-5-stage-upload",
+      "to": "site-5-verify-hash"
+    },
+    {
+      "from": "site-5-verify-hash",
+      "to": "site-5-sign-site"
+    },
+    {
+      "from": "site-5-sign-site",
+      "to": "site-5-publish-manifest"
+    },
+    {
+      "from": "site-5-publish-manifest",
+      "to": "site-5-audit-chain"
+    },
+    {
+      "from": "open-cohort-study",
+      "to": "site-6-ingest-fastq"
+    },
+    {
+      "from": "site-6-ingest-fastq",
+      "to": "site-6-checksum-raw"
+    },
+    {
+      "from": "site-6-checksum-raw",
+      "to": "site-6-trim-adapters"
+    },
+    {
+      "from": "site-6-trim-adapters",
+      "to": "site-6-qc-metrics"
+    },
+    {
+      "from": "site-6-qc-metrics",
+      "to": "site-6-align-reads"
+    },
+    {
+      "from": "site-6-align-reads",
+      "to": "site-6-sort-bam"
+    },
+    {
+      "from": "site-6-sort-bam",
+      "to": "site-6-dedup-marks"
+    },
+    {
+      "from": "site-6-dedup-marks",
+      "to": "site-6-recalibrate"
+    },
+    {
+      "from": "site-6-recalibrate",
+      "to": "site-6-call-variants"
+    },
+    {
+      "from": "site-6-call-variants",
+      "to": "site-6-filter-vcf"
+    },
+    {
+      "from": "site-6-filter-vcf",
+      "to": "site-6-annotate-genes"
+    },
+    {
+      "from": "site-6-annotate-genes",
+      "to": "site-6-qc-variants"
+    },
+    {
+      "from": "site-6-qc-variants",
+      "to": "site-6-deidentify"
+    },
+    {
+      "from": "site-6-deidentify",
+      "to": "site-6-encrypt-bundle"
+    },
+    {
+      "from": "site-6-encrypt-bundle",
+      "to": "site-6-stage-upload"
+    },
+    {
+      "from": "site-6-stage-upload",
+      "to": "site-6-verify-hash"
+    },
+    {
+      "from": "site-6-verify-hash",
+      "to": "site-6-sign-site"
+    },
+    {
+      "from": "site-6-sign-site",
+      "to": "site-6-publish-manifest"
+    },
+    {
+      "from": "site-6-publish-manifest",
+      "to": "site-6-audit-chain"
+    },
+    {
+      "from": "site-1-audit-chain",
+      "to": "federate-manifests"
+    },
+    {
+      "from": "site-2-audit-chain",
+      "to": "federate-manifests"
+    },
+    {
+      "from": "site-3-audit-chain",
+      "to": "federate-manifests"
+    },
+    {
+      "from": "site-4-audit-chain",
+      "to": "federate-manifests"
+    },
+    {
+      "from": "site-5-audit-chain",
+      "to": "federate-manifests"
+    },
+    {
+      "from": "site-6-audit-chain",
+      "to": "federate-manifests"
+    },
+    {
+      "from": "federate-manifests",
+      "to": "harmonize-cohort"
+    },
+    {
+      "from": "harmonize-cohort",
+      "to": "meta-analysis"
+    },
+    {
+      "from": "meta-analysis",
+      "to": "await-irb-release"
+    },
+    {
+      "from": "await-irb-release",
+      "to": "archive-study"
+    }
+  ]
+}

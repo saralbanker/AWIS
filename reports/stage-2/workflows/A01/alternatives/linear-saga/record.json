@@ -1,0 +1,70 @@
+{
+  "id": "linear-saga",
+  "label": "Supported linear compensation saga (4 ops)",
+  "kind": "supported_alternative",
+  "bundle": "stage2-a01-alt-linear",
+  "operations": 4,
+  "graph_edges": 3,
+  "spec_bytes": 810,
+  "spec_sha256": "cf69aafbae091bf05f1b1275a1f954586d52c87c9f25263a5cdc09d1eff1e7d6",
+  "workflow_sha256": "fe4e41a2dfd209de09dfcd3555ee65f462f31b0091fd7ae71c0ab28945e2f645",
+  "validate_ms": 4.005,
+  "generate_ms": 15.928,
+  "status": "qualified",
+  "job_id": "job-2229673696",
+  "qualification_elapsed_ms": 646,
+  "qualification_build": "contract_passed",
+  "cases_total": 4,
+  "cases_passed": 4,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 23975,
+    "go_source_lines": 487,
+    "go_test_lines": 22,
+    "doc_lines": 88,
+    "spec_meta_lines": 130,
+    "total_lines": 727,
+    "adapter_contracts": 7,
+    "operation_bindings": 1,
+    "host_integration_funcs": 11,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 4957,
+        "lines": 88,
+        "sha256": "aa1e66c8773a58d771bd45237a245e337e5d1e0d81470c29d7ceaa1df83f49f1"
+      },
+      "bindings_gen.go": {
+        "bytes": 7780,
+        "lines": 262,
+        "sha256": "19cab7656828568408caa6ae12de6b4fd893f738b69f25b6bd2950613b0ed7f7"
+      },
+      "compile_gen_test.go": {
+        "bytes": 735,
+        "lines": 22,
+        "sha256": "2d37e1d25702c824b1b6ed2b2db3ea1d2178a95653de5ac3bab2814acb5cea84"
+      },
+      "contracts_gen.go": {
+        "bytes": 1694,
+        "lines": 62,
+        "sha256": "60d3d99587fbdf71988964eb2767b4857ff8d87da8e923d90f95a1812b9d34b1"
+      },
+      "host_gen.go": {
+        "bytes": 5372,
+        "lines": 163,
+        "sha256": "0ced168eb065ef1eddf7f5619294fe02ea93d4747cc7721132acd2a3685cfaba"
+      },
+      "qualification.json": {
+        "bytes": 1688,
+        "lines": 58,
+        "sha256": "874691e1c94c8ad527e0dc2fd4ce9ddb4ea1b93c4c17a8e163c2d6ed7112eb15"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 1749,
+        "lines": 72,
+        "sha256": "f923a9abe7e013de4138ab7ade5c7d73bfd8cf88a604a2e008ef6063e71ed1d3"
+      }
+    }
+  },
+  "semantic_gap": "Removes high_value branching and on_error route to satisfy orderedChain; only 1 undo attempt allowed."
+}

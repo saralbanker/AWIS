@@ -1,0 +1,25 @@
+flowchart LR
+    register_cat_event["register-cat-event [comp]"]
+    assess_exposure["assess-exposure"]
+    reserve_primary_layer["reserve-primary-layer [comp]"]
+    reserve_excess_layer["reserve-excess-layer [comp]"]
+    compute_cession["compute-cession"]
+    await_treaty_confirm(["await-treaty-confirm (wait 24h)"])
+    notify_reinsurer["notify-reinsurer (x5)"]
+    record_bordereau["record-bordereau [comp]"]
+    post_cedant_credit["post-cedant-credit [comp]"]
+    update_solvency_ledger["update-solvency-ledger"]
+    emit_regulatory_notice["emit-regulatory-notice"]
+    close_cat_settlement["close-cat-settlement"]
+    register_cat_event --> assess_exposure
+    assess_exposure -->|"exceeds_cap==false"| reserve_primary_layer
+    assess_exposure -->|"exceeds_cap==true"| reserve_excess_layer
+    reserve_primary_layer --> compute_cession
+    reserve_excess_layer --> compute_cession
+    compute_cession --> await_treaty_confirm
+    await_treaty_confirm --> notify_reinsurer
+    notify_reinsurer --> record_bordereau
+    record_bordereau --> post_cedant_credit
+    post_cedant_credit --> update_solvency_ledger
+    update_solvency_ledger --> emit_regulatory_notice
+    emit_regulatory_notice --> close_cat_settlement

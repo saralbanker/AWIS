@@ -1,0 +1,179 @@
+{
+  "id": "job-950303567",
+  "check": "generated",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "passed",
+  "started": "2026-12-31T12:48:54.795542425Z",
+  "elapsed_ms": 583,
+  "bundle": "stage2-b02-course-enrollment",
+  "workflow": {
+    "profile": "experimental-go-application-v2",
+    "namespace": "campaign",
+    "id": "course-enrollment-check",
+    "version": "1.0.0",
+    "requirements_sha256": "ee3412594b6936ac76c6b1b4ffd78950e0a4dc441aea5471ac2a22227c6c6735",
+    "workflow_sha256": "f0bbbca7daa20a08efc6aa9c67a7f3165b50267baa79b715caa74dc5d52ffa05"
+  },
+  "suite_sha256": "7a0f124d524439ce2db9ca68e69b53e74c2e825e07f7ce1103b158d959f91593",
+  "build": "contract_passed",
+  "binary_sha256": "d4028e0cae3079161af2ed4c070c664be0156a921e1e3a033bb715a91d4c1b2c",
+  "execution": {
+    "wall_ms": 64,
+    "user_cpu_ms": 21,
+    "system_cpu_ms": 14,
+    "peak_rss_bytes": 13590528
+  },
+  "cases": [
+    {
+      "name": "waived-enroll-ok",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "verify-standing",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "verify-standing",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-seat-availability",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-seat-availability",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "confirm-roster-entry",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "confirm-roster-entry",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 15.386891,
+      "terminal_instances_per_second": 64.99038694691474,
+      "p50_ms": 15.29607,
+      "p95_ms": 15.29607
+    },
+    {
+      "name": "unwaived-bool-false-propagation",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "verify-standing",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "verify-standing",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-seat-availability",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-seat-availability",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "confirm-roster-entry",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "confirm-roster-entry",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 15.997434,
+      "terminal_instances_per_second": 62.51002504526664,
+      "p50_ms": 15.899009,
+      "p95_ms": 15.899009
+    },
+    {
+      "name": "seat-lookup-failure",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "failed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "verify-standing",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "verify-standing",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-seat-availability",
+          "attempt": 1
+        },
+        {
+          "type": "StepFailed",
+          "step": "check-seat-availability",
+          "code": "handler_error",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowFailed",
+          "code": "handler_error"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 8.73495,
+      "terminal_instances_per_second": 114.48262439968174,
+      "p50_ms": 8.666662,
+      "p95_ms": 8.666662
+    }
+  ]
+}

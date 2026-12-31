@@ -1,0 +1,12 @@
+flowchart LR
+    validate_email["validate-email"]
+    normalize_profile["normalize-profile"]
+    assign_region["assign-region"]
+    generate_account_code["generate-account-code"]
+    prepare_welcome_brief["prepare-welcome-brief"]
+    record_onboarding_ticket["record-onboarding-ticket"]
+    validate_email --> normalize_profile
+    normalize_profile --> assign_region
+    assign_region --> generate_account_code
+    generate_account_code --> prepare_welcome_brief
+    prepare_welcome_brief --> record_onboarding_ticket

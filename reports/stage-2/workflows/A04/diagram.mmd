@@ -1,0 +1,18 @@
+flowchart LR
+    load_trial_protocol["load-trial-protocol"]
+    screen_cohort["screen-cohort"]
+    await_ethics_board(["await-ethics-board (wait 72h)"])
+    send_consent_forms["send-consent-forms"]
+    await_patient_consent(["await-patient-consent (wait 48h)"])
+    randomize_arms["randomize-arms"]
+    schedule_baseline_visits["schedule-baseline-visits"]
+    notify_pi["notify-pi"]
+    lock_enrollment_log["lock-enrollment-log"]
+    load_trial_protocol --> screen_cohort
+    screen_cohort --> await_ethics_board
+    await_ethics_board --> send_consent_forms
+    send_consent_forms --> await_patient_consent
+    await_patient_consent --> randomize_arms
+    randomize_arms --> schedule_baseline_visits
+    schedule_baseline_visits --> notify_pi
+    notify_pi --> lock_enrollment_log

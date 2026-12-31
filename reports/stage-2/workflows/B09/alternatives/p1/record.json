@@ -1,0 +1,70 @@
+{
+  "id": "p1",
+  "label": "Decomposed Part 1 (9 ops)",
+  "kind": "decomposed_subworkflow",
+  "bundle": "stage2-b09-alt-p1",
+  "operations": 9,
+  "graph_edges": 8,
+  "spec_bytes": 1449,
+  "spec_sha256": "14b665da028fc1ca9b3ef7319cf590bfc0bbdb5369812b9ecd28ecbaff4acd2b",
+  "workflow_sha256": "7db43d1d8fd8917a7bf75dc6cffc44cdaf3fc51a54ae5a2fc44a19a0c68c3b2e",
+  "validate_ms": 6.268,
+  "generate_ms": 14.831,
+  "status": "qualified",
+  "job_id": "job-4160527359",
+  "qualification_elapsed_ms": 610,
+  "qualification_build": "contract_passed",
+  "cases_total": 2,
+  "cases_passed": 2,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 30268,
+    "go_source_lines": 619,
+    "go_test_lines": 22,
+    "doc_lines": 87,
+    "spec_meta_lines": 226,
+    "total_lines": 954,
+    "adapter_contracts": 9,
+    "operation_bindings": 1,
+    "host_integration_funcs": 10,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 5511,
+        "lines": 87,
+        "sha256": "491acef288294bf93720fcda27405e3a6599aa9e99e5df42ddbb2030d7484fcd"
+      },
+      "bindings_gen.go": {
+        "bytes": 10386,
+        "lines": 359,
+        "sha256": "586cb1187f573cfd4c3960cf5f3d64dee125c968823ed88e498e61e3e5ca212c"
+      },
+      "compile_gen_test.go": {
+        "bytes": 734,
+        "lines": 22,
+        "sha256": "f96a89ac0ecc79e9ebcbecda3f6af8c658b99c3ccdd9c65a0b0df378df966e8c"
+      },
+      "contracts_gen.go": {
+        "bytes": 2715,
+        "lines": 103,
+        "sha256": "945aeeb69b79f26301a98b54e4a2977ca2f50f8c081757e358f62ec9c6d2acf5"
+      },
+      "host_gen.go": {
+        "bytes": 5064,
+        "lines": 157,
+        "sha256": "745cc7de11f43075c73e5ebe1bac71c84fac6e78171415564b387a6de421118a"
+      },
+      "qualification.json": {
+        "bytes": 2677,
+        "lines": 104,
+        "sha256": "7771b268d54780633a0aad83cb6bda77d02bb93de5970865c61d495f40ccb0e8"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 3181,
+        "lines": 122,
+        "sha256": "74cd26c045fa197809eda732997ecd82e14d5f7683da184b8b821e53faa1926d"
+      }
+    }
+  },
+  "semantic_gap": "Requires app-owned handoff of 6 intermediate outputs to Part 2."
+}

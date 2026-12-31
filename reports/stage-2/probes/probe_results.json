@@ -1,0 +1,700 @@
+{
+  "validation_probes": [
+    {
+      "probe_id": "P01",
+      "label": "step-count-15",
+      "expected_ok": true,
+      "actual_ok": true,
+      "matched": true,
+      "elapsed_ms": 7.737,
+      "diagnostic": null
+    },
+    {
+      "probe_id": "P01",
+      "label": "step-count-16",
+      "expected_ok": true,
+      "actual_ok": true,
+      "matched": true,
+      "elapsed_ms": 7.1,
+      "diagnostic": null
+    },
+    {
+      "probe_id": "P01",
+      "label": "step-count-17",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.391,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "invalid requirements: provide schema_version 1 or 2, workflow and namespace IDs matching ^[a-z][a-z0-9-]{0,47}$, and 1\u201316 steps"
+        }
+      }
+    },
+    {
+      "probe_id": "P02",
+      "label": "transitions-33-over-cap",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.534,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "compile \"probe-edges-33\": at most 32 transitions are supported"
+        }
+      }
+    },
+    {
+      "probe_id": "P03",
+      "label": "fork-width-2",
+      "expected_ok": true,
+      "actual_ok": true,
+      "matched": true,
+      "elapsed_ms": 2.237,
+      "diagnostic": null
+    },
+    {
+      "probe_id": "P03",
+      "label": "fork-width-3",
+      "expected_ok": true,
+      "actual_ok": true,
+      "matched": true,
+      "elapsed_ms": 3.463,
+      "diagnostic": null
+    },
+    {
+      "probe_id": "P03",
+      "label": "fork-width-4",
+      "expected_ok": true,
+      "actual_ok": true,
+      "matched": true,
+      "elapsed_ms": 3.098,
+      "diagnostic": null
+    },
+    {
+      "probe_id": "P03",
+      "label": "fork-width-5",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.485,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "compile \"probe-fork\": fork root has 5 arms; use 2\u20134"
+        }
+      }
+    },
+    {
+      "probe_id": "P04",
+      "label": "nested-fork",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.418,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "compile \"nested-fork\": fork r arm at a needs a pure native step with one unconditional successor and no error route"
+        }
+      }
+    },
+    {
+      "probe_id": "P05",
+      "label": "alternative-merge",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.307,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "compile \"alt-merge\": step m would introduce a join without a matching unconditional fork"
+        }
+      }
+    },
+    {
+      "probe_id": "P06",
+      "label": "cycle-2-step",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.176,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "compile \"cycle-2\": route \"b\" to \"a\" must be distinct, use known steps and never enter the initial step"
+        }
+      }
+    },
+    {
+      "probe_id": "P06",
+      "label": "cycle-self-loop",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.138,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "compile \"self-loop\": route \"a\" to \"a\" must be distinct, use known steps and never enter the initial step"
+        }
+      }
+    },
+    {
+      "probe_id": "P07",
+      "label": "output-type-integer",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.092,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "invalid requirements: step \"a\" output \"y\" requires string or boolean, got \"integer\""
+        }
+      }
+    },
+    {
+      "probe_id": "P07",
+      "label": "output-type-number",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.092,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "invalid requirements: step \"a\" output \"y\" requires string or boolean, got \"number\""
+        }
+      }
+    },
+    {
+      "probe_id": "P07",
+      "label": "output-type-array",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.085,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "invalid requirements: step \"a\" output \"y\" requires string or boolean, got \"array\""
+        }
+      }
+    },
+    {
+      "probe_id": "P07",
+      "label": "output-type-object",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.09,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "invalid requirements: step \"a\" output \"y\" requires string or boolean, got \"object\""
+        }
+      }
+    },
+    {
+      "probe_id": "P08",
+      "label": "retry-pure-1",
+      "expected_ok": true,
+      "actual_ok": true,
+      "matched": true,
+      "elapsed_ms": 1.196,
+      "diagnostic": null
+    },
+    {
+      "probe_id": "P08",
+      "label": "retry-pure-5",
+      "expected_ok": true,
+      "actual_ok": true,
+      "matched": true,
+      "elapsed_ms": 1.841,
+      "diagnostic": null
+    },
+    {
+      "probe_id": "P08",
+      "label": "retry-pure-6",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.181,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "compile \"retry-b\": step a requires 1\u20135 total attempts and pure behavior for retries, got 6 with pure"
+        }
+      }
+    },
+    {
+      "probe_id": "P08",
+      "label": "retry-simulated-2",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.148,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "compile \"retry-b\": step a requires 1\u20135 total attempts and pure behavior for retries, got 2 with simulated"
+        }
+      }
+    },
+    {
+      "probe_id": "P08",
+      "label": "retry-extension-2",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.132,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "compile \"retry-b\": step a requires 1\u20135 total attempts and pure behavior for retries, got 2 with extension"
+        }
+      }
+    },
+    {
+      "probe_id": "P09",
+      "label": "native-9ms",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.135,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "compile \"to-b\": step a requires a native timeout between 10ms and 1m, got \"9ms\""
+        }
+      }
+    },
+    {
+      "probe_id": "P09",
+      "label": "native-10ms",
+      "expected_ok": true,
+      "actual_ok": true,
+      "matched": true,
+      "elapsed_ms": 1.136,
+      "diagnostic": null
+    },
+    {
+      "probe_id": "P09",
+      "label": "native-1m",
+      "expected_ok": true,
+      "actual_ok": true,
+      "matched": true,
+      "elapsed_ms": 1.314,
+      "diagnostic": null
+    },
+    {
+      "probe_id": "P09",
+      "label": "native-61s",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.148,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "compile \"to-b\": step a requires a native timeout between 10ms and 1m, got \"61s\""
+        }
+      }
+    },
+    {
+      "probe_id": "P09",
+      "label": "wait-0s",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.218,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "compile \"wt-b\": step w wait_timeout \"0s\": signal wait timeout must be between 1s and 1m0s"
+        }
+      }
+    },
+    {
+      "probe_id": "P09",
+      "label": "wait-999ms",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.163,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "compile \"wt-b\": step w wait_timeout \"999ms\": signal wait timeout must be between 1s and 1m0s"
+        }
+      }
+    },
+    {
+      "probe_id": "P09",
+      "label": "wait-1s",
+      "expected_ok": true,
+      "actual_ok": true,
+      "matched": true,
+      "elapsed_ms": 1.34,
+      "diagnostic": null
+    },
+    {
+      "probe_id": "P09",
+      "label": "wait-1m",
+      "expected_ok": true,
+      "actual_ok": true,
+      "matched": true,
+      "elapsed_ms": 1.345,
+      "diagnostic": null
+    },
+    {
+      "probe_id": "P09",
+      "label": "wait-61s",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.232,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "compile \"wt-b\": step w wait_timeout \"61s\": signal wait timeout must be between 1s and 1m0s"
+        }
+      }
+    },
+    {
+      "probe_id": "P10",
+      "label": "workflow-inputs-16",
+      "expected_ok": true,
+      "actual_ok": true,
+      "matched": true,
+      "elapsed_ms": 2.772,
+      "diagnostic": null
+    },
+    {
+      "probe_id": "P10",
+      "label": "step-outputs-16",
+      "expected_ok": true,
+      "actual_ok": true,
+      "matched": true,
+      "elapsed_ms": 1.93,
+      "diagnostic": null
+    },
+    {
+      "probe_id": "P10",
+      "label": "workflow-inputs-17",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.171,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "invalid requirements: workflow inputs: at most 16 names are supported"
+        }
+      }
+    },
+    {
+      "probe_id": "P10",
+      "label": "step-outputs-17",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.141,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "invalid requirements: step \"a\" outputs: at most 16 names are supported"
+        }
+      }
+    },
+    {
+      "probe_id": "P11",
+      "label": "comp-pure",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.185,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "compile \"comp-b\": step a requires a schema 2 simulated native operation with recorded outputs for undo"
+        }
+      }
+    },
+    {
+      "probe_id": "P11",
+      "label": "comp-false",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.128,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "invalid requirements: step \"a\" requires schema_version 2 and compensate: true on a native operation"
+        }
+      }
+    },
+    {
+      "probe_id": "P11",
+      "label": "comp-valid-sim",
+      "expected_ok": true,
+      "actual_ok": true,
+      "matched": true,
+      "elapsed_ms": 2.003,
+      "diagnostic": null
+    },
+    {
+      "probe_id": "P11",
+      "label": "comp-with-on-error",
+      "expected_ok": true,
+      "actual_ok": true,
+      "matched": true,
+      "elapsed_ms": 1.858,
+      "diagnostic": null
+    },
+    {
+      "probe_id": "P11",
+      "label": "comp-with-on-error-branch",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.28,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "compile \"comp-err\": error route b to e needs a pure native origin with a success path and a dedicated native terminal"
+        }
+      }
+    },
+    {
+      "probe_id": "P12",
+      "label": "duplicate-key",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.078,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "invalid requirements: $.id: duplicate field, use unique keys"
+        }
+      }
+    },
+    {
+      "probe_id": "P12",
+      "label": "null-field",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.096,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "invalid requirements: $.routes: requirements allow no nulls, omit optional fields"
+        }
+      }
+    },
+    {
+      "probe_id": "P12",
+      "label": "uppercase-key",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.059,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "invalid requirements: $: expected lowercase object keys near byte 31"
+        }
+      }
+    },
+    {
+      "probe_id": "P12",
+      "label": "over-64kib",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 3.127,
+      "diagnostic": {
+        "error": {
+          "code": "input_too_large",
+          "message": "The tool argument exceeds its byte limit."
+        }
+      }
+    },
+    {
+      "probe_id": "P12",
+      "label": "bad-semver",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.133,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "invalid requirements: version must be a complete semantic version of at most 32 bytes, got \"1.0\""
+        }
+      }
+    },
+    {
+      "probe_id": "P18",
+      "label": "reserved-step-id-inputs",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.169,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "compile \"res-in\": step id inputs is reserved by V1"
+        }
+      }
+    },
+    {
+      "probe_id": "P18",
+      "label": "undo-method-collision",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.124,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "invalid requirements: step \"undo-pay\" conflicts with generated undo method \"UndoPay\""
+        }
+      }
+    },
+    {
+      "probe_id": "P18",
+      "label": "go-name-collision",
+      "expected_ok": false,
+      "actual_ok": false,
+      "matched": true,
+      "elapsed_ms": 0.096,
+      "diagnostic": {
+        "error": {
+          "code": "invalid_requirements",
+          "message": "invalid requirements: workflow inputs: invalid, duplicate, or conflicting Go name \"a__b\"; use ^[a-z][a-z0-9_]{0,47}$ and distinct exported Go names"
+        }
+      }
+    }
+  ],
+  "validation_passed_match": 47,
+  "validation_total": 47,
+  "reproducibility": [
+    {
+      "workflow": "B08",
+      "orig_bundle": "stage2-b08-batch-traveler",
+      "repro_bundle": "stage2-repro-b08",
+      "generate_error": false,
+      "generate_ms": 200.869,
+      "identical_all_7_files": true,
+      "diffs": []
+    },
+    {
+      "workflow": "I06",
+      "orig_bundle": "stage2-i06-telecom-provision",
+      "repro_bundle": "stage2-repro-i06",
+      "generate_error": false,
+      "generate_ms": 14.534,
+      "identical_all_7_files": true,
+      "diffs": []
+    },
+    {
+      "workflow": "A01",
+      "orig_bundle": "stage2-a01-alt-linear",
+      "repro_bundle": "stage2-repro-a01",
+      "generate_error": false,
+      "generate_ms": 11.833,
+      "identical_all_7_files": true,
+      "diffs": []
+    }
+  ],
+  "qualification_limits": [
+    {
+      "label": "cases-13-over-12",
+      "expected_ok": false,
+      "actual_ok": false,
+      "error": {
+        "error": {
+          "code": "invalid_suite",
+          "message": "send one suite object with 1\u201312 cases"
+        }
+      }
+    },
+    {
+      "label": "instances-17-over-16",
+      "expected_ok": false,
+      "actual_ok": false,
+      "error": {
+        "error": {
+          "code": "invalid_suite",
+          "message": "case \"c1\": instances must be 1\u201316"
+        }
+      }
+    },
+    {
+      "label": "delay-3001ms-over-3000",
+      "expected_ok": false,
+      "actual_ok": false,
+      "error": {
+        "error": {
+          "code": "invalid_suite",
+          "message": "case \"c1\": adapters.verify-standing: fail_attempts must be 0\u20131, delay_ms 0\u20133000"
+        }
+      }
+    },
+    {
+      "label": "value-257b-over-256",
+      "expected_ok": false,
+      "actual_ok": false,
+      "error": {
+        "error": {
+          "code": "invalid_suite",
+          "message": "case \"c1\": inputs: \"student_id\" must be a declared string port with a value of at most 256 bytes"
+        }
+      }
+    },
+    {
+      "label": "instances-16-at-max",
+      "expected_ok": true,
+      "actual_ok": true,
+      "job_id": "job-2053004083",
+      "status": "passed",
+      "elapsed_ms": 505
+    }
+  ],
+  "fixed_checks": [
+    {
+      "check": "workflow",
+      "job_id": "job-2181135894",
+      "status": "passed",
+      "elapsed_ms": 62,
+      "truncated": true
+    },
+    {
+      "check": "concurrency",
+      "job_id": "job-1472510298",
+      "status": "passed",
+      "elapsed_ms": 82,
+      "truncated": false
+    },
+    {
+      "check": "recovery",
+      "job_id": "job-1499375842",
+      "status": "passed",
+      "elapsed_ms": 31,
+      "truncated": false
+    }
+  ],
+  "version_coexistence": {
+    "v1_sha": "d690810be5659fa077c8a40fd68d83bf66bc1a0361c884edfc392ab8c9e293a4",
+    "v2_sha": "d71c530abd354b293678222a68d3f3e36e39c2bb1ab8275eb00b9f22ee1a4604",
+    "distinct_hashes": true
+  }
+}

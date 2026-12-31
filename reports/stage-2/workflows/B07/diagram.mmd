@@ -1,0 +1,24 @@
+flowchart LR
+    receive_reading["receive-reading"]
+    validate_sensor_id["validate-sensor-id"]
+    normalize_station_code["normalize-station-code"]
+    check_unit_format["check-unit-format"]
+    calibrate_particulate["calibrate-particulate"]
+    calibrate_ozone["calibrate-ozone"]
+    calibrate_no2["calibrate-no2"]
+    compute_index_band["compute-index-band"]
+    classify_advisory["classify-advisory"]
+    format_public_bulletin["format-public-bulletin"]
+    attach_timestamp_label["attach-timestamp-label"]
+    store_daily_digest["store-daily-digest"]
+    receive_reading --> validate_sensor_id
+    validate_sensor_id --> normalize_station_code
+    normalize_station_code --> check_unit_format
+    check_unit_format --> calibrate_particulate
+    calibrate_particulate --> calibrate_ozone
+    calibrate_ozone --> calibrate_no2
+    calibrate_no2 --> compute_index_band
+    compute_index_band --> classify_advisory
+    classify_advisory --> format_public_bulletin
+    format_public_bulletin --> attach_timestamp_label
+    attach_timestamp_label --> store_daily_digest

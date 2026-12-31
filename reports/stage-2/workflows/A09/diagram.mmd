@@ -1,0 +1,209 @@
+flowchart LR
+    tag_release_train["tag-release-train"]
+    svc_01_build["svc-01-build"]
+    svc_01_unit["svc-01-unit"]
+    svc_01_integ["svc-01-integ"]
+    svc_01_scan["svc-01-scan"]
+    svc_01_image["svc-01-image"]
+    svc_01_canary["svc-01-canary"]
+    svc_01_probe["svc-01-probe"]
+    svc_01_promote["svc-01-promote"]
+    svc_01_verify["svc-01-verify"]
+    svc_02_build["svc-02-build"]
+    svc_02_unit["svc-02-unit"]
+    svc_02_integ["svc-02-integ"]
+    svc_02_scan["svc-02-scan"]
+    svc_02_image["svc-02-image"]
+    svc_02_canary["svc-02-canary"]
+    svc_02_probe["svc-02-probe"]
+    svc_02_promote["svc-02-promote"]
+    svc_02_verify["svc-02-verify"]
+    svc_03_build["svc-03-build"]
+    svc_03_unit["svc-03-unit"]
+    svc_03_integ["svc-03-integ"]
+    svc_03_scan["svc-03-scan"]
+    svc_03_image["svc-03-image"]
+    svc_03_canary["svc-03-canary"]
+    svc_03_probe["svc-03-probe"]
+    svc_03_promote["svc-03-promote"]
+    svc_03_verify["svc-03-verify"]
+    svc_04_build["svc-04-build"]
+    svc_04_unit["svc-04-unit"]
+    svc_04_integ["svc-04-integ"]
+    svc_04_scan["svc-04-scan"]
+    svc_04_image["svc-04-image"]
+    svc_04_canary["svc-04-canary"]
+    svc_04_probe["svc-04-probe"]
+    svc_04_promote["svc-04-promote"]
+    svc_04_verify["svc-04-verify"]
+    svc_05_build["svc-05-build"]
+    svc_05_unit["svc-05-unit"]
+    svc_05_integ["svc-05-integ"]
+    svc_05_scan["svc-05-scan"]
+    svc_05_image["svc-05-image"]
+    svc_05_canary["svc-05-canary"]
+    svc_05_probe["svc-05-probe"]
+    svc_05_promote["svc-05-promote"]
+    svc_05_verify["svc-05-verify"]
+    svc_06_build["svc-06-build"]
+    svc_06_unit["svc-06-unit"]
+    svc_06_integ["svc-06-integ"]
+    svc_06_scan["svc-06-scan"]
+    svc_06_image["svc-06-image"]
+    svc_06_canary["svc-06-canary"]
+    svc_06_probe["svc-06-probe"]
+    svc_06_promote["svc-06-promote"]
+    svc_06_verify["svc-06-verify"]
+    svc_07_build["svc-07-build"]
+    svc_07_unit["svc-07-unit"]
+    svc_07_integ["svc-07-integ"]
+    svc_07_scan["svc-07-scan"]
+    svc_07_image["svc-07-image"]
+    svc_07_canary["svc-07-canary"]
+    svc_07_probe["svc-07-probe"]
+    svc_07_promote["svc-07-promote"]
+    svc_07_verify["svc-07-verify"]
+    svc_08_build["svc-08-build"]
+    svc_08_unit["svc-08-unit"]
+    svc_08_integ["svc-08-integ"]
+    svc_08_scan["svc-08-scan"]
+    svc_08_image["svc-08-image"]
+    svc_08_canary["svc-08-canary"]
+    svc_08_probe["svc-08-probe"]
+    svc_08_promote["svc-08-promote"]
+    svc_08_verify["svc-08-verify"]
+    svc_09_build["svc-09-build"]
+    svc_09_unit["svc-09-unit"]
+    svc_09_integ["svc-09-integ"]
+    svc_09_scan["svc-09-scan"]
+    svc_09_image["svc-09-image"]
+    svc_09_canary["svc-09-canary"]
+    svc_09_probe["svc-09-probe"]
+    svc_09_promote["svc-09-promote"]
+    svc_09_verify["svc-09-verify"]
+    svc_10_build["svc-10-build"]
+    svc_10_unit["svc-10-unit"]
+    svc_10_integ["svc-10-integ"]
+    svc_10_scan["svc-10-scan"]
+    svc_10_image["svc-10-image"]
+    svc_10_canary["svc-10-canary"]
+    svc_10_probe["svc-10-probe"]
+    svc_10_promote["svc-10-promote"]
+    svc_10_verify["svc-10-verify"]
+    global_smoke["global-smoke"]
+    latency_audit["latency-audit"]
+    error_budget_check["error-budget-check"]
+    changelog_gen["changelog-gen"]
+    sbom_bundle["sbom-bundle"]
+    release_notes["release-notes"]
+    await_vp_approval(["await-vp-approval (wait 12h)"])
+    publish_train["publish-train"]
+    notify_customers["notify-customers"]
+    tag_release_train --> svc_01_build
+    svc_01_build --> svc_01_unit
+    svc_01_unit --> svc_01_integ
+    svc_01_integ --> svc_01_scan
+    svc_01_scan --> svc_01_image
+    svc_01_image --> svc_01_canary
+    svc_01_canary --> svc_01_probe
+    svc_01_probe --> svc_01_promote
+    svc_01_promote --> svc_01_verify
+    tag_release_train --> svc_02_build
+    svc_02_build --> svc_02_unit
+    svc_02_unit --> svc_02_integ
+    svc_02_integ --> svc_02_scan
+    svc_02_scan --> svc_02_image
+    svc_02_image --> svc_02_canary
+    svc_02_canary --> svc_02_probe
+    svc_02_probe --> svc_02_promote
+    svc_02_promote --> svc_02_verify
+    tag_release_train --> svc_03_build
+    svc_03_build --> svc_03_unit
+    svc_03_unit --> svc_03_integ
+    svc_03_integ --> svc_03_scan
+    svc_03_scan --> svc_03_image
+    svc_03_image --> svc_03_canary
+    svc_03_canary --> svc_03_probe
+    svc_03_probe --> svc_03_promote
+    svc_03_promote --> svc_03_verify
+    tag_release_train --> svc_04_build
+    svc_04_build --> svc_04_unit
+    svc_04_unit --> svc_04_integ
+    svc_04_integ --> svc_04_scan
+    svc_04_scan --> svc_04_image
+    svc_04_image --> svc_04_canary
+    svc_04_canary --> svc_04_probe
+    svc_04_probe --> svc_04_promote
+    svc_04_promote --> svc_04_verify
+    tag_release_train --> svc_05_build
+    svc_05_build --> svc_05_unit
+    svc_05_unit --> svc_05_integ
+    svc_05_integ --> svc_05_scan
+    svc_05_scan --> svc_05_image
+    svc_05_image --> svc_05_canary
+    svc_05_canary --> svc_05_probe
+    svc_05_probe --> svc_05_promote
+    svc_05_promote --> svc_05_verify
+    tag_release_train --> svc_06_build
+    svc_06_build --> svc_06_unit
+    svc_06_unit --> svc_06_integ
+    svc_06_integ --> svc_06_scan
+    svc_06_scan --> svc_06_image
+    svc_06_image --> svc_06_canary
+    svc_06_canary --> svc_06_probe
+    svc_06_probe --> svc_06_promote
+    svc_06_promote --> svc_06_verify
+    tag_release_train --> svc_07_build
+    svc_07_build --> svc_07_unit
+    svc_07_unit --> svc_07_integ
+    svc_07_integ --> svc_07_scan
+    svc_07_scan --> svc_07_image
+    svc_07_image --> svc_07_canary
+    svc_07_canary --> svc_07_probe
+    svc_07_probe --> svc_07_promote
+    svc_07_promote --> svc_07_verify
+    tag_release_train --> svc_08_build
+    svc_08_build --> svc_08_unit
+    svc_08_unit --> svc_08_integ
+    svc_08_integ --> svc_08_scan
+    svc_08_scan --> svc_08_image
+    svc_08_image --> svc_08_canary
+    svc_08_canary --> svc_08_probe
+    svc_08_probe --> svc_08_promote
+    svc_08_promote --> svc_08_verify
+    tag_release_train --> svc_09_build
+    svc_09_build --> svc_09_unit
+    svc_09_unit --> svc_09_integ
+    svc_09_integ --> svc_09_scan
+    svc_09_scan --> svc_09_image
+    svc_09_image --> svc_09_canary
+    svc_09_canary --> svc_09_probe
+    svc_09_probe --> svc_09_promote
+    svc_09_promote --> svc_09_verify
+    tag_release_train --> svc_10_build
+    svc_10_build --> svc_10_unit
+    svc_10_unit --> svc_10_integ
+    svc_10_integ --> svc_10_scan
+    svc_10_scan --> svc_10_image
+    svc_10_image --> svc_10_canary
+    svc_10_canary --> svc_10_probe
+    svc_10_probe --> svc_10_promote
+    svc_10_promote --> svc_10_verify
+    svc_01_verify --> global_smoke
+    svc_02_verify --> global_smoke
+    svc_03_verify --> global_smoke
+    svc_04_verify --> global_smoke
+    svc_05_verify --> global_smoke
+    svc_06_verify --> global_smoke
+    svc_07_verify --> global_smoke
+    svc_08_verify --> global_smoke
+    svc_09_verify --> global_smoke
+    svc_10_verify --> global_smoke
+    global_smoke --> latency_audit
+    latency_audit --> error_budget_check
+    error_budget_check --> changelog_gen
+    changelog_gen --> sbom_bundle
+    sbom_bundle --> release_notes
+    release_notes --> await_vp_approval
+    await_vp_approval --> publish_train
+    publish_train --> notify_customers

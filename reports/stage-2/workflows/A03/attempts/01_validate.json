@@ -1,0 +1,15 @@
+{
+  "attempt": 1,
+  "stage": "awis_validate",
+  "is_error": true,
+  "elapsed_ms": 0.888,
+  "req_bytes": 1910,
+  "resp_bytes": 549,
+  "response": {
+    "error": {
+      "code": "invalid_requirements",
+      "message": "compile \"incident-containment-nested\": fork detect-breach arm at endpoint-track needs a pure native step with one unconditional successor and no error route"
+    }
+  },
+  "spec_sha256": "fdd923bda1bd1e36e3b08dcd1b3b7a0b90f04b1d906ada04ef4d11c66eefe390"
+}

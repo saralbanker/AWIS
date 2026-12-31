@@ -1,0 +1,168 @@
+{
+  "cases": [
+    {
+      "name": "four-arm-parallel-activated",
+      "inputs": {
+        "order_id": "TEL-1",
+        "plan_code": "FIBER-1G",
+        "region": "HYD"
+      },
+      "signals": {
+        "await-install-confirm": {
+          "tech_id": "TCH-9"
+        }
+      },
+      "adapters": {
+        "validate-order": {
+          "outputs": {
+            "order_key": "OK-1"
+          }
+        },
+        "check-line-capacity": {
+          "outputs": {
+            "node_id": "OLT-3"
+          }
+        },
+        "assign-number": {
+          "delay_ms": 120,
+          "outputs": {
+            "msisdn": "+910001"
+          }
+        },
+        "reserve-bandwidth": {
+          "delay_ms": 120,
+          "outputs": {
+            "bw_slot": "BW-1G"
+          }
+        },
+        "configure-voicemail": {
+          "delay_ms": 120,
+          "outputs": {
+            "vm_box": "VM-1"
+          }
+        },
+        "provision-callerid": {
+          "delay_ms": 120,
+          "outputs": {
+            "cid_tag": "CID-1"
+          }
+        },
+        "activate-profile": {
+          "outputs": {
+            "profile_ref": "PRF-1"
+          }
+        },
+        "verify-dialtone": {
+          "fail_attempts": 1,
+          "outputs": {
+            "ready": true,
+            "diag_note": "ok-2nd"
+          }
+        },
+        "send-activation": {
+          "outputs": {
+            "welcome_id": "WLC-1"
+          }
+        },
+        "open-field-ticket": {
+          "outputs": {
+            "ticket_id": "UNUSED"
+          }
+        },
+        "reject-bad-order": {
+          "outputs": {
+            "reject_ref": "UNUSED"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "min_parallel": 4,
+        "outputs": {
+          "send-activation": {
+            "welcome_id": "WLC-1"
+          }
+        }
+      }
+    },
+    {
+      "name": "dialtone-fail-opens-ticket",
+      "inputs": {
+        "order_id": "TEL-2",
+        "plan_code": "FIBER-1G",
+        "region": "HYD"
+      },
+      "signals": {
+        "await-install-confirm": {
+          "tech_id": "TCH-9"
+        }
+      },
+      "adapters": {
+        "validate-order": {
+          "outputs": {
+            "order_key": "OK-2"
+          }
+        },
+        "check-line-capacity": {
+          "outputs": {
+            "node_id": "OLT-3"
+          }
+        },
+        "assign-number": {
+          "outputs": {
+            "msisdn": "+910002"
+          }
+        },
+        "reserve-bandwidth": {
+          "outputs": {
+            "bw_slot": "BW-1G"
+          }
+        },
+        "configure-voicemail": {
+          "outputs": {
+            "vm_box": "VM-2"
+          }
+        },
+        "provision-callerid": {
+          "outputs": {
+            "cid_tag": "CID-2"
+          }
+        },
+        "activate-profile": {
+          "outputs": {
+            "profile_ref": "PRF-2"
+          }
+        },
+        "verify-dialtone": {
+          "outputs": {
+            "ready": false,
+            "diag_note": "no-sync"
+          }
+        },
+        "send-activation": {
+          "outputs": {
+            "welcome_id": "UNUSED"
+          }
+        },
+        "open-field-ticket": {
+          "outputs": {
+            "ticket_id": "FLD-2"
+          }
+        },
+        "reject-bad-order": {
+          "outputs": {
+            "reject_ref": "UNUSED"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "open-field-ticket": {
+            "ticket_id": "FLD-2"
+          }
+        }
+      }
+    }
+  ]
+}

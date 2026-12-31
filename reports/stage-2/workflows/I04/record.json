@@ -1,0 +1,128 @@
+{
+  "campaign_id": "I04",
+  "name": "Software release CI gate with 3-arm checks",
+  "domain": "Software delivery",
+  "complexity": "Intermediate",
+  "length_category": "Medium",
+  "bundle": "stage2-i04-release-gate",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "qualified",
+  "verification_level": "Level 5 - Simulated execution qualified",
+  "expected_unsupported": false,
+  "schema_version": 2,
+  "original_operations": 8,
+  "generated_operations": 8,
+  "graph_edges": 9,
+  "workflow_inputs": 2,
+  "requirements_count": 8,
+  "architecture_decisions": 5,
+  "control_flow_decisions": 3,
+  "failure_scenarios": 2,
+  "spec_bytes": 1956,
+  "spec_sha256": "ee93c0d7dc062094ff4f522a9ff74033667c1d5c91ca60c078599b9366836f32",
+  "workflow_sha256": "85a831e75f1fc9ebdf4fa5332b344571a586e6ee7a20beb6c413b64e6a7258da",
+  "requirements_sha256": "ee93c0d7dc062094ff4f522a9ff74033667c1d5c91ca60c078599b9366836f32",
+  "first_attempt_accepted": true,
+  "generation_attempts": 1,
+  "primary_error": null,
+  "validate_ms": 6.305,
+  "generate_ms": 17.24,
+  "inspect_ms": 5.116,
+  "qualification_job_id": "job-2190212902",
+  "qualification_status": "passed",
+  "qualification_build": "contract_passed",
+  "qualification_elapsed_ms": 741,
+  "qualification_wall_ms": 756.908,
+  "qualification_compile_est_ms": 529,
+  "qualification_exec_metrics": {
+    "wall_ms": 212,
+    "user_cpu_ms": 37,
+    "system_cpu_ms": 18,
+    "peak_rss_bytes": 15462400
+  },
+  "suite_sha256": "cd2618e666973dfeb654322a46dc78c2bcbcead8ba0994b7ff6c7526118e9195",
+  "binary_sha256": "c23862af9b0ea4ab0e281a7bfe7c93b98e6e6a39fc25828407dc19bb165f1159",
+  "cases_total": 3,
+  "cases_passed": 3,
+  "cases_failed": 0,
+  "tool_calls": 9,
+  "total_req_bytes": 7776,
+  "total_resp_bytes": 16833,
+  "total_observable_ms": 791.77,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 31143,
+    "go_source_lines": 669,
+    "go_test_lines": 22,
+    "doc_lines": 86,
+    "spec_meta_lines": 232,
+    "total_lines": 1009,
+    "adapter_contracts": 8,
+    "operation_bindings": 1,
+    "host_integration_funcs": 10,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 5384,
+        "lines": 86,
+        "sha256": "413a091d85b74d5655918e52b75b5fbd17be8b4c0e4153afce1fcdf21bbfc848"
+      },
+      "bindings_gen.go": {
+        "bytes": 10772,
+        "lines": 380,
+        "sha256": "27848dead83cd4be9fa9de123fb1b8d383dc8d9445de9a708a6c457e94d96a02"
+      },
+      "compile_gen_test.go": {
+        "bytes": 735,
+        "lines": 22,
+        "sha256": "8e1a35ef2bd93641d8bc5bedc074b52bcfe43aa9e5096ea5971b845757a4379e"
+      },
+      "contracts_gen.go": {
+        "bytes": 2482,
+        "lines": 102,
+        "sha256": "b95cb9800c24f0b09c4dfcb372510df3b0c9452164af7b186268c5505ae517c4"
+      },
+      "host_gen.go": {
+        "bytes": 5944,
+        "lines": 187,
+        "sha256": "aab2ce2a7e4dbbc6dd8223c587751cabd8cb8d2a6248101978eb6eb272ed8498"
+      },
+      "qualification.json": {
+        "bytes": 2649,
+        "lines": 100,
+        "sha256": "192555edfc1feb21ed7d825abbdb1e5557504b6ac55b66935cd0108c82f4a41d"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 3177,
+        "lines": 132,
+        "sha256": "ccae011efaf980dd051be65269387ff712dbf4ff9c7f648e72aae325dd095676"
+      }
+    }
+  },
+  "supported_features": [
+    "3-arm parallel fork/join (min_parallel: 3)",
+    "Boolean aggregation across parallel arms",
+    "Post-join conditional routing",
+    "on_error on fork origin"
+  ],
+  "unsupported_requirements": [
+    "Fail-fast cancellation of sibling arms on first arm failure"
+  ],
+  "mapping_notes": "",
+  "saturation_boundary": "3-arm fork/join + post-join branching verified; note all 3 arms are always waited for (all-parent gate, no fail-fast short-circuit).",
+  "remaining_implementation": [
+    "Git runner & sandboxed CI executors",
+    "Artifact registry upload",
+    "SBOM/license DB",
+    "Fail-fast arm cancellation (unsupported)"
+  ],
+  "differentiator": "Tests 3-arm parallel fan-out + boolean fan-in + post-join branch + on_error on the fork node itself.",
+  "requirements": [
+    "R1: Checkout release tag; route checkout errors to alert terminal.",
+    "R2-R4: Run unit tests, lint scan, and license audit concurrently.",
+    "R5: Aggregate all 3 boolean results into gate decision.",
+    "R6: Promote release if passed=true.",
+    "R7: Block release if passed=false."
+  ],
+  "alternatives": []
+}

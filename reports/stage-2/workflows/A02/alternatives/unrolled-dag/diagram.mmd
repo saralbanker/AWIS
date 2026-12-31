@@ -1,0 +1,10 @@
+flowchart LR
+    fetch_quote_one["fetch-quote-one (x3)"]
+    fetch_quote_two["fetch-quote-two"]
+    book_primary["book-primary"]
+    book_requote["book-requote"]
+    escalate_desk["escalate-desk"]
+    fetch_quote_one -->|"spread_ok==true"| book_primary
+    fetch_quote_one -->|"spread_ok==false"| fetch_quote_two
+    fetch_quote_two -->|"spread_ok==true"| book_requote
+    fetch_quote_two -->|"spread_ok==false"| escalate_desk

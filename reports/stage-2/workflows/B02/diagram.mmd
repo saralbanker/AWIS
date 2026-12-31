@@ -1,0 +1,6 @@
+flowchart LR
+    verify_standing["verify-standing"]
+    check_seat_availability["check-seat-availability"]
+    confirm_roster_entry["confirm-roster-entry"]
+    verify_standing --> check_seat_availability
+    check_seat_availability --> confirm_roster_entry

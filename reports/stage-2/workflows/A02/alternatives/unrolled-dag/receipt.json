@@ -1,0 +1,177 @@
+{
+  "id": "job-3154911015",
+  "check": "generated",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "passed",
+  "started": "2026-12-31T12:49:24.97483962Z",
+  "elapsed_ms": 593,
+  "bundle": "stage2-a02-alt-unrolled",
+  "workflow": {
+    "profile": "experimental-go-application-v2",
+    "namespace": "campaign",
+    "id": "fx-settlement-unrolled",
+    "version": "1.0.0",
+    "requirements_sha256": "d94d18d5615f09a72a505f3ce27c866fbb4d64799152e90c6a4f8d5e061e8844",
+    "workflow_sha256": "d5122f7fc6568b92f017c23d00ffaae5b5391eb37f12bd417e2f72a49783bfe4"
+  },
+  "suite_sha256": "836a748f89364a82ad19be296ed97aa72466beb2c24112092b99416d09c41dee",
+  "build": "contract_passed",
+  "binary_sha256": "f79688ac42d482080bd8f2c97029f5f2a788b889655543873e708ff74b6ebf97",
+  "execution": {
+    "wall_ms": 65,
+    "user_cpu_ms": 24,
+    "system_cpu_ms": 12,
+    "peak_rss_bytes": 14311424
+  },
+  "cases": [
+    {
+      "name": "first-quote-accepted",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "fetch-quote-one",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "fetch-quote-one",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "book-primary",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "book-primary",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 9.359793,
+      "terminal_instances_per_second": 106.83996964462783,
+      "p50_ms": 9.279442,
+      "p95_ms": 9.279442
+    },
+    {
+      "name": "requote-accepted",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "fetch-quote-one",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "fetch-quote-one",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "fetch-quote-two",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "fetch-quote-two",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "book-requote",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "book-requote",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 15.524634,
+      "terminal_instances_per_second": 64.41375687182061,
+      "p50_ms": 15.450364,
+      "p95_ms": 15.450364
+    },
+    {
+      "name": "both-stale-escalated",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "fetch-quote-one",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "fetch-quote-one",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "fetch-quote-two",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "fetch-quote-two",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "escalate-desk",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "escalate-desk",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 15.57058,
+      "terminal_instances_per_second": 64.22368338237882,
+      "p50_ms": 15.463079,
+      "p95_ms": 15.463079
+    }
+  ]
+}

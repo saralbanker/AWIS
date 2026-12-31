@@ -1,0 +1,206 @@
+{
+  "id": "job-1051070526",
+  "check": "generated",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "passed",
+  "started": "2026-12-31T12:49:02.696737335Z",
+  "elapsed_ms": 640,
+  "bundle": "stage2-b10-alt-p1",
+  "workflow": {
+    "profile": "experimental-go-application-v2",
+    "namespace": "campaign",
+    "id": "clinic-intake-part-one",
+    "version": "1.0.0",
+    "requirements_sha256": "1da13b3d9b79b929e6d34e99bced6008c1ff5236dd3a2254aba2461dee7d3ff6",
+    "workflow_sha256": "845c7b95e8166259a1838ddd0068f9fb5c0fe3c8fb9034e4a6c287b4e5909ce8"
+  },
+  "suite_sha256": "de117445596fcb7c7ad2413fb844233a0ba4b9babe99b7223931ec1e582da0ef",
+  "build": "contract_passed",
+  "binary_sha256": "d98711d3e8a7565e68c11a76762ab9944a8db6ab87c30def0c4a0d220e7dc360",
+  "execution": {
+    "wall_ms": 108,
+    "user_cpu_ms": 29,
+    "system_cpu_ms": 20,
+    "peak_rss_bytes": 15114240
+  },
+  "cases": [
+    {
+      "name": "happy-path",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "register-patient",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "register-patient",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "verify-photo-id",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "verify-photo-id",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "capture-demographics",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "capture-demographics",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "normalize-address",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "normalize-address",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "record-emergency-contact",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "record-emergency-contact",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-insurance-card",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-insurance-card",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "verify-member-number",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "verify-member-number",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "fetch-payer-code",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "fetch-payer-code",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "confirm-copay-tier",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "confirm-copay-tier",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "capture-referral-ref",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "capture-referral-ref",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "record-primary-physician",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "record-primary-physician",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "assign-mrn-tag",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "assign-mrn-tag",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 80.986476,
+      "terminal_instances_per_second": 12.347740627706779,
+      "p50_ms": 80.732962,
+      "p95_ms": 80.732962
+    },
+    {
+      "name": "fail-at-register-patient",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "failed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "register-patient",
+          "attempt": 1
+        },
+        {
+          "type": "StepFailed",
+          "step": "register-patient",
+          "code": "handler_error",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowFailed",
+          "code": "handler_error"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 2.451168,
+      "terminal_instances_per_second": 407.9687724382825,
+      "p50_ms": 2.390395,
+      "p95_ms": 2.390395
+    }
+  ]
+}

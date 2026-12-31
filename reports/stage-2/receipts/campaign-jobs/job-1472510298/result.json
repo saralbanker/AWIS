@@ -1,0 +1,1 @@
+{"id":"job-1472510298","check":"concurrency","revision":"d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00","status":"passed","started":"2026-12-31T12:50:05.725552373Z","elapsed_ms":82,"output":"=== RUN   TestLA_C4b_ConcurrentTicksAreSerialized\n--- PASS: TestLA_C4b_ConcurrentTicksAreSerialized (0.08s)\nPASS\n"}

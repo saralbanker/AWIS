@@ -1,0 +1,237 @@
+{
+  "tool_count": 12,
+  "tool_names": [
+    "discover",
+    "inspect",
+    "create",
+    "validate",
+    "test",
+    "awis_validate",
+    "awis_generate",
+    "awis_inspect",
+    "qualification_start",
+    "qualification_result",
+    "qualification_cancel",
+    "qualification_list"
+  ],
+  "discover_error": false,
+  "discover_ms": 0.32,
+  "discover": {
+    "components": [
+      {
+        "id": "close-request",
+        "version": "1.0.0",
+        "kind": "native",
+        "handler": "awis.fixture.close-request",
+        "inputs": {
+          "request": "string"
+        },
+        "outputs": {
+          "outcome": "string"
+        },
+        "effect": "none",
+        "timeout": "1s",
+        "max_attempts": 1,
+        "fixture": "Built-in in-process fixture handler."
+      },
+      {
+        "id": "finalize-request",
+        "version": "1.0.0",
+        "kind": "native",
+        "handler": "awis.fixture.finalize-request",
+        "inputs": {
+          "request": "string"
+        },
+        "outputs": {
+          "outcome": "string"
+        },
+        "effect": "none",
+        "timeout": "1s",
+        "max_attempts": 1,
+        "fixture": "Built-in in-process fixture handler."
+      },
+      {
+        "id": "prepare-request",
+        "version": "1.0.0",
+        "kind": "native",
+        "handler": "awis.fixture.prepare-request",
+        "inputs": {
+          "request": "string"
+        },
+        "outputs": {
+          "request": "string"
+        },
+        "effect": "none",
+        "timeout": "1s",
+        "max_attempts": 1,
+        "fixture": "Built-in in-process fixture handler."
+      },
+      {
+        "id": "wait-for-review",
+        "version": "1.0.0",
+        "kind": "signal",
+        "inputs": {},
+        "outputs": {
+          "approved": "boolean"
+        },
+        "configuration": {
+          "wait_timeout": "duration 1s\u20131m, default 3s"
+        },
+        "effect": "none",
+        "timeout": "1s\u20131m",
+        "max_attempts": 1,
+        "fixture": "Supply a boolean approved payload for the step or omit it to test timeout."
+      }
+    ],
+    "formats": [
+      "fixture-intent",
+      "go-requirements"
+    ],
+    "go_requirements": {
+      "inspect": "artifact name, next_artifact or step:<id>",
+      "reference_limit": 8,
+      "schema_versions": [
+        1,
+        2
+      ],
+      "scope": "this stdio connection"
+    },
+    "mode": "development",
+    "qualification": {
+      "checks": [
+        "generated",
+        "workflow",
+        "concurrency",
+        "concurrency-bench",
+        "performance",
+        "recovery"
+      ],
+      "generated_configured": true,
+      "input_policy": "Go requirements and declarative suite JSON only. Application-supplied Go source, commands, paths and external effects are disabled.",
+      "limits": {
+        "active_jobs": 1,
+        "adapter_delay_ms": 3000,
+        "approved_job_seconds": 90,
+        "cases": 12,
+        "compile_address_space_bytes_per_process": 4294967296,
+        "compile_cpu_seconds_per_process": 75,
+        "compile_file_bytes": 67108864,
+        "compile_scratch_bytes": 536870912,
+        "compile_seconds": 120,
+        "execution_address_space_bytes": 2147483648,
+        "execution_cpu_seconds": 35,
+        "execution_file_bytes": 12582912,
+        "execution_open_files": 128,
+        "execution_scratch_bytes": 50331648,
+        "execution_seconds": 75,
+        "input_bytes_per_field": 65536,
+        "instances_per_case": 16,
+        "retained_jobs": 128,
+        "value_bytes": 256
+      },
+      "mode": "managed",
+      "operations": [
+        "qualification_start",
+        "qualification_result",
+        "qualification_cancel",
+        "qualification_list"
+      ],
+      "requirements_example": {
+        "schema_version": 2,
+        "namespace": "campaign",
+        "id": "echo",
+        "version": "1.0.0",
+        "name": "Echo",
+        "inputs": [
+          "value"
+        ],
+        "steps": [
+          {
+            "id": "echo",
+            "effect": "pure",
+            "inputs": {
+              "value": "workflow.inputs.value"
+            },
+            "outputs": {
+              "value": "string"
+            }
+          }
+        ]
+      },
+      "requirements_schema": {
+        "native": "id, effect pure|simulated|extension, inputs (local port to workflow.inputs.PORT or steps.ID.outputs.PORT), outputs (port to string|boolean), v2 timeout, max_attempts 1\u20135, compensate:true for eligible simulated steps.",
+        "route": "from, to, optional on_error:true or when:{output,equals:boolean}. Validate topology before generation.",
+        "signal": "v2 id, wait_timeout and outputs only.",
+        "workflow": "schema_version 1 or 2, namespace/id lowercase hyphens, semantic version, name, inputs (string ports), optional input_types (v2 string|boolean), 1\u201316 steps, optional routes (defaults to sequential)."
+      },
+      "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+      "suite_example": {
+        "cases": [
+          {
+            "name": "passes",
+            "inputs": {
+              "value": "example"
+            },
+            "adapters": {
+              "echo": {
+                "copy": {
+                  "value": "value"
+                }
+              }
+            },
+            "expect": {
+              "status": "completed",
+              "outputs": {
+                "echo": {
+                  "value": "example"
+                }
+              },
+              "events": [
+                {
+                  "type": "StepCompleted",
+                  "step": "echo",
+                  "attempt": 1
+                }
+              ]
+            }
+          },
+          {
+            "name": "fails",
+            "inputs": {
+              "value": "example"
+            },
+            "adapters": {
+              "echo": {
+                "fail_attempts": 1
+              }
+            },
+            "expect": {
+              "status": "failed",
+              "events": [
+                {
+                  "type": "StepFailed",
+                  "step": "echo",
+                  "code": "handler_error"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "suite_schema": {
+        "adapters": "Map native IDs and undo-STEP IDs to optional inputs (assertions), outputs (constants), copy (output port to typed input port), delay_ms, fail_attempts (fail the first N attempts). Provide all output ports on any possibly successful operation.",
+        "case": "name, inputs, adapters, expect. Optional instances (default 1; sets concurrent admissions on one host), signals (step ID to typed payload), restart_at_wait (single instance; closes and reopens SQLite at that wait before signalling).",
+        "expect": "status and optional outputs (step to expected port values), events (ordered subsequence; type and optional step, code, attempt), undo (ordered forward step IDs), min_parallel (within one instance)."
+      }
+    },
+    "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+    "transport": "stdio",
+    "version": "0.1.0-dev"
+  },
+  "qualification_list_error": false,
+  "qualification_list_ms": 0.214,
+  "qualification_list": {
+    "jobs": [],
+    "limit": 128
+  }
+}

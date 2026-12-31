@@ -1,0 +1,32 @@
+[
+  {
+    "case": "chain_120",
+    "exit_code": 0,
+    "stdout": "/mnt/data/projects/AWIS/stage2-campaign/probes/dsl_layer/chain_120.yaml  valid \u2713",
+    "stderr": ""
+  },
+  {
+    "case": "fork_5_arm",
+    "exit_code": 0,
+    "stdout": "/mnt/data/projects/AWIS/stage2-campaign/probes/dsl_layer/fork_5_arm.yaml  valid \u2713",
+    "stderr": ""
+  },
+  {
+    "case": "alt_merge",
+    "exit_code": 0,
+    "stdout": "/mnt/data/projects/AWIS/stage2-campaign/probes/dsl_layer/alt_merge.yaml  valid \u2713",
+    "stderr": ""
+  },
+  {
+    "case": "cycle_2",
+    "exit_code": 3,
+    "stdout": "",
+    "stderr": "awis: workflow validation failed: /mnt/data/projects/AWIS/stage2-campaign/probes/dsl_layer/cycle_2.yaml\n\n  Line 9: step \"a\" participates in a transition cycle\n\n  Suggestion: Remove the cycle involving step \"a\". Workflows must be acyclic; use a new instance for repeating work.\n\n  Line 13: step \"b\" participates in a transition cycle\n\n  Suggestion: Remove the cycle involving step \"b\". Workflows must be acyclic; use a new instance for repeating work."
+  },
+  {
+    "case": "rich_features",
+    "exit_code": 0,
+    "stdout": "/mnt/data/projects/AWIS/stage2-campaign/probes/dsl_layer/rich_features.yaml  valid \u2713",
+    "stderr": ""
+  }
+]

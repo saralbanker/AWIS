@@ -1,0 +1,119 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "incident-containment-nested",
+  "version": "1.0.0",
+  "name": "Nested parallel incident containment",
+  "inputs": [
+    "incident_id",
+    "host_id"
+  ],
+  "steps": [
+    {
+      "id": "detect-breach",
+      "effect": "pure",
+      "inputs": {
+        "inc": "workflow.inputs.incident_id"
+      },
+      "outputs": {
+        "inc_ref": "string"
+      }
+    },
+    {
+      "id": "endpoint-track",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.detect-breach.outputs.inc_ref"
+      },
+      "outputs": {
+        "ep_state": "string"
+      }
+    },
+    {
+      "id": "isolate-host",
+      "effect": "pure",
+      "inputs": {
+        "host": "workflow.inputs.host_id"
+      },
+      "outputs": {
+        "iso_ok": "string"
+      }
+    },
+    {
+      "id": "capture-memory",
+      "effect": "pure",
+      "inputs": {
+        "host": "workflow.inputs.host_id"
+      },
+      "outputs": {
+        "mem_ref": "string"
+      }
+    },
+    {
+      "id": "identity-track",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.detect-breach.outputs.inc_ref"
+      },
+      "outputs": {
+        "id_state": "string"
+      }
+    },
+    {
+      "id": "revoke-tokens",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.identity-track.outputs.id_state"
+      },
+      "outputs": {
+        "rev_ok": "string"
+      }
+    },
+    {
+      "id": "declare-contained",
+      "effect": "simulated",
+      "inputs": {
+        "iso": "steps.isolate-host.outputs.iso_ok",
+        "mem": "steps.capture-memory.outputs.mem_ref",
+        "rev": "steps.revoke-tokens.outputs.rev_ok"
+      },
+      "outputs": {
+        "report_id": "string"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "detect-breach",
+      "to": "endpoint-track"
+    },
+    {
+      "from": "detect-breach",
+      "to": "identity-track"
+    },
+    {
+      "from": "endpoint-track",
+      "to": "isolate-host"
+    },
+    {
+      "from": "endpoint-track",
+      "to": "capture-memory"
+    },
+    {
+      "from": "isolate-host",
+      "to": "declare-contained"
+    },
+    {
+      "from": "capture-memory",
+      "to": "declare-contained"
+    },
+    {
+      "from": "identity-track",
+      "to": "revoke-tokens"
+    },
+    {
+      "from": "revoke-tokens",
+      "to": "declare-contained"
+    }
+  ]
+}

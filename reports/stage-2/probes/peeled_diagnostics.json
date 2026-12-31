@@ -1,0 +1,56 @@
+[
+  [
+    "A01-peel-branched-compensation",
+    {
+      "error": {
+        "code": "invalid_requirements",
+        "message": "compile \"escrow-release-saga\": step reserve-budget requires a single success chain in step order without branches or error routes"
+      }
+    }
+  ],
+  [
+    "A02-peel-cycle-to-initial",
+    {
+      "error": {
+        "code": "invalid_requirements",
+        "message": "compile \"fx-settlement-cycle\": route \"rework-quote-adjust\" to \"fetch-spot-quote\" must be distinct, use known steps and never enter the initial step"
+      }
+    }
+  ],
+  [
+    "A02-peel-cycle-non-initial",
+    {
+      "error": {
+        "code": "invalid_requirements",
+        "message": "compile \"fx-settlement-cycle\": cycle through step fetch-spot-quote"
+      }
+    }
+  ],
+  [
+    "A04-peel-wait-timeout-72h",
+    {
+      "error": {
+        "code": "invalid_requirements",
+        "message": "compile \"clinical-trial-cohort-fanout\": step await-ethics-board wait_timeout \"72h\": signal wait timeout must be between 1s and 1m0s"
+      }
+    }
+  ],
+  [
+    "A05-peel-alt-merge",
+    {
+      "error": {
+        "code": "invalid_requirements",
+        "message": "compile \"catastrophe-reinsurance-settlement\": step compute-cession would introduce a join without a matching unconditional fork"
+      }
+    }
+  ],
+  [
+    "A07-peel-cycle-or-fork",
+    {
+      "error": {
+        "code": "invalid_requirements",
+        "message": "compile \"microgrid-island-recovery\": cycle through step check-phase-angle"
+      }
+    }
+  ]
+]

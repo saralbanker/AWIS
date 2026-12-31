@@ -1,0 +1,41 @@
+schema_version: 1
+id: dsl-rich
+version: 1.0.0
+namespace: probe
+name: Rich DSL
+initial_step: a
+final_steps: [c, fb]
+steps:
+  - id: a
+    name: a
+    type: native
+    handler: h/a
+    fallback: fb
+    retry:
+      attempts: 8
+      backoff: exponential
+      initial_delay: 1s
+      max_delay: 30s
+  - id: b
+    name: b
+    type: signal
+    wait_signal:
+      signal_name: ethics
+      timeout: 24h
+      timeout_action: continue
+  - id: c
+    name: c
+    type: intelligence
+    intelligence:
+      capability: draft
+      model_hint: fast
+      context_budget: 1024
+  - id: fb
+    name: fb
+    type: native
+    handler: h/fb
+transitions:
+  - from: a
+    to: b
+  - from: b
+    to: c

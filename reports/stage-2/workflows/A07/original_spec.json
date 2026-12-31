@@ -1,0 +1,272 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "microgrid-island-recovery",
+  "version": "1.0.0",
+  "name": "Microgrid islanding and resync recovery",
+  "inputs": [
+    "grid_id",
+    "fault_zone"
+  ],
+  "steps": [
+    {
+      "id": "detect-grid-fault",
+      "effect": "pure",
+      "inputs": {
+        "gid": "workflow.inputs.grid_id",
+        "z": "workflow.inputs.fault_zone"
+      },
+      "outputs": {
+        "fault_id": "string"
+      }
+    },
+    {
+      "id": "open-tie-breaker",
+      "effect": "extension",
+      "max_attempts": 3,
+      "compensate": true,
+      "inputs": {
+        "fid": "steps.detect-grid-fault.outputs.fault_id"
+      },
+      "outputs": {
+        "iso_state": "string"
+      }
+    },
+    {
+      "id": "start-battery-inv",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "iso": "steps.open-tie-breaker.outputs.iso_state"
+      },
+      "outputs": {
+        "inv_a": "string"
+      }
+    },
+    {
+      "id": "start-diesel-gen",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "iso": "steps.open-tie-breaker.outputs.iso_state"
+      },
+      "outputs": {
+        "gen_b": "string"
+      }
+    },
+    {
+      "id": "shed-noncritical",
+      "effect": "pure",
+      "inputs": {
+        "iso": "steps.open-tie-breaker.outputs.iso_state"
+      },
+      "outputs": {
+        "shed_ok": "string"
+      }
+    },
+    {
+      "id": "balance-freq",
+      "effect": "pure",
+      "inputs": {
+        "a": "steps.start-battery-inv.outputs.inv_a",
+        "b": "steps.start-diesel-gen.outputs.gen_b",
+        "s": "steps.shed-noncritical.outputs.shed_ok"
+      },
+      "outputs": {
+        "hz_ok": "boolean"
+      }
+    },
+    {
+      "id": "stabilize-voltage",
+      "effect": "pure",
+      "inputs": {
+        "ok": "steps.balance-freq.outputs.hz_ok"
+      },
+      "outputs": {
+        "v_ok": "boolean"
+      }
+    },
+    {
+      "id": "await-utility-clear",
+      "wait_timeout": "10m",
+      "outputs": {
+        "clear_code": "string"
+      }
+    },
+    {
+      "id": "check-phase-angle",
+      "effect": "pure",
+      "inputs": {
+        "c": "steps.await-utility-clear.outputs.clear_code"
+      },
+      "outputs": {
+        "aligned": "boolean"
+      }
+    },
+    {
+      "id": "adjust-phase",
+      "effect": "pure",
+      "inputs": {
+        "a": "steps.check-phase-angle.outputs.aligned"
+      },
+      "outputs": {
+        "adj_note": "string"
+      }
+    },
+    {
+      "id": "close-tie-breaker",
+      "effect": "extension",
+      "inputs": {
+        "ok": "steps.check-phase-angle.outputs.aligned"
+      },
+      "outputs": {
+        "sync_ref": "string"
+      }
+    },
+    {
+      "id": "restore-loads",
+      "effect": "simulated",
+      "inputs": {
+        "s": "steps.close-tie-breaker.outputs.sync_ref"
+      },
+      "outputs": {
+        "load_ref": "string"
+      }
+    },
+    {
+      "id": "ramp-down-diesel",
+      "effect": "simulated",
+      "inputs": {
+        "l": "steps.restore-loads.outputs.load_ref"
+      },
+      "outputs": {
+        "stop_ref": "string"
+      }
+    },
+    {
+      "id": "reset-battery-mode",
+      "effect": "simulated",
+      "inputs": {
+        "r": "steps.ramp-down-diesel.outputs.stop_ref"
+      },
+      "outputs": {
+        "mode_ref": "string"
+      }
+    },
+    {
+      "id": "safe-blackout-hold",
+      "effect": "simulated",
+      "inputs": {
+        "fid": "steps.detect-grid-fault.outputs.fault_id"
+      },
+      "outputs": {
+        "hold_ref": "string"
+      }
+    },
+    {
+      "id": "file-event-report",
+      "effect": "simulated",
+      "inputs": {
+        "m": "steps.reset-battery-mode.outputs.mode_ref"
+      },
+      "outputs": {
+        "report_id": "string"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "detect-grid-fault",
+      "to": "open-tie-breaker"
+    },
+    {
+      "from": "detect-grid-fault",
+      "to": "safe-blackout-hold",
+      "on_error": true
+    },
+    {
+      "from": "open-tie-breaker",
+      "to": "start-battery-inv"
+    },
+    {
+      "from": "open-tie-breaker",
+      "to": "start-diesel-gen"
+    },
+    {
+      "from": "open-tie-breaker",
+      "to": "shed-noncritical"
+    },
+    {
+      "from": "start-battery-inv",
+      "to": "balance-freq"
+    },
+    {
+      "from": "start-diesel-gen",
+      "to": "balance-freq"
+    },
+    {
+      "from": "shed-noncritical",
+      "to": "balance-freq"
+    },
+    {
+      "from": "balance-freq",
+      "to": "stabilize-voltage"
+    },
+    {
+      "from": "stabilize-voltage",
+      "to": "await-utility-clear",
+      "when": {
+        "output": "v_ok",
+        "equals": true
+      }
+    },
+    {
+      "from": "stabilize-voltage",
+      "to": "safe-blackout-hold",
+      "when": {
+        "output": "v_ok",
+        "equals": false
+      }
+    },
+    {
+      "from": "await-utility-clear",
+      "to": "check-phase-angle"
+    },
+    {
+      "from": "check-phase-angle",
+      "to": "close-tie-breaker",
+      "when": {
+        "output": "aligned",
+        "equals": true
+      }
+    },
+    {
+      "from": "check-phase-angle",
+      "to": "adjust-phase",
+      "when": {
+        "output": "aligned",
+        "equals": false
+      }
+    },
+    {
+      "from": "adjust-phase",
+      "to": "check-phase-angle"
+    },
+    {
+      "from": "close-tie-breaker",
+      "to": "restore-loads"
+    },
+    {
+      "from": "restore-loads",
+      "to": "ramp-down-diesel"
+    },
+    {
+      "from": "ramp-down-diesel",
+      "to": "reset-battery-mode"
+    },
+    {
+      "from": "reset-battery-mode",
+      "to": "file-event-report"
+    }
+  ]
+}

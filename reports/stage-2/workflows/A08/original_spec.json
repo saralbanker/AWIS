@@ -1,0 +1,938 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "national-core-cutover",
+  "version": "1.0.0",
+  "name": "National telecom core 6-region cutover",
+  "inputs": [
+    "change_id"
+  ],
+  "steps": [
+    {
+      "id": "open-cutover-window",
+      "effect": "pure",
+      "inputs": {
+        "chg": "workflow.inputs.change_id"
+      },
+      "outputs": {
+        "win_key": "string"
+      }
+    },
+    {
+      "id": "nor-precheck",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.open-cutover-window.outputs.win_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "nor-drain",
+      "effect": "simulated",
+      "inputs": {
+        "ref": "steps.nor-precheck.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "nor-snapshot",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.nor-drain.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "nor-upgrade",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "ref": "steps.nor-snapshot.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "nor-smoke",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.nor-upgrade.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "nor-rebalance",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.nor-smoke.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "nor-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.nor-rebalance.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "nor-commit",
+      "effect": "simulated",
+      "inputs": {
+        "ref": "steps.nor-verify.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "nor-audit",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.nor-commit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "nor-cleanup",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.nor-audit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "sou-precheck",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.open-cutover-window.outputs.win_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "sou-drain",
+      "effect": "simulated",
+      "inputs": {
+        "ref": "steps.sou-precheck.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "sou-snapshot",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.sou-drain.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "sou-upgrade",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "ref": "steps.sou-snapshot.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "sou-smoke",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.sou-upgrade.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "sou-rebalance",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.sou-smoke.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "sou-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.sou-rebalance.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "sou-commit",
+      "effect": "simulated",
+      "inputs": {
+        "ref": "steps.sou-verify.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "sou-audit",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.sou-commit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "sou-cleanup",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.sou-audit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "eas-precheck",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.open-cutover-window.outputs.win_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "eas-drain",
+      "effect": "simulated",
+      "inputs": {
+        "ref": "steps.eas-precheck.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "eas-snapshot",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.eas-drain.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "eas-upgrade",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "ref": "steps.eas-snapshot.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "eas-smoke",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.eas-upgrade.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "eas-rebalance",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.eas-smoke.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "eas-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.eas-rebalance.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "eas-commit",
+      "effect": "simulated",
+      "inputs": {
+        "ref": "steps.eas-verify.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "eas-audit",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.eas-commit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "eas-cleanup",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.eas-audit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "wes-precheck",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.open-cutover-window.outputs.win_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "wes-drain",
+      "effect": "simulated",
+      "inputs": {
+        "ref": "steps.wes-precheck.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "wes-snapshot",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.wes-drain.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "wes-upgrade",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "ref": "steps.wes-snapshot.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "wes-smoke",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.wes-upgrade.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "wes-rebalance",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.wes-smoke.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "wes-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.wes-rebalance.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "wes-commit",
+      "effect": "simulated",
+      "inputs": {
+        "ref": "steps.wes-verify.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "wes-audit",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.wes-commit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "wes-cleanup",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.wes-audit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "cen-precheck",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.open-cutover-window.outputs.win_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "cen-drain",
+      "effect": "simulated",
+      "inputs": {
+        "ref": "steps.cen-precheck.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "cen-snapshot",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.cen-drain.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "cen-upgrade",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "ref": "steps.cen-snapshot.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "cen-smoke",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.cen-upgrade.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "cen-rebalance",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.cen-smoke.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "cen-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.cen-rebalance.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "cen-commit",
+      "effect": "simulated",
+      "inputs": {
+        "ref": "steps.cen-verify.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "cen-audit",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.cen-commit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "cen-cleanup",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.cen-audit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "met-precheck",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.open-cutover-window.outputs.win_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "met-drain",
+      "effect": "simulated",
+      "inputs": {
+        "ref": "steps.met-precheck.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "met-snapshot",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.met-drain.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "met-upgrade",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "ref": "steps.met-snapshot.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "met-smoke",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.met-upgrade.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "met-rebalance",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.met-smoke.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "met-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.met-rebalance.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "met-commit",
+      "effect": "simulated",
+      "inputs": {
+        "ref": "steps.met-verify.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "met-audit",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.met-commit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "met-cleanup",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.met-audit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "cross-region-quorum",
+      "effect": "pure",
+      "inputs": {
+        "r0": "steps.nor-cleanup.outputs.out",
+        "r1": "steps.sou-cleanup.outputs.out",
+        "r2": "steps.eas-cleanup.outputs.out",
+        "r3": "steps.wes-cleanup.outputs.out",
+        "r4": "steps.cen-cleanup.outputs.out",
+        "r5": "steps.met-cleanup.outputs.out"
+      },
+      "outputs": {
+        "ok": "boolean"
+      }
+    },
+    {
+      "id": "await-noc-signoff",
+      "wait_timeout": "24h",
+      "outputs": {
+        "noc_lead": "string"
+      }
+    },
+    {
+      "id": "close-cutover",
+      "effect": "simulated",
+      "inputs": {
+        "lead": "steps.await-noc-signoff.outputs.noc_lead"
+      },
+      "outputs": {
+        "close_ref": "string"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "open-cutover-window",
+      "to": "nor-precheck"
+    },
+    {
+      "from": "nor-precheck",
+      "to": "nor-drain"
+    },
+    {
+      "from": "nor-drain",
+      "to": "nor-snapshot"
+    },
+    {
+      "from": "nor-snapshot",
+      "to": "nor-upgrade"
+    },
+    {
+      "from": "nor-upgrade",
+      "to": "nor-smoke"
+    },
+    {
+      "from": "nor-smoke",
+      "to": "nor-rebalance"
+    },
+    {
+      "from": "nor-rebalance",
+      "to": "nor-verify"
+    },
+    {
+      "from": "nor-verify",
+      "to": "nor-commit"
+    },
+    {
+      "from": "nor-commit",
+      "to": "nor-audit"
+    },
+    {
+      "from": "nor-audit",
+      "to": "nor-cleanup"
+    },
+    {
+      "from": "open-cutover-window",
+      "to": "sou-precheck"
+    },
+    {
+      "from": "sou-precheck",
+      "to": "sou-drain"
+    },
+    {
+      "from": "sou-drain",
+      "to": "sou-snapshot"
+    },
+    {
+      "from": "sou-snapshot",
+      "to": "sou-upgrade"
+    },
+    {
+      "from": "sou-upgrade",
+      "to": "sou-smoke"
+    },
+    {
+      "from": "sou-smoke",
+      "to": "sou-rebalance"
+    },
+    {
+      "from": "sou-rebalance",
+      "to": "sou-verify"
+    },
+    {
+      "from": "sou-verify",
+      "to": "sou-commit"
+    },
+    {
+      "from": "sou-commit",
+      "to": "sou-audit"
+    },
+    {
+      "from": "sou-audit",
+      "to": "sou-cleanup"
+    },
+    {
+      "from": "open-cutover-window",
+      "to": "eas-precheck"
+    },
+    {
+      "from": "eas-precheck",
+      "to": "eas-drain"
+    },
+    {
+      "from": "eas-drain",
+      "to": "eas-snapshot"
+    },
+    {
+      "from": "eas-snapshot",
+      "to": "eas-upgrade"
+    },
+    {
+      "from": "eas-upgrade",
+      "to": "eas-smoke"
+    },
+    {
+      "from": "eas-smoke",
+      "to": "eas-rebalance"
+    },
+    {
+      "from": "eas-rebalance",
+      "to": "eas-verify"
+    },
+    {
+      "from": "eas-verify",
+      "to": "eas-commit"
+    },
+    {
+      "from": "eas-commit",
+      "to": "eas-audit"
+    },
+    {
+      "from": "eas-audit",
+      "to": "eas-cleanup"
+    },
+    {
+      "from": "open-cutover-window",
+      "to": "wes-precheck"
+    },
+    {
+      "from": "wes-precheck",
+      "to": "wes-drain"
+    },
+    {
+      "from": "wes-drain",
+      "to": "wes-snapshot"
+    },
+    {
+      "from": "wes-snapshot",
+      "to": "wes-upgrade"
+    },
+    {
+      "from": "wes-upgrade",
+      "to": "wes-smoke"
+    },
+    {
+      "from": "wes-smoke",
+      "to": "wes-rebalance"
+    },
+    {
+      "from": "wes-rebalance",
+      "to": "wes-verify"
+    },
+    {
+      "from": "wes-verify",
+      "to": "wes-commit"
+    },
+    {
+      "from": "wes-commit",
+      "to": "wes-audit"
+    },
+    {
+      "from": "wes-audit",
+      "to": "wes-cleanup"
+    },
+    {
+      "from": "open-cutover-window",
+      "to": "cen-precheck"
+    },
+    {
+      "from": "cen-precheck",
+      "to": "cen-drain"
+    },
+    {
+      "from": "cen-drain",
+      "to": "cen-snapshot"
+    },
+    {
+      "from": "cen-snapshot",
+      "to": "cen-upgrade"
+    },
+    {
+      "from": "cen-upgrade",
+      "to": "cen-smoke"
+    },
+    {
+      "from": "cen-smoke",
+      "to": "cen-rebalance"
+    },
+    {
+      "from": "cen-rebalance",
+      "to": "cen-verify"
+    },
+    {
+      "from": "cen-verify",
+      "to": "cen-commit"
+    },
+    {
+      "from": "cen-commit",
+      "to": "cen-audit"
+    },
+    {
+      "from": "cen-audit",
+      "to": "cen-cleanup"
+    },
+    {
+      "from": "open-cutover-window",
+      "to": "met-precheck"
+    },
+    {
+      "from": "met-precheck",
+      "to": "met-drain"
+    },
+    {
+      "from": "met-drain",
+      "to": "met-snapshot"
+    },
+    {
+      "from": "met-snapshot",
+      "to": "met-upgrade"
+    },
+    {
+      "from": "met-upgrade",
+      "to": "met-smoke"
+    },
+    {
+      "from": "met-smoke",
+      "to": "met-rebalance"
+    },
+    {
+      "from": "met-rebalance",
+      "to": "met-verify"
+    },
+    {
+      "from": "met-verify",
+      "to": "met-commit"
+    },
+    {
+      "from": "met-commit",
+      "to": "met-audit"
+    },
+    {
+      "from": "met-audit",
+      "to": "met-cleanup"
+    },
+    {
+      "from": "nor-cleanup",
+      "to": "cross-region-quorum"
+    },
+    {
+      "from": "sou-cleanup",
+      "to": "cross-region-quorum"
+    },
+    {
+      "from": "eas-cleanup",
+      "to": "cross-region-quorum"
+    },
+    {
+      "from": "wes-cleanup",
+      "to": "cross-region-quorum"
+    },
+    {
+      "from": "cen-cleanup",
+      "to": "cross-region-quorum"
+    },
+    {
+      "from": "met-cleanup",
+      "to": "cross-region-quorum"
+    },
+    {
+      "from": "cross-region-quorum",
+      "to": "await-noc-signoff",
+      "when": {
+        "output": "ok",
+        "equals": true
+      }
+    },
+    {
+      "from": "await-noc-signoff",
+      "to": "close-cutover"
+    }
+  ]
+}

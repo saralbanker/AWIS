@@ -1,0 +1,12 @@
+flowchart LR
+    detect_breach["detect-breach"]
+    isolate_host["isolate-host"]
+    capture_memory["capture-memory"]
+    revoke_tokens["revoke-tokens"]
+    declare_contained["declare-contained"]
+    detect_breach --> isolate_host
+    detect_breach --> capture_memory
+    detect_breach --> revoke_tokens
+    isolate_host --> declare_contained
+    capture_memory --> declare_contained
+    revoke_tokens --> declare_contained

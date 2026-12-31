@@ -1,0 +1,204 @@
+{
+  "cases": [
+    {
+      "name": "dense-4x2-parallel-repair",
+      "inputs": {
+        "bridge_id": "BR-404",
+        "inspection_code": "ANN-26"
+      },
+      "signals": {
+        "await-engineer-review": {
+          "eng_id": "PE-12"
+        }
+      },
+      "adapters": {
+        "intake-ticket": {
+          "outputs": {
+            "ticket_key": "TK-404"
+          }
+        },
+        "escalate-emergency": {
+          "outputs": {
+            "esc_id": "UNUSED"
+          }
+        },
+        "verify-permit": {
+          "outputs": {
+            "permit_ref": "PM-404"
+          }
+        },
+        "scan-deck": {
+          "delay_ms": 80,
+          "outputs": {
+            "deck_raw": "ok"
+          }
+        },
+        "score-deck": {
+          "delay_ms": 80,
+          "outputs": {
+            "deck_score": "8"
+          }
+        },
+        "scan-piers": {
+          "delay_ms": 80,
+          "outputs": {
+            "pier_raw": "ok"
+          }
+        },
+        "score-piers": {
+          "delay_ms": 80,
+          "outputs": {
+            "pier_score": "7"
+          }
+        },
+        "scan-cables": {
+          "delay_ms": 80,
+          "outputs": {
+            "cable_raw": "ok"
+          }
+        },
+        "score-cables": {
+          "delay_ms": 80,
+          "outputs": {
+            "cable_score": "9"
+          }
+        },
+        "scan-bearings": {
+          "delay_ms": 80,
+          "outputs": {
+            "bear_raw": "ok"
+          }
+        },
+        "score-bearings": {
+          "delay_ms": 80,
+          "outputs": {
+            "bear_score": "8"
+          }
+        },
+        "score-structural-risk": {
+          "outputs": {
+            "close": false,
+            "risk_note": "moderate"
+          }
+        },
+        "issue-closure-order": {
+          "outputs": {
+            "closure_id": "UNUSED"
+          }
+        },
+        "schedule-repair": {
+          "outputs": {
+            "work_order": "WO-404"
+          }
+        },
+        "archive-report": {
+          "outputs": {
+            "archive_ref": "ARC-404"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "min_parallel": 4,
+        "outputs": {
+          "archive-report": {
+            "archive_ref": "ARC-404"
+          }
+        }
+      }
+    },
+    {
+      "name": "critical-risk-closure",
+      "inputs": {
+        "bridge_id": "BR-911",
+        "inspection_code": "URG-26"
+      },
+      "adapters": {
+        "intake-ticket": {
+          "outputs": {
+            "ticket_key": "TK-911"
+          }
+        },
+        "escalate-emergency": {
+          "outputs": {
+            "esc_id": "UNUSED"
+          }
+        },
+        "verify-permit": {
+          "outputs": {
+            "permit_ref": "PM-911"
+          }
+        },
+        "scan-deck": {
+          "outputs": {
+            "deck_raw": "crack"
+          }
+        },
+        "score-deck": {
+          "outputs": {
+            "deck_score": "2"
+          }
+        },
+        "scan-piers": {
+          "outputs": {
+            "pier_raw": "scour"
+          }
+        },
+        "score-piers": {
+          "outputs": {
+            "pier_score": "1"
+          }
+        },
+        "scan-cables": {
+          "outputs": {
+            "cable_raw": "rust"
+          }
+        },
+        "score-cables": {
+          "outputs": {
+            "cable_score": "3"
+          }
+        },
+        "scan-bearings": {
+          "outputs": {
+            "bear_raw": "seized"
+          }
+        },
+        "score-bearings": {
+          "outputs": {
+            "bear_score": "2"
+          }
+        },
+        "score-structural-risk": {
+          "outputs": {
+            "close": true,
+            "risk_note": "critical"
+          }
+        },
+        "issue-closure-order": {
+          "outputs": {
+            "closure_id": "CLS-911"
+          }
+        },
+        "schedule-repair": {
+          "outputs": {
+            "work_order": "x"
+          }
+        },
+        "archive-report": {
+          "outputs": {
+            "archive_ref": "x"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "issue-closure-order": {
+            "closure_id": "CLS-911"
+          }
+        }
+      }
+    }
+  ]
+}

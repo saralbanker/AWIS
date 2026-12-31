@@ -1,0 +1,247 @@
+{
+  "cases": [
+    {
+      "name": "covered-restart-at-wait-approved",
+      "inputs": {
+        "claim_id": "CLM-1",
+        "policy_id": "POL-9",
+        "amount_label": "1500"
+      },
+      "restart_at_wait": "await-adjuster-signoff",
+      "signals": {
+        "await-adjuster-signoff": {
+          "adjuster": "N. Nair",
+          "approved": true
+        }
+      },
+      "adapters": {
+        "validate-claim": {
+          "outputs": {
+            "claim_ref": "CR-1"
+          }
+        },
+        "malformed-claim-reject": {
+          "outputs": {
+            "rejection_code": "UNUSED"
+          }
+        },
+        "assess-policy": {
+          "outputs": {
+            "covered": true,
+            "limit_note": "cap-5000"
+          }
+        },
+        "deny-claim": {
+          "outputs": {
+            "denial_ref": "UNUSED"
+          }
+        },
+        "estimate-loss": {
+          "fail_attempts": 1,
+          "outputs": {
+            "estimate": "1400"
+          }
+        },
+        "approve-payout": {
+          "inputs": {
+            "claim_ref": "CR-1",
+            "estimate": "1400",
+            "adjuster": "N. Nair",
+            "approved": true
+          },
+          "outputs": {
+            "payout_ref": "PAY-1"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "approve-payout": {
+            "payout_ref": "PAY-1"
+          }
+        },
+        "events": [
+          {
+            "type": "StepFailed",
+            "step": "estimate-loss",
+            "attempt": 1
+          },
+          {
+            "type": "StepCompleted",
+            "step": "estimate-loss",
+            "attempt": 2
+          },
+          {
+            "type": "StepCompleted",
+            "step": "await-adjuster-signoff"
+          },
+          {
+            "type": "WorkflowCompleted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "not-covered-denied",
+      "inputs": {
+        "claim_id": "CLM-2",
+        "policy_id": "POL-9",
+        "amount_label": "99000"
+      },
+      "adapters": {
+        "validate-claim": {
+          "outputs": {
+            "claim_ref": "CR-2"
+          }
+        },
+        "malformed-claim-reject": {
+          "outputs": {
+            "rejection_code": "UNUSED"
+          }
+        },
+        "assess-policy": {
+          "outputs": {
+            "covered": false,
+            "limit_note": "exceeds-cap"
+          }
+        },
+        "deny-claim": {
+          "outputs": {
+            "denial_ref": "DEN-2"
+          }
+        },
+        "estimate-loss": {
+          "outputs": {
+            "estimate": "x"
+          }
+        },
+        "approve-payout": {
+          "outputs": {
+            "payout_ref": "x"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "deny-claim": {
+            "denial_ref": "DEN-2"
+          }
+        }
+      }
+    },
+    {
+      "name": "validation-on-error-routes-terminal",
+      "inputs": {
+        "claim_id": "BAD",
+        "policy_id": "POL-9",
+        "amount_label": "100"
+      },
+      "adapters": {
+        "validate-claim": {
+          "fail_attempts": 1,
+          "outputs": {
+            "claim_ref": "x"
+          }
+        },
+        "malformed-claim-reject": {
+          "inputs": {
+            "claim_id": "BAD"
+          },
+          "outputs": {
+            "rejection_code": "ERR-FMT"
+          }
+        },
+        "assess-policy": {
+          "outputs": {
+            "covered": false,
+            "limit_note": "x"
+          }
+        },
+        "deny-claim": {
+          "outputs": {
+            "denial_ref": "x"
+          }
+        },
+        "estimate-loss": {
+          "outputs": {
+            "estimate": "x"
+          }
+        },
+        "approve-payout": {
+          "outputs": {
+            "payout_ref": "x"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "malformed-claim-reject": {
+            "rejection_code": "ERR-FMT"
+          }
+        },
+        "events": [
+          {
+            "type": "StepFailed",
+            "step": "validate-claim"
+          },
+          {
+            "type": "StepCompleted",
+            "step": "malformed-claim-reject"
+          }
+        ]
+      }
+    },
+    {
+      "name": "signal-timeout-fails",
+      "inputs": {
+        "claim_id": "CLM-TO",
+        "policy_id": "POL-9",
+        "amount_label": "100"
+      },
+      "adapters": {
+        "validate-claim": {
+          "outputs": {
+            "claim_ref": "CR-TO"
+          }
+        },
+        "malformed-claim-reject": {
+          "outputs": {
+            "rejection_code": "x"
+          }
+        },
+        "assess-policy": {
+          "outputs": {
+            "covered": true,
+            "limit_note": "ok"
+          }
+        },
+        "deny-claim": {
+          "outputs": {
+            "denial_ref": "x"
+          }
+        },
+        "estimate-loss": {
+          "outputs": {
+            "estimate": "100"
+          }
+        },
+        "approve-payout": {
+          "outputs": {
+            "payout_ref": "x"
+          }
+        }
+      },
+      "expect": {
+        "status": "failed",
+        "events": [
+          {
+            "type": "WorkflowFailed"
+          }
+        ]
+      }
+    }
+  ]
+}

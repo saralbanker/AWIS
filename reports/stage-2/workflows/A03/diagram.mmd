@@ -1,0 +1,16 @@
+flowchart LR
+    detect_breach["detect-breach"]
+    endpoint_track["endpoint-track"]
+    isolate_host["isolate-host"]
+    capture_memory["capture-memory"]
+    identity_track["identity-track"]
+    revoke_tokens["revoke-tokens"]
+    declare_contained["declare-contained"]
+    detect_breach --> endpoint_track
+    detect_breach --> identity_track
+    endpoint_track --> isolate_host
+    endpoint_track --> capture_memory
+    isolate_host --> declare_contained
+    capture_memory --> declare_contained
+    identity_track --> revoke_tokens
+    revoke_tokens --> declare_contained

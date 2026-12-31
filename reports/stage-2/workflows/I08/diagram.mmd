@@ -1,0 +1,35 @@
+flowchart LR
+    intake_ticket["intake-ticket"]
+    escalate_emergency["escalate-emergency"]
+    verify_permit["verify-permit"]
+    scan_deck["scan-deck"]
+    score_deck["score-deck"]
+    scan_piers["scan-piers"]
+    score_piers["score-piers"]
+    scan_cables["scan-cables"]
+    score_cables["score-cables"]
+    scan_bearings["scan-bearings"]
+    score_bearings["score-bearings"]
+    score_structural_risk["score-structural-risk"]
+    issue_closure_order["issue-closure-order"]
+    await_engineer_review(["await-engineer-review (wait 2s)"])
+    schedule_repair["schedule-repair"]
+    archive_report["archive-report"]
+    intake_ticket --> verify_permit
+    intake_ticket -.->|on_error| escalate_emergency
+    verify_permit --> scan_deck
+    verify_permit --> scan_piers
+    verify_permit --> scan_cables
+    verify_permit --> scan_bearings
+    scan_deck --> score_deck
+    scan_piers --> score_piers
+    scan_cables --> score_cables
+    scan_bearings --> score_bearings
+    score_deck --> score_structural_risk
+    score_piers --> score_structural_risk
+    score_cables --> score_structural_risk
+    score_bearings --> score_structural_risk
+    score_structural_risk -->|"close==true"| issue_closure_order
+    score_structural_risk -->|"close==false"| await_engineer_review
+    await_engineer_review --> schedule_repair
+    schedule_repair --> archive_report

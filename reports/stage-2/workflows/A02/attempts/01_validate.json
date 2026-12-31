@@ -1,0 +1,15 @@
+{
+  "attempt": 1,
+  "stage": "awis_validate",
+  "is_error": true,
+  "elapsed_ms": 0.83,
+  "req_bytes": 1662,
+  "resp_bytes": 505,
+  "response": {
+    "error": {
+      "code": "invalid_requirements",
+      "message": "compile \"fx-settlement-cycle\": step fetch-spot-quote requires 1\u20135 total attempts and pure behavior for retries, got 3 with extension"
+    }
+  },
+  "spec_sha256": "62d910c98642217bb0cef0bb89f59c42d1eb6ab5cb68ce960f35b8544df68e4a"
+}

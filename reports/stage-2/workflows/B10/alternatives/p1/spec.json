@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "clinic-intake-part-one",
+  "version": "1.0.0",
+  "name": "Clinic intake part 1 (registration)",
+  "inputs": [
+    "patient_ref"
+  ],
+  "steps": [
+    {
+      "id": "register-patient",
+      "effect": "pure",
+      "inputs": {
+        "patient_ref": "workflow.inputs.patient_ref"
+      },
+      "outputs": {
+        "out_0": "string"
+      }
+    },
+    {
+      "id": "verify-photo-id",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.register-patient.outputs.out_0"
+      },
+      "outputs": {
+        "out_1": "string"
+      }
+    },
+    {
+      "id": "capture-demographics",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.verify-photo-id.outputs.out_1"
+      },
+      "outputs": {
+        "out_2": "string"
+      }
+    },
+    {
+      "id": "normalize-address",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.capture-demographics.outputs.out_2"
+      },
+      "outputs": {
+        "out_3": "string"
+      }
+    },
+    {
+      "id": "record-emergency-contact",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.normalize-address.outputs.out_3"
+      },
+      "outputs": {
+        "out_4": "string"
+      }
+    },
+    {
+      "id": "check-insurance-card",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.record-emergency-contact.outputs.out_4"
+      },
+      "outputs": {
+        "out_5": "string"
+      }
+    },
+    {
+      "id": "verify-member-number",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.check-insurance-card.outputs.out_5"
+      },
+      "outputs": {
+        "out_6": "string"
+      }
+    },
+    {
+      "id": "fetch-payer-code",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.verify-member-number.outputs.out_6"
+      },
+      "outputs": {
+        "out_7": "string"
+      }
+    },
+    {
+      "id": "confirm-copay-tier",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.fetch-payer-code.outputs.out_7"
+      },
+      "outputs": {
+        "out_8": "string"
+      }
+    },
+    {
+      "id": "capture-referral-ref",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.confirm-copay-tier.outputs.out_8"
+      },
+      "outputs": {
+        "out_9": "string"
+      }
+    },
+    {
+      "id": "record-primary-physician",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.capture-referral-ref.outputs.out_9"
+      },
+      "outputs": {
+        "out_10": "string"
+      }
+    },
+    {
+      "id": "assign-mrn-tag",
+      "effect": "pure",
+      "inputs": {
+        "prev": "steps.record-primary-physician.outputs.out_10"
+      },
+      "outputs": {
+        "out_11": "string"
+      }
+    }
+  ]
+}

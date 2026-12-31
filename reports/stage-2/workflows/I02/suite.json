@@ -1,0 +1,151 @@
+{
+  "cases": [
+    {
+      "name": "parallel-enrichment-overlap",
+      "inputs": {
+        "alert_id": "AL-90",
+        "src_ip": "198.51.100.7",
+        "file_hash": "abc123"
+      },
+      "adapters": {
+        "ingest-alert": {
+          "outputs": {
+            "normalized_id": "AL-90-N"
+          }
+        },
+        "enrich-ip": {
+          "delay_ms": 120,
+          "outputs": {
+            "ip_rep": "tor-exit"
+          }
+        },
+        "check-hash": {
+          "delay_ms": 120,
+          "outputs": {
+            "hash_verdict": "suspicious"
+          }
+        },
+        "classify-severity": {
+          "inputs": {
+            "ip_rep": "tor-exit",
+            "hash_verdict": "suspicious"
+          },
+          "outputs": {
+            "severity": "high"
+          }
+        },
+        "dispatch-ticket": {
+          "inputs": {
+            "alert": "AL-90-N",
+            "severity": "high"
+          },
+          "outputs": {
+            "ticket_id": "SOC-90"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "min_parallel": 2,
+        "outputs": {
+          "dispatch-ticket": {
+            "ticket_id": "SOC-90"
+          }
+        }
+      }
+    },
+    {
+      "name": "ip-enrich-retry-recovers",
+      "inputs": {
+        "alert_id": "AL-91",
+        "src_ip": "203.0.113.5",
+        "file_hash": "def456"
+      },
+      "adapters": {
+        "ingest-alert": {
+          "outputs": {
+            "normalized_id": "AL-91-N"
+          }
+        },
+        "enrich-ip": {
+          "fail_attempts": 1,
+          "outputs": {
+            "ip_rep": "clean"
+          }
+        },
+        "check-hash": {
+          "outputs": {
+            "hash_verdict": "clean"
+          }
+        },
+        "classify-severity": {
+          "outputs": {
+            "severity": "low"
+          }
+        },
+        "dispatch-ticket": {
+          "outputs": {
+            "ticket_id": "SOC-91"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "events": [
+          {
+            "type": "StepFailed",
+            "step": "enrich-ip",
+            "attempt": 1
+          },
+          {
+            "type": "StepCompleted",
+            "step": "enrich-ip",
+            "attempt": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "concurrent-8-alerts",
+      "inputs": {
+        "alert_id": "AL-CONC",
+        "src_ip": "192.0.2.9",
+        "file_hash": "fff"
+      },
+      "instances": 8,
+      "adapters": {
+        "ingest-alert": {
+          "outputs": {
+            "normalized_id": "N"
+          }
+        },
+        "enrich-ip": {
+          "delay_ms": 30,
+          "outputs": {
+            "ip_rep": "ok"
+          }
+        },
+        "check-hash": {
+          "delay_ms": 30,
+          "outputs": {
+            "hash_verdict": "ok"
+          }
+        },
+        "classify-severity": {
+          "outputs": {
+            "severity": "info"
+          }
+        },
+        "dispatch-ticket": {
+          "outputs": {
+            "ticket_id": "SOC-C"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "min_parallel": 2
+      }
+    }
+  ]
+}

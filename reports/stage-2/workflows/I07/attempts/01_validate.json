@@ -1,0 +1,41 @@
+{
+  "attempt": 1,
+  "stage": "awis_validate",
+  "is_error": false,
+  "elapsed_ms": 9.209,
+  "req_bytes": 3779,
+  "resp_bytes": 2636,
+  "response": {
+    "artifact_sha256": {
+      "README.md": "208e89a33969e24369d85fb881d98fec645d05329ba5cfeed8fc42b4614a91dc",
+      "bindings_gen.go": "ac6207b83d1b380a69b8c7dcec43b40c3ade2ccfa1bdb3ad3133ae7d7c4eeb35",
+      "compile_gen_test.go": "4efe7a4e6340545ceb28ebd4e12f36c40534a82efb5e82bdf6e51e6b9c5362bb",
+      "contracts_gen.go": "2712fff8a84e8c48690b5dba860411167590e7776ead45e90cb36a8de0f19b72",
+      "host_gen.go": "8c4fa694754e446afdef80417d894f83abe2112f4c92eafcdd0cd2542b8d9c19",
+      "qualification.json": "6901e85c0ab1fd4010e491132064bf80a0754f4486579dbdb6bc16a1564da8f3",
+      "workflow.intent.yaml": "e47fc26257f931814dbd522a9a90a1ac4b6c2cad6f278408eff598e1c03514f0"
+    },
+    "bundle": "",
+    "specification_ref": "ref:RBNGXHIKEMZLFNJCMQSXWU2TWK",
+    "status": {
+      "requirements": "valid",
+      "graph": "valid",
+      "render": "passed",
+      "integrity": "unchecked",
+      "build": "not_run",
+      "application_acceptance": "not_run",
+      "host_readiness": "unchecked",
+      "retained_compatibility": "unchecked",
+      "recovery": "unchecked"
+    },
+    "workflow": {
+      "profile": "experimental-go-application-v2",
+      "namespace": "campaign",
+      "id": "grid-dispatch-schedule",
+      "version": "1.0.0",
+      "requirements_sha256": "32ce79741400c3b7d4e701ae0835cfd58d875299b68dd66261b0171e171f5b75",
+      "workflow_sha256": "8ccb599b5f69ba2e8d4f3f55798d86c2d7dae214f382476b4499f6c27c9aa529"
+    }
+  },
+  "spec_sha256": "32ce79741400c3b7d4e701ae0835cfd58d875299b68dd66261b0171e171f5b75"
+}

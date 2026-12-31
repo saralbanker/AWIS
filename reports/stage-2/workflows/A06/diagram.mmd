@@ -1,0 +1,33 @@
+flowchart LR
+    load_ephemeris["load-ephemeris"]
+    verify_fuel_margin["verify-fuel-margin"]
+    gs_goldstone["gs-goldstone"]
+    gs_madrid["gs-madrid"]
+    gs_canberra["gs-canberra"]
+    gs_svalbard["gs-svalbard"]
+    gs_bangalore["gs-bangalore"]
+    quorum_telemetry["quorum-telemetry"]
+    arm_thrusters["arm-thrusters [comp]"]
+    execute_burn["execute-burn"]
+    verify_orbit["verify-orbit"]
+    enter_safe_mode["enter-safe-mode"]
+    recovery_burn["recovery-burn"]
+    log_maneuver["log-maneuver"]
+    load_ephemeris --> verify_fuel_margin
+    verify_fuel_margin --> gs_goldstone
+    verify_fuel_margin --> gs_madrid
+    verify_fuel_margin --> gs_canberra
+    verify_fuel_margin --> gs_svalbard
+    verify_fuel_margin --> gs_bangalore
+    gs_goldstone --> quorum_telemetry
+    gs_madrid --> quorum_telemetry
+    gs_canberra --> quorum_telemetry
+    gs_svalbard --> quorum_telemetry
+    gs_bangalore --> quorum_telemetry
+    quorum_telemetry -->|"locked==true"| arm_thrusters
+    quorum_telemetry -->|"locked==false"| enter_safe_mode
+    arm_thrusters --> execute_burn
+    execute_burn --> verify_orbit
+    verify_orbit -->|"orbit_ok==true"| log_maneuver
+    verify_orbit -->|"orbit_ok==false"| enter_safe_mode
+    enter_safe_mode --> recovery_burn

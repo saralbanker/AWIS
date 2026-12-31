@@ -1,0 +1,18 @@
+flowchart LR
+    checkout_tag["checkout-tag"]
+    unit_suite["unit-suite"]
+    lint_scan["lint-scan"]
+    license_audit["license-audit"]
+    aggregate_gate["aggregate-gate"]
+    promote_release["promote-release"]
+    block_release["block-release"]
+    checkout_failed["checkout-failed"]
+    checkout_tag --> unit_suite
+    checkout_tag --> lint_scan
+    checkout_tag --> license_audit
+    checkout_tag -.->|on_error| checkout_failed
+    unit_suite --> aggregate_gate
+    lint_scan --> aggregate_gate
+    license_audit --> aggregate_gate
+    aggregate_gate -->|"passed==true"| promote_release
+    aggregate_gate -->|"passed==false"| block_release

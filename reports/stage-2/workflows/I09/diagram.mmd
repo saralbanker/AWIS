@@ -1,0 +1,67 @@
+flowchart LR
+    declare_incident["declare-incident"]
+    north_assess["north-assess"]
+    north_clear_route["north-clear-route"]
+    north_stage_supplies["north-stage-supplies"]
+    north_open_shelter["north-open-shelter"]
+    north_assign_medics["north-assign-medics"]
+    north_verify_comms["north-verify-comms"]
+    north_report_headcount["north-report-headcount"]
+    south_assess["south-assess"]
+    south_clear_route["south-clear-route"]
+    south_stage_supplies["south-stage-supplies"]
+    south_open_shelter["south-open-shelter"]
+    south_assign_medics["south-assign-medics"]
+    south_verify_comms["south-verify-comms"]
+    south_report_headcount["south-report-headcount"]
+    east_assess["east-assess"]
+    east_clear_route["east-clear-route"]
+    east_stage_supplies["east-stage-supplies"]
+    east_open_shelter["east-open-shelter"]
+    east_assign_medics["east-assign-medics"]
+    east_verify_comms["east-verify-comms"]
+    east_report_headcount["east-report-headcount"]
+    west_assess["west-assess"]
+    west_clear_route["west-clear-route"]
+    west_stage_supplies["west-stage-supplies"]
+    west_open_shelter["west-open-shelter"]
+    west_assign_medics["west-assign-medics"]
+    west_verify_comms["west-verify-comms"]
+    west_report_headcount["west-report-headcount"]
+    aggregate_readiness["aggregate-readiness"]
+    publish_briefing["publish-briefing"]
+    activate_mutual_aid["activate-mutual-aid"]
+    declare_incident --> north_assess
+    north_assess --> north_clear_route
+    north_clear_route --> north_stage_supplies
+    north_stage_supplies --> north_open_shelter
+    north_open_shelter --> north_assign_medics
+    north_assign_medics --> north_verify_comms
+    north_verify_comms --> north_report_headcount
+    declare_incident --> south_assess
+    south_assess --> south_clear_route
+    south_clear_route --> south_stage_supplies
+    south_stage_supplies --> south_open_shelter
+    south_open_shelter --> south_assign_medics
+    south_assign_medics --> south_verify_comms
+    south_verify_comms --> south_report_headcount
+    declare_incident --> east_assess
+    east_assess --> east_clear_route
+    east_clear_route --> east_stage_supplies
+    east_stage_supplies --> east_open_shelter
+    east_open_shelter --> east_assign_medics
+    east_assign_medics --> east_verify_comms
+    east_verify_comms --> east_report_headcount
+    declare_incident --> west_assess
+    west_assess --> west_clear_route
+    west_clear_route --> west_stage_supplies
+    west_stage_supplies --> west_open_shelter
+    west_open_shelter --> west_assign_medics
+    west_assign_medics --> west_verify_comms
+    west_verify_comms --> west_report_headcount
+    north_report_headcount --> aggregate_readiness
+    south_report_headcount --> aggregate_readiness
+    east_report_headcount --> aggregate_readiness
+    west_report_headcount --> aggregate_readiness
+    aggregate_readiness -->|"all_ready==true"| publish_briefing
+    aggregate_readiness -->|"all_ready==false"| activate_mutual_aid

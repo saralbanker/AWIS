@@ -1,0 +1,24 @@
+flowchart LR
+    register_patient["register-patient"]
+    verify_photo_id["verify-photo-id"]
+    capture_demographics["capture-demographics"]
+    normalize_address["normalize-address"]
+    record_emergency_contact["record-emergency-contact"]
+    check_insurance_card["check-insurance-card"]
+    verify_member_number["verify-member-number"]
+    fetch_payer_code["fetch-payer-code"]
+    confirm_copay_tier["confirm-copay-tier"]
+    capture_referral_ref["capture-referral-ref"]
+    record_primary_physician["record-primary-physician"]
+    assign_mrn_tag["assign-mrn-tag"]
+    register_patient --> verify_photo_id
+    verify_photo_id --> capture_demographics
+    capture_demographics --> normalize_address
+    normalize_address --> record_emergency_contact
+    record_emergency_contact --> check_insurance_card
+    check_insurance_card --> verify_member_number
+    verify_member_number --> fetch_payer_code
+    fetch_payer_code --> confirm_copay_tier
+    confirm_copay_tier --> capture_referral_ref
+    capture_referral_ref --> record_primary_physician
+    record_primary_physician --> assign_mrn_tag

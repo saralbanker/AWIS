@@ -1,0 +1,735 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "launch-readiness-checklist",
+  "version": "1.0.0",
+  "name": "Orbital launch readiness 5-subsystem poll",
+  "inputs": [
+    "mission_id"
+  ],
+  "steps": [
+    {
+      "id": "open-countdown",
+      "effect": "pure",
+      "inputs": {
+        "mission": "workflow.inputs.mission_id"
+      },
+      "outputs": {
+        "cnt_key": "string"
+      }
+    },
+    {
+      "id": "prop-power-on",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.open-countdown.outputs.cnt_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "prop-self-test",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.prop-power-on.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "prop-sensor-sync",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.prop-self-test.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "prop-cal-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.prop-sensor-sync.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "prop-link-lock",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.prop-cal-verify.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "prop-margin-calc",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.prop-link-lock.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "prop-fault-clear",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.prop-margin-calc.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "prop-redundancy",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.prop-fault-clear.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "prop-signoff",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.prop-redundancy.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "avio-power-on",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.open-countdown.outputs.cnt_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "avio-self-test",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.avio-power-on.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "avio-sensor-sync",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.avio-self-test.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "avio-cal-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.avio-sensor-sync.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "avio-link-lock",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.avio-cal-verify.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "avio-margin-calc",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.avio-link-lock.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "avio-fault-clear",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.avio-margin-calc.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "avio-redundancy",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.avio-fault-clear.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "avio-signoff",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.avio-redundancy.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "tele-power-on",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.open-countdown.outputs.cnt_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "tele-self-test",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.tele-power-on.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "tele-sensor-sync",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.tele-self-test.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "tele-cal-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.tele-sensor-sync.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "tele-link-lock",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.tele-cal-verify.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "tele-margin-calc",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.tele-link-lock.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "tele-fault-clear",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.tele-margin-calc.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "tele-redundancy",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.tele-fault-clear.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "tele-signoff",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.tele-redundancy.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "rang-power-on",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.open-countdown.outputs.cnt_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "rang-self-test",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.rang-power-on.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "rang-sensor-sync",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.rang-self-test.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "rang-cal-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.rang-sensor-sync.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "rang-link-lock",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.rang-cal-verify.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "rang-margin-calc",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.rang-link-lock.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "rang-fault-clear",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.rang-margin-calc.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "rang-redundancy",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.rang-fault-clear.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "rang-signoff",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.rang-redundancy.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "weat-power-on",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.open-countdown.outputs.cnt_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "weat-self-test",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.weat-power-on.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "weat-sensor-sync",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.weat-self-test.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "weat-cal-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.weat-sensor-sync.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "weat-link-lock",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.weat-cal-verify.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "weat-margin-calc",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.weat-link-lock.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "weat-fault-clear",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.weat-margin-calc.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "weat-redundancy",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.weat-fault-clear.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "weat-signoff",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.weat-redundancy.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "poll-go-nogo",
+      "effect": "pure",
+      "inputs": {
+        "s0": "steps.prop-signoff.outputs.out",
+        "s1": "steps.avio-signoff.outputs.out",
+        "s2": "steps.tele-signoff.outputs.out",
+        "s3": "steps.rang-signoff.outputs.out",
+        "s4": "steps.weat-signoff.outputs.out"
+      },
+      "outputs": {
+        "go": "boolean"
+      }
+    },
+    {
+      "id": "await-flight-director",
+      "wait_timeout": "30s",
+      "outputs": {
+        "fd_code": "string"
+      }
+    },
+    {
+      "id": "authorize-terminal-count",
+      "effect": "simulated",
+      "inputs": {
+        "fd": "steps.await-flight-director.outputs.fd_code"
+      },
+      "outputs": {
+        "auth_id": "string"
+      }
+    },
+    {
+      "id": "hold-and-scrub",
+      "effect": "simulated",
+      "inputs": {
+        "go": "steps.poll-go-nogo.outputs.go"
+      },
+      "outputs": {
+        "scrub_id": "string"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "open-countdown",
+      "to": "prop-power-on"
+    },
+    {
+      "from": "prop-power-on",
+      "to": "prop-self-test"
+    },
+    {
+      "from": "prop-self-test",
+      "to": "prop-sensor-sync"
+    },
+    {
+      "from": "prop-sensor-sync",
+      "to": "prop-cal-verify"
+    },
+    {
+      "from": "prop-cal-verify",
+      "to": "prop-link-lock"
+    },
+    {
+      "from": "prop-link-lock",
+      "to": "prop-margin-calc"
+    },
+    {
+      "from": "prop-margin-calc",
+      "to": "prop-fault-clear"
+    },
+    {
+      "from": "prop-fault-clear",
+      "to": "prop-redundancy"
+    },
+    {
+      "from": "prop-redundancy",
+      "to": "prop-signoff"
+    },
+    {
+      "from": "open-countdown",
+      "to": "avio-power-on"
+    },
+    {
+      "from": "avio-power-on",
+      "to": "avio-self-test"
+    },
+    {
+      "from": "avio-self-test",
+      "to": "avio-sensor-sync"
+    },
+    {
+      "from": "avio-sensor-sync",
+      "to": "avio-cal-verify"
+    },
+    {
+      "from": "avio-cal-verify",
+      "to": "avio-link-lock"
+    },
+    {
+      "from": "avio-link-lock",
+      "to": "avio-margin-calc"
+    },
+    {
+      "from": "avio-margin-calc",
+      "to": "avio-fault-clear"
+    },
+    {
+      "from": "avio-fault-clear",
+      "to": "avio-redundancy"
+    },
+    {
+      "from": "avio-redundancy",
+      "to": "avio-signoff"
+    },
+    {
+      "from": "open-countdown",
+      "to": "tele-power-on"
+    },
+    {
+      "from": "tele-power-on",
+      "to": "tele-self-test"
+    },
+    {
+      "from": "tele-self-test",
+      "to": "tele-sensor-sync"
+    },
+    {
+      "from": "tele-sensor-sync",
+      "to": "tele-cal-verify"
+    },
+    {
+      "from": "tele-cal-verify",
+      "to": "tele-link-lock"
+    },
+    {
+      "from": "tele-link-lock",
+      "to": "tele-margin-calc"
+    },
+    {
+      "from": "tele-margin-calc",
+      "to": "tele-fault-clear"
+    },
+    {
+      "from": "tele-fault-clear",
+      "to": "tele-redundancy"
+    },
+    {
+      "from": "tele-redundancy",
+      "to": "tele-signoff"
+    },
+    {
+      "from": "open-countdown",
+      "to": "rang-power-on"
+    },
+    {
+      "from": "rang-power-on",
+      "to": "rang-self-test"
+    },
+    {
+      "from": "rang-self-test",
+      "to": "rang-sensor-sync"
+    },
+    {
+      "from": "rang-sensor-sync",
+      "to": "rang-cal-verify"
+    },
+    {
+      "from": "rang-cal-verify",
+      "to": "rang-link-lock"
+    },
+    {
+      "from": "rang-link-lock",
+      "to": "rang-margin-calc"
+    },
+    {
+      "from": "rang-margin-calc",
+      "to": "rang-fault-clear"
+    },
+    {
+      "from": "rang-fault-clear",
+      "to": "rang-redundancy"
+    },
+    {
+      "from": "rang-redundancy",
+      "to": "rang-signoff"
+    },
+    {
+      "from": "open-countdown",
+      "to": "weat-power-on"
+    },
+    {
+      "from": "weat-power-on",
+      "to": "weat-self-test"
+    },
+    {
+      "from": "weat-self-test",
+      "to": "weat-sensor-sync"
+    },
+    {
+      "from": "weat-sensor-sync",
+      "to": "weat-cal-verify"
+    },
+    {
+      "from": "weat-cal-verify",
+      "to": "weat-link-lock"
+    },
+    {
+      "from": "weat-link-lock",
+      "to": "weat-margin-calc"
+    },
+    {
+      "from": "weat-margin-calc",
+      "to": "weat-fault-clear"
+    },
+    {
+      "from": "weat-fault-clear",
+      "to": "weat-redundancy"
+    },
+    {
+      "from": "weat-redundancy",
+      "to": "weat-signoff"
+    },
+    {
+      "from": "prop-signoff",
+      "to": "poll-go-nogo"
+    },
+    {
+      "from": "avio-signoff",
+      "to": "poll-go-nogo"
+    },
+    {
+      "from": "tele-signoff",
+      "to": "poll-go-nogo"
+    },
+    {
+      "from": "rang-signoff",
+      "to": "poll-go-nogo"
+    },
+    {
+      "from": "weat-signoff",
+      "to": "poll-go-nogo"
+    },
+    {
+      "from": "poll-go-nogo",
+      "to": "await-flight-director",
+      "when": {
+        "output": "go",
+        "equals": true
+      }
+    },
+    {
+      "from": "await-flight-director",
+      "to": "authorize-terminal-count"
+    },
+    {
+      "from": "poll-go-nogo",
+      "to": "hold-and-scrub",
+      "when": {
+        "output": "go",
+        "equals": false
+      }
+    }
+  ]
+}

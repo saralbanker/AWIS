@@ -1,0 +1,1452 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "global-monorepo-release-train",
+  "version": "1.0.0",
+  "name": "Global 10-service release train (100 ops)",
+  "inputs": [
+    "train_id"
+  ],
+  "steps": [
+    {
+      "id": "tag-release-train",
+      "effect": "pure",
+      "inputs": {
+        "train": "workflow.inputs.train_id"
+      },
+      "outputs": {
+        "train_key": "string"
+      }
+    },
+    {
+      "id": "svc-01-build",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.tag-release-train.outputs.train_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-01-unit",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-01-build.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-01-integ",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-01-unit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-01-scan",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-01-integ.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-01-image",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-01-scan.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-01-canary",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-01-image.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-01-probe",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-01-canary.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-01-promote",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-01-probe.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-01-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-01-promote.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-02-build",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.tag-release-train.outputs.train_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-02-unit",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-02-build.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-02-integ",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-02-unit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-02-scan",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-02-integ.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-02-image",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-02-scan.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-02-canary",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-02-image.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-02-probe",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-02-canary.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-02-promote",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-02-probe.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-02-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-02-promote.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-03-build",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.tag-release-train.outputs.train_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-03-unit",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-03-build.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-03-integ",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-03-unit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-03-scan",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-03-integ.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-03-image",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-03-scan.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-03-canary",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-03-image.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-03-probe",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-03-canary.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-03-promote",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-03-probe.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-03-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-03-promote.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-04-build",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.tag-release-train.outputs.train_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-04-unit",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-04-build.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-04-integ",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-04-unit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-04-scan",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-04-integ.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-04-image",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-04-scan.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-04-canary",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-04-image.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-04-probe",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-04-canary.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-04-promote",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-04-probe.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-04-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-04-promote.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-05-build",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.tag-release-train.outputs.train_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-05-unit",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-05-build.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-05-integ",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-05-unit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-05-scan",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-05-integ.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-05-image",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-05-scan.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-05-canary",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-05-image.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-05-probe",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-05-canary.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-05-promote",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-05-probe.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-05-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-05-promote.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-06-build",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.tag-release-train.outputs.train_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-06-unit",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-06-build.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-06-integ",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-06-unit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-06-scan",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-06-integ.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-06-image",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-06-scan.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-06-canary",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-06-image.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-06-probe",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-06-canary.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-06-promote",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-06-probe.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-06-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-06-promote.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-07-build",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.tag-release-train.outputs.train_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-07-unit",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-07-build.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-07-integ",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-07-unit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-07-scan",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-07-integ.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-07-image",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-07-scan.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-07-canary",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-07-image.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-07-probe",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-07-canary.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-07-promote",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-07-probe.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-07-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-07-promote.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-08-build",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.tag-release-train.outputs.train_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-08-unit",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-08-build.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-08-integ",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-08-unit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-08-scan",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-08-integ.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-08-image",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-08-scan.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-08-canary",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-08-image.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-08-probe",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-08-canary.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-08-promote",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-08-probe.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-08-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-08-promote.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-09-build",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.tag-release-train.outputs.train_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-09-unit",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-09-build.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-09-integ",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-09-unit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-09-scan",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-09-integ.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-09-image",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-09-scan.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-09-canary",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-09-image.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-09-probe",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-09-canary.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-09-promote",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-09-probe.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-09-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-09-promote.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-10-build",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.tag-release-train.outputs.train_key"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-10-unit",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-10-build.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-10-integ",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-10-unit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-10-scan",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-10-integ.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-10-image",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-10-scan.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-10-canary",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-10-image.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-10-probe",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-10-canary.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-10-promote",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-10-probe.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "svc-10-verify",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.svc-10-promote.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "global-smoke",
+      "effect": "pure",
+      "inputs": {
+        "s0": "steps.svc-01-verify.outputs.out",
+        "s1": "steps.svc-02-verify.outputs.out",
+        "s2": "steps.svc-03-verify.outputs.out",
+        "s3": "steps.svc-04-verify.outputs.out",
+        "s4": "steps.svc-05-verify.outputs.out",
+        "s5": "steps.svc-06-verify.outputs.out",
+        "s6": "steps.svc-07-verify.outputs.out",
+        "s7": "steps.svc-08-verify.outputs.out",
+        "s8": "steps.svc-09-verify.outputs.out",
+        "s9": "steps.svc-10-verify.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "latency-audit",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.global-smoke.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "error-budget-check",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.latency-audit.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "changelog-gen",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.error-budget-check.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "sbom-bundle",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.changelog-gen.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "release-notes",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.sbom-bundle.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "await-vp-approval",
+      "wait_timeout": "12h",
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "publish-train",
+      "effect": "simulated",
+      "inputs": {
+        "ref": "steps.await-vp-approval.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    },
+    {
+      "id": "notify-customers",
+      "effect": "simulated",
+      "inputs": {
+        "ref": "steps.publish-train.outputs.out"
+      },
+      "outputs": {
+        "out": "string"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "tag-release-train",
+      "to": "svc-01-build"
+    },
+    {
+      "from": "svc-01-build",
+      "to": "svc-01-unit"
+    },
+    {
+      "from": "svc-01-unit",
+      "to": "svc-01-integ"
+    },
+    {
+      "from": "svc-01-integ",
+      "to": "svc-01-scan"
+    },
+    {
+      "from": "svc-01-scan",
+      "to": "svc-01-image"
+    },
+    {
+      "from": "svc-01-image",
+      "to": "svc-01-canary"
+    },
+    {
+      "from": "svc-01-canary",
+      "to": "svc-01-probe"
+    },
+    {
+      "from": "svc-01-probe",
+      "to": "svc-01-promote"
+    },
+    {
+      "from": "svc-01-promote",
+      "to": "svc-01-verify"
+    },
+    {
+      "from": "tag-release-train",
+      "to": "svc-02-build"
+    },
+    {
+      "from": "svc-02-build",
+      "to": "svc-02-unit"
+    },
+    {
+      "from": "svc-02-unit",
+      "to": "svc-02-integ"
+    },
+    {
+      "from": "svc-02-integ",
+      "to": "svc-02-scan"
+    },
+    {
+      "from": "svc-02-scan",
+      "to": "svc-02-image"
+    },
+    {
+      "from": "svc-02-image",
+      "to": "svc-02-canary"
+    },
+    {
+      "from": "svc-02-canary",
+      "to": "svc-02-probe"
+    },
+    {
+      "from": "svc-02-probe",
+      "to": "svc-02-promote"
+    },
+    {
+      "from": "svc-02-promote",
+      "to": "svc-02-verify"
+    },
+    {
+      "from": "tag-release-train",
+      "to": "svc-03-build"
+    },
+    {
+      "from": "svc-03-build",
+      "to": "svc-03-unit"
+    },
+    {
+      "from": "svc-03-unit",
+      "to": "svc-03-integ"
+    },
+    {
+      "from": "svc-03-integ",
+      "to": "svc-03-scan"
+    },
+    {
+      "from": "svc-03-scan",
+      "to": "svc-03-image"
+    },
+    {
+      "from": "svc-03-image",
+      "to": "svc-03-canary"
+    },
+    {
+      "from": "svc-03-canary",
+      "to": "svc-03-probe"
+    },
+    {
+      "from": "svc-03-probe",
+      "to": "svc-03-promote"
+    },
+    {
+      "from": "svc-03-promote",
+      "to": "svc-03-verify"
+    },
+    {
+      "from": "tag-release-train",
+      "to": "svc-04-build"
+    },
+    {
+      "from": "svc-04-build",
+      "to": "svc-04-unit"
+    },
+    {
+      "from": "svc-04-unit",
+      "to": "svc-04-integ"
+    },
+    {
+      "from": "svc-04-integ",
+      "to": "svc-04-scan"
+    },
+    {
+      "from": "svc-04-scan",
+      "to": "svc-04-image"
+    },
+    {
+      "from": "svc-04-image",
+      "to": "svc-04-canary"
+    },
+    {
+      "from": "svc-04-canary",
+      "to": "svc-04-probe"
+    },
+    {
+      "from": "svc-04-probe",
+      "to": "svc-04-promote"
+    },
+    {
+      "from": "svc-04-promote",
+      "to": "svc-04-verify"
+    },
+    {
+      "from": "tag-release-train",
+      "to": "svc-05-build"
+    },
+    {
+      "from": "svc-05-build",
+      "to": "svc-05-unit"
+    },
+    {
+      "from": "svc-05-unit",
+      "to": "svc-05-integ"
+    },
+    {
+      "from": "svc-05-integ",
+      "to": "svc-05-scan"
+    },
+    {
+      "from": "svc-05-scan",
+      "to": "svc-05-image"
+    },
+    {
+      "from": "svc-05-image",
+      "to": "svc-05-canary"
+    },
+    {
+      "from": "svc-05-canary",
+      "to": "svc-05-probe"
+    },
+    {
+      "from": "svc-05-probe",
+      "to": "svc-05-promote"
+    },
+    {
+      "from": "svc-05-promote",
+      "to": "svc-05-verify"
+    },
+    {
+      "from": "tag-release-train",
+      "to": "svc-06-build"
+    },
+    {
+      "from": "svc-06-build",
+      "to": "svc-06-unit"
+    },
+    {
+      "from": "svc-06-unit",
+      "to": "svc-06-integ"
+    },
+    {
+      "from": "svc-06-integ",
+      "to": "svc-06-scan"
+    },
+    {
+      "from": "svc-06-scan",
+      "to": "svc-06-image"
+    },
+    {
+      "from": "svc-06-image",
+      "to": "svc-06-canary"
+    },
+    {
+      "from": "svc-06-canary",
+      "to": "svc-06-probe"
+    },
+    {
+      "from": "svc-06-probe",
+      "to": "svc-06-promote"
+    },
+    {
+      "from": "svc-06-promote",
+      "to": "svc-06-verify"
+    },
+    {
+      "from": "tag-release-train",
+      "to": "svc-07-build"
+    },
+    {
+      "from": "svc-07-build",
+      "to": "svc-07-unit"
+    },
+    {
+      "from": "svc-07-unit",
+      "to": "svc-07-integ"
+    },
+    {
+      "from": "svc-07-integ",
+      "to": "svc-07-scan"
+    },
+    {
+      "from": "svc-07-scan",
+      "to": "svc-07-image"
+    },
+    {
+      "from": "svc-07-image",
+      "to": "svc-07-canary"
+    },
+    {
+      "from": "svc-07-canary",
+      "to": "svc-07-probe"
+    },
+    {
+      "from": "svc-07-probe",
+      "to": "svc-07-promote"
+    },
+    {
+      "from": "svc-07-promote",
+      "to": "svc-07-verify"
+    },
+    {
+      "from": "tag-release-train",
+      "to": "svc-08-build"
+    },
+    {
+      "from": "svc-08-build",
+      "to": "svc-08-unit"
+    },
+    {
+      "from": "svc-08-unit",
+      "to": "svc-08-integ"
+    },
+    {
+      "from": "svc-08-integ",
+      "to": "svc-08-scan"
+    },
+    {
+      "from": "svc-08-scan",
+      "to": "svc-08-image"
+    },
+    {
+      "from": "svc-08-image",
+      "to": "svc-08-canary"
+    },
+    {
+      "from": "svc-08-canary",
+      "to": "svc-08-probe"
+    },
+    {
+      "from": "svc-08-probe",
+      "to": "svc-08-promote"
+    },
+    {
+      "from": "svc-08-promote",
+      "to": "svc-08-verify"
+    },
+    {
+      "from": "tag-release-train",
+      "to": "svc-09-build"
+    },
+    {
+      "from": "svc-09-build",
+      "to": "svc-09-unit"
+    },
+    {
+      "from": "svc-09-unit",
+      "to": "svc-09-integ"
+    },
+    {
+      "from": "svc-09-integ",
+      "to": "svc-09-scan"
+    },
+    {
+      "from": "svc-09-scan",
+      "to": "svc-09-image"
+    },
+    {
+      "from": "svc-09-image",
+      "to": "svc-09-canary"
+    },
+    {
+      "from": "svc-09-canary",
+      "to": "svc-09-probe"
+    },
+    {
+      "from": "svc-09-probe",
+      "to": "svc-09-promote"
+    },
+    {
+      "from": "svc-09-promote",
+      "to": "svc-09-verify"
+    },
+    {
+      "from": "tag-release-train",
+      "to": "svc-10-build"
+    },
+    {
+      "from": "svc-10-build",
+      "to": "svc-10-unit"
+    },
+    {
+      "from": "svc-10-unit",
+      "to": "svc-10-integ"
+    },
+    {
+      "from": "svc-10-integ",
+      "to": "svc-10-scan"
+    },
+    {
+      "from": "svc-10-scan",
+      "to": "svc-10-image"
+    },
+    {
+      "from": "svc-10-image",
+      "to": "svc-10-canary"
+    },
+    {
+      "from": "svc-10-canary",
+      "to": "svc-10-probe"
+    },
+    {
+      "from": "svc-10-probe",
+      "to": "svc-10-promote"
+    },
+    {
+      "from": "svc-10-promote",
+      "to": "svc-10-verify"
+    },
+    {
+      "from": "svc-01-verify",
+      "to": "global-smoke"
+    },
+    {
+      "from": "svc-02-verify",
+      "to": "global-smoke"
+    },
+    {
+      "from": "svc-03-verify",
+      "to": "global-smoke"
+    },
+    {
+      "from": "svc-04-verify",
+      "to": "global-smoke"
+    },
+    {
+      "from": "svc-05-verify",
+      "to": "global-smoke"
+    },
+    {
+      "from": "svc-06-verify",
+      "to": "global-smoke"
+    },
+    {
+      "from": "svc-07-verify",
+      "to": "global-smoke"
+    },
+    {
+      "from": "svc-08-verify",
+      "to": "global-smoke"
+    },
+    {
+      "from": "svc-09-verify",
+      "to": "global-smoke"
+    },
+    {
+      "from": "svc-10-verify",
+      "to": "global-smoke"
+    },
+    {
+      "from": "global-smoke",
+      "to": "latency-audit"
+    },
+    {
+      "from": "latency-audit",
+      "to": "error-budget-check"
+    },
+    {
+      "from": "error-budget-check",
+      "to": "changelog-gen"
+    },
+    {
+      "from": "changelog-gen",
+      "to": "sbom-bundle"
+    },
+    {
+      "from": "sbom-bundle",
+      "to": "release-notes"
+    },
+    {
+      "from": "release-notes",
+      "to": "await-vp-approval"
+    },
+    {
+      "from": "await-vp-approval",
+      "to": "publish-train"
+    },
+    {
+      "from": "publish-train",
+      "to": "notify-customers"
+    }
+  ]
+}

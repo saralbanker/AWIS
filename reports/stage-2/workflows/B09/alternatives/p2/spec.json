@@ -1,0 +1,104 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "po-assembly-part-two",
+  "version": "1.0.0",
+  "name": "PO assembly part 2 (totals and final packet)",
+  "inputs": [
+    "req_key",
+    "vendor_key",
+    "vendor_state",
+    "budget_key",
+    "tax_id",
+    "subtotal"
+  ],
+  "steps": [
+    {
+      "id": "compute-freight-estimate",
+      "effect": "pure",
+      "inputs": {
+        "vendor_key": "workflow.inputs.vendor_key"
+      },
+      "outputs": {
+        "freight": "string"
+      }
+    },
+    {
+      "id": "compute-tax-amount",
+      "effect": "pure",
+      "inputs": {
+        "subtotal": "workflow.inputs.subtotal",
+        "tax_id": "workflow.inputs.tax_id"
+      },
+      "outputs": {
+        "tax_amt": "string"
+      }
+    },
+    {
+      "id": "compute-grand-total",
+      "effect": "pure",
+      "inputs": {
+        "subtotal": "workflow.inputs.subtotal",
+        "freight": "steps.compute-freight-estimate.outputs.freight",
+        "tax_amt": "steps.compute-tax-amount.outputs.tax_amt"
+      },
+      "outputs": {
+        "total": "string"
+      }
+    },
+    {
+      "id": "attach-payment-terms",
+      "effect": "pure",
+      "inputs": {
+        "vendor_state": "workflow.inputs.vendor_state"
+      },
+      "outputs": {
+        "terms": "string"
+      }
+    },
+    {
+      "id": "attach-delivery-schedule",
+      "effect": "pure",
+      "inputs": {
+        "req_key": "workflow.inputs.req_key"
+      },
+      "outputs": {
+        "schedule": "string"
+      }
+    },
+    {
+      "id": "format-po-header",
+      "effect": "pure",
+      "inputs": {
+        "budget_key": "workflow.inputs.budget_key",
+        "vendor_key": "workflow.inputs.vendor_key"
+      },
+      "outputs": {
+        "po_header": "string"
+      }
+    },
+    {
+      "id": "format-po-body",
+      "effect": "pure",
+      "inputs": {
+        "po_header": "steps.format-po-header.outputs.po_header",
+        "total": "steps.compute-grand-total.outputs.total",
+        "terms": "steps.attach-payment-terms.outputs.terms",
+        "schedule": "steps.attach-delivery-schedule.outputs.schedule"
+      },
+      "outputs": {
+        "po_body": "string"
+      }
+    },
+    {
+      "id": "finalize-po-packet",
+      "effect": "pure",
+      "inputs": {
+        "po_body": "steps.format-po-body.outputs.po_body"
+      },
+      "outputs": {
+        "po_id": "string"
+      }
+    }
+  ]
+}

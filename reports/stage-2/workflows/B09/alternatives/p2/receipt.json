@@ -1,0 +1,166 @@
+{
+  "id": "job-2398475267",
+  "check": "generated",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "passed",
+  "started": "2026-12-31T12:49:01.908050685Z",
+  "elapsed_ms": 612,
+  "bundle": "stage2-b09-alt-p2",
+  "workflow": {
+    "profile": "experimental-go-application-v2",
+    "namespace": "campaign",
+    "id": "po-assembly-part-two",
+    "version": "1.0.0",
+    "requirements_sha256": "7c6c6cf5042b7ef00d69da8c608d620bffd4117a270b0a68f6be6ea965509f5d",
+    "workflow_sha256": "adc91ba927cb262832398a169d01fb27b368110bc9841d96fb64c1d0355ed5fd"
+  },
+  "suite_sha256": "ad20e2133ad5f50a1f7ff5cd45e0307c7404a0925fde22c48f4b328e11a6bd55",
+  "build": "contract_passed",
+  "binary_sha256": "474e903ef759aeeaa3825bee82ee43c33e9fc1a7c5e610aada2b7ec1e8ff3266",
+  "execution": {
+    "wall_ms": 78,
+    "user_cpu_ms": 25,
+    "system_cpu_ms": 16,
+    "peak_rss_bytes": 14843904
+  },
+  "cases": [
+    {
+      "name": "happy-path",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "compute-freight-estimate",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "compute-freight-estimate",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "compute-tax-amount",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "compute-tax-amount",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "compute-grand-total",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "compute-grand-total",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "attach-payment-terms",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "attach-payment-terms",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "attach-delivery-schedule",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "attach-delivery-schedule",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "format-po-header",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "format-po-header",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "format-po-body",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "format-po-body",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "finalize-po-packet",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "finalize-po-packet",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 51.945044,
+      "terminal_instances_per_second": 19.251114697294316,
+      "p50_ms": 51.748185,
+      "p95_ms": 51.748185
+    },
+    {
+      "name": "fail-at-compute-freight-estimate",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "failed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "compute-freight-estimate",
+          "attempt": 1
+        },
+        {
+          "type": "StepFailed",
+          "step": "compute-freight-estimate",
+          "code": "handler_error",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowFailed",
+          "code": "handler_error"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 2.675498,
+      "terminal_instances_per_second": 373.762193057143,
+      "p50_ms": 2.592383,
+      "p95_ms": 2.592383
+    }
+  ]
+}

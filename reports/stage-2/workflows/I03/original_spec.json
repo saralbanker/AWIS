@@ -1,0 +1,127 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "claim-adjudication-flow",
+  "version": "1.0.0",
+  "name": "Insurance claim adjudication with adjuster approval",
+  "inputs": [
+    "claim_id",
+    "policy_id",
+    "amount_label"
+  ],
+  "steps": [
+    {
+      "id": "validate-claim",
+      "effect": "pure",
+      "inputs": {
+        "claim_id": "workflow.inputs.claim_id",
+        "policy_id": "workflow.inputs.policy_id"
+      },
+      "outputs": {
+        "claim_ref": "string"
+      }
+    },
+    {
+      "id": "malformed-claim-reject",
+      "effect": "simulated",
+      "inputs": {
+        "claim_id": "workflow.inputs.claim_id"
+      },
+      "outputs": {
+        "rejection_code": "string"
+      }
+    },
+    {
+      "id": "assess-policy",
+      "effect": "pure",
+      "inputs": {
+        "claim_ref": "steps.validate-claim.outputs.claim_ref",
+        "amount": "workflow.inputs.amount_label"
+      },
+      "outputs": {
+        "covered": "boolean",
+        "limit_note": "string"
+      }
+    },
+    {
+      "id": "deny-claim",
+      "effect": "simulated",
+      "inputs": {
+        "claim_ref": "steps.validate-claim.outputs.claim_ref",
+        "note": "steps.assess-policy.outputs.limit_note"
+      },
+      "outputs": {
+        "denial_ref": "string"
+      }
+    },
+    {
+      "id": "estimate-loss",
+      "effect": "pure",
+      "max_attempts": 3,
+      "timeout": "5s",
+      "inputs": {
+        "claim_ref": "steps.validate-claim.outputs.claim_ref",
+        "limit_note": "steps.assess-policy.outputs.limit_note"
+      },
+      "outputs": {
+        "estimate": "string"
+      }
+    },
+    {
+      "id": "await-adjuster-signoff",
+      "wait_timeout": "2s",
+      "outputs": {
+        "adjuster": "string",
+        "approved": "boolean"
+      }
+    },
+    {
+      "id": "approve-payout",
+      "effect": "simulated",
+      "inputs": {
+        "claim_ref": "steps.validate-claim.outputs.claim_ref",
+        "estimate": "steps.estimate-loss.outputs.estimate",
+        "adjuster": "steps.await-adjuster-signoff.outputs.adjuster",
+        "approved": "steps.await-adjuster-signoff.outputs.approved"
+      },
+      "outputs": {
+        "payout_ref": "string"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "validate-claim",
+      "to": "assess-policy"
+    },
+    {
+      "from": "validate-claim",
+      "to": "malformed-claim-reject",
+      "on_error": true
+    },
+    {
+      "from": "assess-policy",
+      "to": "estimate-loss",
+      "when": {
+        "output": "covered",
+        "equals": true
+      }
+    },
+    {
+      "from": "assess-policy",
+      "to": "deny-claim",
+      "when": {
+        "output": "covered",
+        "equals": false
+      }
+    },
+    {
+      "from": "estimate-loss",
+      "to": "await-adjuster-signoff"
+    },
+    {
+      "from": "await-adjuster-signoff",
+      "to": "approve-payout"
+    }
+  ]
+}

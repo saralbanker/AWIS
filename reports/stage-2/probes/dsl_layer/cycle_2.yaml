@@ -1,0 +1,21 @@
+schema_version: 1
+id: dsl-cycle
+version: 1.0.0
+namespace: probe
+name: Cycle
+initial_step: a
+final_steps: [b]
+steps:
+  - id: a
+    name: a
+    type: native
+    handler: h/a
+  - id: b
+    name: b
+    type: native
+    handler: h/b
+transitions:
+  - from: a
+    to: b
+  - from: b
+    to: a

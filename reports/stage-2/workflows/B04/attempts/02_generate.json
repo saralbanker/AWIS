@@ -1,0 +1,40 @@
+{
+  "attempt": 2,
+  "stage": "awis_generate",
+  "is_error": false,
+  "elapsed_ms": 16.936,
+  "req_bytes": 186,
+  "resp_bytes": 3128,
+  "response": {
+    "artifact_sha256": {
+      "stage2-b04-customer-onboarding/README.md": "07585d3ec13af22d21ca6347501e9aea3711fd0267cf58ce174b56d5465afcad",
+      "stage2-b04-customer-onboarding/bindings_gen.go": "7ba22cea231ac9d1c7bd80f0e40c8eee21887c8700ab53b8845f3f2360b0b98b",
+      "stage2-b04-customer-onboarding/compile_gen_test.go": "f6fe628c69dc8c69406cf1afda9c097cd164058c7438dd1ce569739287fde28e",
+      "stage2-b04-customer-onboarding/contracts_gen.go": "ffdf4d255bc25becb16464252839f25d17adc8749616052757e33b79cc42c031",
+      "stage2-b04-customer-onboarding/host_gen.go": "8b7b629b5802fd511d76dce04966df7ee1f5bd8b780ef0867637e7e380d003ef",
+      "stage2-b04-customer-onboarding/qualification.json": "e1b5ce9be9c5e530d1ecc7313598292811c3a262933fa8e198bb40f5a3888f85",
+      "stage2-b04-customer-onboarding/workflow.intent.yaml": "c9ebfdddb5c2e50870828a815c3241fca265e685adc9b8b75b64936949fa0d07"
+    },
+    "bundle": "stage2-b04-customer-onboarding",
+    "specification_ref": "ref:B64EMA2JSU64SR6B3FFQJENNC5",
+    "status": {
+      "requirements": "valid",
+      "graph": "valid",
+      "render": "passed",
+      "integrity": "unchecked",
+      "build": "not_run",
+      "application_acceptance": "not_run",
+      "host_readiness": "unchecked",
+      "retained_compatibility": "unchecked",
+      "recovery": "unchecked"
+    },
+    "workflow": {
+      "profile": "experimental-go-application-v2",
+      "namespace": "campaign",
+      "id": "customer-welcome-prep",
+      "version": "1.0.0",
+      "requirements_sha256": "4dd6aa8fb58b202f9947f609ac85bc6c3e32ce6f360d7648e8f24f597ab6aecd",
+      "workflow_sha256": "3797d45546dab12eb21691d8b87c4ddc1378d05a3b32fae8059e6b37ce95762a"
+    }
+  }
+}

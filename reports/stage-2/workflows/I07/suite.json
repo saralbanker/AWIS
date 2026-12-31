@@ -1,0 +1,190 @@
+{
+  "cases": [
+    {
+      "name": "feasible-3x2-parallel-committed",
+      "inputs": {
+        "window_id": "W-20261231-18",
+        "zone_code": "WEST-1"
+      },
+      "signals": {
+        "await-operator-ack": {
+          "operator": "OP-7"
+        }
+      },
+      "adapters": {
+        "forecast-load": {
+          "outputs": {
+            "load_mw": "4200"
+          }
+        },
+        "fallback-safe-plan": {
+          "outputs": {
+            "safe_plan_id": "UNUSED"
+          }
+        },
+        "verify-reserves": {
+          "outputs": {
+            "reserve_band": "R-500"
+          }
+        },
+        "check-solar": {
+          "delay_ms": 80,
+          "outputs": {
+            "solar_raw": "900"
+          }
+        },
+        "adjust-solar": {
+          "delay_ms": 80,
+          "outputs": {
+            "solar_mw": "850"
+          }
+        },
+        "check-wind": {
+          "delay_ms": 80,
+          "outputs": {
+            "wind_raw": "700"
+          }
+        },
+        "adjust-wind": {
+          "delay_ms": 80,
+          "outputs": {
+            "wind_mw": "680"
+          }
+        },
+        "check-hydro": {
+          "delay_ms": 80,
+          "outputs": {
+            "hydro_raw": "1200"
+          }
+        },
+        "adjust-hydro": {
+          "delay_ms": 80,
+          "outputs": {
+            "hydro_mw": "1180"
+          }
+        },
+        "optimize-dispatch": {
+          "outputs": {
+            "plan_doc": "PLAN-18"
+          }
+        },
+        "check-constraint": {
+          "outputs": {
+            "feasible": true
+          }
+        },
+        "issue-curtailment": {
+          "outputs": {
+            "alert_ref": "UNUSED"
+          }
+        },
+        "commit-schedule": {
+          "outputs": {
+            "sched_id": "SCH-18"
+          }
+        },
+        "notify-substations": {
+          "outputs": {
+            "ack_summary": "ALL-ACK"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "min_parallel": 3,
+        "outputs": {
+          "notify-substations": {
+            "ack_summary": "ALL-ACK"
+          }
+        }
+      }
+    },
+    {
+      "name": "infeasible-curtailment",
+      "inputs": {
+        "window_id": "W-PEAK",
+        "zone_code": "WEST-1"
+      },
+      "adapters": {
+        "forecast-load": {
+          "outputs": {
+            "load_mw": "9900"
+          }
+        },
+        "fallback-safe-plan": {
+          "outputs": {
+            "safe_plan_id": "UNUSED"
+          }
+        },
+        "verify-reserves": {
+          "outputs": {
+            "reserve_band": "R-LOW"
+          }
+        },
+        "check-solar": {
+          "outputs": {
+            "solar_raw": "0"
+          }
+        },
+        "adjust-solar": {
+          "outputs": {
+            "solar_mw": "0"
+          }
+        },
+        "check-wind": {
+          "outputs": {
+            "wind_raw": "100"
+          }
+        },
+        "adjust-wind": {
+          "outputs": {
+            "wind_mw": "90"
+          }
+        },
+        "check-hydro": {
+          "outputs": {
+            "hydro_raw": "500"
+          }
+        },
+        "adjust-hydro": {
+          "outputs": {
+            "hydro_mw": "480"
+          }
+        },
+        "optimize-dispatch": {
+          "outputs": {
+            "plan_doc": "DEFICIT"
+          }
+        },
+        "check-constraint": {
+          "outputs": {
+            "feasible": false
+          }
+        },
+        "issue-curtailment": {
+          "outputs": {
+            "alert_ref": "CURT-1"
+          }
+        },
+        "commit-schedule": {
+          "outputs": {
+            "sched_id": "x"
+          }
+        },
+        "notify-substations": {
+          "outputs": {
+            "ack_summary": "x"
+          }
+        }
+      },
+      "expect": {
+        "status": "completed",
+        "outputs": {
+          "issue-curtailment": {
+            "alert_ref": "CURT-1"
+          }
+        }
+      }
+    }
+  ]
+}

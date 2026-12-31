@@ -1,0 +1,16 @@
+flowchart LR
+    ingest_manuscript["ingest-manuscript"]
+    strip_markup["strip-markup"]
+    extract_headings["extract-headings"]
+    check_word_count["check-word-count"]
+    generate_slug["generate-slug"]
+    build_excerpt["build-excerpt"]
+    assign_archive_key["assign-archive-key"]
+    stage_draft_bundle["stage-draft-bundle"]
+    ingest_manuscript --> strip_markup
+    strip_markup --> extract_headings
+    extract_headings --> check_word_count
+    check_word_count --> generate_slug
+    generate_slug --> build_excerpt
+    build_excerpt --> assign_archive_key
+    assign_archive_key --> stage_draft_bundle

@@ -1,0 +1,79 @@
+{
+  "cases": [
+    {
+      "name": "five-step-reverse-rollback",
+      "inputs": {
+        "event_id": "CAT-2026-09",
+        "layer_code": "XS-2"
+      },
+      "adapters": {
+        "register-cat-event": {
+          "outputs": {
+            "cat_ref": "CAT-9"
+          }
+        },
+        "reserve-primary-layer": {
+          "outputs": {
+            "pri_res": "PRI-9"
+          }
+        },
+        "reserve-excess-layer": {
+          "outputs": {
+            "exc_res": "EXC-9"
+          }
+        },
+        "record-bordereau": {
+          "outputs": {
+            "bord_id": "BRD-9"
+          }
+        },
+        "post-cedant-credit": {
+          "outputs": {
+            "credit_id": "CRD-9"
+          }
+        },
+        "update-solvency-ledger": {
+          "fail_attempts": 1,
+          "outputs": {
+            "solv_ref": "UNUSED"
+          }
+        },
+        "undo-post-cedant-credit": {
+          "inputs": {
+            "credit_id": "CRD-9"
+          }
+        },
+        "undo-record-bordereau": {
+          "inputs": {
+            "bord_id": "BRD-9"
+          }
+        },
+        "undo-reserve-excess-layer": {
+          "inputs": {
+            "exc_res": "EXC-9"
+          }
+        },
+        "undo-reserve-primary-layer": {
+          "inputs": {
+            "pri_res": "PRI-9"
+          }
+        },
+        "undo-register-cat-event": {
+          "inputs": {
+            "cat_ref": "CAT-9"
+          }
+        }
+      },
+      "expect": {
+        "status": "compensated",
+        "undo": [
+          "post-cedant-credit",
+          "record-bordereau",
+          "reserve-excess-layer",
+          "reserve-primary-layer",
+          "register-cat-event"
+        ]
+      }
+    }
+  ]
+}

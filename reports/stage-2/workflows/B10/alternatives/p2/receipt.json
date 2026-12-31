@@ -1,0 +1,206 @@
+{
+  "id": "job-4059271893",
+  "check": "generated",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "passed",
+  "started": "2026-12-31T12:49:03.48567904Z",
+  "elapsed_ms": 634,
+  "bundle": "stage2-b10-alt-p2",
+  "workflow": {
+    "profile": "experimental-go-application-v2",
+    "namespace": "campaign",
+    "id": "clinic-intake-part-two",
+    "version": "1.0.0",
+    "requirements_sha256": "b113510f1c6cd81703d2df7345d65d8d11a981109d5867cc0d0a33b169b36348",
+    "workflow_sha256": "4c8fb84953446ffa4491fac612a6e1ce8159f2cf1deaa98a865c0d0d9f23f102"
+  },
+  "suite_sha256": "708719b50379bf178c34d2ceb6616dcc7044df99eb64373ca8ff7daf5913a0cd",
+  "build": "contract_passed",
+  "binary_sha256": "8465ae468008ab106d00da2d8384852f1eaf2106cad7aa3726c391d0a06b92d7",
+  "execution": {
+    "wall_ms": 106,
+    "user_cpu_ms": 36,
+    "system_cpu_ms": 12,
+    "peak_rss_bytes": 14970880
+  },
+  "cases": [
+    {
+      "name": "happy-path",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "completed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "screen-allergy-list",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "screen-allergy-list",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "record-medication-list",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "record-medication-list",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "capture-chief-complaint",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "capture-chief-complaint",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "assign-triage-band",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "assign-triage-band",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-consent-privacy",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-consent-privacy",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-consent-treatment",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-consent-treatment",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "check-consent-billing",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "check-consent-billing",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "assign-clinic-room",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "assign-clinic-room",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "generate-wristband-tag",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "generate-wristband-tag",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "attach-visit-summary",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "attach-visit-summary",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "format-intake-packet",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "format-intake-packet",
+          "attempt": 1
+        },
+        {
+          "type": "StepStarted",
+          "step": "archive-intake-record",
+          "attempt": 1
+        },
+        {
+          "type": "StepCompleted",
+          "step": "archive-intake-record",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowCompleted"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 79.303026,
+      "terminal_instances_per_second": 12.6098593009553,
+      "p50_ms": 79.037459,
+      "p95_ms": 79.037459
+    },
+    {
+      "name": "fail-at-screen-allergy-list",
+      "passed": true,
+      "instances": 1,
+      "statuses": {
+        "failed": 1
+      },
+      "first_instance_events": [
+        {
+          "type": "WorkflowStarted"
+        },
+        {
+          "type": "StepStarted",
+          "step": "screen-allergy-list",
+          "attempt": 1
+        },
+        {
+          "type": "StepFailed",
+          "step": "screen-allergy-list",
+          "code": "handler_error",
+          "attempt": 1
+        },
+        {
+          "type": "WorkflowFailed",
+          "code": "handler_error"
+        }
+      ],
+      "reopened_at_wait": false,
+      "max_active_adapters": 1,
+      "max_parallel_steps_per_instance": 1,
+      "elapsed_ms": 2.298523,
+      "terminal_instances_per_second": 435.0619941588577,
+      "p50_ms": 2.234322,
+      "p95_ms": 2.234322
+    }
+  ]
+}

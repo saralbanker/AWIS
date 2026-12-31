@@ -1,0 +1,159 @@
+{
+  "campaign_id": "A06",
+  "name": "Satellite orbital maneuver with 5-arm quorum",
+  "domain": "Aerospace operations",
+  "complexity": "Advanced",
+  "length_category": "Long",
+  "bundle": "stage2-a06-satellite-maneuver",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "expected_unsupported",
+  "verification_level": "Level 0 - Planned",
+  "expected_unsupported": true,
+  "schema_version": 2,
+  "original_operations": 14,
+  "generated_operations": 0,
+  "graph_edges": 18,
+  "workflow_inputs": 2,
+  "requirements_count": 14,
+  "architecture_decisions": 9,
+  "control_flow_decisions": 6,
+  "failure_scenarios": 4,
+  "spec_bytes": 3074,
+  "spec_sha256": "403cf80ccab029175eceec9a59c1d133b10f52b17bd00a4ace6edd149fec54ca",
+  "workflow_sha256": null,
+  "requirements_sha256": null,
+  "first_attempt_accepted": false,
+  "generation_attempts": 1,
+  "primary_error": {
+    "error": {
+      "code": "invalid_requirements",
+      "message": "compile \"satellite-orbit-maneuver\": fork verify-fuel-margin has 5 arms; use 2\u20134"
+    }
+  },
+  "validate_ms": 1.29,
+  "generate_ms": 0.0,
+  "inspect_ms": 0.0,
+  "qualification_job_id": null,
+  "qualification_status": null,
+  "qualification_build": null,
+  "qualification_elapsed_ms": null,
+  "qualification_wall_ms": 0.0,
+  "qualification_compile_est_ms": null,
+  "qualification_exec_metrics": null,
+  "suite_sha256": null,
+  "binary_sha256": null,
+  "cases_total": 0,
+  "cases_passed": 0,
+  "cases_failed": 0,
+  "tool_calls": 1,
+  "total_req_bytes": 3721,
+  "total_resp_bytes": 399,
+  "total_observable_ms": 784.02,
+  "bundle_metrics": null,
+  "supported_features": [
+    "4-station all-parent telemetry fork verified (A06-alt)"
+  ],
+  "unsupported_requirements": [
+    "5-arm fork width (>4)",
+    "3-of-5 quorum join (all-parent gate only)",
+    "Shared abort target enter-safe-mode (alternative merge)",
+    "Compensation on branched DAG"
+  ],
+  "mapping_notes": "",
+  "saturation_boundary": "Fork width 5 rejected (max 4), quorum join unsupported (all-parent only), shared safe-mode target rejected (no alternative merge).",
+  "remaining_implementation": [
+    "CCSDS telemetry decoding",
+    "Orbital mechanics solver",
+    "Hardware thruster command auth",
+    "Quorum join logic"
+  ],
+  "differentiator": "Tests aerospace fault domains: 5-arm ground-station fork, quorum join, multi-origin abort merge, and compensation.",
+  "requirements": [
+    "R1: Orbital maneuver op load-ephemeris.",
+    "R2: Orbital maneuver op verify-fuel-margin.",
+    "R3: Orbital maneuver op gs-goldstone.",
+    "R4: Orbital maneuver op gs-madrid.",
+    "R5: Orbital maneuver op gs-canberra.",
+    "R6: Orbital maneuver op gs-svalbard.",
+    "R7: Orbital maneuver op gs-bangalore.",
+    "R8: Orbital maneuver op quorum-telemetry.",
+    "R9: Orbital maneuver op arm-thrusters.",
+    "R10: Orbital maneuver op execute-burn.",
+    "R11: Orbital maneuver op verify-orbit.",
+    "R12: Orbital maneuver op enter-safe-mode.",
+    "R13: Orbital maneuver op recovery-burn.",
+    "R14: Orbital maneuver op log-maneuver."
+  ],
+  "alternatives": [
+    {
+      "id": "4arm-all-parent",
+      "label": "4-station all-parent telemetry alternative (8 ops)",
+      "kind": "supported_alternative",
+      "bundle": "stage2-a06-alt-4arm",
+      "operations": 8,
+      "graph_edges": 10,
+      "spec_bytes": 1738,
+      "spec_sha256": "d1a9edb9b4d9b03f44551588ea9c300544c3ac7a7f5f114d3e1b9e1779e8da76",
+      "workflow_sha256": "a1720bdebde93562ce9985627376a414f37d131369f6e69d45926ca64339533d",
+      "validate_ms": 5.898,
+      "generate_ms": 17.167,
+      "status": "qualified",
+      "job_id": "job-1060071722",
+      "qualification_elapsed_ms": 647,
+      "qualification_build": "contract_passed",
+      "cases_total": 1,
+      "cases_passed": 1,
+      "bundle_metrics": {
+        "file_count": 7,
+        "total_bytes": 28561,
+        "go_source_lines": 621,
+        "go_test_lines": 22,
+        "doc_lines": 87,
+        "spec_meta_lines": 230,
+        "total_lines": 960,
+        "adapter_contracts": 8,
+        "operation_bindings": 1,
+        "host_integration_funcs": 10,
+        "handwritten_app_go_lines": 0,
+        "files": {
+          "README.md": {
+            "bytes": 5185,
+            "lines": 87,
+            "sha256": "2844433805a0e6cc649ad09a16330e43cfffa5c1d82962af235f7c679ab1d889"
+          },
+          "bindings_gen.go": {
+            "bytes": 9537,
+            "lines": 351,
+            "sha256": "66e8e1329dd0e6bc4df4b39720ba69812db7ef070dbae6aa36e8b308c111c050"
+          },
+          "compile_gen_test.go": {
+            "bytes": 737,
+            "lines": 22,
+            "sha256": "ee65d92538a6b7e89d7be017ef8a6e4620d95e5f44041824be8a0f02b9a1d990"
+          },
+          "contracts_gen.go": {
+            "bytes": 2252,
+            "lines": 98,
+            "sha256": "d49f044357d1c87f8ec877dbc59bb22ca80628ba719fcdbeda72814d16772c51"
+          },
+          "host_gen.go": {
+            "bytes": 5470,
+            "lines": 172,
+            "sha256": "45bd0e9ca2d5036739259472c3e59a4898354a3d76b8e1e799941dcbf2ca05c8"
+          },
+          "qualification.json": {
+            "bytes": 2360,
+            "lines": 97,
+            "sha256": "4f053b4406fa4593b78d8d4b8f964084075be932c7cde050b5d4e8f301f5538e"
+          },
+          "workflow.intent.yaml": {
+            "bytes": 3020,
+            "lines": 133,
+            "sha256": "2b48e407e3b4537f2fb430f92eeac78b54421cee3e4a8422fa7c814999be25cb"
+          }
+        }
+      },
+      "semantic_gap": "Drops 5th station, quorum semantics, thruster compensation, and post-burn orbit verification."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "campaign_id": "I02",
+  "name": "Security alert parallel enrichment triage",
+  "domain": "Cybersecurity",
+  "complexity": "Intermediate",
+  "length_category": "Short",
+  "bundle": "stage2-i02-alert-triage",
+  "revision": "d2ccfaa04fdc8ce31220edacb2abe7a4c0194d00",
+  "status": "qualified",
+  "verification_level": "Level 5 - Simulated execution qualified",
+  "expected_unsupported": false,
+  "schema_version": 2,
+  "original_operations": 5,
+  "generated_operations": 5,
+  "graph_edges": 5,
+  "workflow_inputs": 3,
+  "requirements_count": 6,
+  "architecture_decisions": 4,
+  "control_flow_decisions": 2,
+  "failure_scenarios": 1,
+  "spec_bytes": 1317,
+  "spec_sha256": "adc2511b4f59e0cfee043966fce2ae0d92ee0b2b6c3d472e3248756b3f68a181",
+  "workflow_sha256": "9b9fed97b2e71ca14553b8e8af5bceeb45ac3b9baf1e42ae5a68091c07d7912f",
+  "requirements_sha256": "adc2511b4f59e0cfee043966fce2ae0d92ee0b2b6c3d472e3248756b3f68a181",
+  "first_attempt_accepted": true,
+  "generation_attempts": 1,
+  "primary_error": null,
+  "validate_ms": 4.673,
+  "generate_ms": 17.391,
+  "inspect_ms": 4.918,
+  "qualification_job_id": "job-3395877216",
+  "qualification_status": "passed",
+  "qualification_build": "contract_passed",
+  "qualification_elapsed_ms": 1034,
+  "qualification_wall_ms": 1258.106,
+  "qualification_compile_est_ms": 512,
+  "qualification_exec_metrics": {
+    "wall_ms": 522,
+    "user_cpu_ms": 87,
+    "system_cpu_ms": 26,
+    "peak_rss_bytes": 16510976
+  },
+  "suite_sha256": "0f992bb2695f94f5bd19d13e8263ff81207b96d3a747d663c5f77cb5f14c166a",
+  "binary_sha256": "5a9f05ac7e05bd59a99cb3ba65588930d44b1eb3fec99aa211613592a2823540",
+  "cases_total": 3,
+  "cases_passed": 3,
+  "cases_failed": 0,
+  "tool_calls": 11,
+  "total_req_bytes": 5902,
+  "total_resp_bytes": 14855,
+  "total_observable_ms": 1291.489,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 23240,
+    "go_source_lines": 485,
+    "go_test_lines": 22,
+    "doc_lines": 76,
+    "spec_meta_lines": 154,
+    "total_lines": 737,
+    "adapter_contracts": 5,
+    "operation_bindings": 1,
+    "host_integration_funcs": 10,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 4449,
+        "lines": 76,
+        "sha256": "98ab73a24da4a46815d736ee7fe2a4421ba528cdbe15b2f990a19272a4befa39"
+      },
+      "bindings_gen.go": {
+        "bytes": 7107,
+        "lines": 255,
+        "sha256": "dfad16fea09bb34cf912e0130616d7ba7c29bbde3cb84199d48f07b10fd9fa99"
+      },
+      "compile_gen_test.go": {
+        "bytes": 735,
+        "lines": 22,
+        "sha256": "249b49df08368e92165044fe7ba71123555839e60a81800d165b0b36f4fc8d29"
+      },
+      "contracts_gen.go": {
+        "bytes": 1785,
+        "lines": 72,
+        "sha256": "b4747842f4c32c766311534755d3778fa4e8fecd1017c5ee67fee44ee7949569"
+      },
+      "host_gen.go": {
+        "bytes": 5069,
+        "lines": 158,
+        "sha256": "be9706f201caae0326614ceb93d0f92202af6b5cdcae7b85fde79b3335334f0a"
+      },
+      "qualification.json": {
+        "bytes": 2053,
+        "lines": 71,
+        "sha256": "a9900cf06ccf8397666074020497f373c94f6bb7eee3393952db7deab3673430"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 2042,
+        "lines": 83,
+        "sha256": "81634485af7289ea06aec00bc257fb905423259c19bed153a4f6eeb2cf9191bc"
+      }
+    }
+  },
+  "supported_features": [
+    "2-arm parallel fork/join",
+    "Verified concurrent execution (min_parallel: 2)",
+    "Retry inside pure fork arm",
+    "8-instance concurrency"
+  ],
+  "unsupported_requirements": [
+    "Error routing inside a fork arm (disallowed by routes.go)",
+    "Non-pure parallel side effects"
+  ],
+  "mapping_notes": "",
+  "saturation_boundary": "2-arm pure fork/join verified; if one arm needs non-pure side effects or fallback routing, authoring rejects it.",
+  "remaining_implementation": [
+    "Threat-intel API clients",
+    "Rate limiting & API auth",
+    "SOAR/Jira ticket integration",
+    "IP/hash validation"
+  ],
+  "differentiator": "Shortest possible parallel fork/join workflow (5 steps) with runtime-verified overlap (min_parallel: 2) and arm retry.",
+  "requirements": [
+    "R1: Ingest and normalize security alert.",
+    "R2: Enrich source IP in parallel (up to 2 attempts).",
+    "R3: Check file hash reputation in parallel.",
+    "R4: Join both enrichment outputs and classify severity.",
+    "R5: Dispatch SOC ticket with normalized ID and severity.",
+    "R6: Verify concurrent execution of enrichment arms."
+  ],
+  "alternatives": []
+}

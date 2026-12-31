@@ -1,0 +1,196 @@
+{
+  "schema_version": 2,
+  "namespace": "campaign",
+  "id": "catastrophe-reinsurance-settlement",
+  "version": "1.0.0",
+  "name": "Catastrophe reinsurance multi-layer settlement",
+  "inputs": [
+    "event_id",
+    "layer_code"
+  ],
+  "steps": [
+    {
+      "id": "register-cat-event",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "eid": "workflow.inputs.event_id"
+      },
+      "outputs": {
+        "cat_ref": "string"
+      }
+    },
+    {
+      "id": "assess-exposure",
+      "effect": "pure",
+      "inputs": {
+        "ref": "steps.register-cat-event.outputs.cat_ref"
+      },
+      "outputs": {
+        "exceeds_cap": "boolean",
+        "loss_band": "string"
+      }
+    },
+    {
+      "id": "reserve-primary-layer",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "ref": "steps.register-cat-event.outputs.cat_ref"
+      },
+      "outputs": {
+        "pri_res": "string"
+      }
+    },
+    {
+      "id": "reserve-excess-layer",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "ref": "steps.register-cat-event.outputs.cat_ref"
+      },
+      "outputs": {
+        "exc_res": "string"
+      }
+    },
+    {
+      "id": "compute-cession",
+      "effect": "pure",
+      "inputs": {
+        "band": "steps.assess-exposure.outputs.loss_band"
+      },
+      "outputs": {
+        "cession_id": "string"
+      }
+    },
+    {
+      "id": "await-treaty-confirm",
+      "wait_timeout": "24h",
+      "outputs": {
+        "confirmed": "boolean"
+      }
+    },
+    {
+      "id": "notify-reinsurer",
+      "effect": "extension",
+      "max_attempts": 5,
+      "timeout": "2m",
+      "inputs": {
+        "cid": "steps.compute-cession.outputs.cession_id"
+      },
+      "outputs": {
+        "ack_ref": "string"
+      }
+    },
+    {
+      "id": "record-bordereau",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "ack": "steps.notify-reinsurer.outputs.ack_ref"
+      },
+      "outputs": {
+        "bord_id": "string"
+      }
+    },
+    {
+      "id": "post-cedant-credit",
+      "effect": "simulated",
+      "compensate": true,
+      "inputs": {
+        "bord": "steps.record-bordereau.outputs.bord_id"
+      },
+      "outputs": {
+        "credit_id": "string"
+      }
+    },
+    {
+      "id": "update-solvency-ledger",
+      "effect": "simulated",
+      "inputs": {
+        "credit": "steps.post-cedant-credit.outputs.credit_id"
+      },
+      "outputs": {
+        "solv_ref": "string"
+      }
+    },
+    {
+      "id": "emit-regulatory-notice",
+      "effect": "simulated",
+      "inputs": {
+        "solv": "steps.update-solvency-ledger.outputs.solv_ref"
+      },
+      "outputs": {
+        "reg_id": "string"
+      }
+    },
+    {
+      "id": "close-cat-settlement",
+      "effect": "simulated",
+      "inputs": {
+        "reg": "steps.emit-regulatory-notice.outputs.reg_id"
+      },
+      "outputs": {
+        "final_id": "string"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "register-cat-event",
+      "to": "assess-exposure"
+    },
+    {
+      "from": "assess-exposure",
+      "to": "reserve-primary-layer",
+      "when": {
+        "output": "exceeds_cap",
+        "equals": false
+      }
+    },
+    {
+      "from": "assess-exposure",
+      "to": "reserve-excess-layer",
+      "when": {
+        "output": "exceeds_cap",
+        "equals": true
+      }
+    },
+    {
+      "from": "reserve-primary-layer",
+      "to": "compute-cession"
+    },
+    {
+      "from": "reserve-excess-layer",
+      "to": "compute-cession"
+    },
+    {
+      "from": "compute-cession",
+      "to": "await-treaty-confirm"
+    },
+    {
+      "from": "await-treaty-confirm",
+      "to": "notify-reinsurer"
+    },
+    {
+      "from": "notify-reinsurer",
+      "to": "record-bordereau"
+    },
+    {
+      "from": "record-bordereau",
+      "to": "post-cedant-credit"
+    },
+    {
+      "from": "post-cedant-credit",
+      "to": "update-solvency-ledger"
+    },
+    {
+      "from": "update-solvency-ledger",
+      "to": "emit-regulatory-notice"
+    },
+    {
+      "from": "emit-regulatory-notice",
+      "to": "close-cat-settlement"
+    }
+  ]
+}

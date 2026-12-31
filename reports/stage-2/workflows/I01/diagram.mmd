@@ -1,0 +1,8 @@
+flowchart LR
+    fetch_journal_pair["fetch-journal-pair (x3)"]
+    compare_balances["compare-balances"]
+    post_reconcile["post-reconcile"]
+    flag_discrepancy["flag-discrepancy"]
+    fetch_journal_pair --> compare_balances
+    compare_balances -->|"matched==true"| post_reconcile
+    compare_balances -->|"matched==false"| flag_discrepancy

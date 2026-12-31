@@ -1,0 +1,70 @@
+{
+  "id": "p2",
+  "label": "Decomposed Part 2 (12 ops)",
+  "kind": "decomposed_subworkflow",
+  "bundle": "stage2-b10-alt-p2",
+  "operations": 12,
+  "graph_edges": 11,
+  "spec_bytes": 1806,
+  "spec_sha256": "b113510f1c6cd81703d2df7345d65d8d11a981109d5867cc0d0a33b169b36348",
+  "workflow_sha256": "4c8fb84953446ffa4491fac612a6e1ce8159f2cf1deaa98a865c0d0d9f23f102",
+  "validate_ms": 7.144,
+  "generate_ms": 20.035,
+  "status": "qualified",
+  "job_id": "job-4059271893",
+  "qualification_elapsed_ms": 634,
+  "qualification_build": "contract_passed",
+  "cases_total": 2,
+  "cases_passed": 2,
+  "bundle_metrics": {
+    "file_count": 7,
+    "total_bytes": 36402,
+    "go_source_lines": 749,
+    "go_test_lines": 22,
+    "doc_lines": 96,
+    "spec_meta_lines": 291,
+    "total_lines": 1158,
+    "adapter_contracts": 12,
+    "operation_bindings": 1,
+    "host_integration_funcs": 10,
+    "handwritten_app_go_lines": 0,
+    "files": {
+      "README.md": {
+        "bytes": 6469,
+        "lines": 96,
+        "sha256": "57e3af84c10d3c8e503a504142a17c55057f635be8957472f3d28bc8de7d683d"
+      },
+      "bindings_gen.go": {
+        "bytes": 13335,
+        "lines": 464,
+        "sha256": "5060377fee47abc4ace5f61e74c5f0a25814660ce9faee659e15d28f3880545b"
+      },
+      "compile_gen_test.go": {
+        "bytes": 737,
+        "lines": 22,
+        "sha256": "7e5685901107e8863d11d6432a5d8bbb22e5cfffd0893a81e01e1405269ddef6"
+      },
+      "contracts_gen.go": {
+        "bytes": 3343,
+        "lines": 129,
+        "sha256": "e8ddcf84ad09b2cd6b8bc022043077b13a1996c396941a896e96beb0d9330e6f"
+      },
+      "host_gen.go": {
+        "bytes": 5028,
+        "lines": 156,
+        "sha256": "1fcb98091e0013e9fc12bd4ab6d06b51d7c012fb988f8b5f70d428b259d40d23"
+      },
+      "qualification.json": {
+        "bytes": 3273,
+        "lines": 134,
+        "sha256": "7c59d76dd1b271980ba42d8d9f1a9b04ef6697921afecf37c7f3757c872483fb"
+      },
+      "workflow.intent.yaml": {
+        "bytes": 4217,
+        "lines": 157,
+        "sha256": "d46a83e6d5272cbde4c6fbe7ed5879820a632935ed990483084b1c5d1d68b68e"
+      }
+    }
+  },
+  "semantic_gap": "Separate SQLite history/instance ID; no atomic intake transaction."
+}

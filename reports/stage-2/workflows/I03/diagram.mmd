@@ -1,0 +1,14 @@
+flowchart LR
+    validate_claim["validate-claim"]
+    malformed_claim_reject["malformed-claim-reject"]
+    assess_policy["assess-policy"]
+    deny_claim["deny-claim"]
+    estimate_loss["estimate-loss (x3)"]
+    await_adjuster_signoff(["await-adjuster-signoff (wait 2s)"])
+    approve_payout["approve-payout"]
+    validate_claim --> assess_policy
+    validate_claim -.->|on_error| malformed_claim_reject
+    assess_policy -->|"covered==true"| estimate_loss
+    assess_policy -->|"covered==false"| deny_claim
+    estimate_loss --> await_adjuster_signoff
+    await_adjuster_signoff --> approve_payout
